@@ -1,3 +1,4 @@
+import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22b';
 // Bibliographic page bounds, not a claim that the corresponding content is available.
 export const editions = Object.freeze({2022:Object.freeze([112,96,80]),2024:Object.freeze([112,96,80])});
 const pick=(p,key,re,fallback)=>{const a=p.getAll(key);return a.length===1&&re.test(a[0])?Number(a[0]):fallback;};
@@ -7,6 +8,7 @@ export function editionSelection(search){
  return {year,part,max,page:wanted<=max?wanted:0};
 }
 const notes={
+ ...notes2022,
  '2022/1/82':{
   title:'Как упростить действия с большими числами',
   provenance:'Правила и схемы написаны заново. Числа и действия сверены с присланной страницей.',
@@ -27,6 +29,7 @@ const notes={
 };
 // These models use our own examples, not images or exercise text from a book.
 const models={
+ ...models2022,
  '2022/1/82':{label:'Пример: удобная группировка',cells:['15 200 + 180 + 820','15 200 + (180 + 820)','15 200 + 1 000 = 16 200']},
  '2024/1/82':{label:'Пример: группы разрядов',cells:['Число: 173 046','Класс тысяч: 173','Класс единиц: 046']},
  '2024/1/95':{label:'Пример: переход к сантиметрам',cells:['1 м 75 см','100 см + 75 см','175 см']}
@@ -40,7 +43,7 @@ if(host){
  const years=e('nav',{class:'portal-actions','aria-label':'Год издания'},...([2022,2024].map(y=>link(String(y),href(y,part),y===year))));
  const parts=e('nav',{class:'portal-actions','aria-label':'Часть учебника'},...([1,2,3].map(p=>link('Часть '+p,href(year,p),p===part))));
  const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
- const sample=Object.keys(notes).map(x=>x.split('/').map(Number)).find(([y,p])=>y===year&&p===part);
+ const available=Object.keys(notes).map(x=>x.split('/').map(Number)).filter(([y,p])=>y===year&&p===part).sort((a,b)=>a[2]-b[2]);
  const list=e('details',{},e('summary',{},'Все номера: 1–'+max),e('div',{class:'portal-actions'},...Array.from({length:max},(_,i)=>link(String(i+1),href(year,part,i+1),page===i+1))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
@@ -58,7 +61,8 @@ if(host){
     e('p',{},n.rule),...(surface?[surface]:[]),e('h4',{},'Попробуй сам'),
     e('ol',{class:'study-worklist'},...(n.groups?n.groups.map(([prompt,lines])=>e('li',{class:'study-sheet-exercise'},e('p',{},prompt),...(lines.length?[e('ul',{class:'study-diagram'},...lines.map(x=>e('li',{class:'study-diagram-cell'},x)))]:[]))):n.practice.map(x=>e('li',{class:'study-sheet-exercise'},x))))
    ]:[e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')];
-  host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,within));
- }else if(sample)host.append(e('div',{class:'portal-actions'},link('Открыть учебный пример · стр. '+sample[2],href(...sample))));
+  host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,...(n?.held?.length?[e('p',{class:'portal-meta'},...n.held)]:[]),within));
+ }
+ if(available.length)host.append(e('section',{class:'portal-section','aria-label':'Подготовленные страницы'},e('h3',{},'Есть материалы'),e('div',{class:'portal-actions'},...available.map(k=>link('Стр. '+k[2],href(...k),page===k[2])))));
  host.append(list);
 }
