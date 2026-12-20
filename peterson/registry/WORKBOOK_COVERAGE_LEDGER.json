@@ -403,7 +403,8 @@
             "peterson-ref2025-workbook-1-008-1",
             "peterson-ref2025-workbook-1-008-2",
             "peterson-ref2025-workbook-1-008-3-a",
-            "peterson-ref2025-workbook-1-008-3-b"
+            "peterson-ref2025-workbook-1-008-3-b",
+            "peterson-ref2025-workbook-1-008-4-star"
           ],
           "candidateCardIds": [],
           "knownSubtasks": [
@@ -436,12 +437,21 @@
               "display": "3б",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-1-008-3-b"
+            },
+            {
+              "display": "4*",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-008-4-star",
+              "includes": [
+                "six kitten membership checks",
+                "hand-drawn boundary self-check"
+              ]
             }
           ],
           "holds": [
             {
-              "display": "4*",
-              "reason": "Picture-based task. Candidate workaround is authored separately using original schematic and the reader’s own printed page; pending independent QA."
+              "display": "4* · рисунок",
+              "reason": "Работа с рисунком выполняется в своей тетради и сверяется по критериям. Тренажёр не оценивает нарисованную границу и не показывает издательское изображение."
             },
             {
               "scope": "exact-2026",
@@ -489,7 +499,8 @@
             "peterson-ref2025-workbook-1-009-4-250",
             "peterson-ref2025-workbook-1-009-4-256",
             "peterson-ref2025-workbook-1-009-5",
-            "peterson-ref2025-workbook-1-009-6-star"
+            "peterson-ref2025-workbook-1-009-6-star",
+            "peterson-ref2025-workbook-1-009-1"
           ],
           "candidateCardIds": [],
           "knownSubtasks": [
@@ -540,13 +551,18 @@
               "display": "6*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-1-009-6-star"
+            },
+            {
+              "display": "1",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-009-1",
+              "includes": [
+                "Russian alphabet membership",
+                "two definitions of a finite set"
+              ]
             }
           ],
           "holds": [
-            {
-              "display": "1",
-              "reason": "Printed reference glyph identified as Cyrillic Ф after OCR ambiguity; alternate candidate pending independent QA."
-            },
             {
               "display": "4 · графическая модель",
               "reason": "Conversion fields are covered as reference. No verification of the full printed graphics or every handwritten representation slot."
@@ -7868,7 +7884,7 @@
   "derivedIndexCounts": {
     "pageSlots": 192,
     "exactCards": 90,
-    "referenceCards": 178,
+    "referenceCards": 180,
     "candidateCards": 0
   },
   "snapshotLabel": "staged-parts1-3-p8-10",
@@ -7895,6 +7911,17 @@
       ],
       "referenceApprovedCards": 15,
       "practiceChecks": 45,
+      "printEditionVerified": false
+    },
+    {
+      "draftCommit": "5b8bb22af6d07104ff69665707ce9791b1301f0d",
+      "part": 1,
+      "pages": [
+        8,
+        9
+      ],
+      "referenceApprovedCards": 2,
+      "practiceChecks": 6,
       "printEditionVerified": false
     }
   ]

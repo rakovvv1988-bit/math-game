@@ -148,6 +148,14 @@
           "reference_status": "independently_verified"
         },
         {
+          "id": "peterson-ref2025-workbook-1-008-4-star",
+          "page": 8,
+          "exercise": "4*",
+          "topic": "Граница множества на своём рисунке",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-008-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
           "id": "peterson-ref2025-workbook-1-009-2",
           "page": 9,
           "exercise": "2",
@@ -209,6 +217,14 @@
           "exercise": "6*",
           "topic": "Слово с заданным множеством букв",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-6-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-1",
+          "page": 9,
+          "exercise": "1",
+          "topic": "Отбор элементов по общему признаку",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-1.json",
           "reference_status": "independently_verified"
         },
         {
