@@ -534,6 +534,249 @@
         "Audio is outside this audit."
       ],
       "reviewBoundary": "A second reviewer independently reopened the complete original leaf, reconciled five card mappings, checked all numeric outputs, both worked angles and multiplication checks, both equation constructions and both open endpoints."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 9,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Complete original 2026 leaf reviewed, including printed page number and exercise boundaries; diagrams and worked outcomes matched against the exact indicated tasks. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "groups": [
+        {
+          "display": "4",
+          "subtasks": [
+            "4"
+          ]
+        },
+        {
+          "display": "5",
+          "subtasks": [
+            "5"
+          ]
+        },
+        {
+          "display": "6*",
+          "subtasks": [
+            "6*"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "4",
+          "cardId": "peterson-workbook-2-009-4",
+          "positions": [
+            {
+              "display": "площадь",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "периметр",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        },
+        {
+          "display": "5",
+          "cardId": "peterson-workbook-2-009-5",
+          "positions": [
+            {
+              "display": "знак в пункте а",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "знак в пункте б",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "значение слева в пункте а",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "значение справа в пункте а",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "значение слева в пункте б",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "значение справа в пункте б",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "6*",
+          "cardId": "peterson-workbook-2-009-6-star",
+          "positions": [
+            {
+              "display": "закрашенное множество в пункте а",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "закрашенное множество в пункте б",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "закрашенное множество в пункте в",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Only the area, perimeter and two comparison signs are automatically graded. The four intermediate calculations have worked examples.",
+        "The three Venn outcomes are represented by one ungraded response and three worked criteria. A table explains the regions; the original shaded drawings are not reproduced online and are read in the workbook.",
+        "This is printed-content coverage only, not audio or handwriting assessment."
+      ],
+      "reviewBoundary": "An independent reviewer confirmed this complete leaf starts a new exercise and ends after the three Venn parts; matched all three cards, four automatically graded values and seven separately reconciled written outcomes."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 19,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Complete original 2026 leaf reviewed, including printed page number and exercise boundaries; diagrams and worked outcomes matched against the exact indicated tasks. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "groups": [
+        {
+          "display": "3",
+          "subtasks": [
+            "3"
+          ]
+        },
+        {
+          "display": "4",
+          "subtasks": [
+            "4а",
+            "4б",
+            "4в",
+            "4г"
+          ]
+        },
+        {
+          "display": "5*",
+          "subtasks": [
+            "5*"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "3",
+          "cardId": "peterson-workbook-2-019-3",
+          "positions": [
+            {
+              "display": "частное в первом примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "частное во втором примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "первое деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "первое обратное умножение",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "второе деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "второе обратное умножение",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "4а",
+          "cardId": "peterson-workbook-2-019-4a",
+          "positions": [
+            {
+              "display": "значение x в пункте а",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        },
+        {
+          "display": "4б",
+          "cardId": "peterson-workbook-2-019-4b",
+          "positions": [
+            {
+              "display": "значение x в пункте б",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        },
+        {
+          "display": "4в",
+          "cardId": "peterson-workbook-2-019-4c",
+          "positions": [
+            {
+              "display": "значение x в пункте в",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        },
+        {
+          "display": "4г",
+          "cardId": "peterson-workbook-2-019-4d",
+          "positions": [
+            {
+              "display": "значение x в пункте г",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        },
+        {
+          "display": "5*",
+          "cardId": "peterson-workbook-2-019-5-star",
+          "positions": [
+            {
+              "display": "масса одного тигра",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Both division angles and their corresponding inverse products are worked separately; only the numeric answers are graded automatically.",
+        "Substitutions shown in the equation lessons are optional demonstrations, not additional printed positions.",
+        "This is printed-content coverage only, not audio or handwriting assessment."
+      ],
+      "reviewBoundary": "An independent reviewer confirmed this complete leaf starts a new exercise and ends after the tiger task; matched six cards, seven automatically graded values, two displayed division angles and their two separate inverse multiplication checks."
     }
   ]
 }

@@ -15,7 +15,7 @@ const registry=await read('registry/engine-index.json');
 const entries=registry.books.workbook[2].filter(x=>x.page===24), star=entries.find(x=>x.exercise==='1.4*');
 const entries25=registry.books.workbook[2].filter(x=>x.page===25),q25={...q,page:25};
 const entriesFor=page=>registry.books.workbook[2].filter(x=>x.page===page);
-const cards=new Map(await Promise.all([17,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
+const cards=new Map(await Promise.all([9,17,19,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
 const load=path=>structuredClone(cards.get(path));
 
 test('all examined exact source proofs reproduce; p24 remains a six-card independent audit',async()=>{

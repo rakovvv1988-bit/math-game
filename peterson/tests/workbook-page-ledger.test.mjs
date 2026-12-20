@@ -9,7 +9,7 @@ const r=await read('registry/REFERENCE_INDEX_2025.json');
 const e=await read('registry/engine-index.json');
 const match=(xs,p)=>xs.filter(x=>x.page===p).map(x=>x.id).sort();
 const proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
-const expectedCertified=new Set(['2/17','2/23','2/24','2/25']);
+const expectedCertified=new Set(['2/9','2/17','2/19','2/23','2/24','2/25']);
 const sync=options=>syncWorkbookLedger(l,e,r,options);
 let total=0;
 for(const part of [1,2,3]){
@@ -57,7 +57,7 @@ for(const replacement of [
   async path=>({...await read(path),answer:999})
 ]){
   const snapshot=await sync({closureProof:proof,loadExactCard:path=>path===drift.path?replacement(path):read(path)});
-  assert.deepEqual(certification(snapshot),['2/17','2/23','2/24']);
+  assert.deepEqual(certification(snapshot),['2/9','2/17','2/19','2/23','2/24']);
   const status=snapshot.parts[2].pages[25];
   assert.ok(status.holds.some(x=>x.scope==='completeness'));
   assert.equal(status.subtaskInventoryStatus,l.parts[2].pages[25].legacySubtaskInventoryStatus);
@@ -66,13 +66,26 @@ for(const replacement of [
 }
 const indexWithoutCard=structuredClone(e);
 indexWithoutCard.books.workbook[2]=indexWithoutCard.books.workbook[2].filter(x=>x.id!==drift.id);
-assert.deepEqual(certification(await syncWorkbookLedger(l,indexWithoutCard,r,{closureProof:proof,loadExactCard})),['2/17','2/23','2/24']);
+assert.deepEqual(certification(await syncWorkbookLedger(l,indexWithoutCard,r,{closureProof:proof,loadExactCard})),['2/9','2/17','2/19','2/23','2/24']);
 const [p25]=proof.additionalAudits;
 const extraProof={...proof,additionalAudits:[...proof.additionalAudits,{...p25,page:26}]};
-assert.deepEqual(certification(await sync({closureProof:extraProof,loadExactCard})),['2/17','2/23','2/24','2/25']);
+assert.deepEqual(certification(await sync({closureProof:extraProof,loadExactCard})),['2/9','2/17','2/19','2/23','2/24','2/25']);
 for(const altered of [{...p25,part:3},{...p25,book:'textbook'},{...p25,year:2025}]){
   const foreign={...proof,additionalAudits:proof.additionalAudits.map(x=>x.page===25?altered:x)};
-  assert.deepEqual(certification(await sync({closureProof:foreign,loadExactCard})),['2/17','2/23','2/24']);
+  assert.deepEqual(certification(await sync({closureProof:foreign,loadExactCard})),['2/9','2/17','2/19','2/23','2/24']);
+}
+const vennCard=e.books.workbook[2].find(x=>x.page===9&&x.exercise==='6*');
+const divisionsCard=e.books.workbook[2].find(x=>x.page===19&&String(x.exercise)==='3');
+for(const row of [vennCard,divisionsCard]){
+  const loss=async path=>{
+    const c=await read(path);
+    if(path===row.path)c.notebook.lines.shift();
+    return c;
+  };
+  const reviewed=await sync({closureProof:proof,loadExactCard:loss});
+  assert.deepEqual(certification(reviewed),[...expectedCertified].filter(x=>x!=='2/'+row.page));
+  assert.equal(reviewed.parts[2].pages[row.page].pageClosure,'not_certified');
+  assert.equal(reviewed.parts[2].pages[row.page].subtaskInventoryStatus,l.parts[2].pages[row.page].legacySubtaskInventoryStatus);
 }
 const paper=e.books.workbook[2].find(x=>x.page===23&&x.exercise==='6*');
 const removeRubric=async path=>{
@@ -80,7 +93,7 @@ const removeRubric=async path=>{
  if(path===paper.path)c.answer.criteria=[];
  return c;
 };
-assert.deepEqual(certification(await sync({closureProof:proof,loadExactCard:removeRubric})),['2/17','2/24','2/25']);
+assert.deepEqual(certification(await sync({closureProof:proof,loadExactCard:removeRubric})),['2/9','2/17','2/19','2/24','2/25']);
 await assert.rejects(syncWorkbookLedger({...l,targetEdition:2025},e,r,{closureProof:proof,loadExactCard}),/target edition/);
 const injected=structuredClone(l);
 Object.assign(injected.parts[2].pages[26],{pageClosure:'certified_content_at_snapshot',subtaskInventoryStatus:'verified_exact_at_snapshot',legacySubtaskInventoryStatus:'partially_identified_with_holds'});
@@ -93,7 +106,7 @@ assert.deepEqual(rechecked.parts[2].pages[26],l.parts[2].pages[26]);
 assert.equal(rechecked.parts[2].pages[23].subtaskInventoryStatus,'verified_exact_at_snapshot');
 assert.equal(rechecked.parts[2].pages[23].legacySubtaskInventoryStatus,'partially_identified_with_holds');
 const afterDrift=await syncWorkbookLedger(rechecked,e,r,{closureProof:proof,loadExactCard:removeRubric});
-assert.deepEqual(certification(afterDrift),['2/17','2/24','2/25']);
+assert.deepEqual(certification(afterDrift),['2/9','2/17','2/19','2/24','2/25']);
 assert.equal(afterDrift.parts[2].pages[23].subtaskInventoryStatus,'partially_identified_with_holds');
 assert.ok(!Object.hasOwn(afterDrift.parts[2].pages[23],'legacySubtaskInventoryStatus'));
 console.log('Ledger closure and inventory agree with live gates; stale proof restores the prior legacy status');

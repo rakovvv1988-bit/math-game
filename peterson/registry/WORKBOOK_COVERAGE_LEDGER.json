@@ -3586,7 +3586,7 @@
         "9": {
           "exactStatus": "has_verified_cards",
           "referenceStatus": "no_reference_cards",
-          "pageClosure": "not_certified",
+          "pageClosure": "certified_content_at_snapshot",
           "legacyExerciseLocators": [
             {
               "display": "4",
@@ -3633,7 +3633,8 @@
               "sourceRef": "Л. Г. Петерсон, Математика 3 кл., рабочая тетрадь 2, ISBN 978-5-09-128688-5, с. 9, № 6*."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "verified_exact_at_snapshot",
+          "legacySubtaskInventoryStatus": "partially_identified_with_holds"
         },
         "10": {
           "exactStatus": "no_exact_cards",
@@ -4190,7 +4191,7 @@
         "19": {
           "exactStatus": "has_verified_cards",
           "referenceStatus": "no_reference_cards",
-          "pageClosure": "not_certified",
+          "pageClosure": "certified_content_at_snapshot",
           "legacyExerciseLocators": [
             {
               "display": "3",
@@ -4247,13 +4248,9 @@
               "cardId": "peterson-workbook-2-019-5-star"
             }
           ],
-          "holds": [
-            {
-              "scope": "completeness",
-              "reason": "Exact cards exist, but total printed exercise and subpart inventory not yet certified."
-            }
-          ],
-          "subtaskInventoryStatus": "unverified_total"
+          "holds": [],
+          "subtaskInventoryStatus": "verified_exact_at_snapshot",
+          "legacySubtaskInventoryStatus": "unverified_total"
         },
         "20": {
           "exactStatus": "has_verified_cards",
@@ -11167,7 +11164,7 @@
     "referenceCards": 602,
     "candidateCards": 0
   },
-  "snapshotLabel": "r22",
+  "snapshotLabel": "r23",
   "independentQaChecks": [
     {
       "draftCommit": "2b48f43ab3657c4faf5e7cec4b55b899921c2456",
