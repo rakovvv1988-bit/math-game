@@ -101,10 +101,10 @@
     "max": [],
     "alisa": []
   },
-  "verification_status": "held_pending_immutable_qa",
+  "verification_status": "reference_independently_verified",
   "reference_year": 2025,
   "mode": "reference-2025",
-  "reference_status": "pending_immutable_qa",
+  "reference_status": "independently_verified",
   "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-21/",
   "source_label": "Справочно · версия 2025; не подтверждено для 2026",
   "page_provenance": "legacy_lesson_page_anchors"
