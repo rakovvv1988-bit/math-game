@@ -1,0 +1,95 @@
+{
+  "id": "peterson-ref2025-workbook-2-028-2-3a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 14. Номер печатной страницы привязан по сторонним указателям, а не по выходным данным издательства.",
+  "book": "workbook",
+  "part": 2,
+  "page": 28,
+  "exercise": "2.3а",
+  "topic": "Смешанные единицы длины",
+  "type": "word_problem",
+  "prompt_summary": "Найди разность 15 км 4 м и 9 км 496 м; ответ запиши в километрах и метрах.",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "15 004 − 9 496 = 5 508 м",
+      "explanation": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "subtitles": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Ответ: 5 км 508 м",
+      "explanation": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "subtitles": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    5,
+    508
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Километры",
+      "Оставшиеся метры"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "15 004 − 9 496 м"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "15 004 − 9 496 = 5 508 м",
+      "Ответ: 5 км 508 м"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "8 км 4 м — сколько м?",
+      "answer": 8004
+    },
+    {
+      "prompt": "7 км 10 м минус 640 м — сколько м?",
+      "answer": 6370
+    },
+    {
+      "prompt": "9 997 м — сколько полных км ?",
+      "answer": 9
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-14/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

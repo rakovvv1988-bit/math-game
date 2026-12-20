@@ -1,0 +1,95 @@
+{
+  "id": "peterson-ref2025-workbook-2-027-1-3a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 14. Номер печатной страницы привязан по сторонним указателям, а не по выходным данным издательства.",
+  "book": "workbook",
+  "part": 2,
+  "page": 27,
+  "exercise": "1.3а",
+  "topic": "Смешанные единицы длины",
+  "type": "word_problem",
+  "prompt_summary": "Сложи 6 дм 2 см 5 мм и 3 дм 45 мм; ответ запиши в дециметрах и сантиметрах.",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "625 + 345 = 970 мм",
+      "explanation": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "subtitles": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Ответ: 9 дм 7 см",
+      "explanation": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "subtitles": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    9,
+    7
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Дециметры",
+      "Оставшиеся сантиметры"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "625 + 345 мм"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "625 + 345 = 970 мм",
+      "Ответ: 9 дм 7 см"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "13 дм 5 мм — сколько мм?",
+      "answer": 1305
+    },
+    {
+      "prompt": "570 мм — сколько см?",
+      "answer": 57
+    },
+    {
+      "prompt": "5 дм 4 см плюс 20 мм. Сколько см?",
+      "answer": 56
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-14/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
