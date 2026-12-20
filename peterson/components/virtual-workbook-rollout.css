@@ -1,0 +1,158 @@
+/*
+ * Generic workbook lookup and optional on-paper writing. Load after virtual-workbook.css.
+ * Archive and dedicated page 27 keep their own presentation. Status labels are real markup.
+ */
+.kb-virtual-workbook{
+  --vw-status-base:var(--vp-paper);
+  --vw-writing-ink:#193f88;
+  --vw-writing-rule:#a4b9d5;
+  --vw-writing-bg:#edf4ff7d;
+}
+html[data-kubo-theme="child"] .kb-virtual-workbook{
+  --vw-writing-ink:#d2e2ff;
+  --vw-writing-rule:#7787b5;
+  --vw-writing-bg:#2d365e99;
+}
+.kb-virtual-workbook .vw-status{
+  --vw-status-text:var(--vp-muted);
+  --vw-status-bg:var(--vw-status-base);
+  --vw-status-line:var(--vw-line,var(--vp-rule));
+  display:inline-flex;align-items:center;min-height:1.55rem;max-width:100%;
+  margin:0;padding:.18rem .43rem;border:1px solid var(--vw-status-line);border-radius:.32rem;
+  background:var(--vw-status-bg);color:var(--vw-status-text);
+  font-size:.78rem;line-height:1.25;font-weight:745;overflow-wrap:anywhere;
+}
+.kb-virtual-workbook .vw-status:is([data-state="exact-complete"],.vw-status-exact-complete){
+  --vw-status-text:var(--kt-good);--vw-status-bg:var(--kt-good-bg);--vw-status-line:var(--kt-good-border);
+}
+.kb-virtual-workbook .vw-status:is([data-state="exact-partial"],.vw-status-exact-partial){
+  --vw-status-text:var(--vp-badge);--vw-status-bg:var(--vp-mild);--vw-status-line:var(--vp-rule);
+}
+.kb-virtual-workbook .vw-status:is([data-state="reference"],.vw-status-reference){
+  --vw-status-text:var(--kt-ref);--vw-status-bg:var(--kt-ref-bg);--vw-status-line:var(--kt-ref-border);
+}
+.kb-virtual-workbook .vw-status:is([data-state="unavailable"],.vw-status-unavailable){border-style:dashed}
+.kb-virtual-workbook .vw-status-key{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.28rem .4rem;margin:.47rem 0;
+}
+.kb-virtual-workbook .vw-mode-note{margin:.28rem 0;color:var(--vp-muted);font-size:.875rem;line-height:1.43}
+.kb-virtual-workbook .vw-overview{min-width:0}
+.kb-virtual-workbook .vw-overview-controls{
+  display:flex;align-items:end;flex-wrap:wrap;gap:.48rem .7rem;
+  padding:.55rem 0 .68rem;border-block:1px solid var(--vw-divider,var(--vp-rule));
+}
+.kb-virtual-workbook .vw-overview-controls label{font-size:.88rem;font-weight:690}
+.kb-virtual-workbook .vw-overview-controls :is(select,input,button,.button){
+  min-width:0;max-width:100%;min-height:44px;font-size:.95rem;
+}
+.kb-virtual-workbook .vw-overview-controls input{font-size:1rem}
+.kb-virtual-workbook .vw-overview-filter,.kb-virtual-workbook .vw-overview-ranges{
+  display:flex;flex-wrap:wrap;gap:.28rem .39rem;min-width:0;
+}
+.kb-virtual-workbook :is(.vw-overview-filter,.vw-overview-ranges) :is(a,button){
+  display:inline-flex;min-height:44px;min-width:44px;align-items:center;justify-content:center;
+  text-align:center;line-height:1.2;padding:.34rem .53rem;
+}
+.kb-virtual-workbook .vw-overview-ranges{flex:1 1 17rem}
+.kb-virtual-workbook .vw-overview-count{
+  margin:.48rem 0 .22rem;color:var(--vp-muted);font-size:.88rem;font-weight:700;
+}
+.kb-virtual-workbook .vw-overview-panel{min-width:0}
+.kb-virtual-workbook .vw-overview-note{
+  margin:.36rem 0;color:var(--vp-muted);font-size:.86rem;line-height:1.4;
+}
+.kb-virtual-workbook .vw-overview-list{
+  list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  min-width:0;margin:.22rem 0 .48rem;padding:0;gap:0 clamp(.5rem,3vw,1.35rem);
+}
+.kb-virtual-workbook .vw-overview-list>li,.kb-virtual-workbook .vw-overview-entry{
+  min-width:0;border-bottom:1px solid var(--vw-divider,var(--vp-rule));
+}
+.kb-virtual-workbook :is(.vw-overview-link,.vw-overview-row,.vw-overview-list .vw-tile){
+  display:grid;grid-template-columns:minmax(7.5rem,1fr) minmax(0,max-content);
+  align-items:center;gap:.1rem .37rem;min-width:0;min-height:48px;
+  padding:.4rem .24rem;border:0;text-underline-offset:.18em;
+}
+.kb-virtual-workbook :is(a.vw-overview-link,.vw-overview-list .vw-tile){color:var(--vp-action);text-decoration:none}
+.kb-virtual-workbook :is(a.vw-overview-link,.vw-overview-list a.vw-tile)>strong{text-decoration:underline;text-underline-offset:.18em}
+.kb-virtual-workbook :is(a.vw-overview-link,.vw-overview-list a.vw-tile):is(:hover,:focus-visible){
+  background:var(--vp-hover);border-radius:.3rem;
+}
+.kb-virtual-workbook :is(.vw-overview-link,.vw-overview-row,.vw-overview-list .vw-tile) .vw-overview-note{
+  grid-column:1/-1;margin:0;
+}
+.kb-virtual-workbook .vw-overview-pager{
+  display:flex;align-items:stretch;justify-content:space-between;flex-wrap:wrap;
+  gap:.28rem .45rem;margin:.55rem 0 .15rem;min-width:0;
+}
+.kb-virtual-workbook .vw-overview-pager :is(a,button){
+  display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+  padding:.36rem .54rem;text-align:center;line-height:1.25;
+}
+.kb-virtual-workbook .vw-overview-pager :is([disabled],[aria-disabled=true]){color:var(--vp-muted)}
+/* Put a solution toggle AFTER its exercise link, never inside the anchor. */
+.kb-virtual-workbook .vw-solution{display:block;min-width:0;margin:.28rem 0 .55rem;padding:0}
+.kb-virtual-workbook :is(summary.vw-solution-toggle,.vw-solution>summary){
+  display:list-item;width:max-content;max-width:100%;min-height:44px;padding:.65rem .52rem;
+}
+.kb-virtual-workbook :is(.vw-solution-toggle,.vw-show-solutions){
+  min-width:44px;min-height:44px;max-width:100%;color:var(--vp-action);border:1px solid transparent;
+  border-radius:.34rem;font-weight:760;cursor:pointer;line-height:1.22;
+}
+.kb-virtual-workbook :is(.vw-solution-toggle,.vw-show-solutions):is(:hover,:focus-visible){
+  border-color:var(--vp-rule);background:var(--vp-hover);
+}
+.kb-virtual-workbook :is(.vw-solution-body,.vw-writing[data-revealed="true"]){
+  min-width:0;margin:.3rem 0 .55rem;padding:.38rem .5rem .4rem .72rem;
+  border-inline-start:2px solid var(--vw-writing-rule);color:var(--vw-writing-ink);
+  background:var(--vw-writing-bg);
+}
+.kb-virtual-workbook .vw-solution-body .vw-writing[data-revealed="true"]{
+  margin:0;padding:0;border:0;background:transparent;
+}
+.kb-virtual-workbook .vw-writing-empty{display:block;min-height:1.35rem;color:var(--vp-muted)}
+.kb-virtual-workbook .vw-writing-lines{
+  margin:.2rem 0;padding-inline-start:1.25rem;font-variant-numeric:tabular-nums;
+}
+.kb-virtual-workbook :is(.vw-writing-line,.vw-solution-step){
+  min-width:0;margin:.2rem 0;line-height:1.44;overflow-wrap:anywhere;
+}
+.kb-virtual-workbook .vw-writing-angles{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  align-items:start;gap:.24rem .55rem;min-width:0;
+}
+.kb-virtual-workbook .vw-writing-angles .division-figure{margin:.15rem 0;color:var(--vw-writing-ink)}
+.kb-virtual-workbook .vw-writing-angles .division-scroll{overscroll-behavior-inline:contain}
+.kb-virtual-workbook .vw-solution-source{margin:.35rem 0 .12rem;color:var(--vp-muted);font-size:.84rem}
+.kb-virtual-workbook :is(.vw-overview-filter,.vw-overview-ranges,.vw-overview-pager,.vw-solution,.vw-writing) :is(a,button,input,select,summary):focus-visible,
+.kb-virtual-workbook :is(.vw-overview-link,.vw-solution-toggle,.vw-show-solutions):focus-visible{
+  outline:2px solid var(--vp-focus);outline-offset:2px;
+}
+@media (max-width:700px){
+  .kb-virtual-workbook .vw-overview-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:440px){
+  .kb-virtual-workbook .vw-overview-controls{align-items:stretch;gap:.32rem}
+  .kb-virtual-workbook .vw-overview-ranges{flex-basis:100%}
+  .kb-virtual-workbook .vw-overview-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kb-virtual-workbook :is(.vw-overview-link,.vw-overview-row,.vw-overview-list .vw-tile){
+    grid-template-columns:minmax(0,1fr);justify-items:start;gap:.22rem;padding-block:.48rem;
+  }
+  .kb-virtual-workbook .vw-overview-pager :is(a,button){overflow-wrap:break-word}
+  .kb-virtual-workbook :is(.vw-solution-body,.vw-writing[data-revealed="true"]){padding-inline:.4rem .3rem}
+}
+@media (max-width:365px){
+  .kb-virtual-workbook .vw-overview-pager{grid-template-columns:minmax(0,1fr)}
+}
+@media (forced-colors:active){
+  .kb-virtual-workbook .vw-status{color:CanvasText;border-color:CanvasText}
+  .kb-virtual-workbook :is(.vw-overview-link,.vw-solution-toggle,.vw-show-solutions):focus-visible{outline-color:Highlight}
+  .kb-virtual-workbook :is(.vw-solution-body,.vw-writing[data-revealed="true"]){color:CanvasText;border-color:CanvasText}
+}
+.kb-virtual-workbook .vw-worked-item{min-width:0;max-width:100%;margin-bottom:.24rem}
+.kb-virtual-workbook .vw-worked-item .vw-solution{min-width:0;max-width:100%}
+.kb-virtual-workbook .vw-writing-line{overflow-wrap:anywhere}
+.kb-virtual-workbook .vw-illustrated-head{display:flex;align-items:start;gap:.45rem;min-width:0}
+.kb-virtual-workbook .vw-illustrated-head>.vp-sheet-head{min-width:0;flex:1}
+.kb-virtual-workbook .vw-illustrated-head>.vw-figure{flex:0 0 clamp(58px,15vw,106px);margin:0}
+.kb-virtual-workbook .vw-illustrated-head>.vw-figure svg{width:100%;height:auto}

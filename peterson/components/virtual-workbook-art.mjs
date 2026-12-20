@@ -132,3 +132,29 @@ export function tasksOnPaper(card){
  if(['peterson-workbook-1-006-8-1','peterson-workbook-1-006-8-2','peterson-workbook-1-006-8-3-star','peterson-workbook-1-006-9-1','peterson-workbook-2-011-4-star'].includes(card.id))return 'Исходные данные посмотри в своей печатной тетради.';
  return null;
 }
+
+// Decorative sketch only. It never gives a dimension, time, count, or answer.
+export function workbookMarginArt(cards){
+ const types=cards.map(x=>String(x.type??x.visualization?.kind??'')).join(' ');
+ if(/clock|time|calendar|duration/.test(types)){
+  return art('0 0 124 86',[
+   circle(62,45,36,{fill:'var(--vp-gold)',stroke:'currentColor','stroke-width':2}),
+   circle(62,45,26,{fill:'var(--vp-paper)',stroke:'currentColor','stroke-width':1}),
+   ...[[62,20,62,27],[62,63,62,70],[36,45,43,45],[82,45,89,45]].map(coords=>line(...coords)),
+   circle(62,45,3,{class:'vw-point'})
+  ]);
+ }
+ if(/geometry|reflection|perimeter|measure|area|conversion/.test(types)){
+  return art('0 0 124 86',[
+   node('path',{d:'M22 69 L22 18 L74 69 Z',fill:'var(--vp-blue)',stroke:'currentColor','stroke-width':'2','stroke-linejoin':'round'}),
+   node('path',{d:'M32 59 L32 40 L51 59 Z',fill:'var(--vp-paper)',stroke:'currentColor','stroke-width':'1.4','stroke-linejoin':'round'}),
+   rect(66,39,26,35,accent('gold')),
+   ...[45,51,57,63,69].map(y=>line(67,y,73,y,{'stroke-width':.85}))
+  ]);
+ }
+ return art('0 0 124 86',[
+  rect(16,12,74,59,accent('blue')),rect(20,15,66,55,{fill:'var(--vp-paper)'}),
+  ...[27,37,48,59].map(y=>line(25,y,83,y,{'stroke-width':.7})),... [33,44,55,66,77].map(x=>line(x,17,x,69,{'stroke-width':.7})),
+  node('path',{d:'M81 63 L104 14 L112 18 L89 67 L81 74 Z',fill:'var(--vp-gold)',stroke:'currentColor','stroke-width':'2','stroke-linejoin':'round'})
+ ]);
+}

@@ -7570,7 +7570,8 @@
             "peterson-ref2025-workbook-2-044-2-2a",
             "peterson-ref2025-workbook-2-044-2-2b",
             "peterson-ref2025-workbook-2-044-2-3",
-            "peterson-ref2025-workbook-2-044-3"
+            "peterson-ref2025-workbook-2-044-3",
+            "peterson-ref2025-workbook-2-044-4-star"
           ],
           "candidateCardIds": [],
           "knownSubtasks": [
@@ -7598,6 +7599,11 @@
               "display": "3",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-044-3"
+            },
+            {
+              "display": "4*",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-2-044-4-star"
             }
           ],
           "holds": [
@@ -13172,10 +13178,10 @@
   "derivedIndexCounts": {
     "pageSlots": 192,
     "exactCards": 96,
-    "referenceCards": 883,
+    "referenceCards": 884,
     "candidateCards": 0
   },
-  "snapshotLabel": "r40",
+  "snapshotLabel": "r41",
   "independentQaChecks": [
     {
       "draftCommit": "2b48f43ab3657c4faf5e7cec4b55b899921c2456",

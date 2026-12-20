@@ -1,4 +1,4 @@
-import {isApproved} from './core.mjs?v=20261220-r40';
+import {isApproved} from './core.mjs?v=20261220-r41';
 
 const isbn={1:'978-5-09-128687-8',2:'978-5-09-128688-5',3:'978-5-09-128689-2'};
 export function virtualWorkbookRows(index,part,page){
@@ -29,8 +29,21 @@ export function virtualWorkbookUrl(part,page){
 }
 export function parseVirtualWorkbook(params){
  const part=params.get('part'), page=params.get('page');
- if(!params.has('part')&&!params.has('page'))return {overview:true};
+ if(!params.has('part')&&!params.has('page')){
+  if(params.has('year'))return null;
+  const shelf=params.get('shelf'),range=params.get('range');
+  if(params.getAll('shelf').length>1||params.getAll('range').length>1||
+    (shelf!==null&&!/^[123]$/.test(shelf))||(range!==null&&!/^[1-4]$/.test(range)))return null;
+  return {overview:true,shelf:shelf===null?2:Number(shelf),range:range===null?1:Number(range)};
+ }
  if(params.getAll('part').length!==1||params.getAll('page').length!==1||!(/^[123]$/.test(part))||
     !(/^(?:[1-9]|[1-5][0-9]|6[0-4])$/.test(page)))return null;
- return {part:Number(part),page:Number(page)};
+ const year=params.get('year');
+ if(params.getAll('year').length>1||(year!==null&&!['2025','2026'].includes(year)))return null;
+ return {part:Number(part),page:Number(page),...(year==='2025'?{reference:true}:{})};
 }
+
+// Release scope is independent of evidence: inclusion here never certifies a printed leaf.
+export const VIRTUAL_ROLLOUT_LIMIT=Object.freeze({2:50,3:0});
+export const inWorkbookRollout=(part,page)=>Number.isInteger(part)&&Number.isInteger(page)&&page>=1&&page<=(VIRTUAL_ROLLOUT_LIMIT[part]??0);
+export const referenceVirtualUrl=(part,page)=>'virtual-workbook.html?'+new URLSearchParams({part,page,year:'2025'});
