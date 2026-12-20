@@ -1,0 +1,113 @@
+{
+  "id": "peterson-workbook-2-014-1-4-star",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 14, № 1.4*.",
+  "book": "workbook",
+  "part": 2,
+  "page": 14,
+  "exercise": "1.4*",
+  "topic": "Действия с нулём",
+  "type": "equation",
+  "prompt_summary": "Для каждого равенства укажи, когда оно верно.",
+  "hints": [
+    "Подставь ноль, но не дели на ноль.",
+    "Попробуй любое ненулевое число и проверь, что изменилось.",
+    "Проверь, подходит одно значение, любое или ни одного."
+  ],
+  "steps": [
+    {
+      "action": "x : 12 = 0 → x = 0",
+      "explanation": "Умножь нулевое частное на двенадцать: получишь нулевое делимое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь нулевое частное на двенадцать: получишь нулевое делимое.",
+      "subtitles": "Умножь нулевое частное на двенадцать: получишь нулевое делимое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 : x = 5 → решений нет",
+      "explanation": "При ненулевом иксе получился бы ноль, а не пять. При нулевом иксе деление невозможно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "При ненулевом иксе получился бы ноль, а не пять. При нулевом иксе деление невозможно.",
+      "subtitles": "При ненулевом иксе получился бы ноль, а не пять. При нулевом иксе деление невозможно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x + 0 = x → любое x",
+      "explanation": "Добавить ноль — не менять число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Добавить ноль — не менять число.",
+      "subtitles": "Добавить ноль — не менять число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Для каждого из трёх равенств указаны допустимые значения.",
+      "Отдельно объяснён запрет деления на ноль."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x : 12 = 0",
+      "0 : x = 5",
+      "x + 0 = x"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x : 12 = 0 → x = 0",
+      "0 : x = 5 → решений нет",
+      "x + 0 = x → любое x"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x : 8 = 0. Найди x.",
+      "answer": 0
+    },
+    {
+      "prompt": "0 : 7. Найди частное.",
+      "answer": 0
+    },
+    {
+      "prompt": "63 + 0. Найди сумму.",
+      "answer": 63
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

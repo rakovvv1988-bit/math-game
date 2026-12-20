@@ -46,6 +46,97 @@
       ],
       "2": [
         {
+          "id": "peterson-workbook-2-014-1-1",
+          "page": 14,
+          "exercise": "1.1",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-2",
+          "page": 14,
+          "exercise": "1.2",
+          "topic": "Проверка деления с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-3a",
+          "page": 14,
+          "exercise": "1.3а",
+          "topic": "Сумма и разность длин",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-3a.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-3b",
+          "page": 14,
+          "exercise": "1.3б",
+          "topic": "Сумма и разность масс",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-3b.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-4-star",
+          "page": 14,
+          "exercise": "1.4*",
+          "topic": "Действия с нулём",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-2-1",
+          "page": 14,
+          "exercise": "2.1",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-2-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-2",
+          "page": 15,
+          "exercise": "2.2",
+          "topic": "Проверка деления с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-3a",
+          "page": 15,
+          "exercise": "2.3а",
+          "topic": "Перевод единиц длины с поправкой",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-3a.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-3b",
+          "page": 15,
+          "exercise": "2.3б",
+          "topic": "Центнеры, тонны, килограммы, граммы",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-3b.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-4-star",
+          "page": 15,
+          "exercise": "2.4*",
+          "topic": "Действия с нулём",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-3",
+          "page": 15,
+          "exercise": "3",
+          "topic": "Порядок действий",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-4",
+          "page": 15,
+          "exercise": "4",
+          "topic": "Разница цены двух частей",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-5-star",
+          "page": 15,
+          "exercise": "5*",
+          "topic": "Ноль среди множителей",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-5-star.json"
+        },
+        {
           "id": "peterson-workbook-2-020-1-1",
           "page": 20,
           "exercise": "1.1",
