@@ -1,0 +1,103 @@
+{
+  "id": "peterson-workbook-2-027-1-3b",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 27, урок 14, вариант 1, № 3б.",
+  "book": "workbook",
+  "part": 2,
+  "page": 27,
+  "exercise": "3б",
+  "topic": "Вычитание километров и метров",
+  "type": "conversion",
+  "prompt_summary": "Вычти 7 км 957 м из 14 км 52 м. В тетради итог можно записать в удобных единицах. Для проверки здесь введи разность в метрах.",
+  "hints": [
+    "В одном километре 1000 метров.",
+    "Переведи обе длины в метры и вычти.",
+    "Ответ можно записать в метрах или собрать целые километры."
+  ],
+  "steps": [
+    {
+      "action": "14 км 52 м = 14 052 м",
+      "explanation": "Умножь 14 на 1000 и прибавь 52.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь 14 на 1000 и прибавь 52.",
+      "subtitles": "Умножь 14 на 1000 и прибавь 52.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 км 957 м = 7 957 м",
+      "explanation": "Умножь 7 на 1000 и прибавь 957.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь 7 на 1000 и прибавь 957.",
+      "subtitles": "Умножь 7 на 1000 и прибавь 957.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "14 052 − 7 957 = 6 095 м",
+      "explanation": "После вычитания можно выделить шесть целых километров и ещё 95 метров.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После вычитания можно выделить шесть целых километров и ещё 95 метров.",
+      "subtitles": "После вычитания можно выделить шесть целых километров и ещё 95 метров.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 6095,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "14 км 52 м − 7 км 957 м"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "14 052 м − 7 957 м = 6 095 м = 6 км 95 м"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В метрах: 8 км 80 м − 2 км 950 м.",
+      "answer": 5130
+    },
+    {
+      "prompt": "В метрах: 12 км 40 м − 6 км 780 м.",
+      "answer": 5260
+    },
+    {
+      "prompt": "В метрах: 15 км 15 м − 9 км 915 м.",
+      "answer": 5100
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}
