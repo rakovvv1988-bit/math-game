@@ -71,8 +71,17 @@ test('explicit workbook navigation lands on exact p26 exercises, with old demo l
  pageInput.valid=true;form.handlers.submit({preventDefault(){}});
  assert.deepEqual(actions.map(a=>[a.kind,a.node===title]),[['focus',true],['scroll',true]]);
  assert.equal(actions[1].options.block,'start');assert.equal(location.searchParams.get('page'),'27');
+ assert.equal(route(refRows[0].id),undefined);
+ const fy=year=>find(x=>x.tag==='button'&&x.textContent===year)[0];
+ assert.equal(fy('2026').attrs['aria-pressed'],'true');
+ assert.match(out.textContent,/Открыть справочный режим 2025/);
+ find(x=>x.className==='button catalog-year-jump')[0].handlers.click();
+ assert.equal(location.searchParams.get('year'),'2025');assert.equal(location.searchParams.get('page'),'27');
+ assert.equal(fy('2025').attrs['aria-pressed'],'true');
+ assert.match(root.textContent,/Справочные разборы по ГДЗ/);
  assert.equal(route(refRows[0].id).attrs.href,'lesson.html?mode=reference-2025&id='+refRows[0].id);
  assert.match(route(refRows[0].id).textContent,/Справочно · 2025/);
+ fy('2026').handlers.click();assert.equal(route(refRows[0].id),undefined);
  actions.length=0;
  part.value='1';part.handlers.change();book.value='textbook';book.handlers.change();assert.equal(actions.length,0);
  book.value='workbook';book.handlers.change();part.value='2';part.handlers.change();assert.equal(actions.length,0);

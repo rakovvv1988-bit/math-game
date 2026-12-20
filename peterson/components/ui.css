@@ -135,3 +135,15 @@
 @media(forced-colors:active){
  .exercise-status{color:CanvasText;border:1px solid CanvasText}
 }
+
+/* Compact, explicit edition switch for workbook and textbook catalogues. */
+.catalog-year-control{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin:0 0 .65rem;min-width:0}
+.catalog-year-choice{display:grid;grid-template-columns:repeat(2,minmax(4rem,1fr));gap:.34rem;max-width:100%}
+.catalog-year-choice button{min-height:44px;min-width:0;padding:.3rem .6rem;font-weight:780;font-variant-numeric:tabular-nums}
+.catalog-year-choice button[aria-pressed=true]{border:2px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kb-study .catalog-year-choice button[aria-pressed=true]{color:#bfffe7;background:#173932;border-color:#76d6b7;box-shadow:none}
+.catalog-year-note{flex:1 1 11rem;margin:0;min-width:0;color:var(--muted);font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+.catalog-year-empty p{margin:.45rem 0}.catalog-year-jump{min-height:44px;text-align:center}
+.catalog-year-inventory{margin:.65rem 0}.catalog-year-inventory>summary{cursor:pointer;min-height:44px;padding:.65rem .25rem;color:var(--accent);overflow-wrap:anywhere}
+.catalog-year-inventory .worklist-panel{margin:.18rem 0 .65rem}
+@media(forced-colors:active){.catalog-year-choice button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}}

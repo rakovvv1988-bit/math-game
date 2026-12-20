@@ -24,6 +24,7 @@ const workbookHolds=()=>json('registry/WORKBOOK_EXPLICIT_HOLDS.json').catch(()=>
 const pagePreviews=()=>json('registry/PAGE_PREVIEWS.json').catch(()=>({pages:{}}));
 const cardURL=id=>'lesson.html?'+new URLSearchParams({id});
 const route=(view,s)=>view+'.html?'+new URLSearchParams(s);
+const catalogSelection=s=>({...normalizeSelection(s),year:String(s?.year)==='2025'?'2025':'2026'});
 const validPath=p=>typeof p==='string'&&/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(p)&&!p.includes('..');
 function select(label,values,selected){
  const s=E('select',{name:label},values.map(([v,t])=>E('option',{value:v},t)));s.value=String(selected);return [E('label',{},label,s),s];
@@ -48,7 +49,10 @@ function catalogByLesson(cards){
  }
  partSelect.addEventListener('change',()=>render(null));
  lessonSelect.addEventListener('change',()=>render(Number(lessonSelect.value)));
- main.append(section(E('div',{class:'selectors'},partLabel,lessonLabel),list,A('index.html','‹ К выбору по страницам','button')));
+ const pagePicker=A('index.html?book=workbook&year=2025','‹ К выбору по страницам','button');
+ partSelect.addEventListener('change',()=>pagePicker.setAttribute('href',route('index',{book:'workbook',part:partSelect.value,year:'2025'})));
+ main.append(section(E('div',{class:'selectors'},partLabel,lessonLabel),list,pagePicker));
+ pagePicker.setAttribute('href',route('index',{book:'workbook',part:partSelect.value,year:'2025'}));
  render(Number(params.get('lesson')));
 }
 async function catalog(){
@@ -57,18 +61,20 @@ async function catalog(){
   const scheduled=lessonReferenceCards(await lessonIndex);
   if(scheduled.length){catalogByLesson(scheduled);return}
  }
- header('Петерсон · 3 класс','Выбери задание','Открой нужную часть и страницу. Проверенные и справочные разборы отмечены отдельно.');
- const [data,tx,wb,previews,referenceData,holds,lessonData]=await Promise.all([index(),json('registry/TEXTBOOK_LOCATOR_INDEX.json').catch(()=>null),json('registry/WORKBOOK_LOCATOR_INDEX.json').catch(()=>null),pagePreviews(),referenceIndex(),workbookHolds(),lessonIndex]), s=normalizeSelection(Object.fromEntries(params));
+ header('Петерсон · 3 класс','Выбери задание','Выбери год, часть и страницу. Справочный режим и издание 2026 разделены.');
+ const [data,tx,wb,previews,referenceData,holds,lessonData]=await Promise.all([index(),json('registry/TEXTBOOK_LOCATOR_INDEX.json').catch(()=>null),json('registry/WORKBOOK_LOCATOR_INDEX.json').catch(()=>null),pagePreviews(),referenceIndex(),workbookHolds(),lessonIndex]), s=catalogSelection(Object.fromEntries(params));
  // Keep these internal selectors for the normalised route and legacy catalog fixtures;
  // the visible book navigation is the shared header, and the part buttons are the visible control.
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
  const n=E('input',{id:'peterson-page-number',type:'number',inputmode:'numeric',enterkeyhint:'go',min:1,step:1,required:'',value:s.page,name:'page','aria-describedby':'peterson-page-error'});
  const pageError=E('p',{id:'peterson-page-error',class:'page-input-error',role:'alert'});
- const shot=E('div'),secondary=E('div'),worklistSlot=E('div'),lessonSlot=E('div');let currentPhoto,photoKey,closureManifest,viewVersion=0,chosen=s;
+ const shot=E('div'),worklistSlot=E('div'),lessonSlot=E('div');let currentPhoto,photoKey,closureManifest,viewVersion=0,chosen=s;
  const checkedLeaves=new Map();
  const outTitle=E('h2',{id:'peterson-selected-heading',tabindex:'-1'}),outBody=E('div');
  const out=E('section',{id:'peterson-selected-exercises',class:'panel page-results',role:'region','aria-labelledby':'peterson-selected-heading'},outTitle,outBody);
+ const yearButtons=['2026','2025'].map(year=>B(year,()=>chooseYear(year),{'aria-pressed':String(year===s.year)}));
+ const yearDescription=E('p',{class:'catalog-year-note','aria-live':'polite'});
  const partButtons=[1,2,3].map(part=>B('Часть '+part,()=>switchSelection({...chosen,part}),{'aria-pressed':String(part===s.part)}));
  const previous=B('← Назад',()=>move(-1),{'aria-label':'Назад: предыдущая страница'}),next=B('Вперёд →',()=>move(1),{'aria-label':'Вперёд: следующая страница'});
  const position=E('p',{class:'page-position','aria-live':'polite'});
@@ -86,6 +92,7 @@ async function catalog(){
  const textbookGrid=createWorkbookGrid({E,manifest:data,compact:true,book:'textbook',pageLimits:txLimits,onPage:page=>update({...chosen,page},{showResult:true,closeBrowser:true})});
  const box=E('form',{class:'page-picker',novalidate:''},
   E('div',{hidden:''},l,l2),
+  E('div',{class:'catalog-year-control'},E('div',{class:'catalog-year-choice',role:'group','aria-label':'Год пособия'},yearButtons),yearDescription),
   E('div',{class:'page-part-group',role:'group','aria-label':'Часть пособия'},partButtons),
   E('div',{class:'page-controls'},
    E('div',{class:'page-stepper',role:'group','aria-label':'Листать страницы'},previous,position,next),
@@ -99,19 +106,32 @@ async function catalog(){
   pageError.textContent=message;
  }
  function switchSelection(selection){
-  const q=normalizeSelection(selection);
+  const q=catalogSelection(selection);
   update({...q,page:Math.min(q.page,pageLimit(q))},{closeBrowser:true});
+ }
+ function chooseYear(year){
+  if(year!==chosen.year)update({...chosen,year});
+ }
+ function syncBookLinks(q){
+  for(const link of document.querySelectorAll?.('a[data-section="textbook"],a[data-section="workbook"]')??[]){
+   const book=link.dataset.section, target={...q,book};
+   link.setAttribute('href',route('index',{...target,page:Math.min(q.page,pageLimit(target))}));
+  }
+  document.querySelector?.('a[data-study-local][href*="index.html"]')?.setAttribute('href',route('index',q));
  }
  function move(delta){
   const page=delta<0?previousPage(chosen):chosen.page+1;
   if(page>=1&&page<=pageLimit(chosen))update({...chosen,page},{closeBrowser:true});
  }
  function update(selection=chosen,{showResult=false,closeBrowser=false,preserveAddress=false}={}){
- const q=normalizeSelection(selection);chosen=q;
+ const q=catalogSelection(selection);chosen=q;
+ const refYear=q.year==='2025';
  const thisView=++viewVersion;
  if(!preserveAddress)history.replaceState(null,'',route('index',q));
  const limit=pageLimit(q);
- n.setAttribute('max',String(limit));n.value=String(q.page);b.value=q.book;p.value=String(q.part);setPageError();
+ n.setAttribute('max',String(limit));n.value=String(q.page);b.value=q.book;p.value=String(q.part);setPageError();syncBookLinks(q);
+ yearButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String((i===0?'2026':'2025')===q.year)));
+ yearDescription.textContent=refYear?'2025 · Справочные разборы по ГДЗ. Номера страниц и условия сверь со своей тетрадью.':'2026 · Только карточки, сверенные с печатным изданием.';
  partButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===q.part)));
  position.textContent='Стр. '+q.page;
  const atEnd=q.page>=limit;
@@ -122,7 +142,7 @@ async function catalog(){
  if(closeBrowser){pageGrid.close();textbookGrid.close();}
  const list=data.books?.[q.book]?.[q.part]??[];
  const filtered=Array.isArray(list)?list.filter(x=>x.page===q.page&&validPath(x.path)&&/^peterson-[a-z0-9-]+$/.test(x.id??'')&&!isReferenceId(x.id)):[];
- if(q.page>limit){
+ if(refYear||q.page>limit){
   currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();
  }else{
   const scope=photoScope(localStorage),nextKey=scopedPhotoKey(q,scope);
@@ -130,27 +150,31 @@ async function catalog(){
  }
  const locator=(q.book==='textbook'?tx:wb)?.parts?.find(z=>+z.part===q.part)?.page_labels?.[q.page];
  const labels=Array.isArray(locator)?locator.map(k=>k[0]).filter(v=>typeof v==='string'||typeof v==='number').join(' · '):'';
- const extra=referenceCards(referenceData,q);
+ const extra=referenceCards(referenceData,q),byLesson=q.book==='workbook'&&lessonReferenceCards(lessonData,{part:q.part}).length>0;
+ const rows=refYear?extra:filtered,otherYear=refYear?'2026':'2025';
  outTitle.textContent=BOOKS[q.book]+', часть '+q.part+' · страница '+q.page;
  const oldIndex=A('../books.html?'+new URLSearchParams({author:'peterson',type:q.book,part:q.part,page:q.page}),'Найти номер в прежнем указателе','button');
+ const yearJump=B(refYear?'Открыть издание 2026':'Открыть справочный режим 2025',()=>chooseYear(otherYear),{class:'button catalog-year-jump'});
+ const empty=refYear?(q.book==='textbook'?'Для учебника нет проверенных справочных карточек 2025.':'На этой странице пока нет справочных карточек 2025.'):'На этой странице пока нет проверенных карточек издания 2026.';
  mount(outBody,
+  refYear?P(REFERENCE_NOTICE,'muted'):null,
   q.page>limit?P('Этот номер пришёл из старой ссылки. В указателе этой части есть страницы 1–'+limit+'.','muted'):
-  filtered.length?E('ul',{class:'exercise-list','aria-label':'Проверенные задания издания 2026'},filtered.map(x=>exactRow(x))):
-  P(extra.length?'Для издания 2026 подтверждённых разборов на этой странице пока нет. Ниже есть справочные карточки.':'Проверенных разборов для этой страницы пока нет.','muted'),
+  rows.length?E('ul',{class:'exercise-list','aria-label':refYear?'Справочные задания по ГДЗ 2025':'Проверенные задания издания 2026'},rows.map(x=>exactRow(x,refYear))):
+  E('div',{class:'catalog-year-empty'},P(empty,'muted'),yearJump),
   q.book==='textbook'&&labels?P('Номера в прежнем указателе, без сверки с изданием: '+labels,'muted'):null,
   E('div',{class:'page-alternative'},oldIndex));
- const byLesson=q.book==='workbook'&&lessonReferenceCards(lessonData,{part:q.part}).length>0;
- mount(lessonSlot,byLesson?E('section',{class:'panel reference-panel'},h(LESSON_ONLY_LABEL),P('Отдельные разборы без подтверждённых страниц. Они не добавляются в сетку страниц.','muted'),A(lessonReferenceCatalogUrl(q.part),'Открыть список по урокам','button')):null);
+ mount(lessonSlot,refYear&&byLesson?E('section',{class:'panel reference-panel'},h(LESSON_ONLY_LABEL),P('Справочные разборы по ГДЗ 2025 без подтверждённых страниц. Они не добавляются в сетку страниц.','muted'),A(lessonReferenceCatalogUrl(q.part),'Открыть список по урокам','button')):null);
+ // The old worklist is a cross-mode inventory, not a second exercise list.
  const overview=workbookPageWorklist(wb,q,filtered,extra);
- const canCheck=canVerifyExactPageClosure(q)&&overview?.totals.exact>0;
+ const canCheck=!refYear&&canVerifyExactPageClosure(q)&&overview?.totals.exact>0;
  const closureStatus=canCheck?E('div',{'aria-live':'polite'}, E('p',{class:'worklist-status'},'Разборы есть. Полнота страницы не сверена.')):null;
- mount(worklistSlot,createWorkbookPageWorklist(E,overview,knownWorkbookHolds(holds,q,filtered,extra),closureStatus));
+ const worklist=createWorkbookPageWorklist(E,overview,knownWorkbookHolds(holds,q,filtered,extra),closureStatus);
+ mount(worklistSlot,worklist?E('details',{class:'catalog-year-inventory',open:canCheck?'':null},E('summary',{},'Наличие карточек в обоих режимах'),worklist):null);
  if(closureStatus){
   closureManifest??=json('registry/EXACT_PAGE_CLOSURE_PUBLIC.json').catch(()=>null);
   if(!checkedLeaves.has(q.page))checkedLeaves.set(q.page,closureManifest.then(proof=>verifyExactPageClosure(proof,q,filtered,json)).catch(()=>false));
   checkedLeaves.get(q.page).then(passed=>{if(passed&&viewVersion===thisView)closureStatus.replaceChildren(...exactClosureBadge(E,q.page))});
  }
- secondary.replaceChildren();if(extra.length)secondary.append(E('section',{class:'panel reference-panel page-results','aria-label':REFERENCE_LABEL},h('Справочные разборы'),P(REFERENCE_NOTICE,'muted'),E('ul',{class:'exercise-list'},extra.map(x=>exactRow(x,true)))));
  if(showResult){outTitle.focus({preventScroll:true});outTitle.scrollIntoView?.({block:'start',behavior:'auto'});}
  }
  const readPage=()=>{
@@ -169,7 +193,7 @@ async function catalog(){
  n.addEventListener('input',()=>setPageError());
  b.addEventListener('change',()=>switchSelection({...chosen,book:b.value}));
  p.addEventListener('change',()=>switchSelection({...chosen,part:p.value}));
- main.append(E('section',{class:'panel page-picker-panel','aria-label':'Выбор части и страницы'},box),out,secondary,lessonSlot,worklistSlot,shot);
+ main.append(E('section',{class:'panel page-picker-panel','aria-label':'Выбор части и страницы'},box),out,lessonSlot,worklistSlot,shot);
  watchPhotoProfile({storage:localStorage,onChange:()=>{currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();update(chosen,{preserveAddress:true})}});
  // A missing lesson-only manifest still falls back to the ordinary canonical catalog.
  update(s,{preserveAddress:params.get('view')!==LESSON_ONLY_VIEW});
@@ -211,7 +235,7 @@ try{prefKey=familyKey(localStorage,null)+':mentor';voice=localStorage.getItem(pr
 async function lesson(){
  const mode=params.get('mode'),reference=mode===REFERENCE_MODE,c=await loadCard(params.get('id'),mode,params.get('locator'));
  if(!c){header('Петерсон · 3 класс','Карточка недоступна',reference?'Справочный разбор не прошёл проверку или недоступен.':isReferenceId(params.get('id'))?'Для этого разбора нужна отдельная ссылка из режима решебника.':'Для этого номера пока нет подтверждённого материала.');main.append(A('index.html','Вернуться к выбору','button'));return}
- const demo=c.id===DEMO.id,lessonOnly=reference&&c.locator_mode===LESSON_ONLY_LOCATOR,s=demo?{}:{book:c.book,part:c.part,page:c.page};
+ const demo=c.id===DEMO.id,lessonOnly=reference&&c.locator_mode===LESSON_ONLY_LOCATOR,s=demo?{}:{book:c.book,part:c.part,page:c.page,...(reference?{year:'2025'}:{})};
  const byline=demo?'Авторский пример':BOOKS[c.book]+' · Часть '+c.part+(lessonOnly?' · Урок '+c.lesson+' · печатная страница не подтверждена':(reference?' · Ориентир: стр. ':' · Страница ')+c.page)+' · № '+c.exercise;
  header(byline,c.topic??'Задание',demo?'Образец интерфейса. Не задание Петерсон.':reference?REFERENCE_LABEL:'Петерсон · 3 класс · Издание 2026 года');
  if(reference)main.append(E('section',{class:'panel reference-panel'},P(lessonOnly?LESSON_ONLY_NOTICE:REFERENCE_NOTICE),E('a',{href:sourceUrl(c.source_url),target:'_blank',rel:'noopener noreferrer'},'Открыть источник сверки (ГДЗ)')));

@@ -48,6 +48,9 @@ test('approved lesson-only records have a page-free catalog and journal while em
  await mount('index','index.html?view=reference-lessons&part=3&lesson=7');
  assert.doesNotMatch(root.textContent,/По номеру урока \(страница не подтверждена\)/);assert.equal(location.searchParams.get('view'),null);
  ready=true;await mount('index','index.html?book=workbook&part=3&page=5');
+ assert.equal(query('a','Открыть список по урокам'),undefined);
+ query('button','2025').handlers.click();
+ assert.equal(location.searchParams.get('year'),'2025');
  const jump=query('a','Открыть список по урокам');
  assert.equal(jump?.attrs.href,'index.html?view=reference-lessons&part=3');
  const tile=find(x=>x.tag==='button'&&x.attrs['aria-label']?.startsWith('Страница 5;'))[0];
@@ -57,6 +60,7 @@ test('approved lesson-only records have a page-free catalog and journal while em
  assert.deepEqual(requests.slice(n),['registry/REFERENCE_LESSON_INDEX_2025.json']);
  assert.equal(location.searchParams.get('lesson'),'7');assert.equal(location.searchParams.get('page'),null);
  assert.match(root.textContent,/Урок 7 · печатная страница не подтверждена/);
+ assert.equal(query('a','‹ К выбору по страницам').attrs.href,'index.html?book=workbook&part=3&year=2025');
  assert.equal(find(x=>x.className==='panel coverage-panel').length,0);
  assert.equal(find(x=>x.tag==='input').length,0);
  const lessonSelect=find(x=>x.tag==='select'&&x.attrs.name==='Урок')[0];
