@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-1-062-1-2-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-42-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 62,
+  "exercise": "1.2б",
+  "topic": "Сложение массы с переносом",
+  "type": "guided_practice",
+  "prompt_summary": "Сложи 24 кг 68 г и 7 кг 932 г. Введи сумму сначала в граммах, затем в целых килограммах.",
+  "hints": [
+    "Последние три цифры дают полный дополнительный килограмм: 68+932=1000.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "24068 г + 7932 г = 32000 г",
+      "explanation": "Последние три цифры дают полный дополнительный килограмм: 68+932=1000.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "24068",
+          "7932",
+          "= 32000"
+        ],
+        "operator": "+"
+      },
+      "narration": "Последние три цифры дают полный дополнительный килограмм: 68+932=1000.",
+      "subtitles": "Последние три цифры дают полный дополнительный килограмм: 68+932=1000.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "32000 г = 32 кг",
+      "explanation": "Граммового остатка нет.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Граммового остатка нет.",
+      "subtitles": "Граммового остатка нет.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    32000,
+    32
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Сумма в граммах",
+      "Сумма в килограммах"
+    ]
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "24068 г + 7932 г = 32000 г",
+      "32000 г = 32 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько кг в 6 ц?",
+      "answer": 600
+    },
+    {
+      "prompt": "Сколько г в 4 кг 8 г?",
+      "answer": 4008
+    },
+    {
+      "prompt": "Сколько кг в 2 т 3 ц?",
+      "answer": 2300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-42/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

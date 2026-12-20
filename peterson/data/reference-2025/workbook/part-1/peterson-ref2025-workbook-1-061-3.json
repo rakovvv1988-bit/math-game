@@ -1,0 +1,254 @@
+{
+  "id": "peterson-ref2025-workbook-1-061-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-41-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 61,
+  "exercise": "3",
+  "topic": "Перевод двенадцати записей массы",
+  "type": "guided_practice",
+  "prompt_summary": "Заполни значения по порядку: 42000 г в кг; 15300 г в кг и г; 8 ц в кг; 9076 г в кг и г; 3 т в кг; 2400 кг в ц; 5 ц 9 кг в кг; 68 т в ц; 2 кг в г; 900 ц в т; 4 кг 18 г в г; 52000 кг в т. Если в строке две или три мерки, используй сначала все полные крупные единицы, затем меньшие.",
+  "hints": [
+    "Раздели на 1000.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "42000 г в кг: 42",
+      "explanation": "Раздели на 1000.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели на 1000.",
+      "subtitles": "Раздели на 1000.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15300 г в кг и г: 15, 300",
+      "explanation": "15 полных тысяч граммов и остаток 300.",
+      "check": null,
+      "visual_state": null,
+      "narration": "15 полных тысяч граммов и остаток 300.",
+      "subtitles": "15 полных тысяч граммов и остаток 300.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 ц в кг: 800",
+      "explanation": "8×100 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "8×100 кг.",
+      "subtitles": "8×100 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "9076 г в кг и г: 9, 76",
+      "explanation": "9 полных кг плюс 76 г.",
+      "check": null,
+      "visual_state": null,
+      "narration": "9 полных кг плюс 76 г.",
+      "subtitles": "9 полных кг плюс 76 г.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 т в кг: 3000",
+      "explanation": "3×1000 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "3×1000 кг.",
+      "subtitles": "3×1000 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2400 кг = 24 ц",
+      "explanation": "Один центнер равен 100 кг. Чтобы перейти к центнерам, раздели 2400 на 100.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Один центнер равен 100 кг. Чтобы перейти к центнерам, раздели 2400 на 100.",
+      "subtitles": "Один центнер равен 100 кг. Чтобы перейти к центнерам, раздели 2400 на 100.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5 ц 9 кг в кг: 509",
+      "explanation": "500+9 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "500+9 кг.",
+      "subtitles": "500+9 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "68 т в ц: 680",
+      "explanation": "1 т = 10 ц.",
+      "check": null,
+      "visual_state": null,
+      "narration": "1 т = 10 ц.",
+      "subtitles": "1 т = 10 ц.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 кг в г: 2000",
+      "explanation": "2×1000 г.",
+      "check": null,
+      "visual_state": null,
+      "narration": "2×1000 г.",
+      "subtitles": "2×1000 г.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "900 ц в т: 90",
+      "explanation": "По 10 ц на тонну.",
+      "check": null,
+      "visual_state": null,
+      "narration": "По 10 ц на тонну.",
+      "subtitles": "По 10 ц на тонну.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4 кг 18 г в г: 4018",
+      "explanation": "4000+18 г.",
+      "check": null,
+      "visual_state": null,
+      "narration": "4000+18 г.",
+      "subtitles": "4000+18 г.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "52000 кг в т: 52",
+      "explanation": "Раздели на 1000.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели на 1000.",
+      "subtitles": "Раздели на 1000.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    42,
+    15,
+    300,
+    800,
+    9,
+    76,
+    3000,
+    24,
+    509,
+    680,
+    2000,
+    90,
+    4018,
+    52
+  ],
+  "input": {
+    "labels": [
+      "42000 г в кг",
+      "15300 г в кг и г · 1",
+      "15300 г в кг и г · 2",
+      "8 ц в кг",
+      "9076 г в кг и г · 1",
+      "9076 г в кг и г · 2",
+      "3 т в кг",
+      "2400 кг в ц",
+      "5 ц 9 кг в кг",
+      "68 т в ц",
+      "2 кг в г",
+      "900 ц в т",
+      "4 кг 18 г в г",
+      "52000 кг в т"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "42000 г в кг: 42",
+      "15300 г в кг и г: 15, 300",
+      "8 ц в кг: 800",
+      "9076 г в кг и г: 9, 76",
+      "3 т в кг: 3000",
+      "2400 кг = 24 ц",
+      "5 ц 9 кг в кг: 509",
+      "68 т в ц: 680",
+      "2 кг в г: 2000",
+      "900 ц в т: 90",
+      "4 кг 18 г в г: 4018",
+      "52000 кг в т: 52"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько кг в 6 ц?",
+      "answer": 600
+    },
+    {
+      "prompt": "Сколько г в 4 кг 8 г?",
+      "answer": 4008
+    },
+    {
+      "prompt": "Сколько кг в 2 т 3 ц?",
+      "answer": 2300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-41/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

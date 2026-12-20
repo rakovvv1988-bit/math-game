@@ -2962,6 +2962,70 @@
           "topic": "Восстановить делимое по остатку",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-064-3-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-2-b",
+          "page": 58,
+          "exercise": "2б",
+          "topic": "Лестница единиц длины",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-1-3-a",
+          "page": 59,
+          "exercise": "1.3а",
+          "topic": "Отношение количества открыток и марок",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-1-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-1-3-b",
+          "page": 59,
+          "exercise": "1.3б",
+          "topic": "Удвоить количество одинаковых ящиков",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-1-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-061-2",
+          "page": 61,
+          "exercise": "2",
+          "topic": "Связи единиц массы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-061-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-061-3",
+          "page": 61,
+          "exercise": "3",
+          "topic": "Перевод двенадцати записей массы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-061-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-1-2-b",
+          "page": 62,
+          "exercise": "1.2б",
+          "topic": "Сложение массы с переносом",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-1-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-1-3-a",
+          "page": 62,
+          "exercise": "1.3а",
+          "topic": "От двух автобусов к пяти",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-1-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-1-3-b",
+          "page": 62,
+          "exercise": "1.3б",
+          "topic": "Подобрать число корзин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-1-3-b.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
