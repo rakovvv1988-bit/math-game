@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-2-064-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 42. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 64,
+  "exercise": "6",
+  "topic": "Скобки меняют порядок",
+  "type": "reference_exercise",
+  "prompt_summary": "Поставь скобки в двух строках, не меняя числа, знаки и порядок: 9×8+12:4+2=14; 35:5+2×12−4+16=56.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "(9 × 8 + 12) : (4 + 2) = 14",
+      "explanation": "Найди две части: слева 84, справа 6. Получаем 84:6.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Найди две части: слева 84, справа 6. Получаем 84:6.",
+      "subtitles": "Найди две части: слева 84, справа 6. Получаем 84:6.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "35 : (5 + 2) × (12 − 4) + 16 = 56",
+      "explanation": "В двух скобках 7 и 8. Затем 35:7×8+16=5×8+16.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В двух скобках 7 и 8. Затем 35:7×8+16=5×8+16.",
+      "subtitles": "В двух скобках 7 и 8. Затем 35:7×8+16=5×8+16.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Числа, знаки и их порядок не менялись.",
+      "Первый новый порядок даёт 14, второй 56.",
+      "Другие расстановки, если дают тот же результат, тоже допустимы."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "(9 × 8 + 12) : (4 + 2) = 14",
+      "35 : (5 + 2) × (12 − 4) + 16 = 56"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "(9 × 8 + 12) : (4 + 2) = 14",
+      "35 : (5 + 2) × (12 − 4) + 16 = 56"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "(6 × 5 + 6) : (4 + 2)",
+      "answer": 6
+    },
+    {
+      "prompt": "28 : (3 + 4) × (9 − 2) + 2",
+      "answer": 30
+    },
+    {
+      "prompt": "(5 + 7) × (8 − 4)",
+      "answer": 48
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-42/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

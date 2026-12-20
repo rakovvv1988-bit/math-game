@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-2-063-1-3b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 42. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 63,
+  "exercise": "1.3б",
+  "topic": "Деление с остатком",
+  "type": "reference_exercise",
+  "prompt_summary": "470 : 70; 5400 : 800. Введи частные и остатки в исходных единицах.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "470 = 70 × 6 + 50",
+      "explanation": "Умножь частное на 70 и прибавь остаток 50. Остаток меньше делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь частное на 70 и прибавь остаток 50. Остаток меньше делителя.",
+      "subtitles": "Умножь частное на 70 и прибавь остаток 50. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5400 = 800 × 6 + 600",
+      "explanation": "Умножь частное на 800 и прибавь остаток 600. Остаток меньше делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь частное на 800 и прибавь остаток 600. Остаток меньше делителя.",
+      "subtitles": "Умножь частное на 800 и прибавь остаток 600. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "quotient": 6,
+      "remainder": 50
+    },
+    {
+      "quotient": 6,
+      "remainder": 600
+    }
+  ],
+  "input": {
+    "kind": "quotient_remainder_list",
+    "labels": [
+      "470 : 70",
+      "5400 : 800"
+    ]
+  },
+  "visualization": {
+    "kind": "remainders",
+    "problems": [
+      [
+        470,
+        70
+      ],
+      [
+        5400,
+        800
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "470 = 70 × 6 + 50",
+      "5400 = 800 × 6 + 600"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Остаток 51 : 6",
+      "answer": 3
+    },
+    {
+      "prompt": "Остаток 510 : 60",
+      "answer": 30
+    },
+    {
+      "prompt": "Частное 5100 : 600",
+      "answer": 8
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-42/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-2-061-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 40. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 61,
+  "exercise": "4",
+  "topic": "Коробка после изменения рёбер",
+  "type": "reference_exercise",
+  "prompt_summary": "Куб имел объём 343 м³. Одно измерение увеличили на 2 м, другое уменьшили на 2 м, третье сохранили. Найди новый объём и число кубометров, на которое он уменьшился.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "7 × 7 × 7 = 343",
+      "explanation": "Начальное ребро — семь метров.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Начальное ребро — семь метров.",
+      "subtitles": "Начальное ребро — семь метров.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(7+2) × (7−2) × 7 = 9 × 5 × 7 = 315 м³",
+      "explanation": "Увеличение и уменьшение сторон не компенсируют друг друга: площадь основания теперь 45 вместо 49.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Увеличение и уменьшение сторон не компенсируют друг друга: площадь основания теперь 45 вместо 49.",
+      "subtitles": "Увеличение и уменьшение сторон не компенсируют друг друга: площадь основания теперь 45 вместо 49.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "343 − 315 = 28 м³",
+      "explanation": "Вычти новый объём из старого.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти новый объём из старого.",
+      "subtitles": "Вычти новый объём из старого.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    315,
+    28
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Новый объём",
+      "На сколько уменьшился"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "7 × 7 × 7 = 343",
+      "(7+2) × (7−2) × 7 = 9 × 5 × 7 = 315 м³",
+      "343 − 315 = 28 м³"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "7 × 7 × 7 = 343",
+      "(7+2) × (7−2) × 7 = 9 × 5 × 7 = 315 м³",
+      "343 − 315 = 28 м³"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Куб 6×6×6: объём?",
+      "answer": 216
+    },
+    {
+      "prompt": "Было 5×5×5, стало 6×4×5. Новый объём?",
+      "answer": 120
+    },
+    {
+      "prompt": "На сколько уменьшилось 125 при переходе к 120?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-40/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

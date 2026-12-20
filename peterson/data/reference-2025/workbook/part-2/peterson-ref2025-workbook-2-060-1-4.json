@@ -1,0 +1,119 @@
+{
+  "id": "peterson-ref2025-workbook-2-060-1-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 40. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 60,
+  "exercise": "1.4",
+  "topic": "Ряд с умножением на восемь",
+  "type": "reference_exercise",
+  "prompt_summary": "Продолжи 8, 64, 512 ещё на четыре числа, умножая предыдущий член на 8.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "64 : 8 = 8; 512 : 64 = 8",
+      "explanation": "Проверь, что отношение соседних чисел одно и то же.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверь, что отношение соседних чисел одно и то же.",
+      "subtitles": "Проверь, что отношение соседних чисел одно и то же.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "512 × 8 = 4096; 4096 × 8 = 32 768",
+      "explanation": "Каждый шаг использует новый результат.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Каждый шаг использует новый результат.",
+      "subtitles": "Каждый шаг использует новый результат.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "32 768 × 8 = 262 144; 262 144 × 8 = 2 097 152",
+      "explanation": "Повтори тот же переход ещё дважды.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Повтори тот же переход ещё дважды.",
+      "subtitles": "Повтори тот же переход ещё дважды.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    4096,
+    32768,
+    262144,
+    2097152
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Четвёртое",
+      "Пятое",
+      "Шестое",
+      "Седьмое"
+    ]
+  },
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      8,
+      64,
+      512,
+      4096,
+      32768,
+      262144,
+      2097152
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "64 : 8 = 8; 512 : 64 = 8",
+      "512 × 8 = 4096; 4096 × 8 = 32 768",
+      "32 768 × 8 = 262 144; 262 144 × 8 = 2 097 152"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Следующий после 5, 15, 45 при шаге ×3?",
+      "answer": 135
+    },
+    {
+      "prompt": "Следующий после 2, 8, 32 при шаге ×4?",
+      "answer": 128
+    },
+    {
+      "prompt": "Число после 48 при шаге ×8?",
+      "answer": 384
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-40/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

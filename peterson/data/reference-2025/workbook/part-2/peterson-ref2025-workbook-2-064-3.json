@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-2-064-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 42. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 64,
+  "exercise": "3",
+  "topic": "Вместимость и округление вверх",
+  "type": "reference_exercise",
+  "prompt_summary": "Нужно место для 600 пассажиров и 20 членов команды. В одну шлюпку помещаются 70 человек. Какое минимальное число шлюпок понадобится?",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "600 + 20 = 620",
+      "explanation": "Считаем всех людей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Считаем всех людей.",
+      "subtitles": "Считаем всех людей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "70 × 8 = 560; 620 − 560 = 60",
+      "explanation": "В восьми шлюпках мест не хватит для шестидесяти человек.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В восьми шлюпках мест не хватит для шестидесяти человек.",
+      "subtitles": "В восьми шлюпках мест не хватит для шестидесяти человек.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "70 × 9 = 630 ≥ 620",
+      "explanation": "Следующая шлюпка вмещает оставшихся. Девять — минимальное число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Следующая шлюпка вмещает оставшихся. Девять — минимальное число.",
+      "subtitles": "Следующая шлюпка вмещает оставшихся. Девять — минимальное число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 9,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "Места в 8 шлюпках",
+      "Людей ещё без места"
+    ],
+    "values": [
+      560,
+      60
+    ],
+    "total": 620
+  },
+  "notebook": {
+    "lines": [
+      "600 + 20 = 620",
+      "70 × 8 = 560; 620 − 560 = 60",
+      "70 × 9 = 630 ≥ 620"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вывозим 136 человек по 30 мест. Минимум машин?",
+      "answer": 5
+    },
+    {
+      "prompt": "Для 90 человек по 30 мест: сколько машин?",
+      "answer": 3
+    },
+    {
+      "prompt": "Для 205 человек по 50 мест: сколько машин минимум?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-42/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
