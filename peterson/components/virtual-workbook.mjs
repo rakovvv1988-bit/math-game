@@ -1,14 +1,15 @@
-import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r43';
-import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl,referenceVirtualUrl,VIRTUAL_ROLLOUT_LIMIT,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261220-r43';
-import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r43';
+import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r44';
+import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl,referenceVirtualUrl,VIRTUAL_ROLLOUT_LIMIT,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261220-r44';
+import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r44';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r43';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r44';
 
-import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl} from './reference-mode.mjs?v=20261220-r43';
-import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261220-r43';
-import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r43';
+import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl} from './reference-mode.mjs?v=20261220-r44';
+import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261220-r44';
+import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r44';
+import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261220-r44';
 
-const release='20261220-r43';
+const release='20261220-r44';
 const main=document.getElementById('virtual-page-main');
 const E=(tag,attrs={},...children)=>{
  const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));
@@ -51,7 +52,8 @@ function paperVisual(card,art){
   return S('vw-columns-written',v.masks.map((x,i)=>S(i===1?'vw-carry-rule':null,i===1?(v.operator==='−'||v.operator==='-'?'−':v.operator==='×'?'×':'+')+' ':null,x)));
  }
  if(kind==='division'&&Number.isInteger(v.dividend)&&Number.isInteger(v.divisor)){
-  const printed=v.originalDividend!=null?[v.originalDividend,v.originalDivisor]:null;
+  const model=schoolWorkbookModel(card), base=model?.examples?.[0];
+  const printed=base?[base.a,base.b]:v.originalDividend!=null?[v.originalDividend,v.originalDivisor]:null;
   return makeAngle(art?.angle??printed??[v.dividend,v.divisor]);
  }
  if((['division_sequence','remainders'].includes(kind)||['peterson-workbook-2-024-1-1','peterson-workbook-2-024-2-1'].includes(card.id))&&Array.isArray(v.problems)&&v.problems.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isInteger))){

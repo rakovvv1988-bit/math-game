@@ -50,6 +50,7 @@ test('actual p26 lesson explains the partial quotient, prints notebook rows firs
  const stage=find(x=>x.attrs['aria-label']==='Текущий шаг')[0];
  assert.ok(stage.children.findIndex(x=>x.tag==='figure')<stage.children.findIndex(x=>x.tag==='pre'));
  await mount(selected[1]);press('Объясни решение');
+ assert.deepEqual(nums('division-dividend'),['58000']);assert.deepEqual(nums('division-divisor'),['700']);
  assert.deepEqual(nums('division-quotient'),['']);assert.equal(cls('division-product').length,0);
  press('Вперёд');assert.deepEqual(nums('division-quotient'),['8']);press('Вперёд');
  assert.match(cls('division-result')[0].textContent,/Остаток после сокращения: 6/);
@@ -66,5 +67,7 @@ test('actual p26 lesson explains the partial quotient, prints notebook rows firs
  press('Вперёд');assert.deepEqual(nums('division-quotient'),['530']);assert.deepEqual(nums('division-remainder'),['0']);
  press('Назад');assert.deepEqual(nums('division-quotient'),['53']);assert.equal(cls('division-remainder').length,0);
  press('Вперёд');press('Вперёд');assert.deepEqual(nums('division-quotient'),['530']);
- press('Показать в тетради');assert.deepEqual(nums('division-quotient'),['530']);
+ press('Показать в тетради');assert.deepEqual(nums('division-quotient'),['530','530']);
+ assert.deepEqual(nums('division-dividend'),['371000','3710']);
+ assert.deepEqual(nums('division-divisor'),['700','7']);
 });

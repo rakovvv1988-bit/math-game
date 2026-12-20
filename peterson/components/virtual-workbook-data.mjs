@@ -1,4 +1,4 @@
-import {isApproved} from './core.mjs?v=20261220-r43';
+import {isApproved} from './core.mjs?v=20261220-r44';
 
 const isbn={1:'978-5-09-128687-8',2:'978-5-09-128688-5',3:'978-5-09-128689-2'};
 export function virtualWorkbookRows(index,part,page){

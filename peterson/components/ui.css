@@ -152,3 +152,17 @@
 .catalog-year-inventory{margin:.65rem 0}.catalog-year-inventory>summary{cursor:pointer;min-height:44px;padding:.65rem .25rem;color:var(--accent);overflow-wrap:anywhere}
 .catalog-year-inventory .worklist-panel{margin:.18rem 0 .65rem}
 @media(forced-colors:active){.catalog-year-choice button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:1px}}
+
+/* Explicit, opt-in school format for written division, shared by notebook and sheet. */
+.school-division-worked{display:grid;gap:.56rem;min-width:0;margin:.33rem 0;color:inherit}
+.school-division-case{min-width:0;padding:.28rem .48rem .45rem;border:1px solid var(--vp-rule,var(--kb-border,#b8c5d8));border-radius:.35rem}
+.school-division-original{margin:0 0 .45rem}
+.school-division-rule,.school-division-remainder,.school-division-proof{margin:.35rem 0;overflow-wrap:anywhere}
+.school-division-equation{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:.14rem .32rem;margin:.39rem 0 .2rem;
+ font-size:clamp(.99rem,2.7vw,1.14rem);font-weight:770;font-variant-numeric:tabular-nums;
+}
+.school-division-number{white-space:nowrap}
+.school-division-zeros{color:inherit;text-decoration-color:var(--vp-side,#bc5f65);text-decoration-thickness:2px}
+.school-division-case .division-figure{max-width:100%;margin-inline:0}
+.school-division-case .division-scroll{max-width:100%;overflow-x:auto}

@@ -39,9 +39,11 @@ test('same paper component renders exact 314 : 5 rows and both examples of a div
  const pair=renderVirtualWriting(sequence,{E,revealed:true});
  assert.equal(all(pair,'division-figure').length,2);
  const original=renderVirtualWriting(scaled,{E,revealed:true});
- assert.deepEqual(all(original,'division-dividend').map(text),['58000']);
- assert.deepEqual(all(original,'division-divisor').map(text),['700']);
- assert.deepEqual(all(original,'division-remainder').map(text),['600']);
+ assert.deepEqual(all(original,'division-dividend').map(text),['58000','580']);
+ assert.deepEqual(all(original,'division-divisor').map(text),['700','7']);
+ assert.deepEqual(all(original,'division-remainder').map(text),['600','6']);
+ assert.match(text(original),/6 × 100 = 600/);
+ assert.match(text(original),/82 × 700 \+ 600 = 58\s000/);
  const ref=renderVirtualWriting(p27,{E,revealed:true});
  assert.deepEqual(all(ref,'division-quotient').map(text),['90050']);
  assert.deepEqual(all(ref,'division-dividend').map(text),['540300']);

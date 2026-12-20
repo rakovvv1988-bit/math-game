@@ -1,7 +1,8 @@
-import {isApproved} from './core.mjs?v=20261220-r43';
-import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r43';
-import {validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r43';
-import {buildColumnPlan} from '../column-engine.mjs?v=20261220-r43';
+import {isApproved} from './core.mjs?v=20261220-r44';
+import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r44';
+import {schoolWorkbookModel,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261220-r44';
+import {validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r44';
+import {buildColumnPlan} from '../column-engine.mjs?v=20261220-r44';
 
 const MAX_LINES=18, MAX_LINE=320, MAX_EXAMPLES=12;
 const DIVISION_KINDS=new Set(['division','division_column','long_division','division_sequence']);
@@ -76,9 +77,6 @@ function writingAngles(card){
     const consistent=(raw.originalDividend==null||raw.originalDividend===originalA)&&
      (raw.originalDivisor==null||raw.originalDivisor===originalB);
     if(!consistent)continue;
-    const isP27School=card.mode==='reference-2025'&&card.part===2&&card.page===27&&
-     ['peterson-ref2025-workbook-2-027-1-1a','peterson-ref2025-workbook-2-027-1-1b'].includes(card.id);
-    if(isP27School)return {kind:'division',...one,scale};
     const restored=operands([originalA,originalB]);
     if(restored)return {kind:'division',...restored};
     return {kind:'division',...one,scale};
@@ -141,9 +139,11 @@ function renderStack(plan,E){
 
 export function virtualWritingModel(card,lessonOnlyEntry=null){
  if(!cardScope(card)&&!validLessonReferenceCard(card,lessonOnlyEntry))return null;
- const lines=writingLines(card), angle=writingAngles(card), stacks=angle?[]:writingStacks(card);
- const blocks=angle||stacks.length?[]:notebookSources(card).map(arithmeticBlock).filter(Boolean);
- return lines.length||angle||stacks.length||blocks.length?{lines,angle,stacks,blocks}:null;
+ const school=schoolWorkbookModel(card);
+ const lines=writingLines(card).filter(line=>!school||keepSchoolNotebookLine(card,line)), angle=school?null:writingAngles(card),
+  stacks=angle||school?[]:writingStacks(card);
+ const blocks=angle||school||stacks.length?[]:notebookSources(card).map(arithmeticBlock).filter(Boolean);
+ return lines.length||school||angle||stacks.length||blocks.length?{lines,school,angle,stacks,blocks}:null;
 }
 
 export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null}={}){
@@ -156,8 +156,9 @@ export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null
    E('span',{},''),E('span',{},''),E('span',{},'')));
  }
  const angle=model.angle?lessonDiagram(model.angle,Number.MAX_SAFE_INTEGER,E):null;
- if(!angle&&!model.lines.length&&!model.stacks.length&&!model.blocks.length)return null;
+ if(!model.school&&!angle&&!model.lines.length&&!model.stacks.length&&!model.blocks.length)return null;
  return E('div',wrapper,
+  model.school?renderSchoolWorkbook(model.school,E):null,
   angle?E('div',{class:'vw-writing-angles'},angle):null,
   model.stacks.length?E('div',{class:'vw-writing-stacks'},model.stacks.map(plan=>renderStack(plan,E))):null,
   model.blocks.length?E('div',{class:'vw-writing-stacks'},model.blocks.map(block=>E('pre',{class:'vw-writing-paper-block'},block))):null,
