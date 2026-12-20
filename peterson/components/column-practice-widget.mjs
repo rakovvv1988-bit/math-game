@@ -1,4 +1,4 @@
-import {applyColumnInput,buildColumnPlan,createColumnState} from '../column-engine.mjs?v=20261221-p1';
+import {applyColumnInput,buildColumnPlan,createColumnState} from '../column-engine.mjs?v=20261221-p2';
 
 const shownOp={'+':'+','-':'−','*':'×','/':':'};
 const digitPattern=/^[0-9]$/;
@@ -16,7 +16,7 @@ function pedagogicalHint(step,op){
   if(/sum|total|addition/i.test(kind+' '+role))return 'Сложи неполные произведения, каждое в своём разряде. Начни справа.';
   return 'Умножь цифру выбранного разряда на нужную цифру второго числа, добавь перенос, если он есть. В клетку впиши цифру нужного разряда.';
  }
- if(op==='-'&&/borrow/i.test(kind))return 'Отметь, как поменялись цифры, когда заняли слева. Над разрядом, получившим ещё десять, нужна отдельная маленькая отметка, а не двузначное число в одной клетке.';
+ if(op==='-'&&/borrow/i.test(kind))return 'Из старшего разряда берём 1. После размена в младшем разряде добавляется 10. Запиши 10 в клетку размена и укажи, что осталось слева.';
  if(op==='-')return 'Сравни цифры в выделенном разряде. Если сверху не хватает, разменяй одну единицу ближайшего старшего разряда.';
  return 'Сложи цифры столбца и прибавь перенос, если он есть. Запиши в текущем разряде цифру единиц этой суммы.';
 }
@@ -33,7 +33,7 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
  const root=node('section',{class:'column-widget','aria-labelledby':uid+'-title'});
  const title=node('h3',{id:uid+'-title'},'В столбик');
  const statement=node('p',{class:'column-widget-expression'});
- const lead=node('p',{class:'column-widget-lead'},'Выбери клетку и введи цифру. Цифра проверяется сразу.');
+ const lead=node('p',{class:'column-widget-lead'},'Выбери клетку и заполни её. Тренажёр сразу проверит запись.');
  const board=node('div',{class:'column-widget-board','aria-label':'Разряды и строки записи'});
  const steps=node('p',{class:'column-widget-step',id:uid+'-step'});
  const prompt=node('p',{class:'column-widget-prompt',id:uid+'-prompt'});
@@ -54,8 +54,9 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
  let plan=null,state=null,activeId=null,destroyed=false,notified=false,nativeKeys=false;
  let slots=new Map(),rowNodes=new Map(),columnNodes=new Map(),lastTone='';
  const digitButtons=[];
- for(const n of [1,2,3,4,5,6,7,8,9,0]){
+ for(const n of [1,2,3,4,5,6,7,8,9,0,10]){
   const button=node('button',{type:'button','data-digit':n},String(n));
+  if(n===10)button.hidden=true;
   button.addEventListener('click',()=>submit(String(n),true));
   keypad.append(button);digitButtons.push(button);
  }
@@ -79,7 +80,7 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   const split=Number(plan.layout?.dividerAt);
   const quotient=mode()==='division-angle'&&cell.col>=split;
   if(quotient)return 'частное справа от уголка, колонка '+(cell.col-split+1);
-  if(cell.role==='borrow-ten')return 'отметка добавленного десятка, колонка '+(cell.col+1);
+  if(cell.role==='borrow-ten')return 'сколько прибавилось после размена, колонка '+(cell.col+1);
   return (row?.label??'текущая строка')+', колонка '+(cell.col+1);
  }
  function current(){
@@ -124,7 +125,7 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   }
   for(const [key,row] of rowNodes)row.setAttribute('data-active',String(activeCell!==null&&key===String(activeCell.row)));
   for(const [col,items] of columnNodes)for(const square of items)square.setAttribute('data-column-active',String(activeCell?.col===col));
-  digitButtons.forEach(x=>{x.disabled=state.complete;});hintButton.disabled=state.complete;device.disabled=state.complete;
+  digitButtons.forEach((x,i)=>{x.disabled=state.complete;if(i===10)x.hidden=activeCell?.role!=='borrow-ten';});hintButton.disabled=state.complete;device.disabled=state.complete;
   device.setAttribute('aria-pressed',String(nativeKeys));
   labelStepper();
  }
@@ -135,11 +136,12 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
  function submit(raw,keepFocus=false){
   if(destroyed||!plan||!state||state.complete||!activeId)return;
   const d=String(raw).trim();
-  if(!digitPattern.test(d)){markFeedback('В одну клетку вводится одна цифра от 0 до 9.','error');if(keepFocus)focusCell();return;}
+  const receiving=slots.get(activeId)?.cell.role==='borrow-ten';
+  if(!digitPattern.test(d)&&!(receiving&&d==='10')){markFeedback('В одну клетку вводится одна цифра от 0 до 9.','error');if(keepFocus)focusCell();return;}
   const entry=applyColumnInput(plan,state,activeId,d);
   if(!entry||!entry.state)return;
   if(entry.status==='wrong'||entry.status==='invalid'||entry.status==='inactive'){
-   markFeedback('Цифра не подходит. Проверь выделенный разряд или открой подсказку.','error');
+   markFeedback(receiving?'Проверь, сколько единиц младшего разряда даёт размен, или открой подсказку.':'Цифра не подходит. Проверь выделенный разряд или открой подсказку.','error');
    if(keepFocus)focusCell();
    return;
   }
@@ -163,7 +165,10 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   slot.input.addEventListener('pointerdown',()=>choose(cell.id));
   slot.input.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
-   if(digitPattern.test(e.key)){e.preventDefault();choose(cell.id);submit(e.key,true);}
+   if(digitPattern.test(e.key)){
+    if(cell.role==='borrow-ten')return; // Let regular input handle both characters.
+    e.preventDefault();choose(cell.id);submit(e.key,true);
+   }
    else if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='ArrowUp'){
     const list=pending();if(list.length<2)return;e.preventDefault();
     const i=list.findIndex(c=>c.id===cell.id),delta=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
@@ -172,7 +177,9 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   });
   slot.input.addEventListener('input',e=>{
    if(e.isComposing)return;
-   const value=slot.input.value;slot.input.value='';
+   const value=slot.input.value;
+   if(cell.role==='borrow-ten'&&value==='1')return;
+   slot.input.value='';
    if(value){choose(cell.id);submit(value,true);}
   });
   slot.input.addEventListener('paste',e=>{
@@ -206,8 +213,8 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
     if(c)square.append(node('span',{class:'column-widget-given'},String(c.digit)));
     else if(s){
      const ink=node('span',{class:'column-widget-digit'});
-     const input=node('input',{type:'text',maxlength:'1',autocomplete:'off',spellcheck:'false',inputmode:'none',
-      enterkeyhint:'next','aria-label':'Цифра, '+describe(s),'aria-describedby':uid+'-step '+uid+'-prompt'});
+     const input=node('input',{type:'text',maxlength:s.role==='borrow-ten'?'2':'1',autocomplete:'off',spellcheck:'false',inputmode:'none',
+      enterkeyhint:'next','aria-label':(s.role==='borrow-ten'?'Размен, ':'Цифра, ')+describe(s),'aria-describedby':uid+'-step '+uid+'-prompt'});
      const slot={square,ink,input,cell:s};slots.set(s.id,slot);wire(slot,s);
      square.append(ink,input);
     }

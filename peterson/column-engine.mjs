@@ -34,7 +34,7 @@ function builder(operator,a,b,result,columns,layout={kind:'stacked'}){
   rows.push({id,role,label,...extra});rowIds.add(id);return id;
  };
  const cell=(row,col,digit,role)=>{
-  if(!rowIds.has(row)||!Number.isInteger(col)||col<0||col>=columns||!Number.isInteger(digit)||digit<0||digit>9)throw Error('Invalid grid cell');
+  if(!rowIds.has(row)||!Number.isInteger(col)||col<0||col>=columns||!Number.isInteger(digit)||digit<0||(role==='borrow-ten'?digit!==10:digit>9))throw Error('Invalid grid cell');
   const id=row+':'+col;
   if(cells.has(id))throw Error('Repeated grid cell');
   cells.add(id);return {id,row,col,digit,role};
@@ -99,10 +99,10 @@ function subtraction(a,b){
   if(v.borrow){
    const {donor,changes}=v.borrow,id='borrow-'+v.i;
    const requirements=changes.map(x=>w.cell(id,columns-1-x.place,x.digit,'borrow-adjusted'));
-   requirements.push(w.cell(id,c,1,'borrow-ten'));
+   requirements.push(w.cell(id,c,10,'borrow-ten'));
    const detail=changes.length>1?' В разрядах между ними остаётся по 9.':'';
-   w.step('borrow','Займи слева. Отметь, какие цифры изменяются и какой разряд получил десяток.',
-    'Заняли из разряда '+placeName(donor)+'. Верхняя цифра в разряде '+placeName(v.i)+' теперь '+v.upper+'.'+detail,
+   w.step('borrow','Займи одну единицу слева. Запиши, что осталось слева, а в разряде, который получил размен, добавь 10.',
+    'Заняли 1 из разряда '+placeName(donor)+'. После размена в разряде '+placeName(v.i)+' прибавилось 10, теперь там '+v.upper+'.'+detail,
     requirements,{place:v.i,donor,changed:changes});
   }
   if(v.i<qual){
@@ -221,11 +221,12 @@ export function getColumnStep(plan,state){
 }
 export function applyColumnInput(plan,state,cellId,input){
  const done=(status,value=state,feedback)=>feedback===undefined?{state:value,status}:{state:value,status,feedback};
- const digit=typeof input==='string'&&/^[0-9]$/.test(input)?Number(input):input;
- if(typeof cellId!=='string'||!Number.isInteger(digit)||digit<0||digit>9||state?.planId!==plan.id||!state.values)return done('invalid',state,'Нужна одна цифра от 0 до 9.');
+ const digit=typeof input==='string'&&/^(?:[0-9]|10)$/.test(input)?Number(input):input;
+ if(typeof cellId!=='string'||!Number.isInteger(digit)||digit<0||digit>10||state?.planId!==plan.id||!state.values)return done('invalid',state,'Нужна одна цифра от 0 до 9.');
  if(Object.hasOwn(state.values,cellId))return done('already');
  const step=getColumnStep(plan,state),cell=step?.cells.find(c=>c.id===cellId);
  if(!cell)return done('inactive',state,'Сначала заполни клетки текущего шага.');
+ if(digit===10&&cell.role!=='borrow-ten')return done('invalid',state,'В эту клетку нужна одна цифра от 0 до 9.');
  if(cell.digit!==digit)return done('wrong',state,'Пока не совпало. Проверь этот разряд.');
  const values={...state.values,[cellId]:digit};
  const end=step.cells.every(c=>Object.hasOwn(values,c.id));

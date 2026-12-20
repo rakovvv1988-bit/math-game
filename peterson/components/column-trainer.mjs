@@ -1,5 +1,5 @@
-import { validateColumnOperands } from '../column-engine.mjs?v=20261221-p1';
-import { mountColumnPractice } from './column-practice-widget.mjs?v=20261221-p1';
+import { validateColumnOperands } from '../column-engine.mjs?v=20261221-p2';
+import { mountColumnPractice } from './column-practice-widget.mjs?v=20261221-p2';
 
 const OPERATIONS = Object.freeze({
   '+': {

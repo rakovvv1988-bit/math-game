@@ -407,7 +407,7 @@ async function lesson(){
    if(eligible){
     const target=E('div',{'aria-busy':'true'});let completed=false;
     mount(practiceSlot,E('h3',{},'Считать в столбик'),target,f);
-    import('./column-practice-widget.mjs?v=20261221-p1').then(({mountColumnPractice})=>{
+    import('./column-practice-widget.mjs?v=20261221-p2').then(({mountColumnPractice})=>{
      if(!active())return;
      columnPractice=mountColumnPractice(target,{a:eligible.a,b:eligible.b,op:eligible.op,onComplete:result=>{
       if(!active()||completed||!acceptsColumnCompletion(eligible,result))return;

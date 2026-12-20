@@ -17,11 +17,11 @@ runInNewContext(src,globals);
 return {handlers,self,calls,opts,cache,globals,failWrites(){failedWrites=true}};
 };
 async function event(handler,url,mode='navigate',method='GET'){let answer;handler({request:{url,mode,method},respondWith:p=>answer=p});return answer?await answer:null}
-for(const name of ['index','lesson','progress']){const body=await read(name+'.html');eq(body.includes('app.mjs?v=20261221-p1'),true);eq(body.includes('ui.css?v=20261221-p1'),true)}
+for(const name of ['index','lesson','progress']){const body=await read(name+'.html');eq(body.includes('app.mjs?v=20261221-'+(name==='lesson'?'p2':'p1')),true);eq(body.includes('ui.css?v=20261221-p1'),true)}
 const app=await read('components/app.mjs');for(const name of ['core','archetypes','page-photo','workbook-coverage','reference-mode','reference-clock-dials'])eq(app.includes(name+'.mjs?v=20261221-p1'),true);
 eq(app.includes('sw.js?v=20261221-p1'),true);eq(app.includes('WORKBOOK_COVERAGE_LEDGER.json'),false);eq(app.includes("cache:'no-cache'"),true);
 for(const name of ['archetypes','page-photo'])eq((await read('components/'+name+'.mjs')).includes("core.mjs?v=20261221-p1"),true);
-const w=sw();let installation;w.handlers.install({waitUntil:x=>installation=x});await installation;eq(byName.has('kuboschet-peterson-v46'),true);
+const w=sw();let installation;w.handlers.install({waitUntil:x=>installation=x});await installation;eq(byName.has('kuboschet-peterson-v47'),true);
 const page=await event(w.handlers.fetch,base+'?part=1&page=6');eq(await page.text(),'fresh '+base+'?part=1&page=6');eq(w.calls.at(-1)[1],'no-cache');
 const manifest=base+'registry/engine-index.json?v=20261221-p1';eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);eq(w.calls.at(-1)[1],'no-cache');
 const blob=base+'data/workbook/part-1/sample.json?v=20261221-p1';eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
@@ -46,7 +46,7 @@ for(const file of ['components/kubo-theme.js','components/kubo-themes.css','comp
 const columnPage=base+'columns.html';
 eq(await (await event(w.handlers.fetch,columnPage+'?op=divide')).text(),'prefetched '+columnPage);
 for(const file of ['column-engine.mjs','components/column-practice-widget.mjs','components/column-practice-widget.css','components/column-practice-adapter.mjs','components/column-trainer.mjs','components/column-trainer.css']){
- const asset=base+file+'?v=20261221-p1';
+ const asset=base+file+'?v=20261221-'+(/(?:column-engine|column-practice-widget|column-trainer\.mjs)/.test(file)?'p2':'p1');
  eq(await (await event(w.handlers.fetch,asset,'cors')).text(),'prefetched '+asset);
 }
 const lessonOnlyRegistry=base+'registry/REFERENCE_LESSON_INDEX_2025.json?v=20261221-p1';eq(await (await event(w.handlers.fetch,lessonOnlyRegistry,'cors')).text(),'prefetched '+lessonOnlyRegistry);
