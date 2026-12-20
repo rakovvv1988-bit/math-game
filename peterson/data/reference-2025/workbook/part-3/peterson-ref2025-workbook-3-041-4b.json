@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-3-041-4b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-22-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 41,
+  "exercise": "4б",
+  "topic": "Неизвестное слагаемое в делимом",
+  "type": "guided_practice",
+  "prompt_summary": "Реши (2388+x):405=804. Выполни проверку подстановкой.",
+  "hints": [
+    "Сначала вычисляем делимое.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "2388+x=804×405=325620",
+      "explanation": "Сначала вычисляем делимое.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "804",
+          "405",
+          "4020",
+          "0",
+          "321600",
+          "= 325620"
+        ]
+      },
+      "narration": "Сначала вычисляем делимое.",
+      "subtitles": "Сначала вычисляем делимое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x=325620−2388=323232",
+      "explanation": "Вычитаем известное слагаемое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычитаем известное слагаемое.",
+      "subtitles": "Вычитаем известное слагаемое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(2388+323232):405=804",
+      "explanation": "Подстановка возвращает требуемое частное.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подстановка возвращает требуемое частное.",
+      "subtitles": "Подстановка возвращает требуемое частное.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 323232,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "2388+x=804×405=325620",
+      "x=325620−2388=323232",
+      "(2388+323232):405=804"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "(1200+x):105=204. Найди x.",
+      "answer": 20220
+    },
+    {
+      "prompt": "(1800+x):305=208. Найди x.",
+      "answer": 61640
+    },
+    {
+      "prompt": "(333+x):205=104. Найди x.",
+      "answer": 20987
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-22/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

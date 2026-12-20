@@ -4822,6 +4822,142 @@
           "topic": "Подсчёт фигур по размерам",
           "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-064-45-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-040-1a",
+          "page": 40,
+          "exercise": "1а",
+          "topic": "Страницы и постоянный темп",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-040-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-040-1b",
+          "page": 40,
+          "exercise": "1б",
+          "topic": "Сравнение скорости работы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-040-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-040-2a",
+          "page": 40,
+          "exercise": "2а",
+          "topic": "Формула выпуска ученика",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-040-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-040-2b",
+          "page": 40,
+          "exercise": "2б",
+          "topic": "Среднее время на одну табуретку",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-040-2b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-040-2v",
+          "page": 40,
+          "exercise": "2в",
+          "topic": "Одинаковая работа за разное время",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-040-2v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-041-3",
+          "page": 41,
+          "exercise": "3",
+          "topic": "Проверка, хватает ли часа",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-041-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-041-4a",
+          "page": 41,
+          "exercise": "4а",
+          "topic": "Неизвестное делимое",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-041-4a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-041-4b",
+          "page": 41,
+          "exercise": "4б",
+          "topic": "Неизвестное слагаемое в делимом",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-041-4b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-041-5-partial",
+          "page": 41,
+          "exercise": "5 (кроме первого примера)",
+          "topic": "Удобная группировка: семь примеров",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-041-5-partial.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-041-6-star",
+          "page": 41,
+          "exercise": "6*",
+          "topic": "Наименьшее число из карточек",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-041-6-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-042-1-1",
+          "page": 42,
+          "exercise": "1.1а–в",
+          "topic": "Многозначное умножение",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-042-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-042-1-2",
+          "page": 42,
+          "exercise": "1.2",
+          "topic": "Три пропуска в таблице работы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-042-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-042-1-3",
+          "page": 42,
+          "exercise": "1.3",
+          "topic": "Работа с двумя темпами",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-042-1-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-042-1-4-star",
+          "page": 42,
+          "exercise": "1.4*",
+          "topic": "Сравниваем время на одинаковый путь",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-042-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-043-2-1",
+          "page": 43,
+          "exercise": "2.1а–в",
+          "topic": "Многозначное умножение",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-043-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-043-2-2",
+          "page": 43,
+          "exercise": "2.2",
+          "topic": "Работа, время и производительность",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-043-2-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-043-2-3",
+          "page": 43,
+          "exercise": "2.3",
+          "topic": "Темп на оставшееся время",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-043-2-3.json",
+          "reference_status": "independently_verified"
         }
       ]
     }

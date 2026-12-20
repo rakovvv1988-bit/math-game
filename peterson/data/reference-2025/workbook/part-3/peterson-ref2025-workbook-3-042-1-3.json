@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-042-1-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-23-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 42,
+  "exercise": "1.3",
+  "topic": "Работа с двумя темпами",
+  "type": "guided_practice",
+  "prompt_summary": "Надо расклеить 400 афиш. Первые 5 ч темп равен 48 афиш в час, после этого — 40 в час. Сколько времени заняла вся работа?",
+  "hints": [
+    "Первый этап известен на пять часов.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "48×5=240 афиш",
+      "explanation": "Первый этап известен на пять часов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Первый этап известен на пять часов.",
+      "subtitles": "Первый этап известен на пять часов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "400−240=160 афиш",
+      "explanation": "Это остаток работы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это остаток работы.",
+      "subtitles": "Это остаток работы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "160:40=4 ч; 5+4=9 ч",
+      "explanation": "Запрошено полное время, поэтому прибавляем первые пять часов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запрошено полное время, поэтому прибавляем первые пять часов.",
+      "subtitles": "Запрошено полное время, поэтому прибавляем первые пять часов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 9,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "48×5=240 афиш",
+      "400−240=160 афиш",
+      "160:40=4 ч; 5+4=9 ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "400 афиш: 4 ч по 50, затем по 40. Сколько всего часов?",
+      "answer": 9
+    },
+    {
+      "prompt": "450 плакатов: 5 ч по 50, затем по 40. Сколько всего часов?",
+      "answer": 10
+    },
+    {
+      "prompt": "360 афиш: 4 ч по 45, затем по 60. Сколько всего часов?",
+      "answer": 7
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-23/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
