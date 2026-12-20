@@ -292,3 +292,32 @@ html[data-kubo-theme=child] .portal-inner .study-sheet{--sheet-line:#405782}
 .portal-landing .portal-actions>.portal-button-secondary{background:#eaf0fa;color:#17284d;border-color:#aabbdc}
 .portal-landing .portal-hero .portal-actions>.portal-button-secondary{background:#182941;color:#f6f8ff;border-color:#788cab}
 .portal-landing .portal-skip:not(:focus){clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden;padding:0;white-space:nowrap;transform:none}
+
+/* Decor profile and light/dark mode are separate preferences. */
+html[data-kubo-skin=morning]{--skin-shell:#393020;--skin-primary:#a94216;--skin-wash:#f8e3cf;--skin-hero:#30231d}
+html[data-kubo-skin=paper]{--skin-shell:#322347;--skin-primary:#a63d22;--skin-wash:#ffe2d5;--skin-hero:#342342}
+html[data-kubo-skin=town]{--skin-shell:#123943;--skin-primary:#186768;--skin-wash:#ceece6;--skin-hero:#143441}
+html[data-kubo-skin=fox]{--skin-shell:#194039;--skin-primary:#8f421f;--skin-wash:#f6dfca;--skin-hero:#183c36}
+html[data-kubo-skin] .portal-landing .portal-header,html[data-kubo-skin] .portal-inner .kb-shell{background:var(--skin-shell)}
+html[data-kubo-skin] .portal-landing .portal-hero{background:var(--skin-hero)}
+html[data-kubo-skin] .portal-landing .portal-hero::after{background:none}
+html[data-kubo-skin] .portal-landing .portal-cover::after{background:linear-gradient(90deg,var(--skin-hero),transparent 40%)}
+html[data-kubo-skin] .portal-landing .portal-hero .portal-actions>.portal-button-primary{background:var(--skin-wash);color:#182439;border-color:var(--skin-wash)}
+html[data-kubo-skin] .portal-landing :is(.portal-card-icon,.skin-card[aria-pressed=true]){border-color:var(--skin-primary)}
+html[data-kubo-skin]:not([data-kubo-theme=child]) .portal-landing .portal-card-icon{background:var(--skin-wash);color:var(--skin-primary)}
+html[data-kubo-skin] .portal-inner :is(.study-sheet,.vp-sheet){box-shadow:0 -3px 0 var(--skin-primary),0 4px 13px #12203315}
+html[data-kubo-theme=child] .portal-landing{
+ color-scheme:dark;--pt-bg:#101827;--pt-ink:#f4f7ff;--pt-muted:#bfcee5;--pt-line:#4b5e7d;--pt-blue:#b8d0ff;--pt-amber:#d3dfff;--pt-focus:#c8dcff
+}
+html[data-kubo-theme=child] .portal-landing :is(.portal-card,.portal-auth){background:#172438}
+html[data-kubo-theme=child] .portal-landing :is(.portal-card-icon,.portal-actions>.portal-button-secondary,.portal-auth-choice,#portal-demo-form input,input[type=number]){background:#21344e;color:#edf4ff;border-color:#7893bd}
+html[data-kubo-theme=child] .portal-landing .portal-hero{--pt-ink:#fff}
+.skin-options>.skin-card{
+ display:flex;align-items:stretch;width:100%;font:inherit;text-align:start;cursor:pointer;position:relative;
+}
+.skin-options>.skin-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.skin-options>.skin-card span{color:var(--pt-muted)}
+.skin-options>.skin-card[aria-pressed=true]{outline:3px solid var(--pt-focus);outline-offset:-3px}
+.skin-options>.skin-card[aria-pressed=true] strong::after{content:" ✓";font-weight:850}
+.portal-landing .kb-theme-switch [aria-pressed=true]{outline:2px solid var(--pt-focus);outline-offset:1px}
+@media(max-width:760px){html[data-kubo-skin] .portal-landing .portal-cover::after{background:linear-gradient(180deg,var(--skin-hero),transparent 45%)}}

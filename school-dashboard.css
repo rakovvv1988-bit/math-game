@@ -1,0 +1,59 @@
+/* Dashboard layout only; inherits the active portal palette and accents. */
+.kb-school .school-brief .school-brief-actions{
+  display:flex;flex:0 1 auto;flex-wrap:wrap;gap:.45rem;
+}
+.school-brief-actions>*,
+.kb-school .school-settings-link{
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.school-settings-link{font-weight:690;text-underline-offset:.2em}
+.school-roles{max-width:min(100%,25rem);margin-block:.65rem .85rem}
+.school-roles button[aria-pressed=true]{
+  background:var(--kt-selected,var(--kb-inset));color:var(--kt-selected-ink,var(--kb-text));
+  border-color:var(--kt-selected-border,var(--kb-mint));
+}
+.school-next{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(.65rem,2.4vw,1.6rem);padding:clamp(.95rem,3vw,2rem);
+  margin:0;align-items:start;border-inline-start:4px solid var(--kb-mint);
+  background:var(--kb-panel);min-width:0;
+}
+.school-next-intro,.school-next .school-next-practice{min-width:0}
+.school-next h2{
+  margin:.28rem 0 .45rem;font-size:clamp(1.37rem,4.7vw,2.15rem);
+  line-height:1.13;text-wrap:balance;
+}
+.school-next-intro>p:not(.school-eyebrow){margin:.35rem 0 .65rem}
+.school-next-cta{display:inline-flex;align-items:center;gap:.36rem;min-height:44px}
+.school-next-flow{
+  margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem;
+  list-style:none;counter-reset:school-steps;
+}
+.school-next-flow li{
+  display:inline-flex;align-items:center;gap:.25rem;padding:.24rem .46rem;
+  border:1px solid var(--kb-border);border-radius:1rem;
+  background:var(--kb-inset);color:var(--kb-muted);font-size:.77rem;
+}
+.school-next-flow li::before{
+  counter-increment:school-steps;content:counter(school-steps) ".";font-weight:760;
+}
+.school-next .school-next-practice{
+  padding:.65rem .8rem;border:1px solid var(--kb-border);
+  border-radius:var(--kt-control-radius,9px);background:var(--kb-inset);
+  scroll-margin-top:6.25rem;
+}
+.school-next-practice>p:first-child{margin:.05rem 0 .35rem}
+.kb-school :is(.school-next h2,.school-next-practice,.school-next-cta,.school-brief-actions>a):focus-visible{
+  outline:2px solid var(--kb-gold);outline-offset:.25rem;
+}
+.school-empty,.school-future{
+  padding:.62rem .72rem;border:1px dashed var(--kb-border);
+  border-radius:var(--kt-control-radius,9px);background:var(--kb-inset);
+}
+.school-future{margin:.85rem 0 0}
+.school-session .school-stats dd{font-variant-numeric:tabular-nums}
+@media(max-width:665px){
+  .school-next{grid-template-columns:minmax(0,1fr)}
+  .school-next .school-next-practice{scroll-margin-top:8.5rem}
+  .school-next-flow{margin-top:.55rem}
+}

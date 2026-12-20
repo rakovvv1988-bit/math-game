@@ -14,7 +14,7 @@
   <script defer src="peterson/components/kubo-theme.js?v=20261221-p1"></script>
   <script defer src="peterson/components/kubo-ambient.js?v=20261221-p1"></script>
   <script defer src="peterson/components/kubo-ambient-ui.js?v=20261221-p1"></script>
-<link rel="stylesheet" href="portal.css?v=20261221-design1"></head>
+<script src="portal-skin.js?v=20261221-skin1"></script><link rel="stylesheet" href="portal.css?v=20261221-skin1"><link rel="stylesheet" href="school-dashboard.css?v=20261221-skin1"></head>
 <body class="portal-inner kb-study kb-school">
   <a class="kb-skip" href="#school-main">К содержанию</a>
   <header class="kb-shell">
@@ -32,7 +32,7 @@
       <div class="school-cover">
         <p class="school-eyebrow">Школьный атлас <span aria-hidden="true">/</span> Демо</p>
         <h1 id="school-title">Свой <br>маршрут<span aria-hidden="true">.</span></h1>
-        <p class="school-cover-lead">Выбери предмет и сделай первый шаг.</p>
+        <p class="school-cover-lead">Начни с короткого задания или выбери предмет.</p>
         <a class="school-mobile-entry" href="#school-name">К тестовому входу <span aria-hidden="true">↓</span></a>
         <div class="school-map" aria-hidden="true">
           <span class="school-map-tag">Карта 01</span>
@@ -58,6 +58,7 @@
           <p id="school-login-status" class="school-live" role="status" aria-live="polite" tabindex="-1"></p>
         </form>
         <p id="school-privacy-note" class="school-privacy">Это открытое демо, а не защищённый аккаунт. В этом браузере запоминается только ник. Код не сохраняется и не отправляется. Результаты школьного демо остаются в текущей вкладке до обновления.</p>
+        <a class="school-settings-link" href="settings.html?panel=personalization">Настроить оформление</a>
         <noscript><p class="school-privacy">Для пробного входа нужен JavaScript. <a href="peterson/index.html?book=workbook">Открыть задачи Петерсон</a> можно без входа.</p></noscript>
       </div>
     </section>
@@ -67,19 +68,33 @@
         <div>
           <p class="school-eyebrow">Атлас / 3 класс / Демо</p>
           <h1 id="school-person" aria-live="polite" tabindex="-1">Свой маршрут</h1>
-          <p class="muted">Здесь можно переключаться между видом ученика и родителя без нового входа.</p>
+          <p class="muted">Режимы ученика и родителя можно переключать без нового входа.</p>
         </div>
-        <button type="button" id="school-logout" class="button school-logout">Выйти из демо</button>
+        <div class="school-brief-actions">
+          <a class="button" href="settings.html?panel=personalization">Настройки</a>
+          <button type="button" id="school-logout" class="button school-logout">Выйти из демо</button>
+        </div>
       </div>
       <div class="school-roles" role="group" aria-label="Режим просмотра">
         <button type="button" data-school-role="student" aria-controls="school-student" aria-pressed="true">Ученик</button>
         <button type="button" data-school-role="parent" aria-controls="school-parent" aria-pressed="false">Родитель</button>
       </div>
 
-      <section id="school-student" aria-labelledby="school-subjects">
+      <section id="school-student" aria-labelledby="school-next-title">
+        <section class="school-next panel" aria-labelledby="school-next-title">
+          <div class="school-next-intro">
+            <p class="school-eyebrow">Следующий шаг · Русский язык</p>
+            <h2 id="school-next-title" tabindex="-1">ЖИ–ШИ, ЧА–ЩА, ЧУ–ЩУ</h2>
+            <p class="muted">Три коротких задания. После каждого ответа увидишь правило.</p>
+            <a class="button primary school-next-cta" href="#school-ru">К упражнению <span aria-hidden="true">↓</span></a>
+            <ol class="school-next-flow" aria-label="Как устроено занятие">
+              <li>Выбери букву</li><li>Проверь ответ</li><li>Прочитай правило</li>
+            </ol>
+          </div>
+          <div id="school-ru" class="school-practice school-next-practice" tabindex="-1" aria-label="Мини-тренировка по русскому языку"></div>
+        </section>
         <div class="school-heading">
-          <div><p class="school-eyebrow">Открытые точки</p><h2 id="school-subjects" tabindex="-1">Предметы</h2></div>
-          <p class="muted">Начни с любой доступной точки.</p>
+          <div><p class="school-eyebrow">Мой маршрут</p><h2 id="school-subjects">Предметы</h2></div>
         </div>
         <div class="school-route-grid">
           <article class="panel school-route school-route-math" aria-labelledby="school-math-title">
@@ -87,67 +102,67 @@
             <h3 id="school-math-title">Математика</h3>
             <p class="muted">Тренажёр и разборы Петерсон. Выбери, что сегодня потренировать.</p>
             <div class="school-route-links">
-              <a class="button primary" href="trainer.html">Тренажёр расчётов <span aria-hidden="true">→</span></a>
+              <a class="button" href="trainer.html">Тренажёр расчётов <span aria-hidden="true">→</span></a>
               <a class="button" href="peterson/columns.html">В столбик</a>
               <a class="button" href="peterson/index.html?book=textbook">Учебник Петерсон</a>
               <a class="button" href="peterson/virtual-workbook.html">Виртуальные тетради · 2025/26</a>
             </div>
           </article>
           <article class="panel school-route school-route-russian" aria-labelledby="school-russian-title">
-            <div class="school-route-top"><span class="school-route-number" aria-hidden="true">02</span><span class="school-badge school-badge-ready">3 задания</span></div>
+            <div class="school-route-top"><span class="school-route-number" aria-hidden="true">02</span><span class="school-badge school-badge-ready">Первые разборы</span></div>
             <h3 id="school-russian-title">Русский язык</h3>
-            <p class="muted">Короткая авторская практика: это не упражнения из школьного учебника.</p>
-            <div class="school-route-links"><a class="button primary" href="shkola-rossii.html?subject=ru">Русский язык · Школа России →</a></div>
-            <div id="school-ru" class="school-practice"></div>
+            <p class="muted">Первые разборы рабочей тетради Канакиной и каталог пособий «Школы России». Мини-тренировка выше авторская.</p>
+            <div class="school-route-links"><a class="button" href="shkola-rossii.html?subject=ru">Русский язык · Школа России →</a></div>
           </article>
           <article class="panel school-route" aria-labelledby="school-world-title">
             <div class="school-route-top"><span class="school-route-number" aria-hidden="true">03</span><span class="school-badge school-badge-ready">Первые разборы</span></div>
             <h3 id="school-world-title">Окружающий мир</h3>
             <p class="muted">Школа России, 3 класс. Учебник и рабочая тетрадь А. А. Плешакова.</p>
-            <div class="school-route-links"><a class="button primary" href="shkola-rossii.html?subject=world">Окружающий мир · Школа России →</a></div>
+            <div class="school-route-links"><a class="button" href="shkola-rossii.html?subject=world">Окружающий мир · Школа России →</a></div>
           </article>
         </div>
-        <div class="school-heading school-planned-heading">
-          <div><p class="school-eyebrow">Дальше по карте</p><h2>В планах</h2></div>
-          <p class="muted">Материалы этих предметов ещё не открыты.</p>
-        </div>
-        <ul class="school-planned">
-          <li><span class="school-route-number" aria-hidden="true">04</span><span>Английский язык</span><span class="school-badge">В планах</span></li>
-        </ul>
+        <p class="school-future muted"><strong>Пока недоступно:</strong> английский язык.</p>
       </section>
 
       <section id="school-parent" aria-labelledby="school-parent-title" hidden>
         <div class="school-heading">
-          <div><p class="school-eyebrow">Обзор маршрута</p><h2 id="school-parent-title" tabindex="-1">Наблюдения за учёбой</h2></div>
+          <div><p class="school-eyebrow">Родительский режим · Демо</p><h2 id="school-parent-title" tabindex="-1">Что уже получилось</h2></div>
         </div>
         <div class="school-route-grid">
-          <article class="panel school-route" aria-labelledby="school-now-title">
-            <h3 id="school-now-title">В этой вкладке</h3>
-            <p class="muted">Результаты короткой практики по русскому в текущем демо-сеансе, не школьные оценки.</p>
-            <dl class="school-stats">
+          <article class="panel school-route school-session" aria-labelledby="school-now-title">
+            <h3 id="school-now-title">Мини-тренировка по русскому</h3>
+            <p class="muted">Только эта вкладка. После обновления результаты исчезнут. Это не школьные оценки.</p>
+            <p id="school-parent-empty" class="school-empty">Здесь ещё нет ответов. Чтобы попробовать отчёт, переключись на «Ученик» и реши одно задание.</p>
+            <dl class="school-stats" aria-label="Результаты в текущей вкладке">
               <div><dt>Заданий с ответом</dt><dd id="school-parent-attempts">0</dd></div>
               <div><dt>Верных ответов</dt><dd id="school-parent-correct">0</dd></div>
               <div><dt>Последнее действие</dt><dd id="school-parent-last">—</dd></div>
             </dl>
           </article>
           <article class="panel school-route" aria-labelledby="school-semester-title">
-            <h3 id="school-semester-title">Прогресс за семестр</h3>
-            <p class="muted">Общего отчёта за семестр в демо пока нет. Открой существующий журнал математики, чтобы посмотреть сохранённые на этом устройстве попытки.</p>
+            <h3 id="school-semester-title">Журнал математики</h3>
+            <p class="muted">Открой свои сохранённые попытки в этом браузере. Если занятий ещё не было, список может быть пустым.</p>
             <div class="school-route-links">
               <a class="button primary" href="peterson/progress.html?book=workbook">Журнал Петерсон <span aria-hidden="true">→</span></a>
               <a class="button" href="trainer.html">Тренажёр → кнопка «Журнал»</a>
             </div>
           </article>
         </div>
-        <aside class="school-family">
-          <span class="school-badge">В планах</span>
-          <h3>Семейный доступ</h3>
-          <p class="muted">Связанные профили и отчёт за семестр пока не работают. Здесь нет оплаты и подписки.</p>
-        </aside>
+        <p class="school-future muted"><strong>Пока недоступно:</strong> семейные профили, отчёты за семестр и синхронизация между устройствами.</p>
       </section>
     </section>
     <footer class="school-footer"><span>Школьный атлас / Свой маршрут</span><span>Открытое школьное демо · 3 класс</span></footer>
   </main>
+  <script>
+    // Reflect the existing demo counter; no separate data storage or tracking.
+    const demoAttempts=document.getElementById('school-parent-attempts');
+    const demoEmpty=document.getElementById('school-parent-empty');
+    if(demoAttempts&&demoEmpty&&typeof MutationObserver==='function'){
+      const reflectSchoolStats=()=>{demoEmpty.hidden=Number(demoAttempts.textContent)>0;};
+      new MutationObserver(reflectSchoolStats).observe(demoAttempts,{childList:true,characterData:true,subtree:true});
+      reflectSchoolStats();
+    }
+  </script>
   <script type="module" src="peterson/components/school.mjs?v=20261221-p1"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Кубосчёт: уроки и тренажёры для третьего класса. Математика, русский язык и окружающий мир.">
   <title>Кубосчёт · Учебный портал</title>
-  <link rel="stylesheet" href="portal.css?v=20261221-design1">
+  <script src="portal-skin.js?v=20261221-skin1"></script><script>try{if(localStorage.getItem("kuboschet:theme")==="child")document.documentElement.dataset.kuboTheme="child"}catch{}</script><link rel="stylesheet" href="portal.css?v=20261221-skin1">
   <script>
     /* Старые приглашения тренажёра остаются рабочими после переноса. */
     if (/^#join=[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(location.hash)) {
@@ -26,6 +26,7 @@
         <a href="materials.html?book=textbook">Учебники</a>
         <a href="materials.html?book=workbook">Рабочие тетради</a>
         <a href="school.html">Кабинет</a>
+        <a href="settings.html?panel=personalization">Настройки</a>
       </nav>
     </header>
     <main id="portal-main" tabindex="-1">
@@ -42,7 +43,7 @@
           <p class="portal-meta portal-open-note">Уроки и тренажёры доступны без регистрации.</p>
         </div>
         <figure class="portal-cover" aria-hidden="true">
-          <img src="assets/portal-study-hero.webp" alt="" width="1360" height="907" fetchpriority="high" decoding="async">
+          <img data-skin-hero src="assets/portal-study-hero.webp" alt="" width="1360" height="907" fetchpriority="high" decoding="async">
         </figure>
       </section>
       <section id="portal-sections" class="portal-section" aria-labelledby="portal-sections-title">
@@ -90,7 +91,7 @@
         </div>
       </section>
     </main>
-    <footer class="portal-footer"><span>Кубосчёт</span><a href="school.html">Школьный кабинет</a></footer>
+    <footer class="portal-footer"><span>Кубосчёт</span><a href="settings.html?panel=personalization">Настройки оформления</a><a href="school.html">Школьный кабинет</a></footer>
   </div>
   <script type="module" src="portal-entry.mjs?v=20261221-p1"></script>
 </body>
