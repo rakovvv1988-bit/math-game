@@ -1,5 +1,7 @@
 import {readFile, writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {webcrypto} from 'node:crypto';
+import {canVerifyExactPageClosure, verifyExactPageClosure} from '../components/workbook-coverage.mjs';
 
 const EX = 'verified_2026';
 const REF = 'approved_reference_2025';
@@ -25,8 +27,8 @@ function byPage(index, part, kind) {
   return map;
 }
 
-export function syncWorkbookLedger(audit, exact, reference, {snapshotLabel}={}) {
-  if(audit?.version!==1||audit.book!=='workbook'||exact?.version!==1||reference?.version!==1)throw Error('Unexpected registry versions');
+export async function syncWorkbookLedger(audit, exact, reference, {snapshotLabel, closureProof, loadExactCard}={}) {
+  if(audit?.version!==1||audit.book!=='workbook'||audit.targetEdition!==2026||exact?.version!==1||reference?.version!==1)throw Error('Unexpected registry versions or target edition');
   const next=structuredClone(audit);
   let pageSlots=0, exactCards=0, referenceCards=0, candidateCards=0;
   for(const part of parts) {
@@ -36,6 +38,12 @@ export function syncWorkbookLedger(audit, exact, reference, {snapshotLabel}={}) 
     for(let page=1; page<=64; page++){
       const slot = pages[page];
       if(!slot)throw Error('Missing part '+part+' page '+page);
+      // Only a live-equivalent 2026 proof may supply this offline snapshot field.
+      const selection = {book:'workbook',part,page};
+      const contentCertified = canVerifyExactPageClosure(selection) && await verifyExactPageClosure(
+        closureProof, selection, exact.books?.workbook?.[part]?.filter(e=>e.page===page), loadExactCard, {subtle:webcrypto.subtle}
+      );
+      slot.pageClosure = contentCertified ? 'certified_content_at_snapshot' : 'not_certified';
       const old = slot.knownSubtasks ?? [];
       const supported = [...ex.get(page),...ref.get(page)];
       const currentIds = new Set(supported.map(x=>x.cardId));
@@ -64,11 +72,10 @@ export function syncWorkbookLedger(audit, exact, reference, {snapshotLabel}={}) 
       )));
       if(page>=3&&!slot.exactCardIds.length){
         held.push({scope:'exact-2026',reason:'No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient.'});
-      }else if(page>=3&&slot.subtaskInventoryStatus==='unverified_total'&&slot.pageClosure!=='complete'){
+      }else if(page>=3&&slot.subtaskInventoryStatus==='unverified_total'&&!contentCertified){
         held.push({scope:'completeness',reason:'Exact cards exist, but total printed exercise and subpart inventory not yet certified.'});
       }
       slot.holds = held;
-      if(slot.pageClosure==='complete'&&(!slot.exactCardIds.length||retired.some(x=>x.status===EX)))slot.pageClosure='not_certified';
       pageSlots++;
       exactCards+=slot.exactCardIds.length;
       referenceCards+=slot.referenceCardIds.length;
@@ -90,7 +97,9 @@ async function main(){
   const raw = await readFile(url,'utf8');
   const exact = JSON.parse(await readFile(new URL('engine-index.json',root),'utf8'));
   const reference = JSON.parse(await readFile(new URL('REFERENCE_INDEX_2025.json',root),'utf8'));
-  const doc = syncWorkbookLedger(JSON.parse(raw),exact,reference,{snapshotLabel:label});
+  const closureProof = JSON.parse(await readFile(new URL('EXACT_PAGE_CLOSURE_PUBLIC.json',root),'utf8'));
+  const loadExactCard = async path=>JSON.parse(await readFile(new URL('../'+path,root),'utf8'));
+  const doc = await syncWorkbookLedger(JSON.parse(raw),exact,reference,{snapshotLabel:label,closureProof,loadExactCard});
   const data = JSON.stringify(doc,null,2)+'\n';
   if(args.includes('--check')){if(raw!==data)throw Error('Workbook page ledger is stale; run sync without --check');}
   else if(raw!==data)await writeFile(url,data);

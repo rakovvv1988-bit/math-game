@@ -1,0 +1,92 @@
+{
+  "id": "peterson-ref2025-workbook-3-l08-5-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 8. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "5а",
+  "topic": "Сложение длин",
+  "type": "guided_practice",
+  "prompt_summary": "Сложи 4 м 9 см и 32 дм 1 см. Ответ введи в сантиметрах; в тетради запиши также в метрах и дециметрах.",
+  "hints": [
+    "В метре сто сантиметров, в дециметре десять.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4 м 9 см=409 см; 32 дм 1 см=321 см",
+      "explanation": "В метре сто сантиметров, в дециметре десять.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В метре сто сантиметров, в дециметре десять.",
+      "subtitles": "В метре сто сантиметров, в дециметре десять.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "409+321=730 см",
+      "explanation": "Это 7 м 30 см или 7 м 3 дм.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это 7 м 30 см или 7 м 3 дм.",
+      "subtitles": "Это 7 м 30 см или 7 м 3 дм.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 730,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "column_digits",
+    "operator": "+",
+    "masks": [
+      "409",
+      "321"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "4 м 9 см=409 см; 32 дм 1 см=321 см",
+      "409+321=730 см"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "3 м 8 см + 21 дм 2 см. Сколько см?",
+      "answer": 520
+    },
+    {
+      "prompt": "2 м 3 см + 15 дм 7 см. Сколько см?",
+      "answer": 360
+    },
+    {
+      "prompt": "5 м 7 см + 12 дм 3 см. Сколько см?",
+      "answer": 630
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-8/",
+  "source_label": "Справочно · урок 8, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 8,
+  "locator_mode": "lesson-only"
+}

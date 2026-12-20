@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-1-019-4b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-09-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 19,
+  "exercise": "4б",
+  "topic": "Делители числа 16",
+  "type": "guided_practice",
+  "prompt_summary": "Впиши по возрастанию все положительные делители числа 16.",
+  "hints": [
+    "Перебери пары натуральных чисел с произведением 16.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "1×16; 2×8; 4×4",
+      "explanation": "Перебери пары натуральных чисел с произведением 16.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Перебери пары натуральных чисел с произведением 16.",
+      "subtitles": "Перебери пары натуральных чисел с произведением 16.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "{1,2,4,8,16}",
+      "explanation": "Число 4 повторяется в паре, но записывается один раз.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Число 4 повторяется в паре, но записывается один раз.",
+      "subtitles": "Число 4 повторяется в паре, но записывается один раз.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "input": {
+    "labels": [
+      "1-й",
+      "2-й",
+      "3-й",
+      "4-й",
+      "5-й"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "1×16; 2×8; 4×4",
+      "{1,2,4,8,16}"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько положительных делителей у 9?",
+      "answer": 3
+    },
+    {
+      "prompt": "Какой делитель 18 составляет пару с 3?",
+      "answer": 6
+    },
+    {
+      "prompt": "Какой наибольший положительный делитель 24?",
+      "answer": 24
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-9/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

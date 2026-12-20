@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-020-3a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-10-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 20,
+  "exercise": "3а",
+  "topic": "Расположи элементы двух множеств",
+  "type": "guided_practice",
+  "prompt_summary": "A={★, △, 5, d}, B={★, 5, k}. Начерти два овала, размести элементы один раз и для каждого проверь, входит ли он в A и в B.",
+  "hints": [
+    "Эти элементы в обоих перечнях, поэтому попадают в одну общую область.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Начни с ★ и 5",
+      "explanation": "Эти элементы в обоих перечнях, поэтому попадают в одну общую область.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Эти элементы в обоих перечнях, поэтому попадают в одну общую область.",
+      "subtitles": "Эти элементы в обоих перечнях, поэтому попадают в одну общую область.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "В A осталось △, d; в B осталось k",
+      "explanation": "Остальные элементы не надо повторять или ставить в пересечение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Остальные элементы не надо повторять или ставить в пересечение.",
+      "subtitles": "Остальные элементы не надо повторять или ставить в пересечение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "В общей части ★ и 5; только в A: △ и d; только в B: k.",
+      "Знаки для A: ★∈A, △∈A, 5∈A, d∈A, k∉A.",
+      "Знаки для B: ★∈B, △∉B, 5∈B, d∉B, k∈B."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Начни с ★ и 5",
+      "В A осталось △, d; в B осталось k"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько элементов A={★,△,5,d}?",
+      "answer": 4
+    },
+    {
+      "prompt": "Сколько элементов B={★,5,k}?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько здесь элементов только в B?",
+      "answer": 1
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-10/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,6 +1,6 @@
 /* This worker is intentionally scoped to peterson/; never touch legacy caches/storage. */
-const RELEASE='20261220-r17', NAME='kuboschet-peterson-v17';
-const base=self.registration.scope,baseURL=new URL(base),missingOK=new Set(['registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json','registry/REFERENCE_INDEX_2025.json','registry/WORKBOOK_EXPLICIT_HOLDS.json','registry/EXACT_PAGE_CLOSURE_PUBLIC.json']);
+const RELEASE='20261220-r18', NAME='kuboschet-peterson-v18';
+const base=self.registration.scope,baseURL=new URL(base),missingOK=new Set(['registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json','registry/REFERENCE_INDEX_2025.json','registry/REFERENCE_LESSON_INDEX_2025.json','registry/WORKBOOK_EXPLICIT_HOLDS.json','registry/EXACT_PAGE_CLOSURE_PUBLIC.json']);
 const pages=['index.html','lesson.html','progress.html'];
 const versioned=['components/app.mjs','components/device-reader.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/workbook-coverage.mjs','components/reference-mode.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json',...missingOK];
 const versionedPath=path=>{const u=new URL(path,base);u.searchParams.set('v',RELEASE);return u.href};
@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||u.origin!==baseURL.origin||!u.pathname.startsWith(baseURL.pathname))return;
  let path=u.pathname.slice(baseURL.pathname.length);if(req.mode==='navigate'&&path==='')path='index.html';
  const isPage=req.mode==='navigate'&&pages.includes(path);
- const isModule=versioned.includes(path),isCard=/^data\/(?:reference-2025\/workbook|textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(path),isPreview=/^assets\/page-previews\/[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/.test(path);
+ const isModule=versioned.includes(path),isCard=/^data\/(?:reference-2025\/(?:workbook|lessons)|textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(path),isPreview=/^assets\/page-previews\/[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/.test(path);
  if(!isPage&&!isModule&&!isCard&&!isPreview)return;
  const requestedVersion=u.searchParams.get('v');
  const staleRequest=requestedVersion!==null&&requestedVersion!==RELEASE;

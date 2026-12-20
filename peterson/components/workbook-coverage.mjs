@@ -1,6 +1,6 @@
-import {answerShape,fieldsOf} from './archetypes.mjs?v=20261220-r17';
-import {isApproved} from './core.mjs?v=20261220-r17';
-import {referenceCards} from './reference-mode.mjs?v=20261220-r17';
+import {answerShape,fieldsOf} from './archetypes.mjs?v=20261220-r18';
+import {isApproved} from './core.mjs?v=20261220-r18';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r18';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -105,7 +105,7 @@ export function workbookPageWorklist(locator,selection,exactEntries=[],reference
   for(const entry of (Array.isArray(entries)?entries:[])){
    if(entry?.page!==page||seen.has(entry.id))continue;
    if(kind==='exact'&&!validIndexEntry(entry,part))continue;
-   if(kind==='reference'&&(entry.reference_status!=='independently_verified'||typeof entry.id!=='string'
+   if(kind==='reference'&&(entry.reference_status!=='independently_verified'||typeof entry.id!=='string'||isLessonReferenceId(entry.id)
     ||!new RegExp('^peterson-ref2025-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)||entry.path!==refPath+entry.id+'.json'))continue;
    seen.add(entry.id);totals[kind]++;
    const group=groups.get(topLevelExercise(entry.exercise));
@@ -133,16 +133,25 @@ export function knownWorkbookHolds(manifest,selection,exactEntries=[],referenceE
  if(book!=='workbook'||!WORKBOOK_PARTS.includes(part)||!Number.isInteger(page)||page<1||page>WORKBOOK_PAGES||manifest?.version!==1)return [];
  const rows=manifest.parts?.[part]?.[page];
  if(!Array.isArray(rows))return [];
- const available=new Set([...(Array.isArray(exactEntries)?exactEntries:[]),...(Array.isArray(referenceEntries)?referenceEntries:[])].filter(x=>x?.page===page).map(publishedLabel));
- const out=[],seen=new Set();
- for(const x of rows.slice(0,20)){
+ const exact=Array.isArray(exactEntries)?exactEntries.filter(x=>x?.page===page&&validIndexEntry(x,part)):[];
+ const reference=referenceCards({version:1,books:{workbook:{[part]:referenceEntries}}},selection);
+ const available={'exact-2026':new Set(exact.map(publishedLabel)),'reference-2025':new Set(reference.map(publishedLabel))};
+ const trackLabels={'exact-2026':'издание 2026','reference-2025':'справочно 2025',unknown:'издание не уточнено'};
+ const out=new Map(),seen=new Set();
+ for(const [i,x] of rows.slice(0,20).entries()){
   if(!Array.isArray(x)||x.length!==2)continue;
   const [label,code]=x;
   if(typeof label!=='string'||!/^[1-9]\d?(?:\.[1-9]\d?){0,3}[а-яёa-z]?\*?$/iu.test(label)||typeof code!=='string'||!Object.hasOwn(holdLabels,code))continue;
-  if(seen.has(label)||code==='review_pending'&&available.has(label.toLowerCase()))continue;
-  seen.add(label);out.push({label,description:holdLabels[code]});
+  const track=manifest.tracks?.[[part,page,i].join('/')];
+  const scope=typeof track==='string'&&Object.hasOwn(available,track)?track:'unknown';
+  const normalized=label.toLowerCase(),seenId=normalized+'/'+scope;
+  if(seen.has(seenId)||code==='review_pending'&&available[scope]?.has(normalized))continue;
+  seen.add(seenId);
+  const group=normalized+'/'+code;
+  if(!out.has(group))out.set(group,{label,description:holdLabels[code],scopes:[]});
+  out.get(group).scopes.push(scope);
  }
- return out;
+ return [...out.values()].map(({scopes,...entry})=>({...entry,editionLabel:scopes.map(scope=>trackLabels[scope]).join(' · ')}));
 }
 
 
@@ -239,7 +248,7 @@ export function createWorkbookPageWorklist(E,model,holds=[],statusSlot=null){
   E('p',{class:'worklist-totals'},E('span',{},'Карточки 2026: '+totals.exact),E('span',{},'Справочные карточки 2025: '+totals.reference)),
   holds.length?E('div',{class:'worklist-holds'},E('h3',{},'Известные пробелы в заданиях'),
    E('p',{class:'muted'},'Это не полный список. У номера может быть карточка, даже если отдельный подпункт ещё не разобран.'),
-   E('ul',{'aria-label':'Известные пробелы в заданиях'},holds.map(h=>E('li',{},E('strong',{},'№ '+h.label),E('span',{},h.description))))):null,
+   E('ul',{'aria-label':'Известные пробелы в заданиях'},holds.map(h=>E('li',{},E('strong',{},'№ '+h.label),E('span',{},h.description,h.editionLabel?E('small',{class:'muted'},' ('+h.editionLabel+')'):null))))):null,
   groups.length?E('details',{open:groups.length<=12?'':null},E('summary',{},'Предварительный список номеров'),
    E('p',{class:'muted'},'Номера взяты из прежнего указателя и могут отличаться в твоей тетради. Карточка с совпавшим номером не означает, что разобраны все подпункты.'),
    numbers('Разборов с этим номером пока нет','missing',missing),

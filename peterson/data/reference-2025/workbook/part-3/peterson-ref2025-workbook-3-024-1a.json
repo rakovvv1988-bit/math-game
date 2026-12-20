@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-024-1a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-13-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 24,
+  "exercise": "1а",
+  "topic": "Формула расстояния",
+  "type": "guided_practice",
+  "prompt_summary": "Пешеход шёл 3 ч по 6 км/ч. Запиши формулу пути и вычисли расстояние. Сверь формулу в тетради; поле проверяет число.",
+  "hints": [
+    "Скорость показывает путь за час.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "s=v×t",
+      "explanation": "Скорость показывает путь за час.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Скорость показывает путь за час.",
+      "subtitles": "Скорость показывает путь за час.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6×3=18 км",
+      "explanation": "Идём три одинаковых часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Идём три одинаковых часа.",
+      "subtitles": "Идём три одинаковых часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 18,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "s=v×t",
+      "6×3=18 км"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "4 ч по 6 км/ч. Какой путь?",
+      "answer": 24
+    },
+    {
+      "prompt": "3 ч по 8 км/ч. Какой путь?",
+      "answer": 24
+    },
+    {
+      "prompt": "2 ч по 15 км/ч. Какой путь?",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-13/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

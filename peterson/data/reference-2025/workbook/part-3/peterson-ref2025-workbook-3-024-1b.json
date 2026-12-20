@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-024-1b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-13-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 24,
+  "exercise": "1б",
+  "topic": "Формула площади",
+  "type": "guided_practice",
+  "prompt_summary": "Прямоугольник размером 5 дм на 2 дм. Запиши формулу площади и найди её. Поле проверяет число.",
+  "hints": [
+    "У прямоугольника два измерения: длина и ширина.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "S=a×b",
+      "explanation": "У прямоугольника два измерения: длина и ширина.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У прямоугольника два измерения: длина и ширина.",
+      "subtitles": "У прямоугольника два измерения: длина и ширина.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5×2=10 дм²",
+      "explanation": "Ответ в квадратных дециметрах, не просто в дециметрах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ответ в квадратных дециметрах, не просто в дециметрах.",
+      "subtitles": "Ответ в квадратных дециметрах, не просто в дециметрах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 10,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "S=a×b",
+      "5×2=10 дм²"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Прямоугольник 6 на 3 дм. Какова площадь в дм²?",
+      "answer": 18
+    },
+    {
+      "prompt": "Площадь 4 м на 7 м в м²?",
+      "answer": 28
+    },
+    {
+      "prompt": "Площадь 8 см на 3 см в см²?",
+      "answer": 24
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-13/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

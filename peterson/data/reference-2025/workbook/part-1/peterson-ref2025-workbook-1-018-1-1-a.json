@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-1-018-1-1-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-09-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 18,
+  "exercise": "1.1а",
+  "topic": "Внутреннее и внешнее множества",
+  "type": "guided_practice",
+  "prompt_summary": "На рисунке внутренняя область D содержит 1 и 7; между её границей и большой границей M расположены 8, 9 и 2. Запиши оба множества в фигурных скобках.",
+  "hints": [
+    "Берём числа внутри малого овала.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "D={1,7}",
+      "explanation": "Берём числа внутри малого овала.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Берём числа внутри малого овала.",
+      "subtitles": "Берём числа внутри малого овала.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "M={1,2,7,8,9}",
+      "explanation": "Большой овал включает собственную полосу и весь малый овал.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Большой овал включает собственную полосу и весь малый овал.",
+      "subtitles": "Большой овал включает собственную полосу и весь малый овал.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "D={1,7}.",
+      "M={1,2,7,8,9}; порядок перечисления может быть другой."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "D={1,7}",
+      "M={1,2,7,8,9}"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Внутри малого круга 4 элемента, рядом в полосе большого ещё 3. Сколько элементов в большом?",
+      "answer": 7
+    },
+    {
+      "prompt": "В A={2,5,8} сколько элементов?",
+      "answer": 3
+    },
+    {
+      "prompt": "В большой области 13 элементов, из них 5 лежат в малой. Сколько в полосе?",
+      "answer": 8
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-9/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

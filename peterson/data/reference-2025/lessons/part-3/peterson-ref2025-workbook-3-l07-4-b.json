@@ -1,0 +1,127 @@
+{
+  "id": "peterson-ref2025-workbook-3-l07-4-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 7. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "4б",
+  "topic": "Путь автобуса за три дня",
+  "type": "guided_practice",
+  "prompt_summary": "Три отрезка автобусного маршрута: 5 ч по 60 км/ч, 4 ч по 70 км/ч, 5 ч по 75 км/ч. Сколько километров весь маршрут? Отметь три строки в тетради.",
+  "hints": [
+    "Путь за первый день.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "60×5=300 км",
+      "explanation": "Путь за первый день.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Путь за первый день.",
+      "subtitles": "Путь за первый день.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "70×4=280 км; 75×5=375 км",
+      "explanation": "В каждый день умножаем именно его скорость на его время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждый день умножаем именно его скорость на его время.",
+      "subtitles": "В каждый день умножаем именно его скорость на его время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "300+280+375=955 км",
+      "explanation": "Все отрезки складываются.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Все отрезки складываются.",
+      "subtitles": "Все отрезки складываются.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 955,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "День",
+      "Скорость, км/ч",
+      "Время, ч",
+      "Путь, км"
+    ],
+    "rows": [
+      [
+        "1",
+        "60",
+        "5",
+        "?"
+      ],
+      [
+        "2",
+        "70",
+        "4",
+        "?"
+      ],
+      [
+        "3",
+        "75",
+        "5",
+        "?"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "60×5=300 км",
+      "70×4=280 км; 75×5=375 км",
+      "300+280+375=955 км"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2 ч по 60 км/ч и 3 ч по 70 км/ч. Какой путь всего?",
+      "answer": 330
+    },
+    {
+      "prompt": "4 ч по 50 км/ч и 2 ч по 70 км/ч. Какой путь?",
+      "answer": 340
+    },
+    {
+      "prompt": "3 ч по 40, 2 ч по 50, затем 1 ч по 80 км/ч. Сколько км?",
+      "answer": 300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-7/",
+  "source_label": "Справочно · урок 7, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 7,
+  "locator_mode": "lesson-only"
+}

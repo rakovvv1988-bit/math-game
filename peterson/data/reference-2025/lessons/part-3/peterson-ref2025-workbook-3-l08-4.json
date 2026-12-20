@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-3-l08-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 8. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "4",
+  "topic": "Площади трёх фигур",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши формулы для трёх схем: целый прямоугольник a×b; прямоугольник a×c с прямоугольным отверстием b×d; прямоугольник n×m с вырезанным углом y×x. Схемы можно набросать в тетради; здесь ручная сверка.",
+  "hints": [
+    "У целого прямоугольника вычитать ничего не надо.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "a×b",
+      "explanation": "У целого прямоугольника вычитать ничего не надо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У целого прямоугольника вычитать ничего не надо.",
+      "subtitles": "У целого прямоугольника вычитать ничего не надо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "a×c−b×d",
+      "explanation": "Вычти пустое окно из внешней рамки.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти пустое окно из внешней рамки.",
+      "subtitles": "Вычти пустое окно из внешней рамки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "n×m−y×x",
+      "explanation": "Восстанови внешний прямоугольник мысленно и вычти недостающий угол.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Восстанови внешний прямоугольник мысленно и вычти недостающий угол.",
+      "subtitles": "Восстанови внешний прямоугольник мысленно и вычти недостающий угол.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Для целого прямоугольника S=ab.",
+      "Для фигуры с отверстием S=ac−bd.",
+      "Для фигуры с вырезом S=nm−yx; произведения можно переставлять."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "a×b",
+      "a×c−b×d",
+      "n×m−y×x"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Внешний 9×7, отверстие 4×2. Какая площадь осталась?",
+      "answer": 55
+    },
+    {
+      "prompt": "Внешний 8×6, вырез 3×2. Какая площадь осталась?",
+      "answer": 42
+    },
+    {
+      "prompt": "Целый прямоугольник 6×5. Какая площадь?",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-8/",
+  "source_label": "Справочно · урок 8, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 8,
+  "locator_mode": "lesson-only"
+}

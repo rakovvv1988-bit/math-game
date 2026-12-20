@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-1-021-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-10-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 21,
+  "exercise": "5",
+  "topic": "Зимние месяцы и подснежники",
+  "type": "guided_practice",
+  "prompt_summary": "Декабрь подарил 76 подснежников, Январь — в два раза меньше Декабря, Февраль — на 48 больше Января. Сколько цветов дали три месяца? В тетради сделай три подписи к схеме.",
+  "hints": [
+    "Столько цветов от Января.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "76:2=38",
+      "explanation": "Столько цветов от Января.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Столько цветов от Января.",
+      "subtitles": "Столько цветов от Января.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "38+48=86",
+      "explanation": "Это количество от Февраля.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это количество от Февраля.",
+      "subtitles": "Это количество от Февраля.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "76+38+86=200",
+      "explanation": "Находим общее число подснежников.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Находим общее число подснежников.",
+      "subtitles": "Находим общее число подснежников.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 200,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "Декабрь: 76",
+      "Январь: половина декабря",
+      "Февраль: столько же, сколько в январе, и ещё 48"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "76:2=38",
+      "38+48=86",
+      "76+38+86=200"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В первой группе 40, во второй в 2 раза меньше, в третьей на 10 больше второй. Сколько всего?",
+      "answer": 90
+    },
+    {
+      "prompt": "В первой 60, во второй половина, в третьей на 5 больше второй. Сколько всего?",
+      "answer": 125
+    },
+    {
+      "prompt": "В первой 36, во второй половина, в третьей на 12 больше второй. Сколько всего?",
+      "answer": 84
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-10/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

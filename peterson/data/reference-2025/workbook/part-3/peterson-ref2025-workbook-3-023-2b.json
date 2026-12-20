@@ -1,0 +1,129 @@
+{
+  "id": "peterson-ref2025-workbook-3-023-2b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-12-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 23,
+  "exercise": "2б",
+  "topic": "Два ряда неполных произведений",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши 21 × 56 столбиком и сформулируй, как выравнивать строки умножения на единицы и десятки. Сверь самостоятельно, а не только по итогу.",
+  "hints": [
+    "Сначала множитель из разряда единиц.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "21×6=126",
+      "explanation": "Сначала множитель из разряда единиц.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "21",
+          "56",
+          "126"
+        ]
+      },
+      "narration": "Сначала множитель из разряда единиц.",
+      "subtitles": "Сначала множитель из разряда единиц.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "21×50=1050",
+      "explanation": "При умножении на десятки правая позиция пустая или в ней стоит ноль.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "21",
+          "56",
+          "126",
+          "1050"
+        ]
+      },
+      "narration": "При умножении на десятки правая позиция пустая или в ней стоит ноль.",
+      "subtitles": "При умножении на десятки правая позиция пустая или в ней стоит ноль.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "126+1050=1176",
+      "explanation": "В обоих способах записи сумма одна.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "21",
+          "56",
+          "126",
+          "1050",
+          "= 1176"
+        ]
+      },
+      "narration": "В обоих способах записи сумма одна.",
+      "subtitles": "В обоих способах записи сумма одна.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Под единицами пишется 21×6=126.",
+      "Строка для 21×50 означает 1050; если ноль не пишется, цифра 5 ставится в столбец десятков.",
+      "Сумма 1176, и второе неполное произведение сдвинуто на один разряд."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "      21\n    × 56\n     126\n    1050\n  = 1176"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Выполни 27 × 38 столбиком.",
+      "answer": 1026
+    },
+    {
+      "prompt": "Выполни 35 × 24 столбиком.",
+      "answer": 840
+    },
+    {
+      "prompt": "Выполни 41 × 37 столбиком.",
+      "answer": 1517
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-12/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

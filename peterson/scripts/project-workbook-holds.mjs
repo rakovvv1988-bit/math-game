@@ -31,7 +31,12 @@ export function projectWorkbookHolds(ledger){
   const known=ledger.parts?.[part]?.pages?.[page]?.holds;
   if(!Array.isArray(known)||!known.some(x=>x?.display===display&&(x.scope??null)===scope&&typeof x.reason==='string'&&reasonCheck.test(x.reason)))continue;
   const pages=manifest.parts[part]??={};
-  (pages[page]??=[]).push(...entries.map((x)=>[...x]));
+  const rows=pages[page]??=[];
+  for(const entry of entries){
+   // Keep v1 row tuples readable by cached clients; only emit reviewed public track tags.
+   if(scope==='exact-2026'||scope==='reference-2025')(manifest.tracks??={})[[part,page,rows.length].join('/')]=scope;
+   rows.push([...entry]);
+  }
  }
  return manifest;
 }
