@@ -127,7 +127,11 @@
       "limitations": [
         "Pupil’s paper checks are reviewed against demonstrations; an automatic quotient is not proof of the handwritten check.",
         "Audio and individual playback are outside this audit."
-      ]
+      ],
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "continuesOnNextPage": "2",
+      "reviewBoundary": "Independent second review reopened the complete original leaf, reconciled all six subtask labels against published exact cards, checked both paper multiplication demonstrations, and confirmed group 2 continues on the following leaf. The proof certifies content coverage, not handwriting assessment or audio."
     }
   ]
 }
