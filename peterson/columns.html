@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кубосчёт: тренажёр сложения, вычитания, умножения и деления в столбик">
+  <title>В столбик · Кубосчёт</title>
+  <link rel="stylesheet" href="components/ui.css?v=20261220-r30">
+  <link rel="stylesheet" data-kubo-style href="components/kubo-shell.css?v=20261220-r30">
+  <link rel="stylesheet" href="components/column-practice-widget.css?v=20261220-r30">
+  <link rel="stylesheet" href="components/column-trainer.css?v=20261220-r30">
+</head>
+<body class="kb-study kb-columns">
+  <a class="kb-skip" href="#app">К содержанию</a>
+  <header class="kb-shell">
+    <div class="kb-shell-inner">
+      <a class="kb-brand" href="../"><span class="kb-brand-mark" aria-hidden="true">±</span><span>Кубосчёт</span></a>
+      <nav class="kb-primary" aria-label="Разделы Кубосчёта">
+        <a data-section="trainer" href="../" aria-current="location">Тренажёр</a>
+        <a data-section="textbook" href="index.html?book=textbook">Учебник</a>
+        <a data-section="workbook" href="index.html?book=workbook">Рабочие тетради</a>
+      </nav>
+    </div>
+  </header>
+  <main id="app" tabindex="-1" data-column-trainer>
+    <div class="column-intro">
+      <p class="eyebrow">Тренажёр</p>
+      <h1>В столбик</h1>
+      <p class="muted">Выбери действие и решай по шагам, как в тетради.</p>
+    </div>
+    <section class="panel column-setup" aria-label="Выбор примера">
+      <div class="column-ops" role="group" aria-label="Действие">
+        <button type="button" class="column-op" data-op="+" aria-pressed="true"><span aria-hidden="true">+</span> Сложение</button>
+        <button type="button" class="column-op" data-op="-" aria-pressed="false"><span aria-hidden="true">−</span> Вычитание</button>
+        <button type="button" class="column-op" data-op="*" aria-pressed="false"><span aria-hidden="true">×</span> Умножение</button>
+        <button type="button" class="column-op" data-op="/" aria-pressed="false"><span aria-hidden="true">÷</span> Деление</button>
+      </div>
+      <details class="column-custom">
+        <summary>Свой пример</summary>
+        <form data-column-custom novalidate>
+          <div class="column-operands">
+            <label for="column-a">Первое число
+              <input id="column-a" name="a" type="text" inputmode="numeric" autocomplete="off" maxlength="8" value="356" aria-describedby="column-format">
+            </label>
+            <span class="column-operator" aria-hidden="true" data-column-symbol>+</span>
+            <label for="column-b">Второе число
+              <input id="column-b" name="b" type="text" inputmode="numeric" autocomplete="off" maxlength="8" value="310" aria-describedby="column-format">
+            </label>
+          </div>
+          <p id="column-format" class="muted">Целые числа от 0, до восьми цифр каждое.</p>
+          <button type="submit">Решать мой пример</button>
+          <p data-column-error class="column-error" role="alert" hidden></p>
+        </form>
+      </details>
+    </section>
+    <section class="panel column-workspace" aria-labelledby="column-current">
+      <div class="column-workspace-head">
+        <h2 id="column-current" aria-live="polite" aria-atomic="true">356 + 310</h2>
+        <button type="button" class="button primary" data-column-next>Новый пример</button>
+      </div>
+      <div data-column-widget role="group" aria-label="Поле решения"><p class="muted">Загружаем поле решения…</p></div>
+      <p class="column-info" role="status" data-column-status></p>
+    </section>
+    <noscript>Для решения в столбик нужен JavaScript. <a href="../">Вернуться в тренажёр</a>.</noscript>
+  </main>
+  <script type="module" src="components/column-trainer.mjs?v=20261220-r30"></script>
+</body>
+</html>
