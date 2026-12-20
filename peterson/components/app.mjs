@@ -1,6 +1,6 @@
 import {createDeviceReader} from './device-reader.mjs?v=20261220-r15';
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r15';
-import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r15';
+import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,starterDiagram} from './archetypes.mjs?v=20261220-r15';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r15';
 import {createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r15';
 import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl} from './reference-mode.mjs?v=20261220-r15';
@@ -146,7 +146,7 @@ async function lesson(){
    const form=gradedForm(c.answer,c.input,(valid,reply)=>{a=updateAttempt(a,{type:'answer',correct:valid,reply});recorded();status.textContent=a.status+(a.viewed?' · смотрел разбор':'');showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Пока не совпало. Проверь вычисления или попроси подсказку.':'Ответ записан без автоматической оценки. Сверь его по критериям.');},f);
    const sc=c.self_check==null?[]:Array.isArray(c.self_check)?c.self_check:[c.self_check];
    const criteria=[...criteriaOf(c.answer),...sc.map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim()).slice(0,12)];
-   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),demo?diagram(true):['marked_segment','triangle_fan'].includes(c.visualization?.kind)?lessonDiagram(c.visualization,0,E):null,form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
+   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),demo?diagram(true):starterDiagram(c.visualization,E),form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
   }else if(showPanel==='hint'){
    const btn=B(a.hints?'Следующая подсказка':'Показать первую подсказку',()=>{a=updateAttempt(a,{type:'hint'});recorded();render()},{disabled:a.hints>=3?'':null});
    mount(stage,h('Дай подсказку'),P(a.hints+' из 3','muted'),a.hints?P(c.hints[a.hints-1]):P('Подсказки идут по порядку. Итоговый ответ здесь не показываем.'),btn);
