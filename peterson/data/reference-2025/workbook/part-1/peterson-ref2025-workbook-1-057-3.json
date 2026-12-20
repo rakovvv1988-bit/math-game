@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-057-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-38-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 57,
+  "exercise": "3",
+  "topic": "Уравнения на вычитание и сложение",
+  "type": "guided_practice",
+  "prompt_summary": "Реши оба уравнения: 400000−x=57474 и x+580611=600802.",
+  "hints": [
+    "Неизвестное вычитаемое — уменьшаемое без разности.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "x = 400000−57474 = 342526",
+      "explanation": "Неизвестное вычитаемое — уменьшаемое без разности. Проверь 400000−342526=57474.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестное вычитаемое — уменьшаемое без разности. Проверь 400000−342526=57474.",
+      "subtitles": "Неизвестное вычитаемое — уменьшаемое без разности. Проверь 400000−342526=57474.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 600802−580611 = 20191",
+      "explanation": "Неизвестное слагаемое — сумма без известного слагаемого. Проверь 20191+580611=600802.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестное слагаемое — сумма без известного слагаемого. Проверь 20191+580611=600802.",
+      "subtitles": "Неизвестное слагаемое — сумма без известного слагаемого. Проверь 20191+580611=600802.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    342526,
+    20191
+  ],
+  "input": {
+    "labels": [
+      "Первый x",
+      "Второй x"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "x = 400000−57474 = 342526",
+      "x = 600802−580611 = 20191"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Реши 25000−x=13750.",
+      "answer": 11250
+    },
+    {
+      "prompt": "Реши x+7840=17000.",
+      "answer": 9160
+    },
+    {
+      "prompt": "Реши 804−x=500.",
+      "answer": 304
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-38/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

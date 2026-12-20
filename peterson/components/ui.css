@@ -75,3 +75,60 @@
 .division-divisor{border-bottom:2px solid currentColor}.division-brought{text-decoration:underline;text-underline-offset:.14em}
 .division-verbal summary{cursor:pointer;min-height:44px;padding:.45rem 0}.division-verbal ol{margin:.25rem 0}.division-result{margin:.35rem 0}
 .division-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Page navigation on the school book catalog; other screens keep their existing controls. */
+.page-picker,.page-picker-panel,.page-results{min-width:0}
+.page-part-group,.page-stepper{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.38rem;
+}
+.page-part-group button,.page-stepper button,.page-position{min-width:0;min-height:44px;margin:0;padding:.48rem .25rem;text-align:center;line-height:1.15}
+.page-part-group button[aria-pressed=true]{border-width:2px}
+.page-controls{display:grid;grid-template-columns:1fr minmax(13rem,.75fr);gap:.65rem;align-items:end;margin-top:.7rem}
+.page-stepper{grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);align-items:end}
+.page-position{display:grid;place-items:center;font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:.5rem}
+.page-stepper button[aria-disabled=true]{opacity:.54;cursor:not-allowed}
+.page-jump{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.45rem;align-items:end}
+.page-jump label{min-width:0;font-size:.86rem}
+.page-jump input[type=number]{width:100%;min-height:44px;font-size:1rem}
+.page-jump button{min-height:44px;white-space:normal}
+.page-picker .coverage-panel[data-range-picker]{margin:.6rem 0 0;padding:0;background:transparent;border:0;box-shadow:none}
+.page-picker .coverage-panel[data-range-picker]>summary{
+ display:list-item;width:max-content;max-width:100%;min-height:44px;padding:.65rem .52rem;
+ color:var(--accent);border:1px solid var(--line);border-radius:.5rem;line-height:1.28;
+}
+.page-picker .coverage-panel[data-range-picker]>summary:hover{border-color:var(--accent)}
+.page-picker .coverage-grid{grid-template-columns:repeat(8,minmax(44px,1fr));max-width:36rem;margin:.5rem 0 .4rem}
+.page-picker .coverage-grid .coverage-page{background:var(--white);border-color:var(--line)}
+.page-picker .coverage-grid .coverage-page .coverage-mark{display:none}
+.page-ranges{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.5rem,1fr));gap:.36rem;margin:.65rem 0 .38rem;max-width:36rem}
+.page-ranges button{min-height:44px;min-width:0;padding:.42rem .2rem}
+.page-picker-statistics{margin:.45rem 0;color:var(--muted)}
+.page-picker-statistics summary{font-size:.9rem}
+.page-results h2{scroll-margin-block-start:1rem;margin:.12rem 0 .7rem}
+.page-alternative{margin-top:.65rem}.page-alternative .button{font-size:.875rem;text-align:center}
+.page-results h2:focus-visible{outline:2px solid var(--focus);outline-offset:.25rem}
+.exercise-list{list-style:none;padding:0;margin:0;display:grid;gap:.42rem}
+.exercise-row{
+ display:grid;grid-template-columns:minmax(3.1rem,max-content) minmax(0,1fr) max-content;
+ align-items:center;gap:.28rem .7rem;min-height:52px;padding:.66rem .75rem;
+ color:var(--text);background:var(--white);border:1px solid var(--line);border-radius:.58rem;text-decoration:none;
+}
+.exercise-row:is(:hover,:focus-visible){border-color:var(--accent)}
+.exercise-row:active{outline-offset:1px}
+.exercise-number{font-variant-numeric:tabular-nums;font-weight:850}
+.exercise-title{font-weight:680;overflow-wrap:anywhere}
+.exercise-status{justify-self:start;max-width:100%;padding:.17rem .42rem;border:1px solid var(--line);border-radius:.34rem;font-weight:740;font-size:.75rem;line-height:1.3}
+.exercise-status-exact{color:#155240;background:#e5f6ea;border-color:#639c82}
+.exercise-status-reference{color:#334e98;background:#edf1ff;border-color:#8194cf}
+.kb-study .exercise-row{background:var(--kb-inset);border-color:var(--kb-border);color:var(--kb-text)}
+.kb-study .exercise-status-exact{color:#bfffe7;background:#173932;border-color:#4d8c79}
+.kb-study .exercise-status-reference{color:#dbe5ff;background:#202f49;border-color:#6679a4}
+@media(max-width:560px){
+ .page-controls{grid-template-columns:minmax(0,1fr);gap:.5rem}
+ .page-picker .coverage-grid{grid-template-columns:repeat(4,minmax(44px,1fr))}
+ .exercise-row{grid-template-columns:minmax(3rem,max-content) minmax(0,1fr);gap:.22rem .56rem}
+ .exercise-status{grid-column:2}
+}
+@media(forced-colors:active){
+ .exercise-status{color:CanvasText;border:1px solid CanvasText}
+}

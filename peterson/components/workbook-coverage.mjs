@@ -1,6 +1,6 @@
-import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r27';
-import {isApproved} from './core.mjs?v=20261220-r27';
-import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r27';
+import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r28';
+import {isApproved} from './core.mjs?v=20261220-r28';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r28';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -30,9 +30,10 @@ export function pageMove(page,key){
  if(key==='Home')return 1;if(key==='End')return WORKBOOK_PAGES;
  return Object.hasOwn(delta,key)?Math.max(1,Math.min(WORKBOOK_PAGES,page+delta[key])):null;
 }
-export function createWorkbookGrid({E,manifest,referenceManifest,onPage}){
+export function createWorkbookGrid({E,manifest,referenceManifest,onPage,compact=false,book='workbook',pageLimits=null}){
  const coverage=workbookCoverage(manifest),references=referenceWorkbookCoverage(referenceManifest);
- const label=E('strong',{},'Страницы рабочей тетради');
+ const isWorkbook=book==='workbook';
+ const label=E('strong',{},compact?'Все страницы':'Страницы рабочей тетради');
  const counts=E('div',{class:'coverage-counts','aria-label':'Карточки издания 2026 по частям'});
  for(const part of WORKBOOK_PARTS){
   const v=coverage[part];
@@ -45,34 +46,70 @@ export function createWorkbookGrid({E,manifest,referenceManifest,onPage}){
    return E('span',{class:'coverage-count coverage-count-reference'},'2025 · Часть '+part+': '+v.cards+' карт. · '+v.coveredPages+'/'+WORKBOOK_PAGES+' стр.');
   })):null;
  const marks=E('p',{class:'muted coverage-legend'},'✓ Есть проверенные карточки 2026. Р — справочные разборы по решебнику 2025; сверь их с тетрадью. — Нет карточек в обоих режимах. Метки не означают, что готовы все задания на странице.');
- const active=E('p',{class:'coverage-current','aria-live':'polite'}),selectedLink=E('a',{href:'#peterson-selected-exercises'},'Смотреть задания выбранной страницы');
+ const active=E('p',{class:'coverage-current','aria-live':compact?'off':'polite'}),selectedLink=E('a',{href:'#peterson-selected-exercises'},'Смотреть задания выбранной страницы');
  const grid=E('div',{class:'coverage-grid',role:'group','aria-label':'Выбор страницы, от 1 до 64'});
- const panel=E('details',{class:'panel coverage-panel',open:''},E('summary',{},label),counts,refCounts,marks,active,grid,selectedLink);
- let buttons=[],renderedPart,selectedPage;
+ const ranges=compact?E('div',{class:'page-ranges',role:'group','aria-label':'Диапазон страниц'}):null;
+ const stats=compact&&isWorkbook?E('details',{class:'page-picker-statistics'},E('summary',{},'Статистика по частям'),counts,refCounts,PagingNotice()):null;
+ function PagingNotice(){return E('p',{class:'muted'},'Подсчёт карточек не означает, что готовы все задания страницы. Справочные карточки не подтверждают издание 2026 года.');}
+ const panel=E('details',{class:'panel coverage-panel',open:compact?null:''},
+  E('summary',{},label),
+  ...(compact?[ranges,grid,stats]:[counts,refCounts,marks,active,grid,selectedLink]));
+ if(compact)panel.setAttribute('data-range-picker',book);
+ let buttons=[],rangeButtons=[],renderedPart,selectedPage,shownRange=0,cursor=1,limit=WORKBOOK_PAGES;
+ const span=16,rangeAt=n=>Math.floor((n-1)/span);
  const shortCount=n=>n%10===1&&n%100!==11?n+' проверенная карточка':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?n+' проверенные карточки':n+' проверенных карточек';
  const refCount=n=>n%10===1&&n%100!==11?n+' справочная карточка 2025':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?n+' справочные карточки 2025':n+' справочных карточек 2025';
  const info=(c,r)=>[c?shortCount(c)+' издания 2026':'пока нет проверенных карточек 2026',r?refCount(r):'нет справочных карточек 2025'].join('; ');
- function focus(page){for(let i=0;i<buttons.length;i++)buttons[i].setAttribute('tabindex',i+1===page?'0':'-1');buttons[page-1]?.focus()}
+ function showRange(group,wanted){
+  const start=group*span+1,end=Math.min(limit,start+span-1);
+  shownRange=group;cursor=wanted>=start&&wanted<=end?wanted:start;
+  for(let i=0;i<buttons.length;i++){
+   const n=buttons[i],page=i+1;n.hidden=page<start||page>end;
+   n.setAttribute('tabindex',page===cursor?'0':'-1');
+  }
+  for(const [i,n] of rangeButtons.entries())n.setAttribute('aria-pressed',String(i===group));
+  grid.setAttribute('aria-label','Страницы '+start+'–'+end);
+ }
+ function focus(page){
+  if(compact)showRange(rangeAt(page),page);
+  else for(let i=0;i<buttons.length;i++)buttons[i].setAttribute('tabindex',i+1===page?'0':'-1');
+  buttons[page-1]?.focus();
+ }
  function draw(part){
-  renderedPart=part;buttons=Array.from({length:WORKBOOK_PAGES},(_,i)=>{
-   const page=i+1,c=coverage[part].counts[page],r=references[part].counts[page];
-   const node=E('button',{type:'button',class:'coverage-page'+(c?' coverage-ready':r?' coverage-reference':''),'aria-label':'Страница '+page+'; '+info(c,r),tabindex:'-1'},
-    E('span',{},page),E('span',{class:'coverage-mark','aria-hidden':'true'},c?'✓':null,c&&r?' ':null,r?E('span',{class:'coverage-ref-mark'},'Р'):null,!c&&!r?'—':null));
-   node.addEventListener('keydown',e=>{const target=pageMove(page,e.key);if(target!==null){e.preventDefault();focus(target)}});
+  renderedPart=part;
+  limit=isWorkbook?WORKBOOK_PAGES:Math.max(1,Math.min(999,Number(pageLimits?.[part])||1));
+  buttons=Array.from({length:limit},(_,i)=>{
+   const page=i+1,c=isWorkbook?coverage[part].counts[page]:0,r=isWorkbook?references[part].counts[page]:0;
+   const node=E('button',{type:'button',class:'coverage-page'+(c?' coverage-ready':r?' coverage-reference':''),'aria-label':'Страница '+page+(isWorkbook?'; '+(compact?'выбрать':info(c,r)):''),tabindex:'-1'},
+    E('span',{},page),isWorkbook?E('span',{class:'coverage-mark','aria-hidden':'true'},c?'✓':null,c&&r?' ':null,r?E('span',{class:'coverage-ref-mark'},'Р'):null,!c&&!r?'—':null):null);
+   node.addEventListener('keydown',e=>{
+    if(!compact){const target=pageMove(page,e.key);if(target!==null){e.preventDefault();focus(target)}return}
+    const columns=globalThis.matchMedia?.('(max-width:560px)')?.matches?4:8;
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns,PageUp:-span,PageDown:span};
+    const target=e.key==='Home'?shownRange*span+1:e.key==='End'?Math.min(limit,(shownRange+1)*span):Object.hasOwn(delta,e.key)?Math.min(limit,Math.max(1,page+delta[e.key])):null;
+    if(target!==null){e.preventDefault();focus(target)}
+   });
    node.addEventListener('click',()=>onPage(page));return node;
   });
   grid.replaceChildren(...buttons);
+  if(compact){
+   rangeButtons=Array.from({length:Math.ceil(limit/span)},(_,i)=>E('button',{type:'button','aria-label':'Страницы '+(i*span+1)+'–'+Math.min(limit,(i+1)*span),onclick:()=>showRange(i,selectedPage)},(i*span+1)+'–'+Math.min(limit,(i+1)*span)));
+   ranges.replaceChildren(...rangeButtons);
+  }
  }
- return {panel,update(mode,part,page){
-  panel.hidden=mode!=='workbook';if(panel.hidden)return;
+ return {panel,close(){if(compact){panel.removeAttribute('open');}},update(mode,part,page){
+  panel.hidden=mode!==book||!isWorkbook&&!pageLimits?.[part];if(panel.hidden)return;
   selectedPage=page;if(renderedPart!==part)draw(part);
   for(let i=0;i<buttons.length;i++){
    const sel=i+1===selectedPage,n=buttons[i];
    if(sel)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
-   n.setAttribute('tabindex',sel||selectedPage>WORKBOOK_PAGES&&i===0?'0':'-1');
+   if(!compact)n.setAttribute('tabindex',sel||selectedPage>limit&&i===0?'0':'-1');
   }
-  const c=coverage[part].counts[page]??0,r=references[part].counts[page]??0;
-  active.textContent='Часть '+part+' · стр. '+page+' · '+(page>WORKBOOK_PAGES?'выбрана через поле страницы':info(c,r)+'.');
+  if(compact){const visible=page>limit?1:page;showRange(rangeAt(visible),visible);}
+  else{
+   const c=coverage[part].counts[page]??0,r=references[part].counts[page]??0;
+   active.textContent='Часть '+part+' · стр. '+page+' · '+(page>limit?'выбрана через поле страницы':info(c,r)+'.');
+  }
  }};
 }
 
