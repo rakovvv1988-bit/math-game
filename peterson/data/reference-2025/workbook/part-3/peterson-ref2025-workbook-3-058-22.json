@@ -1,0 +1,171 @@
+{
+  "id": "peterson-ref2025-workbook-3-058-22",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №22. Расположение с. 58 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 58,
+  "exercise": "22",
+  "topic": "Ноль и единица в действиях",
+  "type": "reference_exercise",
+  "prompt_summary": "Дополни равенства, показанные в полях. Для 0 : a и a : a возьми a, не равное нулю. Букву a можно ввести в латинской или русской раскладке.",
+  "hints": [
+    "Прибавить или вычесть ноль — оставить исходное число.",
+    "Умножение на ноль и умножение на единицу дают разные результаты.",
+    "Делить на ноль нельзя. Если делитель не ноль, проверь деление обратным умножением."
+  ],
+  "steps": [
+    {
+      "action": "a + 0 = a; a − 0 = a; a − a = 0",
+      "explanation": "Ничего не добавили или не убрали — всё осталось. Если убрать всё, останется ноль.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ничего не добавили или не убрали — всё осталось. Если убрать всё, останется ноль.",
+      "subtitles": "Ничего не добавили или не убрали — всё осталось. Если убрать всё, останется ноль.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × a = 0; a × 1 = a",
+      "explanation": "Ноль групп даёт ноль предметов. Одна копия числа — само число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ноль групп даёт ноль предметов. Одна копия числа — само число.",
+      "subtitles": "Ноль групп даёт ноль предметов. Одна копия числа — само число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 : a = 0; a : 1 = a; a : a = 1",
+      "explanation": "В первом и третьем равенствах a не равно нулю; при ненулевом a можно проверить умножением.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В первом и третьем равенствах a не равно нулю; при ненулевом a можно проверить умножением.",
+      "subtitles": "В первом и третьем равенствах a не равно нулю; при ненулевом a можно проверить умножением.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "type": "text",
+      "value": "a",
+      "values": [
+        "а"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "a",
+      "values": [
+        "а"
+      ]
+    },
+    0,
+    0,
+    {
+      "type": "text",
+      "value": "a",
+      "values": [
+        "а"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "a",
+      "values": [
+        "а"
+      ]
+    },
+    0,
+    1
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Действие",
+      "Что помнить"
+    ],
+    "rows": [
+      [
+        "Плюс или минус 0",
+        "Число не меняется"
+      ],
+      [
+        "Умножение на 1",
+        "Число не меняется"
+      ],
+      [
+        "Деление",
+        "Делитель не равен 0"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "a + 0 = a; a − 0 = a; a − a = 0",
+      "0 × a = 0; a × 1 = a",
+      "0 : a = 0; a : 1 = a; a : a = 1"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "0 × 234",
+      "answer": 0
+    },
+    {
+      "prompt": "187 : 1",
+      "answer": 187
+    },
+    {
+      "prompt": "34 : 34",
+      "answer": 1
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-22/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-58",
+  "coverage_anchors": [
+    "22.1",
+    "22.2",
+    "22.3",
+    "22.4",
+    "22.5",
+    "22.6",
+    "22.7",
+    "22.8"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "a + 0",
+      "a − 0",
+      "0 × a",
+      "0 : a",
+      "a × 1",
+      "a : 1",
+      "a − a",
+      "a : a"
+    ]
+  }
+}

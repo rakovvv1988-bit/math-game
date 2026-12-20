@@ -1,0 +1,135 @@
+{
+  "id": "peterson-ref2025-workbook-3-058-23",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №23. Расположение с. 58 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 58,
+  "exercise": "23",
+  "topic": "Очередность действий в выражении",
+  "type": "reference_exercise",
+  "prompt_summary": "Запиши порядок действий и вычисли: а) 36 : (7 : 7) − (18 × 1 + 6 × 0) : 3 + 0 : 8; б) (0 : 3 + 1) × 80 + 4 × 0 − (35 : 7 − 5) × 1.",
+  "hints": [
+    "Начни со скобок; внутри них тоже соблюдай порядок.",
+    "Затем выполни умножение и деление вне скобок.",
+    "В конце сложение и вычитание идут слева направо."
+  ],
+  "steps": [
+    {
+      "action": "а) 7 : 7 = 1; 18 × 1 = 18; 6 × 0 = 0; 18 + 0 = 18",
+      "explanation": "Сначала решаем три коротких действия и складываем два результата во вторых скобках.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала решаем три коротких действия и складываем два результата во вторых скобках.",
+      "subtitles": "Сначала решаем три коротких действия и складываем два результата во вторых скобках.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "а) 36 : 1 = 36; 18 : 3 = 6; 0 : 8 = 0; 36 − 6 + 0 = 30",
+      "explanation": "После скобок выполняем три деления, потом вычитание и сложение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После скобок выполняем три деления, потом вычитание и сложение.",
+      "subtitles": "После скобок выполняем три деления, потом вычитание и сложение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 0 : 3 = 0; 0 + 1 = 1; 35 : 7 = 5; 5 − 5 = 0",
+      "explanation": "Левые скобки дают один, правые — ноль.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Левые скобки дают один, правые — ноль.",
+      "subtitles": "Левые скобки дают один, правые — ноль.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 1 × 80 = 80; 4 × 0 = 0; 0 × 1 = 0; 80 + 0 − 0 = 80",
+      "explanation": "После умножений остаются сложение и вычитание двух нулей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После умножений остаются сложение и вычитание двух нулей.",
+      "subtitles": "После умножений остаются сложение и вычитание двух нулей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    30,
+    80
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "1 · действия в скобках",
+      "2 · умножение и деление",
+      "3 · сложение и вычитание"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) 7 : 7 = 1; 18 × 1 = 18; 6 × 0 = 0; 18 + 0 = 18",
+      "а) 36 : 1 = 36; 18 : 3 = 6; 0 : 8 = 0; 36 − 6 + 0 = 30",
+      "б) 0 : 3 = 0; 0 + 1 = 1; 35 : 7 = 5; 5 − 5 = 0",
+      "б) 1 × 80 = 80; 4 × 0 = 0; 0 × 1 = 0; 80 + 0 − 0 = 80"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "54 : (9 : 9) − (6 × 0 + 12) : 4",
+      "answer": 51
+    },
+    {
+      "prompt": "(0 : 5 + 1) × 24 − 2 × 0",
+      "answer": 24
+    },
+    {
+      "prompt": "20 + (18 : 6 − 3) × 15",
+      "answer": 20
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-23/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-58",
+  "coverage_anchors": [
+    "23а.order",
+    "23а.number",
+    "23б.order",
+    "23б.number"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · результат",
+      "б · результат"
+    ]
+  },
+  "self_check": [
+    "Цифры над действиями могут отличаться, если независимые скобки посчитаны в другом порядке. Главное, не брать результат скобки раньше вычислений внутри неё."
+  ]
+}

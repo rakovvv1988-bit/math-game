@@ -1,0 +1,134 @@
+{
+  "id": "peterson-ref2025-workbook-3-060-29",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №29. Расположение с. 60 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 60,
+  "exercise": "29",
+  "topic": "Цена одной вещи",
+  "type": "reference_exercise",
+  "prompt_summary": "Четыре одинаковых предмета стоят 28 монет. а) Сколько монет надо на ещё три предмета по той же цене? б) Сколько предметов можно купить на 63 монеты? Запиши для каждого пункта одно выражение.",
+  "hints": [
+    "Цена за один предмет одинакова во всех случаях.",
+    "Найди её делением всей стоимости на количество вещей.",
+    "Зная цену, для стоимости умножай на количество, а для количества дели бюджет на цену."
+  ],
+  "steps": [
+    {
+      "action": "28 : 4 = 7 монет",
+      "explanation": "Это цена одной вещи; она нужна в обоих пунктах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это цена одной вещи; она нужна в обоих пунктах.",
+      "subtitles": "Это цена одной вещи; она нужна в обоих пунктах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "а) (28 : 4) × 3 = 21 монета",
+      "explanation": "Умножаем цену одного предмета на три.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножаем цену одного предмета на три.",
+      "subtitles": "Умножаем цену одного предмета на три.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 63 : (28 : 4) = 9 предметов",
+      "explanation": "Делим общий бюджет на цену одной вещи.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Делим общий бюджет на цену одной вещи.",
+      "subtitles": "Делим общий бюджет на цену одной вещи.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    21,
+    9
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Предметов",
+      "Стоимость"
+    ],
+    "rows": [
+      [
+        "4",
+        "28 монет"
+      ],
+      [
+        "3",
+        "? монет"
+      ],
+      [
+        "?",
+        "63 монеты"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "28 : 4 = 7 монет",
+      "а) (28 : 4) × 3 = 21 монета",
+      "б) 63 : (28 : 4) = 9 предметов"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Пять вещей стоят 40 монет. Сколько стоят ещё три?",
+      "answer": 24
+    },
+    {
+      "prompt": "Четыре вещи стоят 36 монет. Сколько вещей купят на 54 монеты?",
+      "answer": 6
+    },
+    {
+      "prompt": "Три вещи стоят 21 монету. Какова цена одной?",
+      "answer": 7
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-29/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-60",
+  "coverage_anchors": [
+    "29а.expression",
+    "29а.answer",
+    "29б.expression",
+    "29б.answer"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · монет",
+      "б · предметов"
+    ]
+  },
+  "self_check": [
+    "Поля проверяют числа. В тетради используй одно выражение с делением 28 : 4 в каждом пункте."
+  ]
+}

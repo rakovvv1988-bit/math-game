@@ -1,0 +1,110 @@
+{
+  "id": "peterson-ref2025-workbook-3-057-20",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №20. Расположение с. 57 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 57,
+  "exercise": "20",
+  "topic": "Третья сторона по периметру",
+  "type": "reference_exercise",
+  "prompt_summary": "Первая сторона треугольника 18 см. Вторая вдвое короче первой. Периметр 42 см. На сколько сантиметров третья сторона длиннее второй?",
+  "hints": [
+    "«Вдвое короче» означает разделить на 2.",
+    "Периметр складывается из длин всех трёх сторон.",
+    "Найди недостающую сторону, а потом сравни её со второй."
+  ],
+  "steps": [
+    {
+      "action": "18 : 2 = 9 см",
+      "explanation": "Так получаем длину второй стороны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Так получаем длину второй стороны.",
+      "subtitles": "Так получаем длину второй стороны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "42 − (18 + 9) = 15 см",
+      "explanation": "От всего периметра вычитаем две известные стороны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "От всего периметра вычитаем две известные стороны.",
+      "subtitles": "От всего периметра вычитаем две известные стороны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15 − 9 = 6 см",
+      "explanation": "Третья сторона на шесть сантиметров длиннее второй. Проверка: 18 + 9 + 15 = 42.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Третья сторона на шесть сантиметров длиннее второй. Проверка: 18 + 9 + 15 = 42.",
+      "subtitles": "Третья сторона на шесть сантиметров длиннее второй. Проверка: 18 + 9 + 15 = 42.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 6,
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "1-я сторона, 18 см",
+      "2-я сторона, 9 см",
+      "3-я сторона, 15 см"
+    ],
+    "values": [
+      18,
+      9,
+      15
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "18 : 2 = 9 см",
+      "42 − (18 + 9) = 15 см",
+      "15 − 9 = 6 см"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Стороны 10 см, 8 см и неизвестная. Периметр 25 см. Найди неизвестную сторону.",
+      "answer": 7
+    },
+    {
+      "prompt": "Первая сторона 14 см, вторая вдвое короче. Периметр 33 см. Найди третью сторону.",
+      "answer": 12
+    },
+    {
+      "prompt": "Стороны треугольника 9, 8 и 7 см. Каков периметр в сантиметрах?",
+      "answer": 24
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-20/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-57",
+  "coverage_anchors": [
+    "20"
+  ]
+}

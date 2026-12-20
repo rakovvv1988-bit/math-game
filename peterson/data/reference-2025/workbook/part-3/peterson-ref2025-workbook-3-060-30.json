@@ -1,0 +1,125 @@
+{
+  "id": "peterson-ref2025-workbook-3-060-30",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №30. Расположение с. 60 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 60,
+  "exercise": "30",
+  "topic": "Уравнения: неизвестный множитель и деление",
+  "type": "reference_exercise",
+  "prompt_summary": "Обозначь неизвестное через x и запиши три уравнения: а) 27 200 уменьшили во сколько-то раз и получили 400; б) 500 увеличили во сколько-то раз и получили 304 000; в) неизвестное число уменьшили в 9000 раз и получили 2030.",
+  "hints": [
+    "«Уменьшить в несколько раз» означает делить, а «увеличить» — умножать.",
+    "Сначала определи, какая величина неизвестна в каждой записи.",
+    "Подстановкой проверь, что получается число из условия."
+  ],
+  "steps": [
+    {
+      "action": "а) 27 200 : x = 400; x = 27 200 : 400 = 68",
+      "explanation": "Неизвестный делитель находим делением делимого на частное.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестный делитель находим делением делимого на частное.",
+      "subtitles": "Неизвестный делитель находим делением делимого на частное.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 500 × x = 304 000; x = 304 000 : 500 = 608",
+      "explanation": "Для нахождения множителя делим произведение на известный множитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для нахождения множителя делим произведение на известный множитель.",
+      "subtitles": "Для нахождения множителя делим произведение на известный множитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "в) x : 9000 = 2030; x = 2030 × 9000 = 18 270 000",
+      "explanation": "Чтобы найти делимое, умножаем частное на делитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти делимое, умножаем частное на делитель.",
+      "subtitles": "Чтобы найти делимое, умножаем частное на делитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    68,
+    608,
+    18270000
+  ],
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "Неизвестный делитель: a : x = b",
+      "Неизвестный множитель: a × x = b",
+      "Неизвестное делимое: x : a = b"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) 27 200 : x = 400; x = 27 200 : 400 = 68",
+      "б) 500 × x = 304 000; x = 304 000 : 500 = 608",
+      "в) x : 9000 = 2030; x = 2030 × 9000 = 18 270 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди x: 18 000 : x = 300.",
+      "answer": 60
+    },
+    {
+      "prompt": "Найди x: 400 × x = 42 000.",
+      "answer": 105
+    },
+    {
+      "prompt": "Найди x: x : 3000 = 240.",
+      "answer": 720000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-30/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-60",
+  "coverage_anchors": [
+    "30а.equation",
+    "30а.answer",
+    "30б.equation",
+    "30б.answer",
+    "30в.equation",
+    "30в.answer"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · x",
+      "б · x",
+      "в · x"
+    ]
+  },
+  "self_check": [
+    "В тетради проверь, что ответ относится к роли x, а не только что вычислено верное число."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "peterson-ref2025-workbook-3-059-28",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №28. Расположение с. 59 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 59,
+  "exercise": "28",
+  "topic": "Два количества по сумме и разности",
+  "type": "reference_exercise",
+  "prompt_summary": "В двух группах животных вместе 145. Лягушек на 27 больше, чем пиявок. Сколько животных каждого вида?",
+  "hints": [
+    "Представь два отрезка: длинный показывает лягушек, короткий — пиявок.",
+    "Если убрать добавочные 27, останутся два одинаковых отрезка.",
+    "После деления поровну верни 27 к большему количеству."
+  ],
+  "steps": [
+    {
+      "action": "145 − 27 = 118",
+      "explanation": "Убрали разницу между группами, остаток можно разделить пополам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убрали разницу между группами, остаток можно разделить пополам.",
+      "subtitles": "Убрали разницу между группами, остаток можно разделить пополам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "118 : 2 = 59 пиявок",
+      "explanation": "Один из двух одинаковых отрезков — число пиявок.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Один из двух одинаковых отрезков — число пиявок.",
+      "subtitles": "Один из двух одинаковых отрезков — число пиявок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "59 + 27 = 86 лягушек",
+      "explanation": "Проверка суммы: 59 + 86 = 145. Проверка разницы: 86 − 59 = 27.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка суммы: 59 + 86 = 145. Проверка разницы: 86 − 59 = 27.",
+      "subtitles": "Проверка суммы: 59 + 86 = 145. Проверка разницы: 86 − 59 = 27.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    59,
+    86
+  ],
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "лягушки: столько же и ещё 27",
+      "пиявки: короткая часть"
+    ],
+    "offsets": [
+      27,
+      null
+    ],
+    "total": 145,
+    "difference": 27
+  },
+  "notebook": {
+    "lines": [
+      "145 − 27 = 118",
+      "118 : 2 = 59 пиявок",
+      "59 + 27 = 86 лягушек"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Всего 68, первое количество на 12 больше второго. Найди второе.",
+      "answer": 28
+    },
+    {
+      "prompt": "Всего 73, первое количество на 15 больше второго. Найди первое.",
+      "answer": 44
+    },
+    {
+      "prompt": "Вместе 47, первый больше второго на 9. Найди второй.",
+      "answer": 19
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-28/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-59",
+  "coverage_anchors": [
+    "28.leeches",
+    "28.frogs"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Пиявок",
+      "Лягушек"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "peterson-ref2025-workbook-3-060-31",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №31. Расположение с. 60 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 60,
+  "exercise": "31",
+  "topic": "Перевод единиц времени",
+  "type": "reference_exercise",
+  "prompt_summary": "Переведи: 5 ч 25 мин в минуты; 160 с в минуты и секунды; 28 мин 20 с в секунды; 3 сут. 8 ч в часы.",
+  "hints": [
+    "В часе 60 минут, в минуте 60 секунд, в сутках 24 часа.",
+    "При переводе к более мелкой единице умножь число крупных единиц.",
+    "Для записи в двух единицах найди целое частное и остаток."
+  ],
+  "steps": [
+    {
+      "action": "5 × 60 + 25 = 325 мин",
+      "explanation": "Переводим пять часов в минуты и прибавляем остальные двадцать пять минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переводим пять часов в минуты и прибавляем остальные двадцать пять минут.",
+      "subtitles": "Переводим пять часов в минуты и прибавляем остальные двадцать пять минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "160 = 2 × 60 + 40 → 2 мин 40 с",
+      "explanation": "Две минуты дают 120 секунд; осталось 40.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Две минуты дают 120 секунд; осталось 40.",
+      "subtitles": "Две минуты дают 120 секунд; осталось 40.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "28 × 60 + 20 = 1700 с",
+      "explanation": "Переводим минуты в секунды и прибавляем 20.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переводим минуты в секунды и прибавляем 20.",
+      "subtitles": "Переводим минуты в секунды и прибавляем 20.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 × 24 + 8 = 80 ч",
+      "explanation": "Трое суток дают 72 часа, прибавляем ещё восемь.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Трое суток дают 72 часа, прибавляем ещё восемь.",
+      "subtitles": "Трое суток дают 72 часа, прибавляем ещё восемь.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    325,
+    2,
+    40,
+    1700,
+    80
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Единица",
+      "Во что переводим"
+    ],
+    "rows": [
+      [
+        "1 час",
+        "60 минут"
+      ],
+      [
+        "1 минута",
+        "60 секунд"
+      ],
+      [
+        "1 сутки",
+        "24 часа"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "5 × 60 + 25 = 325 мин",
+      "160 = 2 × 60 + 40 → 2 мин 40 с",
+      "28 × 60 + 20 = 1700 с",
+      "3 × 24 + 8 = 80 ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "4 ч 8 мин: сколько минут?",
+      "answer": 248
+    },
+    {
+      "prompt": "2 сут. 7 ч: сколько часов?",
+      "answer": 55
+    },
+    {
+      "prompt": "Сколько секунд останется после выделения целых минут из 175 с?",
+      "answer": 55
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-31/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-60",
+  "coverage_anchors": [
+    "31.L1",
+    "31.L2.m",
+    "31.L2.s",
+    "31.R1",
+    "31.R2"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "5 ч 25 мин → минуты",
+      "160 с → целые минуты",
+      "160 с → остаток, с",
+      "28 мин 20 с → секунды",
+      "3 сут. 8 ч → часы"
+    ]
+  }
+}
