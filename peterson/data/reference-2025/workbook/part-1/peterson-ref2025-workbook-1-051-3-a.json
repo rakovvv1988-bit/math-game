@@ -1,0 +1,92 @@
+{
+  "id": "peterson-ref2025-workbook-1-051-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-33-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 51,
+  "exercise": "3а",
+  "topic": "Сколько даст три больших группы",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 3×1000, 3×10000 и 3×100000. В тетради запиши, что пока не знаешь, какую цель ставишь и по каким шагам проверишь своё правило.",
+  "hints": [
+    "Три одинаковые тысячи дают 3000.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "3×1000=3000",
+      "explanation": "Три одинаковые тысячи дают 3000.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Три одинаковые тысячи дают 3000.",
+      "subtitles": "Три одинаковые тысячи дают 3000.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3×10000=30000; 3×100000=300000",
+      "explanation": "Три десятка тысяч и три сотни тысяч читаются по старшему разряду.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Три десятка тысяч и три сотни тысяч читаются по старшему разряду.",
+      "subtitles": "Три десятка тысяч и три сотни тысяч читаются по старшему разряду.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    3000,
+    30000,
+    300000
+  ],
+  "input": {
+    "labels": [
+      "На 1000",
+      "На 10000",
+      "На 100000"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "3×1000=3000",
+      "3×10000=30000; 3×100000=300000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 54×100.",
+      "answer": 5400
+    },
+    {
+      "prompt": "Вычисли 70000×4.",
+      "answer": 280000
+    },
+    {
+      "prompt": "Вычисли 32×1000.",
+      "answer": 32000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-33/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

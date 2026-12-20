@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-052-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-34-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 52,
+  "exercise": "1",
+  "topic": "Перегруппировка множителей для десятки",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 18×15 и 45×14. В тетради разложи множители так, чтобы собрать пару 2×5.",
+  "hints": [
+    "Переставь множители, чтобы соединить 2 и 5.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "18×15=(2×9)×(3×5)=10×27=270",
+      "explanation": "Переставь множители, чтобы соединить 2 и 5.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переставь множители, чтобы соединить 2 и 5.",
+      "subtitles": "Переставь множители, чтобы соединить 2 и 5.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "45×14=(5×9)×(2×7)=10×63=630",
+      "explanation": "После получения десятки остаются простые числа 9 и 7.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После получения десятки остаются простые числа 9 и 7.",
+      "subtitles": "После получения десятки остаются простые числа 9 и 7.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    270,
+    630
+  ],
+  "input": {
+    "labels": [
+      "18×15",
+      "45×14"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "18×15=(2×9)×(3×5)=10×27=270",
+      "45×14=(5×9)×(2×7)=10×63=630"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 16×15.",
+      "answer": 240
+    },
+    {
+      "prompt": "Вычисли 24×35.",
+      "answer": 840
+    },
+    {
+      "prompt": "Вычисли 25×16.",
+      "answer": 400
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-34/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
