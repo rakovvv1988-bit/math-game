@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-045-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-29-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 45,
+  "exercise": "1.4*",
+  "topic": "Удвой цифру три раза",
+  "type": "guided_practice",
+  "prompt_summary": "Найди четырёхзначное число с правилом: каждая следующая цифра вдвое больше предыдущей.",
+  "hints": [
+    "Проверь, что на каждом шаге получается допустимая цифра, а не двузначное число.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Начало 1 даёт 1, 2, 4, 8",
+      "explanation": "Проверь, что на каждом шаге получается допустимая цифра, а не двузначное число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверь, что на каждом шаге получается допустимая цифра, а не двузначное число.",
+      "subtitles": "Проверь, что на каждом шаге получается допустимая цифра, а не двузначное число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Большего начала быть не может",
+      "explanation": "Начало 2 уже даёт 2, 4, 8, 16. Ноль на первом месте тоже недопустим.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Начало 2 уже даёт 2, 4, 8, 16. Ноль на первом месте тоже недопустим.",
+      "subtitles": "Начало 2 уже даёт 2, 4, 8, 16. Ноль на первом месте тоже недопустим.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 1248,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Начало 1 даёт 1, 2, 4, 8",
+      "Большего начала быть не может"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди следующую цифру после 4 по правилу удвоения.",
+      "answer": 8
+    },
+    {
+      "prompt": "Три цифры начинаются с 2, каждая следующая вдвое больше. Какое это число?",
+      "answer": 248
+    },
+    {
+      "prompt": "Из 2, 3, 5 и 7 выбери наименьшую цифру.",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-29/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

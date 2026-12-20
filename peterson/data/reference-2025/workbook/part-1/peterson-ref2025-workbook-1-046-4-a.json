@@ -1,0 +1,77 @@
+{
+  "id": "peterson-ref2025-workbook-1-046-4-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-30-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 46,
+  "exercise": "4а",
+  "topic": "Умножение столбиком",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши в столбик и вычисли 930 × 4.",
+  "hints": [
+    "Сначала умножь части без конечных нулей, затем восстанови нужный разряд нулями.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "930 × 4 = 3720",
+      "explanation": "Сначала умножь части без конечных нулей, затем восстанови нужный разряд нулями.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "930",
+          "4",
+          "= 3720"
+        ],
+        "operator": "×"
+      },
+      "narration": "Сначала умножь части без конечных нулей, затем восстанови нужный разряд нулями.",
+      "subtitles": "Сначала умножь части без конечных нулей, затем восстанови нужный разряд нулями.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 3720,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "930 × 4 = 3720"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 810 × 6.",
+      "answer": 4860
+    },
+    {
+      "prompt": "Вычисли 35 × 40.",
+      "answer": 1400
+    },
+    {
+      "prompt": "Вычисли 920 × 30.",
+      "answer": 27600
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-30/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

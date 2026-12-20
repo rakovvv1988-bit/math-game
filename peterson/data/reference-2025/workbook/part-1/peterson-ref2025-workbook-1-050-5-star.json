@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-050-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-32-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 50,
+  "exercise": "5*",
+  "topic": "Число 100 из пяти цифр 1",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши выражение, равное 100, используя ровно пять цифр 1 и знаки действий. Разрешено соединять соседние единицы в одно число.",
+  "hints": [
+    "Три единицы подряд дают 111, две — 11.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Раздели пять цифр на 3 и 2",
+      "explanation": "Три единицы подряд дают 111, две — 11.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Три единицы подряд дают 111, две — 11.",
+      "subtitles": "Три единицы подряд дают 111, две — 11.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "111 − 11 = 100",
+      "explanation": "Десятки и единицы двух чисел совпадают, после вычитания остаётся сотня.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Десятки и единицы двух чисел совпадают, после вычитания остаётся сотня.",
+      "subtitles": "Десятки и единицы двух чисел совпадают, после вычитания остаётся сотня.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Один ответ — 111−11=100.",
+      "В выражении ровно пять цифр 1: три в первом числе, две во втором.",
+      "Другой верный ответ из тех же цифр и допустимых знаков действий также подходит."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Раздели пять цифр на 3 и 2",
+      "111 − 11 = 100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 111+11.",
+      "answer": 122
+    },
+    {
+      "prompt": "Вычисли 11×11.",
+      "answer": 121
+    },
+    {
+      "prompt": "Вычисли 1111−111.",
+      "answer": 1000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-32/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

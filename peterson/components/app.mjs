@@ -1,12 +1,12 @@
-import {createDeviceReader} from './device-reader.mjs?v=20261220-r30';
-import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r30';
-import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r30';
-import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r30';
-import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r30';
-import {columnPracticeFor,acceptsColumnCompletion} from './column-practice-adapter.mjs?v=20261220-r30';
-import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r30';
-import {WORKBOOK_PAGES,createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r30';
-import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey,legacyReferenceLessonTarget,legacyReferenceLessonEntry} from './reference-mode.mjs?v=20261220-r30';
+import {createDeviceReader} from './device-reader.mjs?v=20261220-r31';
+import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r31';
+import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r31';
+import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r31';
+import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r31';
+import {columnPracticeFor,acceptsColumnCompletion} from './column-practice-adapter.mjs?v=20261220-r31';
+import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r31';
+import {WORKBOOK_PAGES,createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r31';
+import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey,legacyReferenceLessonTarget,legacyReferenceLessonEntry} from './reference-mode.mjs?v=20261220-r31';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
 const mount=(node,...children)=>node.replaceChildren(...children.flat(Infinity).filter(x=>x!=null));
@@ -15,7 +15,7 @@ const B=(t,fn,a={})=>E('button',{type:'button',onclick:fn,...a},t);
 const section=(...c)=>E('section',{class:'panel'},c);
 const h=(s)=>E('h2',{},s);
 const P=(s,c)=>E('p',{class:c},s);
-const RELEASE='20261220-r30';
+const RELEASE='20261220-r31';
 const json=async path=>{const url=new URL(path,location.href);url.searchParams.set('v',RELEASE);const r=await fetch(url.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('fetch');return r.json()};
 const index=()=>json('registry/engine-index.json').catch(()=>({books:{}}));
 const referenceIndex=()=>json('registry/REFERENCE_INDEX_2025.json').catch(()=>null);
@@ -68,7 +68,8 @@ async function catalog(){
  // the visible book navigation is the shared header, and the part buttons are the visible control.
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
- const n=E('input',{id:'peterson-page-number',type:'number',inputmode:'numeric',enterkeyhint:'go',min:1,step:1,required:'',value:s.page,name:'page','aria-describedby':'peterson-page-error'});
+ const n=E('input',{id:'peterson-page-number',type:'number',inputmode:'numeric',enterkeyhint:'go',min:1,step:1,required:'',value:s.page,name:'page','aria-describedby':'peterson-page-limit peterson-page-error'});
+ const pageRangeHint=E('p',{id:'peterson-page-limit',class:'page-limit-hint muted'});
  const pageError=E('p',{id:'peterson-page-error',class:'page-input-error',role:'alert'});
  const shot=E('div'),worklistSlot=E('div'),lessonSlot=E('div');let currentPhoto,photoKey,closureManifest,viewVersion=0,chosen=s;
  const checkedLeaves=new Map();
@@ -97,7 +98,7 @@ async function catalog(){
   E('div',{class:'page-part-group',role:'group','aria-label':'Часть пособия'},partButtons),
   E('div',{class:'page-controls'},
    E('div',{class:'page-stepper',role:'group','aria-label':'Листать страницы'},previous,position,next),
-   E('div',{class:'page-jump'},E('label',{for:'peterson-page-number'},'Номер страницы',n),E('button',{class:'primary',type:'submit'},'Открыть'),pageError)),
+   E('div',{class:'page-jump'},E('label',{for:'peterson-page-number'},'Номер страницы',n),E('button',{class:'primary',type:'submit'},'Открыть'),pageRangeHint,pageError)),
   pageGrid.panel,textbookGrid.panel);
  const pageLimit=q=>q.book==='workbook'?WORKBOOK_PAGES:txLimits[q.part];
  const previousPage=q=>Math.min(pageLimit(q),q.page-1);
@@ -130,6 +131,7 @@ async function catalog(){
  const thisView=++viewVersion;
  if(!preserveAddress)history.replaceState(null,'',route('index',q));
  const limit=pageLimit(q);
+ pageRangeHint.textContent='Доступные номера: 1–'+limit;
  n.setAttribute('max',String(limit));n.value=String(q.page);b.value=q.book;p.value=String(q.part);setPageError();syncBookLinks(q);
  yearButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String((i===0?'2026':'2025')===q.year)));
  yearDescription.textContent=refYear?'2025 · Справочные разборы по ГДЗ. Номера страниц и условия сверь со своей тетрадью.':'2026 · Только карточки, сверенные с печатным изданием.';
@@ -337,7 +339,7 @@ async function lesson(){
    if(eligible){
     const target=E('div',{'aria-busy':'true'});let completed=false;
     mount(practiceSlot,E('h3',{},'Считать в столбик'),target,f);
-    import('./column-practice-widget.mjs?v=20261220-r30').then(({mountColumnPractice})=>{
+    import('./column-practice-widget.mjs?v=20261220-r31').then(({mountColumnPractice})=>{
      if(!active())return;
      columnPractice=mountColumnPractice(target,{a:eligible.a,b:eligible.b,op:eligible.op,onComplete:result=>{
       if(!active()||completed||!acceptsColumnCompletion(eligible,result))return;
@@ -372,5 +374,5 @@ function progress(){
  const list=rows.map(r=>E('li',{},E('strong',{},r.topic??'Задание'),E('br'),(r.book?BOOKS[r.book]+' · часть '+r.part+(lessonOnly?' · урок '+r.lesson+' · печатная страница не подтверждена':reference&&legacyReferenceLessonTarget(r.cardId)?' · прежняя привязка страницы не подтверждена':' · стр. '+r.page)+' · № '+r.exercise+' · ':''),r.status+' · '+novDate(r.t),E('br'),'Попыток: '+r.answers.length+' · первая проверка: '+(r.answers[0]?.result===true?'верно':r.answers[0]?.result===false?'неверно':'нет оценки')+' · подсказки: '+r.hints+' · разбор: '+(r.viewed?'да':'нет')+' · закрепление: '+r.practiceCorrect.length+' · активное время: '+Math.round(r.activeMs/1000)+' с'));
  main.append(section(h(demo?'Демонстрационные занятия':lessonOnly?'Справочные попытки по номеру урока':reference?'Попытки по решебнику 2025':'Занятия Петерсон'),reference?P('Этот журнал хранится только в этом браузере и не входит в прогресс по изданию 2026 года.','muted'):null,E('div',{class:'row'},A('progress.html','Задания Петерсон','button'),A('progress.html?demo=1','Авторский пример','button'),hasRef?A('progress.html?mode='+REFERENCE_MODE,'По решебнику 2025','button'):null,lessonRows.length?A(lessonProgressUrl(),'По номеру урока','button'):null),rows.length?E('div',{},E('div',{class:'stats'},Object.entries(counts).map(([k,v])=>E('div',{class:'stat'},k+': '+v))),E('ul',{class:'list'},list)):P('Завершённых попыток пока нет.','muted'),A(lessonOnly?'index.html?view='+LESSON_ONLY_VIEW:'index.html','К заданиям','button primary')));
 }
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=20261220-r30',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=20261220-r31',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 const app={index:catalog,lesson,progress};Promise.resolve(app[document.body.dataset.view]()).catch(()=>{header('Кубосчёт','Не удалось открыть раздел','Попробуй ещё раз или вернись к указателю.');main.append(A('../books.html','К указателю','button'));});

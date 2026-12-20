@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-1-047-2-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-31-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 47,
+  "exercise": "2.2",
+  "topic": "Найти x в трёх уравнениях",
+  "type": "guided_practice",
+  "prompt_summary": "Реши x:5=120; 40×x=760; 58:x=29.",
+  "hints": [
+    "Неизвестное делимое — произведение частного и делителя.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "x=120×5=600",
+      "explanation": "Неизвестное делимое — произведение частного и делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестное делимое — произведение частного и делителя.",
+      "subtitles": "Неизвестное делимое — произведение частного и делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x=760:40=19",
+      "explanation": "Чтобы найти множитель, делим произведение на известный множитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти множитель, делим произведение на известный множитель.",
+      "subtitles": "Чтобы найти множитель, делим произведение на известный множитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x=58:29=2",
+      "explanation": "Чтобы найти делитель, делим делимое на частное.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти делитель, делим делимое на частное.",
+      "subtitles": "Чтобы найти делитель, делим делимое на частное.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    600,
+    19,
+    2
+  ],
+  "input": {
+    "labels": [
+      "Первый",
+      "Второй",
+      "Третий"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "x=120×5=600",
+      "x=760:40=19",
+      "x=58:29=2"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Реши x:8=80.",
+      "answer": 640
+    },
+    {
+      "prompt": "Реши 5×x=135.",
+      "answer": 27
+    },
+    {
+      "prompt": "Реши 64:x=32.",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-31/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

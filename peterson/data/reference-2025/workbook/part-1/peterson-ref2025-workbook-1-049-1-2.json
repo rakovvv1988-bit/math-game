@@ -1,0 +1,118 @@
+{
+  "id": "peterson-ref2025-workbook-1-049-1-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-32-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 49,
+  "exercise": "1.2",
+  "topic": "Сравнить числа с закрытыми цифрами",
+  "type": "guided_practice",
+  "prompt_summary": "Сравни: 1111 □ 999; 82058929 □ 82100312; ****6 □ *****3; 5**** □ 4****. Звёздочки обозначают цифры, ведущих нулей в числах нет.",
+  "hints": [
+    "Чем больше разрядов у натурального числа, тем оно больше.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "1111 > 999; ****6 < *****3",
+      "explanation": "Чем больше разрядов у натурального числа, тем оно больше.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чем больше разрядов у натурального числа, тем оно больше.",
+      "subtitles": "Чем больше разрядов у натурального числа, тем оно больше.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "82058929 < 82100312; 5**** > 4****",
+      "explanation": "При равном числе разрядов решает первая отличающаяся цифра, начиная слева.",
+      "check": null,
+      "visual_state": null,
+      "narration": "При равном числе разрядов решает первая отличающаяся цифра, начиная слева.",
+      "subtitles": "При равном числе разрядов решает первая отличающаяся цифра, начиная слева.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "type": "text",
+      "value": ">",
+      "values": [
+        ">"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "<",
+      "values": [
+        "<"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "<",
+      "values": [
+        "<"
+      ]
+    },
+    {
+      "type": "text",
+      "value": ">",
+      "values": [
+        ">"
+      ]
+    }
+  ],
+  "input": {
+    "labels": [
+      "Первая",
+      "Вторая",
+      "Третья",
+      "Четвёртая"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "1111 > 999; ****6 < *****3",
+      "82058929 < 82100312; 5**** > 4****"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Выбери большее: 998 и 1251.",
+      "answer": 1251
+    },
+    {
+      "prompt": "Выбери большее: 82913 и 83102.",
+      "answer": 83102
+    },
+    {
+      "prompt": "Выбери большее: 54001 и 49999.",
+      "answer": 54001
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-32/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

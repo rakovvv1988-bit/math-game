@@ -1,0 +1,121 @@
+{
+  "id": "peterson-ref2025-workbook-1-046-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-30-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 46,
+  "exercise": "2а",
+  "topic": "Скобки и последовательные сложения",
+  "type": "guided_practice",
+  "prompt_summary": "Пронумеруй действия и вычисли 200000 + (2050 − 693) + 3792.",
+  "hints": [
+    "Сначала действие внутри скобок.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "2050−693=1357",
+      "explanation": "Сначала действие внутри скобок.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "2050",
+          "693",
+          "= 1357"
+        ],
+        "operator": "−"
+      },
+      "narration": "Сначала действие внутри скобок.",
+      "subtitles": "Сначала действие внутри скобок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "200000+1357=201357",
+      "explanation": "Затем прибавь результат к первому слагаемому.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "200000",
+          "1357",
+          "= 201357"
+        ],
+        "operator": "+"
+      },
+      "narration": "Затем прибавь результат к первому слагаемому.",
+      "subtitles": "Затем прибавь результат к первому слагаемому.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "201357+3792=205149",
+      "explanation": "Прибавь третье слагаемое.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "201357",
+          "3792",
+          "= 205149"
+        ],
+        "operator": "+"
+      },
+      "narration": "Прибавь третье слагаемое.",
+      "subtitles": "Прибавь третье слагаемое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 205149,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "2050−693=1357",
+      "200000+1357=201357",
+      "201357+3792=205149"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 4000+(420−135)+170.",
+      "answer": 4455
+    },
+    {
+      "prompt": "Вычисли 50+(100−73)+18.",
+      "answer": 95
+    },
+    {
+      "prompt": "Вычисли 400+(29−17)+88.",
+      "answer": 500
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-30/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

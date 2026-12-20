@@ -1,0 +1,121 @@
+{
+  "id": "peterson-ref2025-workbook-1-046-2-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-30-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 46,
+  "exercise": "2б",
+  "topic": "Разность двух скобок",
+  "type": "guided_practice",
+  "prompt_summary": "Пронумеруй действия и вычисли (462000−78204) − (60625+129301).",
+  "hints": [
+    "Выражение слева в скобках вычисляется отдельно.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "462000−78204=383796",
+      "explanation": "Выражение слева в скобках вычисляется отдельно.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "462000",
+          "78204",
+          "= 383796"
+        ],
+        "operator": "−"
+      },
+      "narration": "Выражение слева в скобках вычисляется отдельно.",
+      "subtitles": "Выражение слева в скобках вычисляется отдельно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "60625+129301=189926",
+      "explanation": "Сложи числа во вторых скобках.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "60625",
+          "129301",
+          "= 189926"
+        ],
+        "operator": "+"
+      },
+      "narration": "Сложи числа во вторых скобках.",
+      "subtitles": "Сложи числа во вторых скобках.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "383796−189926=193870",
+      "explanation": "Вычти второй результат из первого.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "383796",
+          "189926",
+          "= 193870"
+        ],
+        "operator": "−"
+      },
+      "narration": "Вычти второй результат из первого.",
+      "subtitles": "Вычти второй результат из первого.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 193870,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "462000−78204=383796",
+      "60625+129301=189926",
+      "383796−189926=193870"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли (500−190)−(35+45).",
+      "answer": 230
+    },
+    {
+      "prompt": "Вычисли (430−77)−(65+23).",
+      "answer": 265
+    },
+    {
+      "prompt": "Вычисли (301−87)−(59+35).",
+      "answer": 120
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-30/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

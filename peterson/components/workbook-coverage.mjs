@@ -1,6 +1,6 @@
-import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r30';
-import {isApproved} from './core.mjs?v=20261220-r30';
-import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r30';
+import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r31';
+import {isApproved} from './core.mjs?v=20261220-r31';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r31';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -33,7 +33,7 @@ export function pageMove(page,key){
 export function createWorkbookGrid({E,manifest,referenceManifest,onPage,compact=false,book='workbook',pageLimits=null}){
  const coverage=workbookCoverage(manifest),references=referenceWorkbookCoverage(referenceManifest);
  const isWorkbook=book==='workbook';
- const label=E('strong',{},compact?'Все страницы':'Страницы рабочей тетради');
+ const label=E('strong',{},compact?'Все страницы · 1–'+WORKBOOK_PAGES:'Страницы рабочей тетради');
  const counts=E('div',{class:'coverage-counts','aria-label':'Карточки издания 2026 по частям'});
  for(const part of WORKBOOK_PARTS){
   const v=coverage[part];
@@ -49,14 +49,18 @@ export function createWorkbookGrid({E,manifest,referenceManifest,onPage,compact=
  const active=E('p',{class:'coverage-current','aria-live':compact?'off':'polite'}),selectedLink=E('a',{href:'#peterson-selected-exercises'},'Смотреть задания выбранной страницы');
  const grid=E('div',{class:'coverage-grid',role:'group','aria-label':'Выбор страницы, от 1 до 64'});
  const ranges=compact?E('div',{class:'page-ranges',role:'group','aria-label':'Диапазон страниц'}):null;
+ const rangeStatus=compact?E('p',{class:'page-range-status',role:'status'}):null;
+ const previous=compact?E('button',{type:'button',onclick:()=>stepRange(-1)}):null;
+ const next=compact?E('button',{type:'button',onclick:()=>stepRange(1)}):null;
+ const footer=compact?E('div',{class:'page-range-footer',role:'group','aria-label':'Листать диапазоны страниц'},next,previous):null;
  const stats=compact&&isWorkbook?E('details',{class:'page-picker-statistics'},E('summary',{},'Статистика по частям'),counts,refCounts,PagingNotice()):null;
  function PagingNotice(){return E('p',{class:'muted'},'Подсчёт карточек не означает, что готовы все задания страницы. Справочные карточки не подтверждают издание 2026 года.');}
  const panel=E('details',{class:'panel coverage-panel',open:compact?null:''},
   E('summary',{},label),
-  ...(compact?[ranges,grid,stats]:[counts,refCounts,marks,active,grid,selectedLink]));
+  ...(compact?[ranges,rangeStatus,grid,footer,stats]:[counts,refCounts,marks,active,grid,selectedLink]));
  if(compact)panel.setAttribute('data-range-picker',book);
  let buttons=[],rangeButtons=[],renderedPart,selectedPage,shownRange=0,cursor=1,limit=WORKBOOK_PAGES;
- const span=16,rangeAt=n=>Math.floor((n-1)/span);
+ const span=16,rangeAt=n=>Math.floor((n-1)/span),rangeText=i=>(i*span+1)+'–'+Math.min(limit,(i+1)*span);
  const shortCount=n=>n%10===1&&n%100!==11?n+' проверенная карточка':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?n+' проверенные карточки':n+' проверенных карточек';
  const refCount=n=>n%10===1&&n%100!==11?n+' справочная карточка 2025':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?n+' справочные карточки 2025':n+' справочных карточек 2025';
  const info=(c,r)=>[c?shortCount(c)+' издания 2026':'пока нет проверенных карточек 2026',r?refCount(r):'нет справочных карточек 2025'].join('; ');
@@ -68,7 +72,18 @@ export function createWorkbookGrid({E,manifest,referenceManifest,onPage,compact=
    n.setAttribute('tabindex',page===cursor?'0':'-1');
   }
   for(const [i,n] of rangeButtons.entries())n.setAttribute('aria-pressed',String(i===group));
-  grid.setAttribute('aria-label','Страницы '+start+'–'+end);
+  const currentLabel='Показаны страницы '+rangeText(group)+' из '+limit;
+  if(rangeStatus.textContent!==currentLabel)rangeStatus.textContent=currentLabel;
+  previous.hidden=group===0;
+  next.hidden=end===limit;
+  if(!previous.hidden)previous.textContent='← Предыдущие страницы: '+rangeText(group-1);
+  if(!next.hidden)next.textContent='Следующие страницы: '+rangeText(group+1)+' →';
+  footer.hidden=previous.hidden&&next.hidden;
+  grid.setAttribute('aria-label','Страницы '+rangeText(group));
+ }
+ function stepRange(delta){
+  const group=shownRange+delta;
+  if(group>=0&&group*span<limit)focus(group*span+1);
  }
  function focus(page){
   if(compact)showRange(rangeAt(page),page);
@@ -93,7 +108,8 @@ export function createWorkbookGrid({E,manifest,referenceManifest,onPage,compact=
   });
   grid.replaceChildren(...buttons);
   if(compact){
-   rangeButtons=Array.from({length:Math.ceil(limit/span)},(_,i)=>E('button',{type:'button','aria-label':'Страницы '+(i*span+1)+'–'+Math.min(limit,(i+1)*span),onclick:()=>showRange(i,selectedPage)},(i*span+1)+'–'+Math.min(limit,(i+1)*span)));
+   label.textContent='Все страницы · 1–'+limit;
+   rangeButtons=Array.from({length:Math.ceil(limit/span)},(_,i)=>E('button',{type:'button','aria-label':'Страницы '+rangeText(i),onclick:()=>showRange(i,selectedPage)},rangeText(i)));
    ranges.replaceChildren(...rangeButtons);
   }
  }
