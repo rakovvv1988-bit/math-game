@@ -11164,7 +11164,7 @@
         },
         "48": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "has_approved_references",
+          "referenceStatus": "no_reference_cards",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -11177,27 +11177,17 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [
-            "peterson-ref2025-workbook-3-048-1",
-            "peterson-ref2025-workbook-3-048-2"
-          ],
+          "referenceCardIds": [],
           "candidateCardIds": [],
-          "knownSubtasks": [
-            {
-              "display": "1",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-048-1"
-            },
-            {
-              "display": "2",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-048-2"
-            }
-          ],
+          "knownSubtasks": [],
           "holds": [
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
+            },
+            {
+              "scope": "reference-2025",
+              "reason": "Прежняя привязка части справочных разборов к этой странице не подтверждена. Эти разборы доступны по номеру урока, без утверждения о печатной странице."
             }
           ],
           "subtaskInventoryStatus": "unverified_total"
@@ -11226,7 +11216,6 @@
           ],
           "exactCardIds": [],
           "referenceCardIds": [
-            "peterson-ref2025-workbook-3-049-3-star",
             "peterson-ref2025-workbook-3-049-4",
             "peterson-ref2025-workbook-3-049-5-a",
             "peterson-ref2025-workbook-3-049-5-b",
@@ -11234,11 +11223,6 @@
           ],
           "candidateCardIds": [],
           "knownSubtasks": [
-            {
-              "display": "3*",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-049-3-star"
-            },
             {
               "display": "4",
               "status": "approved_reference_2025",
@@ -11269,13 +11253,17 @@
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
+            },
+            {
+              "scope": "reference-2025",
+              "reason": "Прежняя привязка части справочных разборов к этой странице не подтверждена. Эти разборы доступны по номеру урока, без утверждения о печатной странице."
             }
           ],
           "subtaskInventoryStatus": "unverified_total"
         },
         "50": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "has_approved_references",
+          "referenceStatus": "no_reference_cards",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -11284,17 +11272,9 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [
-            "peterson-ref2025-workbook-3-050-1"
-          ],
+          "referenceCardIds": [],
           "candidateCardIds": [],
-          "knownSubtasks": [
-            {
-              "display": "1",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-050-1"
-            }
-          ],
+          "knownSubtasks": [],
           "holds": [
             {
               "scope": "reference-2025",
@@ -11304,13 +11284,17 @@
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
+            },
+            {
+              "scope": "reference-2025",
+              "reason": "Прежняя привязка части справочных разборов к этой странице не подтверждена. Эти разборы доступны по номеру урока, без утверждения о печатной странице."
             }
           ],
           "subtaskInventoryStatus": "unverified_total"
         },
         "51": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "has_approved_references",
+          "referenceStatus": "no_reference_cards",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -11319,28 +11303,24 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [
-            "peterson-ref2025-workbook-3-051-2"
-          ],
+          "referenceCardIds": [],
           "candidateCardIds": [],
-          "knownSubtasks": [
-            {
-              "display": "2",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-051-2"
-            }
-          ],
+          "knownSubtasks": [],
           "holds": [
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
+            },
+            {
+              "scope": "reference-2025",
+              "reason": "Прежняя привязка части справочных разборов к этой странице не подтверждена. Эти разборы доступны по номеру урока, без утверждения о печатной странице."
             }
           ],
           "subtaskInventoryStatus": "unverified_total"
         },
         "52": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "has_approved_references",
+          "referenceStatus": "no_reference_cards",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -11357,35 +11337,9 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [
-            "peterson-ref2025-workbook-3-052-1-2-a",
-            "peterson-ref2025-workbook-3-052-1-4",
-            "peterson-ref2025-workbook-3-052-2-2-a",
-            "peterson-ref2025-workbook-3-052-3"
-          ],
+          "referenceCardIds": [],
           "candidateCardIds": [],
-          "knownSubtasks": [
-            {
-              "display": "1.2а",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-052-1-2-a"
-            },
-            {
-              "display": "1.4",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-052-1-4"
-            },
-            {
-              "display": "2.2а",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-052-2-2-a"
-            },
-            {
-              "display": "3",
-              "status": "approved_reference_2025",
-              "cardId": "peterson-ref2025-workbook-3-052-3"
-            }
-          ],
+          "knownSubtasks": [],
           "holds": [
             {
               "scope": "reference-2025",
@@ -11400,6 +11354,10 @@
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
+            },
+            {
+              "scope": "reference-2025",
+              "reason": "Прежняя привязка части справочных разборов к этой странице не подтверждена. Эти разборы доступны по номеру урока, без утверждения о печатной странице."
             }
           ],
           "subtaskInventoryStatus": "unverified_total"
@@ -12124,7 +12082,7 @@
   "derivedIndexCounts": {
     "pageSlots": 192,
     "exactCards": 90,
-    "referenceCards": 743,
+    "referenceCards": 734,
     "candidateCards": 0
   },
   "snapshotLabel": "r27",

@@ -183,8 +183,109 @@
           "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-7-star.json",
           "reference_status": "independently_verified",
           "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l26-1",
+          "lesson": 26,
+          "page": null,
+          "exercise": "1",
+          "topic": "Умножение чисел с нулевыми разрядами",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l26-1.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l26-2",
+          "lesson": 26,
+          "page": null,
+          "exercise": "2",
+          "topic": "Три количества, два умножения",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l26-2.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l26-3-star",
+          "lesson": 26,
+          "page": null,
+          "exercise": "3*",
+          "topic": "Сравни две покупки",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l26-3-star.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l27-1",
+          "lesson": 27,
+          "page": null,
+          "exercise": "1",
+          "topic": "Цена деления и расстояние на шкале",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l27-1.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l27-2",
+          "lesson": 27,
+          "page": null,
+          "exercise": "2",
+          "topic": "Столбчатая и линейная диаграммы",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l27-2.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l28-1-2-a",
+          "lesson": 28,
+          "page": null,
+          "exercise": "1.2а",
+          "topic": "Периметр прямоугольника",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l28-1-2-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l28-1-4",
+          "lesson": 28,
+          "page": null,
+          "exercise": "1.4",
+          "topic": "Диагональ на клетчатой бумаге",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l28-1-4.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l28-2-2-a",
+          "lesson": 28,
+          "page": null,
+          "exercise": "2.2а",
+          "topic": "Периметр при шестикратной длине",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l28-2-2-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l28-3",
+          "lesson": 28,
+          "page": null,
+          "exercise": "3",
+          "topic": "Сколько цифр в номерах страниц",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l28-3.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
         }
       ]
     }
+  },
+  "legacy_page_aliases": {
+    "peterson-ref2025-workbook-3-048-1": "peterson-ref2025-workbook-3-l26-1",
+    "peterson-ref2025-workbook-3-048-2": "peterson-ref2025-workbook-3-l26-2",
+    "peterson-ref2025-workbook-3-049-3-star": "peterson-ref2025-workbook-3-l26-3-star",
+    "peterson-ref2025-workbook-3-050-1": "peterson-ref2025-workbook-3-l27-1",
+    "peterson-ref2025-workbook-3-051-2": "peterson-ref2025-workbook-3-l27-2",
+    "peterson-ref2025-workbook-3-052-1-2-a": "peterson-ref2025-workbook-3-l28-1-2-a",
+    "peterson-ref2025-workbook-3-052-1-4": "peterson-ref2025-workbook-3-l28-1-4",
+    "peterson-ref2025-workbook-3-052-2-2-a": "peterson-ref2025-workbook-3-l28-2-2-a",
+    "peterson-ref2025-workbook-3-052-3": "peterson-ref2025-workbook-3-l28-3"
   }
 }

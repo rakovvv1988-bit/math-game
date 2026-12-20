@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-3-l28-2-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 28. Печатная страница не подтверждена; карточка доступна по номеру урока. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "2.2а",
+  "topic": "Периметр при шестикратной длине",
+  "type": "guided_practice",
+  "prompt_summary": "Ширина прямоугольника m м. Длина в шесть раз больше. Запиши выражение для периметра.",
+  "hints": [
+    "Если ширина в шесть раз меньше длины, надо умножить ширину на 6.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Длина 6m м",
+      "explanation": "Если ширина в шесть раз меньше длины, надо умножить ширину на 6.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если ширина в шесть раз меньше длины, надо умножить ширину на 6.",
+      "subtitles": "Если ширина в шесть раз меньше длины, надо умножить ширину на 6.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Периметр (6m+m)×2=14m",
+      "explanation": "Периметр состоит из двух длин и двух ширин.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Периметр состоит из двух длин и двух ширин.",
+      "subtitles": "Периметр состоит из двух длин и двух ширин.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "text",
+    "value": "(m×6+m)×2",
+    "values": [
+      "(m×6+m)×2",
+      "(6×m+m)×2",
+      "2×(m+6×m)",
+      "14×m",
+      "14*m",
+      "14m"
+    ]
+  },
+  "input": {
+    "kind": "text"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Длина 6m м",
+      "Периметр (6m+m)×2=14m"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Ширина 3 м, длина в 6 раз больше. Периметр в м?",
+      "answer": 42
+    },
+    {
+      "prompt": "Ширина 5 м, длина в 6 раз больше. Периметр в м?",
+      "answer": 70
+    },
+    {
+      "prompt": "Ширина 6 м, длина в 6 раз больше. Периметр в м?",
+      "answer": 84
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-28/",
+  "source_label": "Справочно · версия 2025; только урок, без номера печатной страницы.",
+  "page_provenance": "no_page_claim",
+  "lesson": 28,
+  "locator_mode": "lesson-only"
+}
