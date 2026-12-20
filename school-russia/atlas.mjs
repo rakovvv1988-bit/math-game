@@ -95,14 +95,32 @@ function disclosure(label,contents,cls){
  });
  return [disclosure,block];
 }
+// Author-created planning tools for the current sample cards only. No page shape or
+// exercise numbering is inferred, and none of these scaffolds reveals the response.
+const sampleSurfaces=Object.freeze({
+ 'ru-workbook-1|2025|1':['План ответа',['Смысл пословицы','Мой пример','Проверка записи']],
+ 'ru-workbook-1|2025|2':['Разложи слова по трём группам',['Устная речь','Письменная речь','Внутренняя речь']],
+ 'ru-workbook-1|2025|3':['Сравни три высказывания',['О чём говорится?','Какой совет даёт?','Какой вид речи?']],
+ 'world-textbook-1|2025|1':['План группировки',['Выбери объекты','Назови общий признак','Распредели по группам']],
+ 'world-textbook-1|2025|2':['Памятка для классификации',['Назови группы из учебника','Распредели три примера','Проверь, что никого не пропустил']],
+ 'world-textbook-1|2025|3':['Модель природной связи',['Первый обитатель','Что их связывает?','Второй обитатель']],
+ 'world-textbook-1|2025|4':['От примера к объяснению',['Что даёт природа?','Как это используют?','Почему это необходимо?']],
+ 'world-textbook-1|2025|5':['Сравни способы исследования',['Что делает исследователь?','Что получается?','В чём разница?']]
+});
+function sampleSurface(card){
+ const model=sampleSurfaces[[card.volume,card.year,card.number].join('|')];
+ return model?el('figure',{class:'study-surface'},el('figcaption',{},model[0]),
+  el('ol',{class:'study-diagram'},...model[1].map(cell=>el('li',{class:'study-diagram-cell'},cell)))):null;
+}
 function activity(card){
- return el('section',{class:'sr-exercise'},
-  el('div',{class:'sr-leaf-head'},el('h2',{},card.title),
+ return el('section',{class:'sr-exercise study-sheet-exercise'},
+  el('header',{class:'sr-leaf-head'},el('h3',{},card.title),
    el('span',{class:'sr-year'},card.page?(card.year===2025?'Ориентир: стр. ':'Стр. ')+card.page+' · № '+card.number:'№ '+card.number)),
-  P(card.prompt),
+  P(card.prompt),sampleSurface(card),
   disclosure('Подсказка',()=>[P(card.hint)],'sr-steps'),
   disclosure('Показать разбор',()=>[el('ol',{},card.steps.map(x=>el('li',{},x))),P(card.answer)],'sr-steps'),
-  card.year===2026?el('div',{},A(card.source,'Фрагмент издателя','sr-source')):P('Сверь номер и условие со своим экземпляром.','sr-meta'));
+  card.year===2026?el('div',{},A(card.source,'Фрагмент издателя','sr-source')):
+    el('div',{},P('Сверь номер и условие со своим экземпляром.','sr-meta'),A(card.source,'Источник · версия 2025','sr-source')));
 }
 function display(main,route,c){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет и часть в каталоге.'}));return;}
@@ -133,14 +151,17 @@ function display(main,route,c){
  main.replaceChildren(A(url({subject,...(book?{book}:{})}),'← '+s.name+' · '+(book?TYPES[book]:'все части'),'sr-source'),
   cover({title:s.name+' · '+titleOf(volume),detail:volume.author}),
   modeNav(c,volume,year),
-  el('article',{class:'panel sr-panel sr-paper'},
-   P('Подборка 2025/26','sr-kicker'),
-   P(year===2026?'В этом режиме показываются только задания, сверенные с содержанием выпуска 2026.':
-    'Это справочные разборы. Условие и номер сверь со своим экземпляром.','sr-meta'),
-   items.length?items.map(activity):
-    el('section',{class:'sr-note'},el('h2',{},'Разборы ещё не добавлены'),
+  el('article',{class:'panel sr-panel sr-paper study-sheet'+(items.length?'':' study-sheet--empty')},
+   el('header',{class:'study-sheet-heading'},
+    P(year===2026?'Издание 2026':'Справочная версия 2025','sr-kicker'),
+    el('h2',{},items.length?'Упражнения и разборы':'Разборы ещё не добавлены'),
+    P(year===2026?'В этом режиме показываются только задания, сверенные с содержанием выпуска 2026.':
+     'Это справочные разборы. Условие и номер сверь со своим экземпляром.','sr-meta study-sheet-status')),
+   items.length?el('div',{class:'study-worklist'},items.map(activity)):
+    el('section',{class:'sr-note'},
      P('Карточка пособия не подтверждает содержание его упражнений. Другой год не подставляется автоматически.'),
      el('div',{class:'sr-mode'},publisher(volume)))));
+
 }
 if(typeof document!=='undefined'){
  const main=document.getElementById('sr-main');

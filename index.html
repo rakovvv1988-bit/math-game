@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Кубосчёт: тренажёр математики, решения по учебникам и виртуальные рабочие тетради.">
+  <meta name="description" content="Кубосчёт: уроки и тренажёры для третьего класса. Математика, русский язык и окружающий мир.">
   <title>Кубосчёт · Учебный портал</title>
-  <link rel="stylesheet" href="portal.css?v=20261221-p1">
+  <link rel="stylesheet" href="portal.css?v=20261221-design1">
   <script>
     /* Старые приглашения тренажёра остаются рабочими после переноса. */
     if (/^#join=[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(location.hash)) {
@@ -31,24 +31,41 @@
     <main id="portal-main" tabindex="-1">
       <section class="portal-hero" aria-labelledby="portal-title">
         <div class="portal-hero-content">
-          <p class="portal-eyebrow">Учебный портал · 3 класс</p>
-          <h1 id="portal-title">Учись в своём <span>темпе.</span></h1>
-          <p class="portal-lead">Выбери урок по математике, русскому или окружающему миру. Тренируй счёт и работай на виртуальных листах тетради.</p>
+          <p class="portal-eyebrow">Кубосчёт · 3 класс</p>
+          <h1 id="portal-title">Школьные уроки <span>в своём темпе.</span></h1>
+          <p class="portal-lead">Найди нужную страницу по математике, русскому или окружающему миру. Разбери непонятное и потренируйся самостоятельно.</p>
           <div class="portal-actions">
-            <a class="portal-button portal-button-primary" href="trainer.html">Запустить тренажёр <span aria-hidden="true">→</span></a>
-            <a class="portal-button portal-button-secondary" href="#portal-sections">Выбрать предмет</a>
+            <a class="portal-button portal-button-primary" href="#portal-sections">Выбрать предмет <span aria-hidden="true">→</span></a>
             <a class="portal-button portal-button-secondary" href="#portal-access" id="portal-hero-demo">Войти в демо</a>
           </div>
           <p id="portal-hero-session" class="portal-meta" hidden></p>
+          <p class="portal-meta portal-open-note">Уроки и тренажёры доступны без регистрации.</p>
         </div>
         <figure class="portal-cover" aria-hidden="true">
           <img src="assets/portal-study-hero.webp" alt="" width="1360" height="907" fetchpriority="high" decoding="async">
         </figure>
       </section>
+      <section id="portal-sections" class="portal-section" aria-labelledby="portal-sections-title">
+        <p class="portal-eyebrow">Учебные материалы</p>
+        <h2 id="portal-sections-title">Выбери предмет</h2>
+        <div class="portal-grid">
+          <a class="portal-card" href="textbook-peterson.html"><span class="portal-card-icon" aria-hidden="true">▤</span><h3>Математика</h3><p>Учебник Петерсон. Выбери выпуск, часть и страницу.</p><span class="portal-card-go">Учебник 2022 и 2024 →</span></a>
+          <a class="portal-card" href="shkola-rossii.html?subject=ru&amp;book=workbook"><span class="portal-card-icon" aria-hidden="true">Аа</span><h3>Русский язык</h3><p>Канакина, Горецкий · 3 класс. Первые упражнения уже есть.</p><span class="portal-card-go">Открыть русский →</span></a>
+          <a class="portal-card" href="shkola-rossii.html?subject=world&amp;book=textbook"><span class="portal-card-icon" aria-hidden="true">✦</span><h3>Окружающий мир</h3><p>Плешаков · 3 класс. Начни с доступных заданий.</p><span class="portal-card-go">Открыть окружающий мир →</span></a>
+        </div>
+      </section>
+      <section class="portal-section portal-practice" aria-labelledby="practice-title">
+        <p class="portal-eyebrow">Практика</p><h2 id="practice-title">Закрепи навык</h2>
+        <div class="portal-grid">
+          <a class="portal-card" href="trainer.html"><span class="portal-card-icon" aria-hidden="true">±</span><h3>Тренажёр</h3><p>Устный счёт, примеры и работа над ошибками.</p><span class="portal-card-go">Начать тренировку →</span></a>
+          <a class="portal-card" href="materials.html?book=workbook"><span class="portal-card-icon" aria-hidden="true">▦</span><h3>Решения в рабочих тетрадях</h3><p>Открой виртуальный лист или разбери упражнение.</p><span class="portal-card-go">Открыть тетради →</span></a>
+          <a class="portal-card" href="peterson/columns.html"><span class="portal-card-icon" aria-hidden="true">≡</span><h3>В столбик и уголком</h3><p>Тренируй вычисления по клеткам и разрядам.</p><span class="portal-card-go">Открыть тренажёр →</span></a>
+        </div>
+      </section>
       <section id="portal-access" class="portal-auth" aria-labelledby="portal-access-title">
         <div id="portal-entry-choices">
-          <h2 id="portal-access-title">Как хочешь начать?</h2>
-          <p>Разделы открываются без регистрации. Демо-вход запомнит твой ник на этом устройстве.</p>
+          <h2 id="portal-access-title">Демо-кабинет</h2>
+          <p>Попробуй кабинет с ником. Вход сохранится в этом браузере; для уроков он не нужен.</p>
           <div class="portal-auth-choices">
             <button type="button" class="portal-auth-choice" id="portal-demo-choice" aria-controls="portal-demo-form" aria-expanded="false">Войти в демо <span aria-hidden="true">→</span></button>
             <a class="portal-auth-choice" href="#portal-sections">Продолжить без входа <span aria-hidden="true">→</span></a>
@@ -70,19 +87,6 @@
             <button type="button" class="portal-button portal-button-secondary" id="portal-logout">Выйти из демо</button>
           </div>
           <p id="portal-logout-status" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-      <section id="portal-sections" class="portal-section" aria-labelledby="portal-sections-title">
-        <p class="portal-eyebrow">Куда дальше</p>
-        <h2 id="portal-sections-title">Выбери раздел</h2>
-        <div class="portal-grid">
-          <a class="portal-card" href="trainer.html"><span class="portal-card-icon" aria-hidden="true">±</span><h3>Тренажёр</h3><p>Устный счёт, примеры и работа над ошибками.</p><span class="portal-card-go">Начать тренировку →</span></a>
-          <a class="portal-card" href="textbook-peterson.html"><span class="portal-card-icon" aria-hidden="true">▤</span><h3>Математика</h3><p>Учебник Петерсон. Выбери выпуск, часть и страницу.</p><span class="portal-card-go">Учебник 2022 и 2024 →</span></a>
-          <a class="portal-card" href="shkola-rossii.html?subject=ru&amp;book=workbook"><span class="portal-card-icon" aria-hidden="true">Аа</span><h3>Русский язык</h3><p>Канакина, Горецкий · 3 класс. Первые упражнения уже есть.</p><span class="portal-card-go">Открыть русский →</span></a>
-          <a class="portal-card" href="shkola-rossii.html?subject=world&amp;book=textbook"><span class="portal-card-icon" aria-hidden="true">✦</span><h3>Окружающий мир</h3><p>Плешаков · 3 класс. Начни с доступных заданий.</p><span class="portal-card-go">Открыть окружающий мир →</span></a>
-          <a class="portal-card" href="materials.html?book=textbook"><span class="portal-card-icon" aria-hidden="true">▤</span><h3>Все учебники</h3><p>Выбери предмет, часть и нужное задание.</p><span class="portal-card-go">Открыть учебники →</span></a>
-          <a class="portal-card" href="materials.html?book=workbook"><span class="portal-card-icon" aria-hidden="true">▦</span><h3>Решения в рабочих тетрадях</h3><p>Открой виртуальный лист или разбери упражнение.</p><span class="portal-card-go">Открыть тетради →</span></a>
-          <a class="portal-card" href="peterson/columns.html"><span class="portal-card-icon" aria-hidden="true">≡</span><h3>В столбик и уголком</h3><p>Тренируй вычисления по клеткам и разрядам.</p><span class="portal-card-go">Открыть тренажёр →</span></a>
         </div>
       </section>
     </main>

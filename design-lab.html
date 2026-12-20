@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Концепции Кубосчёта</title><link rel="stylesheet" href="portal.css?v=20261221-design1"><style>
+.design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.design-grid article{align-items:stretch}
+.design-preview{overflow:hidden;border-radius:12px;background:#1a2030;outline:1px solid #525f7c}
+.design-preview img{display:block;width:100%;height:auto;}
+.design-grid article[data-playing] .design-preview img{animation:visual 2.4s cubic-bezier(.2,.7,.25,1) both}
+.design-grid .minimal[data-playing] img{animation-name:airy}
+.design-grid .blocks[data-playing] img{animation-name:travel}
+.design-grid .cozy[data-playing] img{animation-name:breathe}
+@keyframes visual{from{transform:scale(1.04);filter:brightness(.76)}to{transform:scale(1);filter:brightness(1)}}
+@keyframes airy{0%{opacity:.55;transform:scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes travel{0%{transform:scale(1.08) translate(-2%,3%)}100%{transform:none}}
+@keyframes breathe{0%,100%{transform:scale(1)}55%{transform:scale(1.05) translate(-1%,0)}}
+@media(max-width:680px){.design-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.design-grid article[data-playing] .design-preview img{animation:none}.design-grid article[data-playing] .design-preview{outline:2px solid #345fbe}}
+</style></head>
+<body class="portal-landing"><div class="portal-shell"><header class="portal-header"><a class="portal-brand" href="./"><span class="portal-mark" aria-hidden="true">±</span>Кубосчёт</a><nav class="portal-nav" aria-label="Навигация"><a href="./">К учебному порталу</a></nav></header>
+<main><section class="portal-section"><p class="portal-eyebrow">Дизайн · 4 направления</p><h1>Как должен ощущаться Кубосчёт?</h1><p>Четыре макета одного и того же первого экрана. Сравни настроение, затем запусти пробное движение. В уроках остаются те же предметы, кнопки и порядок действий.</p>
+<div class="design-grid">
+<article class="portal-card real"><figure class="design-preview" style="margin:0"><img width="742" height="488" src="assets/concepts/real.webp" alt="Реалистичный школьный стол, тетрадь и тёплая лампа"></figure><h2>1. Стол открытий</h2><p>Фотореализм. Синий вечерний стол, тёплая лампа и настоящая бумага. Экран мягко собирается из тени в свет.</p><button class="portal-button" type="button">Показать движение</button></article>
+<article class="portal-card minimal"><figure class="design-preview" style="margin:0"><img width="741" height="488" src="assets/concepts/minimal.webp" alt="Светлый экран со стеклянными геометрическими фигурами"></figure><h2>2. Чистый лист</h2><p>Минимализм. Светлый фон, крупная типографика, полупрозрачная геометрия. Движение заметно только при входе.</p><button class="portal-button" type="button">Показать движение</button></article>
+<article class="portal-card blocks"><figure class="design-preview" style="margin:0"><img width="742" height="483" src="assets/concepts/blocks.webp" alt="Блочная долина с островками школьных предметов"></figure><h2>3. Острова уроков</h2><p>Блочный игровой мир. Каждый предмет на своём острове. На первом экране камера чуть приближается к маршруту.</p><button class="portal-button" type="button">Показать движение</button></article>
+<article class="portal-card cozy"><figure class="design-preview" style="margin:0"><img width="741" height="483" src="assets/concepts/cozy.webp" alt="Уютная игровая комната с лисёнком и разноцветными предметами"></figure><h2>4. Комната Лиса</h2><p>Уютная игра-домик с дружелюбным лисёнком. Плавное движение, мягкие материалы и выбор цвета для любого ребёнка.</p><button class="portal-button" type="button">Показать движение</button></article>
+</div></section></main>
+<footer class="portal-footer"><span>Концепции, не основной интерфейс</span><a href="./">Открыть текущую версию</a></footer>
+</div><script>for(const card of document.querySelectorAll('.design-grid article'))card.querySelector('button').onclick=()=>{card.removeAttribute('data-playing');requestAnimationFrame(()=>requestAnimationFrame(()=>card.setAttribute('data-playing','')));};</script></body></html>

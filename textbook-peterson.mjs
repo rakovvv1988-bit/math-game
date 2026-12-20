@@ -11,6 +11,12 @@ const notes={
  '2024/1/82':{title:'Многозначные числа',rule:'Значение цифры зависит от её места. Удобно читать длинное число группами по три цифры, начиная с правого края.',practice:['Разложи 204 081 по разрядам. Какие разряды нулевые?','Поменяй местами цифры десятков и тысяч в числе 36 720. Запиши новое число.']},
  '2024/1/95':{title:'Единицы длины',rule:'Когда одну и ту же длину выражаем в более мелких единицах, число становится больше: например, в одном метре сто сантиметров.',practice:['Вырази 3 м 18 см в сантиметрах.','Вырази 4 км 70 м в метрах.']}
 };
+// These models use our own examples, not images or exercise text from a book.
+const models={
+ '2022/1/82':{label:'Пример: удобная группировка',cells:['15 200 + 180 + 820','15 200 + (180 + 820)','15 200 + 1 000 = 16 200']},
+ '2024/1/82':{label:'Пример: группы разрядов',cells:['Число: 173 046','Класс тысяч: 173','Класс единиц: 046']},
+ '2024/1/95':{label:'Пример: переход к сантиметрам',cells:['1 м 75 см','100 см + 75 см','175 см']}
+};
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
  const {year,part,page,max}=editionSelection(globalThis.location.search);
@@ -24,12 +30,21 @@ if(host){
  const list=e('details',{},e('summary',{},'Все номера: 1–'+max),e('div',{class:'portal-actions'},...Array.from({length:max},(_,i)=>link(String(i+1),href(year,part,i+1),page===i+1))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
-  const n=notes[[year,part,page].join('/')];
+  const key=[year,part,page].join('/'),n=notes[key],model=models[key];
   const within=e('nav',{class:'portal-actions','aria-label':'Соседние страницы'});
   if(page>1)within.append(link('← Предыдущая',href(year,part,page-1)));
   if(page<max)within.append(link('Следующая →',href(year,part,page+1)));
-  host.append(e('article',{class:'portal-section'},e('p',{class:'portal-eyebrow'},'Страница '+page),
-    ...(n?[e('h3',{},n.title),e('p',{class:'portal-meta'},'Авторский учебный материал по теме, не копия страницы.'),e('p',{},n.rule),e('h4',{},'Попробуй сам'),e('ul',{},...n.practice.map(x=>e('li',{},x)))]:[e('h3',{},'Материал ещё не подготовлен'),e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')]),within));
+  const surface=model?e('figure',{class:'study-surface'},
+   e('figcaption',{},model.label),
+   e('ol',{class:'study-diagram'},...model.cells.map(cell=>e('li',{class:'study-diagram-cell'},cell)))):null;
+  const heading=e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),
+   e('h3',{},n?.title??'Материал ещё не подготовлен'),
+   e('p',{class:'portal-meta study-sheet-status'},n?'Авторский пример по теме. Это не копия страницы учебника.':'Номер есть в указателе, но учебного материала по нему пока нет.'));
+  const exercises=n?[
+    e('p',{},n.rule),...(surface?[surface]:[]),e('h4',{},'Попробуй сам'),
+    e('ol',{class:'study-worklist'},...n.practice.map(x=>e('li',{class:'study-sheet-exercise'},x)))
+   ]:[e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')];
+  host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,within));
  }else if(sample)host.append(e('div',{class:'portal-actions'},link('Открыть учебный пример · стр. '+sample[2],href(...sample))));
  host.append(list);
 }
