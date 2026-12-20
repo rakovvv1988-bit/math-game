@@ -2102,6 +2102,14 @@
           "reference_status": "independently_verified"
         },
         {
+          "id": "peterson-ref2025-workbook-2-062-5-star",
+          "page": 62,
+          "exercise": "5*",
+          "topic": "Когда зима самая короткая?",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-062-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
           "id": "peterson-ref2025-workbook-2-063-1-1",
           "page": 63,
           "exercise": "1.1",
