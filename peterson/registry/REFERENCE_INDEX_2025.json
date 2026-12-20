@@ -874,6 +874,118 @@
           "topic": "Рабочие, дни и число кустов",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-025-4-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-026-1a",
+          "page": 26,
+          "exercise": "1а",
+          "topic": "От трёх тортов к пяти",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-026-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-026-1b",
+          "page": 26,
+          "exercise": "1б",
+          "topic": "Обратная задача про торты",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-026-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-026-2",
+          "page": 26,
+          "exercise": "2",
+          "topic": "Скорость работы насоса",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-026-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-026-3",
+          "page": 26,
+          "exercise": "3",
+          "topic": "Сколько столов хватит собрать",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-026-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-027-4",
+          "page": 27,
+          "exercise": "4а–г",
+          "topic": "Четыре разности длин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-027-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-027-5",
+          "page": 27,
+          "exercise": "5",
+          "topic": "Заштрихуй три пересечения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-027-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-027-6",
+          "page": 27,
+          "exercise": "6",
+          "topic": "Читаем вложенную диаграмму",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-027-6.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-027-7",
+          "page": 27,
+          "exercise": "7",
+          "topic": "Два одинаковых произведения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-027-7.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-027-8-star",
+          "page": 27,
+          "exercise": "8*",
+          "topic": "Множества двузначных чисел и делителей",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-027-8-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-028-1",
+          "page": 28,
+          "exercise": "1",
+          "topic": "Объединение областей на рисунке",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-028-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-028-2a",
+          "page": 28,
+          "exercise": "2а",
+          "topic": "Распредели по A и B",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-028-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-028-2b",
+          "page": 28,
+          "exercise": "2б",
+          "topic": "Записываем объединение",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-028-2b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-028-3",
+          "page": 28,
+          "exercise": "3",
+          "topic": "Объединение C и D с цветными фигурами",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-028-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-028-4-star",
+          "page": 28,
+          "exercise": "4*",
+          "topic": "Нарисуй домик одним движением",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-028-4-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
