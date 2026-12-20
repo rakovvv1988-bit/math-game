@@ -33,7 +33,7 @@ async function catalog(){
  const n=E('input',{type:'number',min:1,max:999,step:1,required:'',value:s.page,name:'page'});
  const shot=E('div'),secondary=E('div');let currentPhoto,photoKey;
  const out=E('div',{id:'peterson-selected-exercises','aria-live':'polite'}), box=E('form',{class:'selectors'},l,l2,E('label',{},'Страница',n),E('button',{class:'primary'},'Показать'));
- const pageGrid=createWorkbookGrid({E,manifest:data,onPage:page=>{n.value=page;update()}});
+ const pageGrid=createWorkbookGrid({E,manifest:data,referenceManifest:referenceData,onPage:page=>{n.value=page;update()}});
  function update(){
  const q=normalizeSelection({book:b.value,part:p.value,page:n.value});if(!n.checkValidity())return;
  history.replaceState(null,'',route('index',q));n.value=q.page;pageGrid.update(q.book,q.part,q.page);
