@@ -1,7 +1,8 @@
-import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r8';
-import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r8';
-import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r8';
-import {createWorkbookGrid} from './workbook-coverage.mjs?v=20261220-r8';
+import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r9';
+import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r9';
+import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r9';
+import {createWorkbookGrid} from './workbook-coverage.mjs?v=20261220-r9';
+import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl} from './reference-mode.mjs?v=20261220-r9';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
 const mount=(node,...children)=>node.replaceChildren(...children.flat(Infinity).filter(x=>x!=null));
@@ -10,9 +11,10 @@ const B=(t,fn,a={})=>E('button',{type:'button',onclick:fn,...a},t);
 const section=(...c)=>E('section',{class:'panel'},c);
 const h=(s)=>E('h2',{},s);
 const P=(s,c)=>E('p',{class:c},s);
-const RELEASE='20261220-r8';
+const RELEASE='20261220-r9';
 const json=async path=>{const url=new URL(path,location.href);url.searchParams.set('v',RELEASE);const r=await fetch(url.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('fetch');return r.json()};
 const index=()=>json('registry/engine-index.json').catch(()=>({books:{}}));
+const referenceIndex=()=>json('registry/REFERENCE_INDEX_2025.json').catch(()=>null);
 const pagePreviews=()=>json('registry/PAGE_PREVIEWS.json').catch(()=>({pages:{}}));
 const cardURL=id=>'lesson.html?'+new URLSearchParams({id});
 const route=(view,s)=>view+'.html?'+new URLSearchParams(s);
@@ -25,33 +27,39 @@ function header(k,title,sub){
 }
 async function catalog(){
  header('Петерсон · 3 класс','Выбери задание','Два пособия, по три части. Отмечаем только сверенные карточки издания 2026 года.');
- const [data,tx,wb,previews]=await Promise.all([index(),json('registry/TEXTBOOK_LOCATOR_INDEX.json').catch(()=>null),json('registry/WORKBOOK_LOCATOR_INDEX.json').catch(()=>null),pagePreviews()]), s=normalizeSelection(Object.fromEntries(params));
+ const [data,tx,wb,previews,referenceData]=await Promise.all([index(),json('registry/TEXTBOOK_LOCATOR_INDEX.json').catch(()=>null),json('registry/WORKBOOK_LOCATOR_INDEX.json').catch(()=>null),pagePreviews(),referenceIndex()]), s=normalizeSelection(Object.fromEntries(params));
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
  const n=E('input',{type:'number',min:1,max:999,step:1,required:'',value:s.page,name:'page'});
- const shot=E('div');let currentPhoto,photoKey;
+ const shot=E('div'),secondary=E('div');let currentPhoto,photoKey;
  const out=E('div',{id:'peterson-selected-exercises','aria-live':'polite'}), box=E('form',{class:'selectors'},l,l2,E('label',{},'Страница',n),E('button',{class:'primary'},'Показать'));
  const pageGrid=createWorkbookGrid({E,manifest:data,onPage:page=>{n.value=page;update()}});
  function update(){
  const q=normalizeSelection({book:b.value,part:p.value,page:n.value});if(!n.checkValidity())return;
  history.replaceState(null,'',route('index',q));n.value=q.page;pageGrid.update(q.book,q.part,q.page);
  const list=data.books?.[q.book]?.[q.part]??[];
- const filtered=Array.isArray(list)?list.filter(x=>x.page===q.page&&validPath(x.path)&&/^peterson-[a-z0-9-]+$/.test(x.id??'')):[];
+ const filtered=Array.isArray(list)?list.filter(x=>x.page===q.page&&validPath(x.path)&&/^peterson-[a-z0-9-]+$/.test(x.id??'')&&!isReferenceId(x.id)):[];
  const scope=photoScope(localStorage),nextKey=scopedPhotoKey(q,scope);if(nextKey!==photoKey){currentPhoto?.dispose();currentPhoto=createPagePhotoPanel(q,{previews,scope,publishedPage:filtered.length>0});shot.replaceChildren(currentPhoto.panel);photoKey=nextKey}
  const locator=(q.book==='textbook'?tx:wb)?.parts?.find(z=>+z.part===q.part)?.page_labels?.[q.page];
  const labels=Array.isArray(locator)?locator.map(k=>k[0]).filter(v=>typeof v==='string'||typeof v==='number').join(' · '):'';
  mount(out,h(BOOKS[q.book]+', часть '+q.part+' · страница '+q.page),filtered.length?E('ul',{class:'list'},filtered.map(x=>E('li',{},A(cardURL(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:''))))):P('Проверенных карточек для этой страницы пока нет.','muted'),labels?P('Номера в прежнем указателе, без сверки с изданием: '+labels,'muted'):null,A('../books.html?'+new URLSearchParams({author:'peterson',type:q.book,part:q.part,page:q.page}),'Открыть прежний указатель'));
+ const extra=referenceCards(referenceData,q);secondary.replaceChildren();if(extra.length)secondary.append(E('section',{class:'panel reference-panel','aria-label':REFERENCE_LABEL},P('Отдельный режим','eyebrow'),h(REFERENCE_LABEL),P(REFERENCE_NOTICE,'muted'),E('ul',{class:'list'},extra.map(x=>E('li',{},A(referenceCardUrl(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:'')))))));
  }
  box.addEventListener('submit',e=>{e.preventDefault();update()});
  b.addEventListener('change',update);p.addEventListener('change',update);n.addEventListener('change',update);
- main.append(section(box,out),shot,pageGrid.panel,section(h('Попробуй тренажёр'),P('Авторский пример про карандаши, не задание из пособия. Демонстрационные результаты сохраняются отдельно.'),A(cardURL(DEMO.id),'Открыть пример','button primary')));
+ main.append(section(box,out),secondary,shot,pageGrid.panel,section(h('Попробуй тренажёр'),P('Авторский пример про карандаши, не задание из пособия. Демонстрационные результаты сохраняются отдельно.'),A(cardURL(DEMO.id),'Открыть пример','button primary')));
  watchPhotoProfile({storage:localStorage,onChange:()=>{currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();update()}});
  update();
 }
-async function loadCard(id){
+async function loadCard(id,mode){
+ if(mode===REFERENCE_MODE){
+  if(!isReferenceId(id))return null;const manifest=await referenceIndex(),entry=referenceCards(manifest).find(x=>x.id===id);
+  if(!entry)return null;try{const card=await json(entry.path);return validReferenceCard(card,entry)?card:null}catch{return null}
+ }
+ if(mode!==null||isReferenceId(id))return null;
  if(id===DEMO.id)return DEMO;
  const d=await index();for(const parts of Object.values(d.books??{}))for(const entries of Object.values(parts??{}))for(const x of(Array.isArray(entries)?entries:[]))if(x.id===id&&validPath(x.path)){
- try{const c=await json(x.path);return c.id===id&&isApproved(c)?c:null}catch{return null}
+ try{const c=await json(x.path);return c.id===id&&c.mode!==REFERENCE_MODE&&isApproved(c)?c:null}catch{return null}
  }
  return null;
 }
@@ -64,11 +72,12 @@ const mentorNames={max:'Макс',alisa:'Алиса'};
 let voice,prefKey;
 try{prefKey=familyKey(localStorage,null)+':mentor';voice=localStorage.getItem(prefKey)==='alisa'?'alisa':'max'}catch{voice='max'}
 async function lesson(){
- const c=await loadCard(params.get('id'));
- if(!c){header('Петерсон · 3 класс','Карточка недоступна','Для этого номера пока нет подтверждённого материала.');main.append(A('index.html','Вернуться к выбору','button'));return}
+ const mode=params.get('mode'),reference=mode===REFERENCE_MODE,c=await loadCard(params.get('id'),mode);
+ if(!c){header('Петерсон · 3 класс','Карточка недоступна',reference?'Справочный разбор не прошёл проверку или недоступен.':isReferenceId(params.get('id'))?'Для этого разбора нужна отдельная ссылка из режима решебника.':'Для этого номера пока нет подтверждённого материала.');main.append(A('index.html','Вернуться к выбору','button'));return}
  const demo=c.id===DEMO.id,s=demo?{}:{book:c.book,part:c.part,page:c.page};
- header(demo?'Авторский пример':BOOKS[c.book]+' · Часть '+c.part+' · Страница '+c.page+' · № '+c.exercise,c.topic??'Задание',demo?'Образец интерфейса. Не задание Петерсон.':'Петерсон · 3 класс · Издание 2026 года');
- const key=familyKey(localStorage,c.id);let a=startAttempt(c), last=performance.now(), step=0, practiceIndex=0, showPanel='solve', muted=false, rate=1, activeAudio=null;const recorded=()=>{
+ header(demo?'Авторский пример':BOOKS[c.book]+' · Часть '+c.part+' · Страница '+c.page+' · № '+c.exercise,c.topic??'Задание',demo?'Образец интерфейса. Не задание Петерсон.':reference?REFERENCE_LABEL:'Петерсон · 3 класс · Издание 2026 года');
+ if(reference)main.append(E('section',{class:'panel reference-panel'},P(REFERENCE_NOTICE),E('a',{href:sourceUrl(c.source_url),target:'_blank',rel:'noopener noreferrer'},'Открыть источник сверки (ГДЗ)')));
+ const key=reference?referenceJournalKey(localStorage):familyKey(localStorage,c.id);let a=startAttempt(c), last=performance.now(), step=0, practiceIndex=0, showPanel='solve', muted=false, rate=1, activeAudio=null;const recorded=()=>{
   const now=performance.now();a=updateAttempt(a,{type:'time',ms:document.hidden?0:Math.min(now-last,30000)});last=now;
   let ok=saveAttempt(localStorage,key,a);saved.textContent=ok?'Записано на этом устройстве':'Запись на этом устройстве не удалась';
  };
@@ -125,8 +134,8 @@ async function lesson(){
 
   }
  }
- const finish=B('Завершить и сохранить',()=>{stop();recorded();location.href='progress.html'+(demo?'?demo=1':'')},{class:'button'});
- const photoSlot=demo?null:E('div');let photo;
+ const finish=B('Завершить и сохранить',()=>{stop();recorded();location.href='progress.html'+(demo?'?demo=1':reference?'?mode='+REFERENCE_MODE:'')},{class:'button'});
+ const photoSlot=demo||reference?null:E('div');let photo;
  main.append(top,section(E('p',{class:'eyebrow'},'Наставник: ',mentor),settings,status,actions),stage);
  if(photoSlot){
   main.append(photoSlot);const previews=await pagePreviews();
@@ -139,10 +148,10 @@ async function lesson(){
 }
 function progress(){
  header('Кубосчёт · Журнал','Мой прогресс','Время Новосибирска · данные этого устройства. Семейный журнал старого тренажёра не меняется.');
- const demo=params.get('demo')==='1', key=familyKey(localStorage,demo?DEMO.id:null), rows=readAttempts(localStorage,key);
+ const demo=params.get('demo')==='1',reference=!demo&&params.get('mode')===REFERENCE_MODE,key=reference?referenceJournalKey(localStorage):familyKey(localStorage,demo?DEMO.id:null),rows=readAttempts(localStorage,key),hasRef=reference||readAttempts(localStorage,referenceJournalKey(localStorage)).length>0;
  const counts={};for(const r of rows)counts[r.status] = (counts[r.status]??0)+1;
  const list=rows.map(r=>E('li',{},E('strong',{},r.topic??'Задание'),E('br'),(r.book?BOOKS[r.book]+' · часть '+r.part+' · стр. '+r.page+' · № '+r.exercise+' · ':''),r.status+' · '+novDate(r.t),E('br'),'Попыток: '+r.answers.length+' · первая проверка: '+(r.answers[0]?.result===true?'верно':r.answers[0]?.result===false?'неверно':'нет оценки')+' · подсказки: '+r.hints+' · разбор: '+(r.viewed?'да':'нет')+' · закрепление: '+r.practiceCorrect.length+' · активное время: '+Math.round(r.activeMs/1000)+' с'));
- main.append(section(h(demo?'Демонстрационные занятия':'Занятия Петерсон'),E('div',{class:'row'},A('progress.html','Задания Петерсон','button'),A('progress.html?demo=1','Авторский пример','button')),rows.length?E('div',{},E('div',{class:'stats'},Object.entries(counts).map(([k,v])=>E('div',{class:'stat'},k+': '+v))),E('ul',{class:'list'},list)):P('Завершённых попыток пока нет.','muted'),A('index.html','К заданиям','button primary')));
+ main.append(section(h(demo?'Демонстрационные занятия':reference?'Попытки по решебнику 2025':'Занятия Петерсон'),reference?P('Этот журнал хранится только в этом браузере и не входит в прогресс по изданию 2026 года.','muted'):null,E('div',{class:'row'},A('progress.html','Задания Петерсон','button'),A('progress.html?demo=1','Авторский пример','button'),hasRef?A('progress.html?mode='+REFERENCE_MODE,'По решебнику 2025','button'):null),rows.length?E('div',{},E('div',{class:'stats'},Object.entries(counts).map(([k,v])=>E('div',{class:'stat'},k+': '+v))),E('ul',{class:'list'},list)):P('Завершённых попыток пока нет.','muted'),A('index.html','К заданиям','button primary')));
 }
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=20261220-r8',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=20261220-r9',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 const app={index:catalog,lesson,progress};Promise.resolve(app[document.body.dataset.view]()).catch(()=>{header('Кубосчёт','Не удалось открыть раздел','Попробуй ещё раз или вернись к указателю.');main.append(A('../books.html','К указателю','button'));});
