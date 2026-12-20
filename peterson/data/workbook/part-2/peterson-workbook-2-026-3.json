@@ -1,0 +1,218 @@
+{
+  "id": "peterson-workbook-2-026-3",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 26, № 3.",
+  "book": "workbook",
+  "part": 2,
+  "page": 26,
+  "exercise": "3",
+  "topic": "Деление круглых чисел с остатком",
+  "type": "division_remainder_list",
+  "prompt_summary": "По печатной тетради, стр. 26, № 3: Выполни оба деления уголком и проверь остатки.",
+  "hints": [
+    "Убери одинаковое число нулей в концах делимого и делителя.",
+    "Выполни обычное деление уголком.",
+    "Верни к остатку столько нулей, сколько убрал. Проверь делимое."
+  ],
+  "steps": [
+    {
+      "action": "436 : 6 = 72 (ост. 4)",
+      "explanation": "У обоих чисел убрали по одному нулю. Поэтому остаток четыре надо увеличить в десять раз.",
+      "check": 72,
+      "visual_state": null,
+      "narration": "У обоих чисел убрали по одному нулю. Поэтому остаток четыре надо увеличить в десять раз.",
+      "subtitles": "У обоих чисел убрали по одному нулю. Поэтому остаток четыре надо увеличить в десять раз.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "72 × 60 + 40 = 4 360",
+      "explanation": "Проверка первого деления. Сорок меньше шестидесяти.",
+      "check": 40,
+      "visual_state": null,
+      "narration": "Проверка первого деления. Сорок меньше шестидесяти.",
+      "subtitles": "Проверка первого деления. Сорок меньше шестидесяти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "159 : 2 = 79 (ост. 1)",
+      "explanation": "Убрали по два нуля. Остаток один надо увеличить в сто раз.",
+      "check": 79,
+      "visual_state": {
+        "kind": "remainders",
+        "problems": [
+          [
+            4360,
+            60
+          ],
+          [
+            15900,
+            200
+          ]
+        ],
+        "problem_index": 1
+      },
+      "narration": "Убрали по два нуля. Остаток один надо увеличить в сто раз.",
+      "subtitles": "Убрали по два нуля. Остаток один надо увеличить в сто раз.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "79 × 200 + 100 = 15 900",
+      "explanation": "Проверка второго деления. Сто меньше двухсот.",
+      "check": 100,
+      "visual_state": {
+        "kind": "remainders",
+        "problems": [
+          [
+            4360,
+            60
+          ],
+          [
+            15900,
+            200
+          ]
+        ],
+        "problem_index": 1
+      },
+      "narration": "Проверка второго деления. Сто меньше двухсот.",
+      "subtitles": "Проверка второго деления. Сто меньше двухсот.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "quotient": 72,
+      "remainder": 40
+    },
+    {
+      "quotient": 79,
+      "remainder": 100
+    }
+  ],
+  "input": {
+    "kind": "quotient_remainder_list",
+    "labels": [
+      "4 360 : 60",
+      "15 900 : 200"
+    ]
+  },
+  "visualization": {
+    "kind": "remainders",
+    "problems": [
+      [
+        4360,
+        60
+      ],
+      [
+        15900,
+        200
+      ]
+    ]
+  },
+  "notebook": {
+    "layout": "division_sequence",
+    "examples": [
+      {
+        "dividend": 436,
+        "divisor": 6,
+        "quotient": 72,
+        "scale": 10,
+        "digits": [
+          {
+            "current": 43,
+            "digit": 7,
+            "subtract": 42,
+            "remainder": 1
+          },
+          {
+            "current": 16,
+            "digit": 2,
+            "subtract": 12,
+            "remainder": 4
+          }
+        ]
+      },
+      {
+        "dividend": 159,
+        "divisor": 2,
+        "quotient": 79,
+        "scale": 100,
+        "digits": [
+          {
+            "current": 15,
+            "digit": 7,
+            "subtract": 14,
+            "remainder": 1
+          },
+          {
+            "current": 19,
+            "digit": 9,
+            "subtract": 18,
+            "remainder": 1
+          }
+        ]
+      }
+    ],
+    "lines": [
+      "4 360 : 60 = 72 (ост. 40)",
+      "15 900 : 200 = 79 (ост. 100)",
+      "Проверки: 72 × 60 + 40 = 4 360; 79 × 200 + 100 = 15 900.",
+      "Первый уголок: 436 │ 6; 43 − 42 = 1; сносим 6, 16 − 12 = 4.",
+      "Второй уголок: 159 │ 2; 15 − 14 = 1; сносим 9, 19 − 18 = 1."
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "7 400 : 80",
+      "answer": {
+        "quotient": 92,
+        "remainder": 40
+      }
+    },
+    {
+      "prompt": "23 400 : 500",
+      "answer": {
+        "quotient": 46,
+        "remainder": 400
+      }
+    },
+    {
+      "prompt": "15 800 : 600",
+      "answer": {
+        "quotient": 26,
+        "remainder": 200
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

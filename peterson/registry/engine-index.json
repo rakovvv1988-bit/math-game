@@ -8,7 +8,134 @@
     },
     "workbook": {
       "1": [],
-      "2": [],
+      "2": [
+        {
+          "id": "peterson-workbook-2-024-1-1",
+          "page": 24,
+          "exercise": "1.1",
+          "topic": "Устное деление круглых чисел",
+          "path": "data/workbook/part-2/peterson-workbook-2-024-1-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-024-1-2",
+          "page": 24,
+          "exercise": "1.2",
+          "topic": "Деление уголком",
+          "path": "data/workbook/part-2/peterson-workbook-2-024-1-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-024-1-3",
+          "page": 24,
+          "exercise": "1.3",
+          "topic": "Сумма и разность",
+          "path": "data/workbook/part-2/peterson-workbook-2-024-1-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-024-1-4-star",
+          "page": 24,
+          "exercise": "1.4*",
+          "topic": "Отрезки между отмеченными точками",
+          "path": "data/workbook/part-2/peterson-workbook-2-024-1-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-024-2-1",
+          "page": 24,
+          "exercise": "2.1",
+          "topic": "Устное деление круглых чисел",
+          "path": "data/workbook/part-2/peterson-workbook-2-024-2-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-024-2-2",
+          "page": 24,
+          "exercise": "2.2",
+          "topic": "Деление уголком",
+          "path": "data/workbook/part-2/peterson-workbook-2-024-2-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-2-3",
+          "page": 25,
+          "exercise": "2.3",
+          "topic": "Сумма и разность",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-2-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-2-4-star",
+          "page": 25,
+          "exercise": "2.4*",
+          "topic": "Подсчёт треугольников",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-2-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-3",
+          "page": 25,
+          "exercise": "3",
+          "topic": "Единицы длины",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-4",
+          "page": 25,
+          "exercise": "4",
+          "topic": "Устное деление с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-5a",
+          "page": 25,
+          "exercise": "5а",
+          "topic": "Разряды и пропущенные цифры",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-5a.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-5b",
+          "page": 25,
+          "exercise": "5б",
+          "topic": "Разряды и пропущенные цифры",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-5b.json"
+        },
+        {
+          "id": "peterson-workbook-2-025-6-star",
+          "page": 25,
+          "exercise": "6*",
+          "topic": "Общее количество и две разницы",
+          "path": "data/workbook/part-2/peterson-workbook-2-025-6-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-026-1",
+          "page": 26,
+          "exercise": "1",
+          "topic": "Деление с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-026-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-026-2a",
+          "page": 26,
+          "exercise": "2а",
+          "topic": "Деление с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-026-2a.json"
+        },
+        {
+          "id": "peterson-workbook-2-026-2b",
+          "page": 26,
+          "exercise": "2б",
+          "topic": "Масштаб остатка",
+          "path": "data/workbook/part-2/peterson-workbook-2-026-2b.json"
+        },
+        {
+          "id": "peterson-workbook-2-026-3",
+          "page": 26,
+          "exercise": "3",
+          "topic": "Деление круглых чисел с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-026-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-026-4-star",
+          "page": 26,
+          "exercise": "4*",
+          "topic": "Закономерность ряда",
+          "path": "data/workbook/part-2/peterson-workbook-2-026-4-star.json"
+        }
+      ],
       "3": []
     }
   },

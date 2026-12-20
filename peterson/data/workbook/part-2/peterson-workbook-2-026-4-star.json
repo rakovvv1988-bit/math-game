@@ -1,0 +1,144 @@
+{
+  "id": "peterson-workbook-2-026-4-star",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 26, № 4*.",
+  "book": "workbook",
+  "part": 2,
+  "page": 26,
+  "exercise": "4*",
+  "topic": "Закономерность ряда",
+  "type": "sequence",
+  "prompt_summary": "По печатной тетради, стр. 26, № 4*: Найди правило ряда из книги и запиши три следующих числа.",
+  "hints": [
+    "Сравни первые три числа. Как получить третье из первых двух?",
+    "Проверь правило на четвёртом и пятом числах.",
+    "Чтобы найти новое число, теперь бери два последних."
+  ],
+  "steps": [
+    {
+      "action": "2 + 5 = 7; 5 + 7 = 12",
+      "explanation": "Проверяем гипотезу: новое число складывают из двух предыдущих.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверяем гипотезу: новое число складывают из двух предыдущих.",
+      "subtitles": "Проверяем гипотезу: новое число складывают из двух предыдущих.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "19 + 31 = 50",
+      "explanation": "Используем два последних числа.",
+      "check": 50,
+      "visual_state": null,
+      "narration": "Используем два последних числа.",
+      "subtitles": "Используем два последних числа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "31 + 50 = 81",
+      "explanation": "Пара сдвинулась на одно место.",
+      "check": 81,
+      "visual_state": null,
+      "narration": "Пара сдвинулась на одно место.",
+      "subtitles": "Пара сдвинулась на одно место.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "50 + 81 = 131",
+      "explanation": "Сложили два последних найденных числа.",
+      "check": 131,
+      "visual_state": null,
+      "narration": "Сложили два последних найденных числа.",
+      "subtitles": "Сложили два последних найденных числа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    50,
+    81,
+    131
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Первое",
+      "Второе",
+      "Третье"
+    ]
+  },
+  "visualization": {
+    "kind": "sequence",
+    "known": [
+      2,
+      5,
+      7,
+      12,
+      19,
+      31
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "19 + 31 = 50",
+      "31 + 50 = 81",
+      "50 + 81 = 131"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Продолжи на три числа: 1, 4, 5, 9.",
+      "answer": [
+        14,
+        23,
+        37
+      ]
+    },
+    {
+      "prompt": "Продолжи на три числа: 3, 4, 7, 11.",
+      "answer": [
+        18,
+        29,
+        47
+      ]
+    },
+    {
+      "prompt": "Продолжи на три числа: 4, 7, 11, 18.",
+      "answer": [
+        29,
+        47,
+        76
+      ]
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}
