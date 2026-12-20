@@ -1302,6 +1302,14 @@
           "reference_status": "independently_verified"
         },
         {
+          "id": "peterson-ref2025-workbook-2-043-1-2a",
+          "page": 43,
+          "exercise": "1.2а",
+          "topic": "Два времени на одних часах",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-043-1-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
           "id": "peterson-ref2025-workbook-2-043-1-2b",
           "page": 43,
           "exercise": "1.2б",
@@ -1331,6 +1339,14 @@
           "exercise": "2.1",
           "topic": "Часы, минуты, секунды",
           "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-043-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-044-2-2a",
+          "page": 44,
+          "exercise": "2.2а",
+          "topic": "Два времени на одних часах",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-044-2-2a.json",
           "reference_status": "independently_verified"
         },
         {
