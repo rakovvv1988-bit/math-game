@@ -1,5 +1,5 @@
-const root=new URL('./',self.location.href).href,version='cube-math-studio2'
-const files=[root,root+'voice.js',root+'studio.css']
+const root=new URL('./',self.location.href).href,version='cube-math-studio3'
+const files=[root,root+'voice.js',root+'mentor.css',root+'coach.js']
 self.oninstall=e=>e.waitUntil((async()=>{let c=await caches.open(version);await c.addAll(files.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})())
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
