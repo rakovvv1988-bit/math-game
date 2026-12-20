@@ -1,0 +1,35 @@
+
+import {readFile,writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+
+// Reviewed editorial mapping from exact ledger hold keys to bounded public summaries.
+// Page-unknown continuations, front matter and generic edition gates are intentionally absent.
+const projection=[
+ [1,3,'1.(1–12 + open question)',/positions not yet checked/i,[['1','visual_unverified']]],
+ [1,5,'6б',/source route is clarified/i,[['6б','variant_conflict']]],
+ [1,7,'11*',/no same.variant task options/i,[['11*','options_unverified']]],
+ [3,3,'1б',/not interchangeable/i,[['1б','variant_conflict']]],
+ [3,4,'2а qualitative plan',/qualitative subpart/i,[['2а','plan_missing']]],
+ [3,5,'7 response format',/options are not all recreated/i,[['7','response_options_partial']]],
+ [3,6,'1.2, 1.3, 1.4*',/author and independently review/i,[['1.2','review_pending'],['1.3','review_pending'],['1.4*','review_pending']]],
+ [3,6,'2.1',/author and independently review/i,[['2.1','review_pending']]],
+];
+export function projectWorkbookHolds(ledger){
+ if(ledger?.version!==1||ledger.book!=='workbook'||ledger.targetEdition!==2026)throw Error('Unsupported workbook ledger');
+ const manifest={version:1,parts:{}};
+ for(const [part,page,display,reasonCheck,entries] of projection){
+  const known=ledger.parts?.[part]?.pages?.[page]?.holds;
+  if(!Array.isArray(known)||!known.some(x=>x?.display===display&&x.scope==null&&typeof x.reason==='string'&&reasonCheck.test(x.reason)))continue;
+  const pages=manifest.parts[part]??={};
+  (pages[page]??=[]).push(...entries.map((x)=>[...x]));
+ }
+ return manifest;
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const src=new URL('../registry/WORKBOOK_COVERAGE_LEDGER.json',import.meta.url);
+ const dst=new URL('../registry/WORKBOOK_EXPLICIT_HOLDS.json',import.meta.url);
+ const next=JSON.stringify(projectWorkbookHolds(JSON.parse(await readFile(src,'utf8'))))+'\n';
+ if(process.argv.includes('--check')){
+  if(await readFile(dst,'utf8')!==next)throw Error('Regenerate WORKBOOK_EXPLICIT_HOLDS.json; review any changed hold mappings.');
+ }else await writeFile(dst,next);
+}
