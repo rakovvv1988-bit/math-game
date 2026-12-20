@@ -64,3 +64,23 @@ test('multi-example notebook shows every checked angle while explain resets for 
  assert.deepEqual(byClass(notebook,'division-quotient').map(read),['62','101']);
  assert.equal(byClass(notebook,'division-figure').length,2);
 });
+
+test('only an explicit equation for the next zero digit and same divisor opens it',()=>{
+ const d={kind:'division',dividend:371000,divisor:700};
+ const s=[
+  {action:'371 000 : 700; начинаем с 3 710'},
+  {action:'3 710 − 3 500 = 210'},
+  {action:'2 100 − 2 100 = 0'},
+  {action:'0 : 700 = 0'},
+  {action:'530 × 700 = 371 000'},
+ ];
+ assert.deepEqual(s.map((_,i)=>divisionExplainRows(s,i,d)),[0,1,2,3,3]);
+ for(const action of ['0 : 7 = 0','20 : 700 = 0','0 : 700 = 00','0 : 700 = 1','Проверка: 0 : 700 = 0','0 : 700 = 0; начинаем','В условии 0 : 700','371 000 : 700 = 530']){
+  const steps=s.map((row,i)=>i===3?{action}:row);
+  assert.deepEqual(steps.map((_,i)=>divisionExplainRows(steps,i,d)),[0,1,2,2,2],action);
+ }
+ const elsewhere={kind:'division_sequence',problems:[[371000,700],[314,5]]};
+ const crossed=s.map((row,i)=>({...row,visual_state:{...elsewhere,problem_index:i===3?1:0}}));
+ assert.equal(divisionExplainRows(crossed,2,elsewhere),2);
+ assert.equal(divisionExplainRows(crossed,4,elsewhere),1); // new contiguous segment, not a division step from the other example
+});
