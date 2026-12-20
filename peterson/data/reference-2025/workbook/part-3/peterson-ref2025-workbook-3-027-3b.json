@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-027-3b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-14-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 27,
+  "exercise": "3б",
+  "topic": "Цена одного пирожка",
+  "type": "guided_practice",
+  "prompt_summary": "Шесть одинаковых пирожков стоят 84 ₽. Сколько рублей стоит один?",
+  "hints": [
+    "Общую цену делим на число одинаковых пирожков.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "84:6=14 ₽",
+      "explanation": "Общую цену делим на число одинаковых пирожков.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Общую цену делим на число одинаковых пирожков.",
+      "subtitles": "Общую цену делим на число одинаковых пирожков.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "14×6=84 ₽",
+      "explanation": "Проверяем обратным действием.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверяем обратным действием.",
+      "subtitles": "Проверяем обратным действием.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 14,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "84:6=14 ₽",
+      "14×6=84 ₽"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "7 пирожков стоят 98 ₽. Цена одного?",
+      "answer": 14
+    },
+    {
+      "prompt": "8 пирожков стоят 120 ₽. Цена одного?",
+      "answer": 15
+    },
+    {
+      "prompt": "9 пирожков стоят 144 ₽. Цена одного?",
+      "answer": 16
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-14/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
