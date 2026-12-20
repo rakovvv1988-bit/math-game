@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DEMO} from '../components/core.mjs';
 test('reference lesson reveals on the selected step and leaves pencil demo unchanged',async()=>{
-const uri=name=>cache[name]??=u(modules[name].replace(/\.\/([a-z-]+)\.mjs\?v=20261220-r33/g,(_,dep)=>uri(dep)));
+const uri=name=>cache[name]??=u(modules[name].replace(/\.\/([a-z-]+)\.mjs\?v=20261220-r34/g,(_,dep)=>uri(dep)));
 class N{constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.handlers={};this.dataset={};} append(...c){this.children.push(...c)} replaceChildren(...c){this.children=c} setAttribute(k,v){this.attrs[k]=v} addEventListener(k,f){this.handlers[k]=f} set textContent(x){this.children=[String(x)]} get textContent(){return this.children.map(x=>typeof x==="string"?x:x.textContent).join(" ")}}
 globalThis.Node=N;
 globalThis.window={addEventListener(){}};

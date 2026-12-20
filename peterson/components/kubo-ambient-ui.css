@@ -1,0 +1,27 @@
+/* Independent music control adjacent to, but not inside, the appearance group. */
+.kb-shell .kb-preferences{
+  grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:flex-end;gap:4px;
+}
+.kb-shell .kb-preferences .kb-theme-switch{grid-column:auto}
+.kb-shell .kb-music-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:.42rem .52rem;
+  color:var(--kb-muted);background:var(--kb-inset);
+  border:1px solid var(--kb-border);border-radius:var(--kt-control-radius,9px);box-shadow:none;
+  font:700 .875rem/1.16 system-ui,sans-serif;text-align:center;white-space:normal;
+}
+.kb-shell .kb-music-toggle:hover{border-color:var(--kt-selected-border,var(--kb-mint))}
+.kb-shell .kb-music-toggle[aria-pressed=true]{
+  color:var(--kt-selected-ink,var(--kb-ink));background:var(--kt-selected,var(--kb-mint));
+  border-color:var(--kt-selected-border,var(--kb-mint));
+}
+@media (max-width:380px){
+  .kb-shell .kb-preferences{gap:3px}
+  .kb-shell .kb-preferences .kb-theme-switch [data-theme-option],.kb-shell .kb-music-toggle{
+    padding-inline:.36rem;font-size:.81rem;
+  }
+}
+@media (forced-colors:active){
+  .kb-shell .kb-music-toggle[aria-pressed=true]{outline:1px solid Highlight;outline-offset:-3px}
+}

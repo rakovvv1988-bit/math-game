@@ -20,8 +20,8 @@ test('seven shared shells bootstrap before paint and load the theme CSS last',as
   assert.ok(boot>=0&&boot<head.search(/<style|<link\b[^>]*rel="stylesheet"/i),file);
   const shell=html.slice(html.indexOf('<header class="kb-shell">'),html.indexOf('</header>'));
   assert.ok(shell.includes('class="kb-theme-switch" role="group" aria-label="Оформление"'),file);
-  assert.match(shell,/<button type="button" data-theme-option="child" aria-pressed="false">Детский<\/button>/);
-  assert.match(shell,/<button type="button" data-theme-option="adult" aria-pressed="true">Взрослый<\/button>/);
+  assert.match(shell,/<button type="button" data-theme-option="child" aria-pressed="false">Тёмная<\/button>/);
+  assert.match(shell,/<button type="button" data-theme-option="adult" aria-pressed="true">Светлая<\/button>/);
   assert.equal((shell.match(/data-section=/g)??[]).length,3,file);
  }
 });

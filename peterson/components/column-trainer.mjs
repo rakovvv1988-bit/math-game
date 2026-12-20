@@ -1,5 +1,5 @@
-import { validateColumnOperands } from '../column-engine.mjs?v=20261220-r33';
-import { mountColumnPractice } from './column-practice-widget.mjs?v=20261220-r33';
+import { validateColumnOperands } from '../column-engine.mjs?v=20261220-r34';
+import { mountColumnPractice } from './column-practice-widget.mjs?v=20261220-r34';
 
 const OPERATIONS = Object.freeze({
   '+': {
@@ -132,6 +132,6 @@ const launcher = globalThis.document?.querySelector('[data-column-trainer]');
 if (launcher) {
   mountColumnTrainer(launcher);
   if (globalThis.navigator?.serviceWorker && globalThis.location?.protocol === 'https:') {
-    navigator.serviceWorker.register('./sw.js?v=20261220-r33', { scope: './', updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=20261220-r34', { scope: './', updateViaCache: 'none' }).catch(() => {});
   }
 }
