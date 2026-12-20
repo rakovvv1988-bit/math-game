@@ -15,7 +15,7 @@ const registry=await read('registry/engine-index.json');
 const entries=registry.books.workbook[2].filter(x=>x.page===24), star=entries.find(x=>x.exercise==='1.4*');
 const entries25=registry.books.workbook[2].filter(x=>x.page===25),q25={...q,page:25};
 const entriesFor=page=>registry.books.workbook[2].filter(x=>x.page===page);
-const cards=new Map(await Promise.all([9,17,18,19,22,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
+const cards=new Map(await Promise.all([9,14,17,18,19,22,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
 const load=path=>structuredClone(cards.get(path));
 
 test('all examined exact source proofs reproduce; p24 remains a six-card independent audit',async()=>{
@@ -142,4 +142,63 @@ test('p23 proof fails closed after every manual position is lost, including with
  const row=exact.find(x=>x.exercise==='6*'),card=load(row.path);
  card.answer.criteria[2]+=' Даже если изменился только вспомогательный критерий, нужен повторный аудит.';
  assert.equal(await verifyExactPageClosure(proof,selection,exact,path=>path===row.path?card:load(path),signer),false);
+});
+
+test('p14 binds six approved ids, 16 numeric fields, 13 separate paper outcomes, and group 2 continuation',async()=>{
+ const q={book:'workbook',part:2,page:14},indexed=entriesFor(14),leaf=proof.additionalAudits.find(a=>a.page===14);
+ assert.equal(leaf.continuesOnNextPage,'2');assert.equal(Object.hasOwn(leaf,'continuedFromPreviousPage'),false);
+ assert.deepEqual(leaf.items.map(x=>[x.display,x.positions-x.manual,x.manual]),[
+  ['1.1',2,2],['1.2',8,4],['1.3а',2,1],['1.3б',2,1],['1.4*',0,3],['2.1',2,2],
+ ]);
+ assert.ok(await verifyExactPageClosure(proof,q,indexed,load,signer));
+ assert.equal(await verifyExactPageClosure(proof,{...q,page:26},indexed,load,signer),false);
+ assert.equal(await verifyExactPageClosure(proof,{...q,book:'textbook'},indexed,load,signer),false);
+ assert.equal(exactClosureInputs(proof,q,indexed.slice(1)),null);
+ for(const mutation of [
+  p=>delete p.continuesOnNextPage,p=>p.continuesOnNextPage='1',p=>p.independentReview='pending',
+  p=>p.fullLeafVerified=false,p=>p.items[4].manual=2,p=>p.items[4].display='1.4',
+ ]){
+  const copy=structuredClone(proof),p=copy.additionalAudits.find(a=>a.page===14);mutation(p);
+  assert.equal(await verifyExactPageClosure(copy,q,indexed,load,signer),false);
+ }
+ const E=(tag,attrs,text)=>({tag,attrs,text});
+ assert.match(exactClosureBadge(E,14)[1].text,/№ 2 продолжается на стр\. 15/);
+ assert.deepEqual(exactClosureBadge(E,26),[]);
+});
+test('p14 rehashed malformed cards cannot undercut any of 13 independently checked paper outcomes',async()=>{
+ const q={book:'workbook',part:2,page:14},indexed=entriesFor(14);
+ async function noBadge(display,mutate){
+  const entry=indexed.find(e=>e.exercise===display),changed=load(entry.path),newProof=structuredClone(proof);
+  mutate(changed);
+  const stamp=newProof.additionalAudits.find(x=>x.page===14).items.find(x=>x.cardId===entry.id);
+  stamp.digest=await digestExactPageCard(changed,webcrypto.subtle);
+  assert.equal(await verifyExactPageClosure(newProof,q,indexed,path=>path===entry.path?changed:load(path),signer),false,display);
+ }
+ for(const ex of ['1.1','2.1']){
+  assert.match(load(indexed.find(e=>e.exercise===ex).path).notebook.lines.at(-1),/Выше показаны оба деления уголком/);
+  for(const problem of [0,1]){
+   await noBadge(ex,c=>{const step=c.steps.find(s=>s.visual_state?.problem_index===problem);step.action='нет строки вычитания';});
+   await noBadge(ex,c=>{const step=c.steps.find(s=>s.visual_state?.problem_index===problem);step.visual_state.problem_index=1-problem;});
+  }
+ }
+ for(const i of [0,1,2,3]){
+  await noBadge('1.2',c=>{
+   const note=c.notebook.lines.findIndex(x=>x.startsWith('Вердикты')),a=['верно','надо исправить','верно','надо исправить'];
+   a[i]=a[i]==='верно'?'надо исправить':'верно';c.notebook.lines[note]='Вердикты по исходным записям: '+a.join(' / ')+'.';
+  });
+  await noBadge('1.2',c=>{c.visualization.problems[i]='0 : 7 → 0 (ост. 0)';});
+ }
+ await noBadge('1.2',c=>{c.prompt_summary=c.prompt_summary.replace('37 : 4 = 8 (ост. 5)','37 : 4 = 9 (ост. 1)');});
+ await noBadge('1.2',c=>{c.steps[3].explanation='Запись правильная';});
+ for(const ex of ['1.3а','1.3б']){
+  await noBadge(ex,c=>{c.notebook.lines.splice(1,1);});
+  await noBadge(ex,c=>{c.steps[0].action='Приведи единицы';});
+ }
+ for(const i of [0,1,2]){
+  await noBadge('1.4*',c=>{c.notebook.lines[i]='Нет отдельного вывода';});
+  await noBadge('1.4*',c=>{c.steps[i].action=c.steps[(i+1)%3].action;});
+ }
+ await noBadge('1.4*',c=>{c.steps[1].explanation='При ненулевом иксе получился бы ноль, а не пять.';});
+ await noBadge('1.4*',c=>{c.answer.criteria=c.answer.criteria.slice(0,1);});
+ await noBadge('1.4*',c=>{c.input.kind='text';});
 });
