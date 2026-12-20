@@ -1,4 +1,4 @@
-import {lessonReferenceCards,lessonReferenceCardUrl,validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r44';
+import {lessonReferenceCards,lessonReferenceCardUrl,validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r45';
 
 const partThree=3;
 const overviewUrl='virtual-workbook.html?shelf=3&lesson=all';

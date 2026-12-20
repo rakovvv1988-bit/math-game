@@ -1,4 +1,4 @@
-import {familyKey} from './core.mjs?v=20261220-r44';
+import {familyKey} from './core.mjs?v=20261220-r45';
 /* Page photos stay in this browser; this module has no network operations. */
 export const PHOTO_MAX_BYTES=10*1024*1024;
 const DB='kuboschet-peterson-local-page-photos-v2', STORE='pages';

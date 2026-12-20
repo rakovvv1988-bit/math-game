@@ -1,4 +1,4 @@
-import {isApproved} from './core.mjs?v=20261220-r44';
+import {isApproved} from './core.mjs?v=20261220-r45';
 
 const isbn={1:'978-5-09-128687-8',2:'978-5-09-128688-5',3:'978-5-09-128689-2'};
 export function virtualWorkbookRows(index,part,page){
@@ -38,11 +38,11 @@ export function parseVirtualWorkbook(params){
   return {lessonView:true,part:3,lesson:lesson==='all'?null:Number(lesson)};
  }
  if(!params.has('part')&&!params.has('page')){
-  if(params.has('year'))return null;
-  const shelf=params.get('shelf'),range=params.get('range');
-  if(params.getAll('shelf').length>1||params.getAll('range').length>1||
+  const shelf=params.get('shelf'),range=params.get('range'),year=params.get('year');
+  if(params.getAll('shelf').length>1||params.getAll('range').length>1||params.getAll('year').length>1||
+    (year!==null&&!['2025','2026'].includes(year))||
     (shelf!==null&&!/^[123]$/.test(shelf))||(range!==null&&!/^[1-4]$/.test(range)))return null;
-  return {overview:true,shelf:shelf===null?2:Number(shelf),range:range===null?1:Number(range)};
+  return {overview:true,shelf:shelf===null?2:Number(shelf),range:range===null?1:Number(range),...(year?{year}:{})};
  }
  if(params.getAll('part').length!==1||params.getAll('page').length!==1||!(/^[123]$/.test(part))||
     !(/^(?:[1-9]|[1-5][0-9]|6[0-4])$/.test(page)))return null;
@@ -52,8 +52,13 @@ export function parseVirtualWorkbook(params){
 }
 
 // Release scope is independent of evidence: inclusion here never certifies a printed leaf.
-export const VIRTUAL_ROLLOUT_LIMIT=Object.freeze({2:64,3:64});
+export const VIRTUAL_ROLLOUT_LIMIT=Object.freeze({1:64,2:64,3:64});
 export const inWorkbookRollout=(part,page)=>Number.isInteger(part)&&Number.isInteger(page)&&page>=1&&page<=(VIRTUAL_ROLLOUT_LIMIT[part]??0);
 export const referenceVirtualUrl=(part,page)=>'virtual-workbook.html?'+new URLSearchParams({part,page,year:'2025'});
 
 export const unpagedVirtualUrl=(lesson=null)=>'virtual-workbook.html?'+new URLSearchParams({shelf:3,lesson:lesson??'all'});
+
+export function numberedWorkbookUrl(part,page,year='2026'){
+ if(!inWorkbookRollout(part,page)||!['2025','2026'].includes(year))return null;
+ return year==='2025'?referenceVirtualUrl(part,page):virtualWorkbookUrl(part,page);
+}

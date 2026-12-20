@@ -161,3 +161,32 @@ html[data-kubo-theme="child"] .kb-virtual-workbook{
   color:var(--vw-writing-ink);font:730 .93rem/1.42 ui-monospace,SFMono-Regular,Consolas,monospace;
   white-space:pre;background:transparent;
 }
+
+/* Each physical number has two separate, navigable editions, including blank leaves. */
+.kb-virtual-workbook .vw-every-page-list{row-gap:.3rem}
+.kb-virtual-workbook .vw-every-page-list .vw-overview-entry{padding:.44rem 0 .56rem}
+.kb-virtual-workbook .vw-page-number{display:block;color:var(--vp-ink);margin:0 0 .24rem}
+.kb-virtual-workbook .vw-page-year-links{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));
+  gap:.35rem;min-width:0;
+}
+.kb-virtual-workbook .vw-page-year-link{
+  display:grid;align-content:center;min-height:44px;min-width:0;
+  padding:.28rem .43rem;border:1px solid var(--vp-rule);border-radius:.32rem;
+  color:var(--vp-action);background:var(--vp-paper);line-height:1.26;
+}
+.kb-virtual-workbook .vw-page-year-link[data-state="unavailable"]{border-style:dashed}
+.kb-virtual-workbook .vw-page-year-link[data-state="reference"]{background:var(--kt-ref-bg,var(--vp-mild))}
+.kb-virtual-workbook .vw-page-year-link[data-state="exact-partial"]{background:var(--vp-mild)}
+.kb-virtual-workbook .vw-page-year-link:is(:hover,:focus-visible){background:var(--vp-hover)}
+.kb-virtual-workbook .vw-page-year-link:focus-visible{outline:2px solid var(--vp-focus);outline-offset:1px}
+.kb-virtual-workbook .vw-page-year-hint{font-size:.77rem;color:var(--vp-muted);overflow-wrap:anywhere}
+.kb-virtual-workbook .vw-sheet-years{margin:.56rem 0 .33rem}
+.kb-virtual-workbook :is(.vw-sheet-years,.vw-year-filter) [aria-current="page"]{
+  border-radius:.3rem;background:var(--vp-mild);color:var(--vp-ink);font-weight:770;
+}
+.kb-virtual-workbook .vw-blank-paper{
+  padding:.85rem 0;min-height:clamp(15rem,42vw,24rem);margin:.65rem 0 .2rem;
+  border-top:1px solid var(--vp-rule);color:var(--vp-ink);
+}
+.kb-virtual-workbook .vw-blank-paper h2{margin:.18rem 0 .45rem;font-size:clamp(1.05rem,3vw,1.31rem);color:var(--vp-ink)}

@@ -1,5 +1,5 @@
-import {schoolDivision,schoolDivisionFromDiagram} from './school-division.mjs?v=20261220-r44';
-import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r44';
+import {schoolDivision,schoolDivisionFromDiagram} from './school-division.mjs?v=20261220-r45';
+import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r45';
 
 const exactOriginal=new Set(['peterson-workbook-2-022-2a','peterson-workbook-2-026-2a']);
 const originalsFirst=new Set([...exactOriginal,'peterson-ref2025-workbook-2-063-1-3a','peterson-ref2025-workbook-2-063-2-3a']);
