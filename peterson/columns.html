@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-kubo-theme="adult">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"><script>try{if(localStorage.getItem('kuboschet:theme')==='child')document.documentElement.setAttribute('data-kubo-theme','child')}catch{}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Кубосчёт: тренажёр сложения, вычитания, умножения и деления в столбик">
   <title>В столбик · Кубосчёт</title>
@@ -9,7 +9,7 @@
   <link rel="stylesheet" data-kubo-style href="components/kubo-shell.css?v=20261220-r32">
   <link rel="stylesheet" href="components/column-practice-widget.css?v=20261220-r32">
   <link rel="stylesheet" href="components/column-trainer.css?v=20261220-r32">
-</head>
+<link rel="stylesheet" data-kubo-theme-style href="components/kubo-themes.css?v=20261220-r32"><script defer src="components/kubo-theme.js?v=20261220-r32"></script></head>
 <body class="kb-study kb-columns">
   <a class="kb-skip" href="#app">К содержанию</a>
   <header class="kb-shell">
@@ -20,7 +20,7 @@
         <a data-section="textbook" href="index.html?book=textbook">Учебник</a>
         <a data-section="workbook" href="index.html?book=workbook">Рабочие тетради</a>
       </nav>
-    </div>
+    <div class="kb-theme-switch" role="group" aria-label="Оформление"><button type="button" data-theme-option="child" aria-pressed="false">Детский</button><button type="button" data-theme-option="adult" aria-pressed="true">Взрослый</button></div></div>
   </header>
   <main id="app" tabindex="-1" data-column-trainer>
     <div class="column-intro">
