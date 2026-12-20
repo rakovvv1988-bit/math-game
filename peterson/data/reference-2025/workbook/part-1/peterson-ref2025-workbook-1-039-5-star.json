@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-1-039-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-24-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 39,
+  "exercise": "5*",
+  "topic": "Скобки и ноль",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли (6×6):4×8:((3−(9:9×1+9)×0)×3). В тетради покажи порядок действий.",
+  "hints": [
+    "Во вложенных скобках выполни деление и умножение слева направо, потом прибавь 9.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "9:9×1+9 = 10",
+      "explanation": "Во вложенных скобках выполни деление и умножение слева направо, потом прибавь 9.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Во вложенных скобках выполни деление и умножение слева направо, потом прибавь 9.",
+      "subtitles": "Во вложенных скобках выполни деление и умножение слева направо, потом прибавь 9.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(3−10×0)×3 = 9",
+      "explanation": "Сначала 10×0=0. Затем 3−0=3 и 3×3=9, это последний делитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала 10×0=0. Затем 3−0=3 и 3×3=9, это последний делитель.",
+      "subtitles": "Сначала 10×0=0. Затем 3−0=3 и 3×3=9, это последний делитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "36:4×8:9 = 8",
+      "explanation": "6×6=36. Оставшиеся деления и умножение выполняй слева направо: 36:4=9, 9×8=72, 72:9=8.",
+      "check": null,
+      "visual_state": null,
+      "narration": "6×6=36. Оставшиеся деления и умножение выполняй слева направо: 36:4=9, 9×8=72, 72:9=8.",
+      "subtitles": "6×6=36. Оставшиеся деления и умножение выполняй слева направо: 36:4=9, 9×8=72, 72:9=8.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 8,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "9:9×1+9 = 10",
+      "(3−10×0)×3 = 9",
+      "36:4×8:9 = 8"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Реши (12−8×0):3.",
+      "answer": 4
+    },
+    {
+      "prompt": "Реши 24:6×5:4.",
+      "answer": 5
+    },
+    {
+      "prompt": "Реши (5−(12:4+2)×0)×3.",
+      "answer": 15
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-24/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

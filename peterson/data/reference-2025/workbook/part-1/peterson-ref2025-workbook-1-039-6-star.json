@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-039-6-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-24-6); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 39,
+  "exercise": "6*",
+  "topic": "От миллиарда отнять миллион",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши число на 1 000 000 меньше 1 000 000 000.",
+  "hints": [
+    "Переведи оба числа в миллионы, чтобы вычитать в одинаковых единицах.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "1 миллиард = 1000 миллионов",
+      "explanation": "Переведи оба числа в миллионы, чтобы вычитать в одинаковых единицах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переведи оба числа в миллионы, чтобы вычитать в одинаковых единицах.",
+      "subtitles": "Переведи оба числа в миллионы, чтобы вычитать в одинаковых единицах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1000 − 1 = 999 миллионов",
+      "explanation": "Запиши как 999 000 000: группы тысяч и единиц нулевые.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши как 999 000 000: группы тысяч и единиц нулевые.",
+      "subtitles": "Запиши как 999 000 000: группы тысяч и единиц нулевые.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 999000000,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "1 миллиард = 1000 миллионов",
+      "1000 − 1 = 999 миллионов"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "На 1 миллион меньше 10 миллионов. Введи всё число.",
+      "answer": 9000000
+    },
+    {
+      "prompt": "На 1 тысячу меньше 1 миллиона. Введи всё число.",
+      "answer": 999000
+    },
+    {
+      "prompt": "Сколько миллионов в 2 миллиардах?",
+      "answer": 2000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-24/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
