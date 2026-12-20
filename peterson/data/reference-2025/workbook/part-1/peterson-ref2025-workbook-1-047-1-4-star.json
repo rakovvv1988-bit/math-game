@@ -1,0 +1,94 @@
+{
+  "id": "peterson-ref2025-workbook-1-047-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-31-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 47,
+  "exercise": "1.4*",
+  "topic": "Убывающий ряд с растущим шагом",
+  "type": "guided_practice",
+  "prompt_summary": "После 1010, 1009, 1007 и 1004 запиши четыре числа. Следуй простому правилу, которое уже видно по разностям.",
+  "hints": [
+    "Каждый раз величина уменьшения растёт на единицу.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Сначала вычитали 1, потом 2, потом 3",
+      "explanation": "Каждый раз величина уменьшения растёт на единицу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Каждый раз величина уменьшения растёт на единицу.",
+      "subtitles": "Каждый раз величина уменьшения растёт на единицу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Вычитай 4, 5, 6 и 7",
+      "explanation": "Продолжай от последнего числа предыдущего шага: 1000, 995, 989, 982.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Продолжай от последнего числа предыдущего шага: 1000, 995, 989, 982.",
+      "subtitles": "Продолжай от последнего числа предыдущего шага: 1000, 995, 989, 982.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1000,
+    995,
+    989,
+    982
+  ],
+  "input": {
+    "labels": [
+      "Первое",
+      "Второе",
+      "Третье",
+      "Четвёртое"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Сначала вычитали 1, потом 2, потом 3",
+      "Вычитай 4, 5, 6 и 7"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Продолжи 100,99,97,94 одним числом.",
+      "answer": 90
+    },
+    {
+      "prompt": "Продолжи 20,19,17,14 одним числом.",
+      "answer": 10
+    },
+    {
+      "prompt": "Продолжи 319,318,316,313,309 одним числом.",
+      "answer": 304
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-31/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

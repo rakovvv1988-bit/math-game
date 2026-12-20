@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-046-1-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-30-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 46,
+  "exercise": "1а",
+  "topic": "Программа действий в буквенном выражении",
+  "type": "guided_practice",
+  "prompt_summary": "В тетради покажи порядок действий для a + b×c:(d−m) + k. Не подставляй числа.",
+  "hints": [
+    "Для деления нужны оба результата.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Вычисли d−m и b×c",
+      "explanation": "Для деления нужны оба результата. Ни один из них не зависит от другого.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для деления нужны оба результата. Ни один из них не зависит от другого.",
+      "subtitles": "Для деления нужны оба результата. Ни один из них не зависит от другого.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Раздели и закончи сложение",
+      "explanation": "Деление выполняют до сложения. В стандартной записи выполняй два сложения от левого края.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Деление выполняют до сложения. В стандартной записи выполняй два сложения от левого края.",
+      "subtitles": "Деление выполняют до сложения. В стандартной записи выполняй два сложения от левого края.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Вычислены d−m и b×c; обе величины готовы к делению.",
+      "Делим b×c на d−m, затем складываем с a и k.",
+      "Подходит порядок d−m, b×c, деление, первое сложение, второе. Первые два независимых действия можно переставить."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Вычисли d−m и b×c",
+      "Раздели и закончи сложение"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 3 + 6 × 2.",
+      "answer": 15
+    },
+    {
+      "prompt": "Вычисли 30:(8−2).",
+      "answer": 5
+    },
+    {
+      "prompt": "Вычисли 3×(7+5)−6:2.",
+      "answer": 33
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-30/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

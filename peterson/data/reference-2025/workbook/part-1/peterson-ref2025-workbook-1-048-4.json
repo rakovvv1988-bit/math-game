@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-048-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-31-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 48,
+  "exercise": "4",
+  "topic": "Две группы равных выражений",
+  "type": "guided_practice",
+  "prompt_summary": "Найди равные выражения среди показанных здесь четырёх: c+23; c×(20+3); 20+3+c; 3×c+20×c. Выдели каждую пару своим цветом в тетради. Если у тебя есть ещё одно выражение на листе, сверь его отдельно — здесь четыре сверенных записи.",
+  "hints": [
+    "Поменяй порядок слагаемых после сложения 20 и 3.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "20+3+c = 23+c = c+23",
+      "explanation": "Поменяй порядок слагаемых после сложения 20 и 3.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Поменяй порядок слагаемых после сложения 20 и 3.",
+      "subtitles": "Поменяй порядок слагаемых после сложения 20 и 3.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "c×(20+3) = c×20+c×3",
+      "explanation": "Умножь каждое слагаемое в скобках на c, затем переставь множители и два слагаемых.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь каждое слагаемое в скобках на c, затем переставь множители и два слагаемых.",
+      "subtitles": "Умножь каждое слагаемое в скобках на c, затем переставь множители и два слагаемых.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "c+23 = 20+3+c — первая группа.",
+      "c×(20+3) = 3×c+20×c — вторая группа.",
+      "Пары совпадают при каждом значении c, а не только при случайно подобранном значении."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "20+3+c = 23+c = c+23",
+      "c×(20+3) = c×20+c×3"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди c+23 при c=4.",
+      "answer": 27
+    },
+    {
+      "prompt": "Найди c×(20+3) при c=4.",
+      "answer": 92
+    },
+    {
+      "prompt": "Найди 3×5+20×5.",
+      "answer": 115
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-31/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
