@@ -1,0 +1,154 @@
+{
+  "id": "peterson-ref2025-workbook-1-061-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-41-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 61,
+  "exercise": "2",
+  "topic": "Связи единиц массы",
+  "type": "guided_practice",
+  "prompt_summary": "Заполни значения по порядку: 1 т в ц; 1 т в кг; 1 т в г; 1 ц в кг; 1 ц в г; 1 кг в г. Если в строке две или три мерки, используй сначала все полные крупные единицы, затем меньшие.",
+  "hints": [
+    "1000 кг по 100 кг.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "1 т в ц: 10",
+      "explanation": "1000 кг по 100 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "1000 кг по 100 кг.",
+      "subtitles": "1000 кг по 100 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 т в кг: 1000",
+      "explanation": "Тонна состоит из тысячи килограммов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Тонна состоит из тысячи килограммов.",
+      "subtitles": "Тонна состоит из тысячи килограммов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 т в г: 1000000",
+      "explanation": "1000 кг, каждый по 1000 г.",
+      "check": null,
+      "visual_state": null,
+      "narration": "1000 кг, каждый по 1000 г.",
+      "subtitles": "1000 кг, каждый по 1000 г.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 ц в кг: 100",
+      "explanation": "Центнер равен ста килограммам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Центнер равен ста килограммам.",
+      "subtitles": "Центнер равен ста килограммам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 ц в г: 100000",
+      "explanation": "100 кг по тысяче граммов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "100 кг по тысяче граммов.",
+      "subtitles": "100 кг по тысяче граммов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 кг в г: 1000",
+      "explanation": "Один килограмм включает тысячу граммов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Один килограмм включает тысячу граммов.",
+      "subtitles": "Один килограмм включает тысячу граммов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    10,
+    1000,
+    1000000,
+    100,
+    100000,
+    1000
+  ],
+  "input": {
+    "labels": [
+      "1 т в ц",
+      "1 т в кг",
+      "1 т в г",
+      "1 ц в кг",
+      "1 ц в г",
+      "1 кг в г"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "1 т в ц: 10",
+      "1 т в кг: 1000",
+      "1 т в г: 1000000",
+      "1 ц в кг: 100",
+      "1 ц в г: 100000",
+      "1 кг в г: 1000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько кг в 6 ц?",
+      "answer": 600
+    },
+    {
+      "prompt": "Сколько г в 4 кг 8 г?",
+      "answer": 4008
+    },
+    {
+      "prompt": "Сколько кг в 2 т 3 ц?",
+      "answer": 2300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-41/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
