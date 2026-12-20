@@ -1,0 +1,122 @@
+{
+  "id": "peterson-workbook-1-006-8-1",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Рабочая тетрадь к учебнику углублённого уровня, 3 класс, часть 1. Просвещение, 2026, ISBN 978-5-09-128687-8. Официальный фрагмент, печатная стр. 6, № 8.1.",
+  "source_public_product_url": "https://prosv.ru/product/matematika-3-klass-rabochaya-tetrad-k-uchebniku-uglublyonnogo-urovnya-v-3-chastyah-chast-101/",
+  "book": "workbook",
+  "part": 1,
+  "page": 6,
+  "exercise": "8.1",
+  "topic": "Порядок действий",
+  "type": "expression",
+  "prompt_summary": "Прочитай выражение № 8.1 на стр. 6. Запиши его значение.",
+  "hints": [
+    "Вначале выполни действие в скобках.",
+    "Затем найди значения целых слагаемых: деления и произведения.",
+    "Последние сложение и вычитание делай слева направо."
+  ],
+  "steps": [
+    {
+      "action": "14 − 9 = 5",
+      "explanation": "Начинаем со скобок.",
+      "check": 5,
+      "visual_state": null,
+      "narration": "Начинаем со скобок.",
+      "subtitles": "Начинаем со скобок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "720 : 9 = 80; 32 × 5 = 160",
+      "explanation": "Вычисляем первое и второе слагаемые.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычисляем первое и второе слагаемые.",
+      "subtitles": "Вычисляем первое и второе слагаемые.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 × 25 = 200; 200 : 40 = 5",
+      "explanation": "Умножение и деление идут слева направо.",
+      "check": 5,
+      "visual_state": null,
+      "narration": "Умножение и деление идут слева направо.",
+      "subtitles": "Умножение и деление идут слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "80 + 160 − 5 = 235",
+      "explanation": "Остаются сложение и вычитание.",
+      "check": 235,
+      "visual_state": null,
+      "narration": "Остаются сложение и вычитание.",
+      "subtitles": "Остаются сложение и вычитание.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 235,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "sequence",
+    "terms": [
+      "Скобки",
+      "Умножение и деление",
+      "Сложение и вычитание"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "14 − 9 = 5",
+      "720 : 9 = 80; 32 × 5 = 160",
+      "8 × 25 : 40 = 5",
+      "80 + 160 − 5 = 235"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "360 : 9 + 12 × (9 − 5) − 4 × 10 : 8",
+      "answer": 83
+    },
+    {
+      "prompt": "560 : 7 + 24 × (11 − 8) − 6 × 15 : 30",
+      "answer": 149
+    },
+    {
+      "prompt": "540 : 9 + 14 × (12 − 7) − 8 × 20 : 40",
+      "answer": 126
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "pending_independent_review",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128687-8",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

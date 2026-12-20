@@ -1,7 +1,7 @@
 /* This worker is intentionally scoped to peterson/; never touch legacy caches. */
-const NAME='kuboschet-peterson-v3';
+const NAME='kuboschet-peterson-v5';
 const base=self.registration.scope;
-const modules=['index.html','lesson.html','progress.html','components/app.mjs','components/core.mjs','components/archetypes.mjs','components/ui.css','registry/engine-index.json','registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json'].map(p=>new URL(p,base).href);
+const modules=['index.html','lesson.html','progress.html','components/app.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json','registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json'].map(p=>new URL(p,base).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(NAME).then(async c=>{await c.addAll(modules.filter(url=>!url.includes('_LOCATOR_INDEX.json')));await Promise.allSettled(modules.filter(url=>url.includes('_LOCATOR_INDEX.json')).map(url=>c.add(url)))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
@@ -9,7 +9,7 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||!req.url.startsWith(base)||u.origin!==self.location.origin)return;
  const path=u.pathname.slice(new URL(base).pathname.length);
  const normalized=req.mode==='navigate'&&path===''?new URL('index.html',base).href:u.origin+u.pathname;
- if(!modules.includes(normalized)&&!/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(path))return;
+ if(!modules.includes(normalized)&&!/^assets\/page-previews\/[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/.test(path)&&!/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(path))return;
  const key=req.mode==='navigate'?normalized:req;
  event.respondWith((async()=>{
   const cache=await caches.open(NAME);

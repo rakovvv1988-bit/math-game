@@ -12,5 +12,17 @@
     "independent_math": "pass",
     "mock_ui": "pass",
     "visual_notes": "Для одного задания с треугольниками текстовая схема без оригинального рисунка."
+  },
+  "batch2": {
+    "cards": 25,
+    "published_cards_total": 43,
+    "additional_practice": 75,
+    "math": "independently_checked",
+    "scopes": [
+      "часть 2, стр. 20–23",
+      "часть 1, стр. 6 (в т.ч. 9.1, не весь № 9)"
+    ],
+    "local_photos": "mock_tests; native iPhone not verified",
+    "official_preview": "part 1 p6 product link only"
   }
 }

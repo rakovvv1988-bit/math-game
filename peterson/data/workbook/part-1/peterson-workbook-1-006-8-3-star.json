@@ -1,0 +1,134 @@
+{
+  "id": "peterson-workbook-1-006-8-3-star",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Рабочая тетрадь к учебнику углублённого уровня, 3 класс, часть 1. Просвещение, 2026, ISBN 978-5-09-128687-8. Официальный фрагмент, печатная стр. 6, № 8.3*.",
+  "source_public_product_url": "https://prosv.ru/product/matematika-3-klass-rabochaya-tetrad-k-uchebniku-uglublyonnogo-urovnya-v-3-chastyah-chast-101/",
+  "book": "workbook",
+  "part": 1,
+  "page": 6,
+  "exercise": "8.3*",
+  "topic": "Чередование шагов в ряду",
+  "type": "sequence",
+  "prompt_summary": "Прочитай ряд № 8.3* на стр. 6. Впиши четыре следующих числа.",
+  "hints": [
+    "Сравни соседние числа: на сколько меняется каждое?",
+    "Прибавления повторяются через один шаг.",
+    "Начни продолжение с шага, который следует после прибавления трёх."
+  ],
+  "steps": [
+    {
+      "action": "Шаги: +3, +4, +3, +4…",
+      "explanation": "Проверяем разности между соседними элементами. Здесь чередуются два шага.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверяем разности между соседними элементами. Здесь чередуются два шага.",
+      "subtitles": "Проверяем разности между соседними элементами. Здесь чередуются два шага.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "26 + 4 = 30; 30 + 3 = 33",
+      "explanation": "Следующий шаг равен четырём. Затем идёт шаг в три.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Следующий шаг равен четырём. Затем идёт шаг в три.",
+      "subtitles": "Следующий шаг равен четырём. Затем идёт шаг в три.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "33 + 4 = 37; 37 + 3 = 40",
+      "explanation": "Повторяем ту же пару шагов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Повторяем ту же пару шагов.",
+      "subtitles": "Повторяем ту же пару шагов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    30,
+    33,
+    37,
+    40
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Следующее 1",
+      "Следующее 2",
+      "Следующее 3",
+      "Следующее 4"
+    ]
+  },
+  "visualization": {
+    "kind": "sequence",
+    "terms": [
+      "+3",
+      "+4",
+      "+3",
+      "+4"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "Шаги +3 и +4 чередуются.",
+      "30, 33, 37, 40."
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Продолжи ряд четырьмя числами: 1, 3, 8, 10, 15, 17.",
+      "answer": [
+        22,
+        24,
+        29,
+        31
+      ]
+    },
+    {
+      "prompt": "Продолжи ряд четырьмя числами: 4, 8, 9, 13, 14, 18.",
+      "answer": [
+        19,
+        23,
+        24,
+        28
+      ]
+    },
+    {
+      "prompt": "Продолжи ряд четырьмя числами: 2, 5, 11, 14, 20, 23.",
+      "answer": [
+        29,
+        32,
+        38,
+        41
+      ]
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "pending_independent_review",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128687-8",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

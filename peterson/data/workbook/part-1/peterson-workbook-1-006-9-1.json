@@ -1,0 +1,123 @@
+{
+  "id": "peterson-workbook-1-006-9-1",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Рабочая тетрадь к учебнику углублённого уровня, 3 класс, часть 1. Просвещение, 2026, ISBN 978-5-09-128687-8. Официальный фрагмент, печатная стр. 6, № 9.1.",
+  "source_public_product_url": "https://prosv.ru/product/matematika-3-klass-rabochaya-tetrad-k-uchebniku-uglublyonnogo-urovnya-v-3-chastyah-chast-101/",
+  "book": "workbook",
+  "part": 1,
+  "page": 6,
+  "exercise": "9.1",
+  "topic": "Порядок действий",
+  "type": "expression",
+  "prompt_summary": "Реши только № 9.1 со стр. 6. Запиши значение выражения.",
+  "hints": [
+    "Начни со сложения в скобках.",
+    "Отдельно вычисли первое произведение с делением, среднее частное и последнее произведение.",
+    "В конце запиши короткое выражение из трёх найденных значений."
+  ],
+  "steps": [
+    {
+      "action": "47 + 13 = 60",
+      "explanation": "Сначала вычисляем скобки.",
+      "check": 60,
+      "visual_state": null,
+      "narration": "Сначала вычисляем скобки.",
+      "subtitles": "Сначала вычисляем скобки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "70 × 6 : 30 = 14",
+      "explanation": "В первой части действия выполняются слева направо.",
+      "check": 14,
+      "visual_state": null,
+      "narration": "В первой части действия выполняются слева направо.",
+      "subtitles": "В первой части действия выполняются слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "540 : 60 = 9; 95 × 5 = 475",
+      "explanation": "Считаем среднюю и последнюю части отдельно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Считаем среднюю и последнюю части отдельно.",
+      "subtitles": "Считаем среднюю и последнюю части отдельно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "14 − 9 + 475 = 480",
+      "explanation": "Осталось вычесть и сложить.",
+      "check": 480,
+      "visual_state": null,
+      "narration": "Осталось вычесть и сложить.",
+      "subtitles": "Осталось вычесть и сложить.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 480,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "sequence",
+    "terms": [
+      "Скобки",
+      "Умножение и деление слева направо",
+      "Вычитание и сложение"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "47 + 13 = 60",
+      "70 × 6 : 30 = 14; 540 : 60 = 9; 95 × 5 = 475",
+      "14 − 9 + 475 = 480"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "48 × 5 : 20 − 360 : (29 + 11) + 32 × 3",
+      "answer": 99
+    },
+    {
+      "prompt": "54 × 4 : 12 − 280 : (37 + 3) + 25 × 6",
+      "answer": 161
+    },
+    {
+      "prompt": "36 × 7 : 14 − 630 : (42 + 28) + 48 × 4",
+      "answer": 201
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "pending_independent_review",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128687-8",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  },
+  "parent_exercise": "9",
+  "parent_exercise_completion": "partial_continuation_not_in_source"
+}

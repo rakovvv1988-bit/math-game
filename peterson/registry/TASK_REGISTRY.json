@@ -33,21 +33,26 @@
       "part": 1,
       "indexed_links": 214,
       "verified_unique_exercises": 0,
-      "independently_verified": 0,
-      "published": 0,
-      "fully_accepted": 0
+      "independently_verified": 5,
+      "published": 5,
+      "fully_accepted": 0,
+      "source_verified_cards": 5,
+      "interactive_cards": 5,
+      "production_audio_cards": 0,
+      "scope_note": "Стр. 6; № 9.1 не закрывает весь № 9."
     },
     {
       "book": "workbook",
       "part": 2,
       "indexed_links": 206,
-      "verified_unique_exercises": 16,
-      "independently_verified": 18,
-      "published": 18,
+      "verified_unique_exercises": 32,
+      "independently_verified": 38,
+      "published": 38,
       "fully_accepted": 0,
-      "source_verified_cards": 18,
-      "interactive_cards": 18,
-      "production_audio_cards": 0
+      "source_verified_cards": 38,
+      "interactive_cards": 38,
+      "production_audio_cards": 0,
+      "scope_note": "Стр. 20–26."
     },
     {
       "book": "workbook",

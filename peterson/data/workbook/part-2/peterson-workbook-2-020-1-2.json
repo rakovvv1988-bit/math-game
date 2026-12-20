@@ -1,0 +1,119 @@
+{
+  "id": "peterson-workbook-2-020-1-2",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 20, № 1.2.",
+  "book": "workbook",
+  "part": 2,
+  "page": 20,
+  "exercise": "1.2",
+  "topic": "Порядок действий",
+  "type": "order_operations",
+  "prompt_summary": "Найди значение выражения, соблюдая порядок действий.",
+  "hints": [
+    "Начни со скобок.",
+    "Умножение и деление одной ступени выполняй слева направо.",
+    "Только потом переходи к сложению и вычитанию."
+  ],
+  "steps": [
+    {
+      "action": "7 × 5 − 8 = 27; 5 − 0 = 5",
+      "explanation": "Убери скобки, когда уже вычислил оба выражения внутри.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убери скобки, когда уже вычислил оба выражения внутри.",
+      "subtitles": "Убери скобки, когда уже вычислил оба выражения внутри.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30 × 4 : 20 = 6",
+      "explanation": "В первой цепочке сперва умножаем, затем делим.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В первой цепочке сперва умножаем, затем делим.",
+      "subtitles": "В первой цепочке сперва умножаем, затем делим.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "27 : 9 = 3; 5 : 5 × 2 = 2",
+      "explanation": "Эти два результата нужны перед финальным сложением и вычитанием.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Эти два результата нужны перед финальным сложением и вычитанием.",
+      "subtitles": "Эти два результата нужны перед финальным сложением и вычитанием.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6 + 3 − 2 = 7",
+      "explanation": "Осталось слева направо сложить и вычесть.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Осталось слева направо сложить и вычесть.",
+      "subtitles": "Осталось слева направо сложить и вычесть.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 7,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "30 × 4 : 20 + (7 × 5 − 8) : 9 − 5 : (5 − 0) × 2"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "7 × 5 − 8 = 27; 5 − 0 = 5",
+      "30 × 4 : 20 = 6",
+      "27 : 9 = 3; 5 : 5 × 2 = 2",
+      "6 + 3 − 2 = 7"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "6 × (9 − 5) : 3 + 2",
+      "answer": 10
+    },
+    {
+      "prompt": "(18 : 3 + 2) × 4 − 9",
+      "answer": 23
+    },
+    {
+      "prompt": "25 − 8 : 4 × 3 + 0 × 10",
+      "answer": 19
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

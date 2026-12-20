@@ -1,0 +1,131 @@
+{
+  "id": "peterson-workbook-1-006-8-2",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Рабочая тетрадь к учебнику углублённого уровня, 3 класс, часть 1. Просвещение, 2026, ISBN 978-5-09-128687-8. Официальный фрагмент, печатная стр. 6, № 8.2.",
+  "source_public_product_url": "https://prosv.ru/product/matematika-3-klass-rabochaya-tetrad-k-uchebniku-uglublyonnogo-urovnya-v-3-chastyah-chast-101/",
+  "book": "workbook",
+  "part": 1,
+  "page": 6,
+  "exercise": "8.2",
+  "topic": "Сравнение длительностей",
+  "type": "word_problem",
+  "prompt_summary": "По задаче № 8.2 из тетради найди общую длительность обучения трём командам. Ответ запиши в днях.",
+  "hints": [
+    "Переведи длительность первой части в дни.",
+    "Сначала узнай длительность второй части. Третья короче именно второй.",
+    "Сложи три найденные длительности."
+  ],
+  "steps": [
+    {
+      "action": "1 неделя = 7 дней",
+      "explanation": "Записываем первую длительность в днях.",
+      "check": 7,
+      "visual_state": null,
+      "narration": "Записываем первую длительность в днях.",
+      "subtitles": "Записываем первую длительность в днях.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 × 2 = 14 (дн.)",
+      "explanation": "На вторую команду ушло вдвое больше времени, чем на первую.",
+      "check": 14,
+      "visual_state": null,
+      "narration": "На вторую команду ушло вдвое больше времени, чем на первую.",
+      "subtitles": "На вторую команду ушло вдвое больше времени, чем на первую.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "14 − 5 = 9 (дн.)",
+      "explanation": "Третью команду выучили на пять дней быстрее второй.",
+      "check": 9,
+      "visual_state": null,
+      "narration": "Третью команду выучили на пять дней быстрее второй.",
+      "subtitles": "Третью команду выучили на пять дней быстрее второй.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 + 14 + 9 = 30 (дн.)",
+      "explanation": "Сумма трёх частей даёт общий срок.",
+      "check": 30,
+      "visual_state": null,
+      "narration": "Сумма трёх частей даёт общий срок.",
+      "subtitles": "Сумма трёх частей даёт общий срок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 30,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bars",
+    "segments": [
+      {
+        "label": "1-я · 7",
+        "value": 7
+      },
+      {
+        "label": "2-я · 14",
+        "value": 14
+      },
+      {
+        "label": "3-я · 9",
+        "value": 9
+      }
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "1 нед. = 7 дн.",
+      "7 × 2 = 14 (дн.)",
+      "14 − 5 = 9 (дн.)",
+      "7 + 14 + 9 = 30 (дн.)"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "На первую поделку ушло 4 дня, на вторую вдвое больше, на третью на 2 дня меньше, чем на вторую. Сколько дней заняла вся работа?",
+      "answer": 18
+    },
+    {
+      "prompt": "На первый маршрут ушло 5 минут, на второй втрое больше, а на третий на 4 минуты меньше, чем на второй. Сколько минут заняли маршруты вместе?",
+      "answer": 31
+    },
+    {
+      "prompt": "Первый этап занял 6 часов, второй вдвое дольше, третий на 3 часа короче второго. Сколько часов заняли три этапа?",
+      "answer": 27
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "pending_independent_review",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128687-8",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}
