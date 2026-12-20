@@ -2,7 +2,7 @@ import {isApproved} from './core.mjs?v=20261221-p1';
 import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261221-p1';
 import {schoolWorkbookModel,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261221-p1';
 import {validLessonReferenceCard} from './reference-mode.mjs?v=20261221-p1';
-import {buildColumnPlan} from '../column-engine.mjs?v=20261221-p2';
+import {buildColumnPlan} from '../column-engine.mjs?v=20261221-p3';
 
 const MAX_LINES=18, MAX_LINE=320, MAX_EXAMPLES=12;
 const DIVISION_KINDS=new Set(['division','division_column','long_division','division_sequence']);

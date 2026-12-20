@@ -27,6 +27,7 @@ export function validateColumnOperands(op,left,right){
  return {ok:true,operator,operands:[a,b]};
 }
 
+const gridValue=(role,value)=>Number.isInteger(value)&&(role==='borrow-donor'?value===-1:role==='borrow-ten'?value===10:value>=0&&value<=9);
 function builder(operator,a,b,result,columns,layout={kind:'stacked'}){
  const rows=[],givens=[],steps=[],rowIds=new Set(),cells=new Set();
  const row=(id,role,label,extra={})=>{
@@ -34,7 +35,7 @@ function builder(operator,a,b,result,columns,layout={kind:'stacked'}){
   rows.push({id,role,label,...extra});rowIds.add(id);return id;
  };
  const cell=(row,col,digit,role)=>{
-  if(!rowIds.has(row)||!Number.isInteger(col)||col<0||col>=columns||!Number.isInteger(digit)||digit<0||(role==='borrow-ten'?digit!==10:digit>9))throw Error('Invalid grid cell');
+  if(!rowIds.has(row)||!Number.isInteger(col)||col<0||col>=columns||!gridValue(role,digit))throw Error('Invalid grid cell');
   const id=row+':'+col;
   if(cells.has(id))throw Error('Repeated grid cell');
   cells.add(id);return {id,row,col,digit,role};
@@ -91,17 +92,21 @@ function subtraction(a,b){
   }
   calc.push({i,upper,lower,digit:upper-lower,borrow});
  }
- for(const v of calc)if(v.borrow)w.row('borrow-'+v.i,'borrow','Размен для разряда '+placeName(v.i));
+ for(const v of calc)if(v.borrow){
+  w.row('borrow-from-'+v.i,'borrow','Откуда заняли для разряда '+placeName(v.i));
+  w.row('borrow-'+v.i,'borrow','Размен для разряда '+placeName(v.i));
+ }
  stackRows(w,a,b,'−');
  w.row('result','result','Разность',{ruleBefore:true});
  for(const v of calc){
   const c=columns-1-v.i;
   if(v.borrow){
    const {donor,changes}=v.borrow,id='borrow-'+v.i;
-   const requirements=changes.map(x=>w.cell(id,columns-1-x.place,x.digit,'borrow-adjusted'));
+   const requirements=[w.cell('borrow-from-'+v.i,columns-1-donor,-1,'borrow-donor'),
+    ...changes.map(x=>w.cell(id,columns-1-x.place,x.digit,'borrow-adjusted'))];
    requirements.push(w.cell(id,c,10,'borrow-ten'));
    const detail=changes.length>1?' В разрядах между ними остаётся по 9.':'';
-   w.step('borrow','Займи одну единицу слева. Запиши, что осталось слева, а в разряде, который получил размен, добавь 10.',
+   w.step('borrow','Поставь −1 над разрядом, из которого занимаешь. Запиши, сколько там осталось, и отметь 10 в разряде, который получил размен.',
     'Заняли 1 из разряда '+placeName(donor)+'. После размена в разряде '+placeName(v.i)+' прибавилось 10, теперь там '+v.upper+'.'+detail,
     requirements,{place:v.i,donor,changed:changes});
   }
@@ -221,12 +226,12 @@ export function getColumnStep(plan,state){
 }
 export function applyColumnInput(plan,state,cellId,input){
  const done=(status,value=state,feedback)=>feedback===undefined?{state:value,status}:{state:value,status,feedback};
- const digit=typeof input==='string'&&/^(?:[0-9]|10)$/.test(input)?Number(input):input;
- if(typeof cellId!=='string'||!Number.isInteger(digit)||digit<0||digit>10||state?.planId!==plan.id||!state.values)return done('invalid',state,'Нужна одна цифра от 0 до 9.');
+ const digit=typeof input==='string'&&/^(?:[0-9]|10|[-−]1)$/.test(input)?Number(input.replace('−','-')):input;
+ if(typeof cellId!=='string'||!Number.isInteger(digit)||digit< -1||digit>10||state?.planId!==plan.id||!state.values)return done('invalid',state,'Нужна одна цифра от 0 до 9.');
  if(Object.hasOwn(state.values,cellId))return done('already');
  const step=getColumnStep(plan,state),cell=step?.cells.find(c=>c.id===cellId);
  if(!cell)return done('inactive',state,'Сначала заполни клетки текущего шага.');
- if(digit===10&&cell.role!=='borrow-ten')return done('invalid',state,'В эту клетку нужна одна цифра от 0 до 9.');
+ if((digit===10&&cell.role!=='borrow-ten')||(digit===-1&&cell.role!=='borrow-donor'))return done('invalid',state,'Это отметка для другой клетки размена.');
  if(cell.digit!==digit)return done('wrong',state,'Пока не совпало. Проверь этот разряд.');
  const values={...state.values,[cellId]:digit};
  const end=step.cells.every(c=>Object.hasOwn(values,c.id));

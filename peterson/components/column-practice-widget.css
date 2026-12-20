@@ -90,5 +90,5 @@
  .column-widget .column-widget-square input:focus-visible,.column-widget .column-widget-keypad button:focus-visible,.column-widget .column-widget-tool:focus-visible{outline:2px solid Highlight}
 }
 
-.column-widget .column-widget-keypad button[data-digit="10"]{grid-column:span 5}
+.column-widget .column-widget-keypad button:is([data-digit="10"],[data-digit="-1"]){grid-column:span 5}
 .column-widget .column-widget-keypad button[hidden]{display:none}

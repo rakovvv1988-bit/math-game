@@ -45,7 +45,7 @@ test('1000−7 visibly borrows across zeros then subtracts digit by digit withou
  const p=buildColumnPlan('-',1000,7),[borrow,...rest]=p.steps;
  assert.equal(borrow.kind,'borrow');assert.equal(borrow.donor,3);
  assert.deepEqual(borrow.changed,[{place:3,digit:0},{place:2,digit:9},{place:1,digit:9}]);
- assert.deepEqual(borrow.cells.map(c=>[c.col,c.digit,c.role]),[[0,0,'borrow-adjusted'],[1,9,'borrow-adjusted'],[2,9,'borrow-adjusted'],[3,10,'borrow-ten']]);
+ assert.deepEqual(borrow.cells.map(c=>[c.col,c.digit,c.role]),[[0,-1,'borrow-donor'],[0,0,'borrow-adjusted'],[1,9,'borrow-adjusted'],[2,9,'borrow-adjusted'],[3,10,'borrow-ten']]);
  assert.deepEqual(rest.map(s=>s.adjustedMinuend),[10,9,9]);assert.equal(digitString(cells(p,'answer')),'993');
  assert.equal(digitString(cells(buildColumnPlan('-',415,415),'answer')),'0');
 });
@@ -94,7 +94,7 @@ test('bounded arithmetic property test: result, carry grid, unique positions and
   const p=buildColumnPlan(op,a,b),all=[...p.givens,...p.steps.flatMap(s=>s.cells)],declared=new Set(p.rows.map(r=>r.id));
   assert.equal(p.result.value,value);
   assert.equal(new Set(all.map(c=>c.id)).size,all.length);
-  assert.ok(all.every(c=>declared.has(c.row)&&Number.isInteger(c.col)&&c.col>=0&&c.col<p.columns&&c.digit>=0&&(c.role==='borrow-ten'?c.digit===10:c.digit<=9)));
+  assert.ok(all.every(c=>declared.has(c.row)&&Number.isInteger(c.col)&&c.col>=0&&c.col<p.columns&&(c.role==='borrow-donor'?c.digit===-1:c.role==='borrow-ten'?c.digit===10:c.digit>=0&&c.digit<=9)));
   if(op==='/'){
    assert.equal(a,p.result.quotient*b+p.result.remainder);assert.ok(p.result.remainder<b);
    assert.equal(digitString(cells(p,'quotient')),String(value));
@@ -105,15 +105,21 @@ test('bounded arithmetic property test: result, carry grid, unique positions and
 
 test('741−286 uses 10 only in the receiving cells, not 1, and yields 455',()=>{
  const plan=buildColumnPlan('-',741,286);let state=createColumnState(plan);
- const marks=[];
+ const marks=[],donors=[];
  for(const step of plan.steps)for(const cell of step.cells){
   if(cell.role==='borrow-ten'){
    marks.push([step.place,cell.digit]);
    assert.equal(applyColumnInput(plan,state,cell.id,'1').status,'wrong');
   }else assert.equal(applyColumnInput(plan,state,cell.id,'10').status,'invalid');
+  if(cell.role==='borrow-donor'){
+   donors.push([step.place,cell.col,cell.digit]);
+   assert.equal(applyColumnInput(plan,state,cell.id,'1').status,'wrong');
+   assert.notEqual(applyColumnInput(plan,state,cell.id,'−1').status,'invalid');
+  }else assert.equal(applyColumnInput(plan,state,cell.id,'−1').status,'invalid');
   const next=applyColumnInput(plan,state,cell.id,String(cell.digit));
   assert.ok(['correct','step-complete','complete'].includes(next.status));state=next.state;
  }
  assert.deepEqual(marks,[[0,10],[1,10]]);
+ assert.deepEqual(donors,[[0,1,-1],[1,0,-1]]);
  assert.equal(plan.result.value,455);assert.equal(state.complete,true);
 });

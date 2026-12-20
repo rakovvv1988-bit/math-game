@@ -1,4 +1,4 @@
-import {applyColumnInput,buildColumnPlan,createColumnState} from '../column-engine.mjs?v=20261221-p2';
+import {applyColumnInput,buildColumnPlan,createColumnState} from '../column-engine.mjs?v=20261221-p3';
 
 const shownOp={'+':'+','-':'−','*':'×','/':':'};
 const digitPattern=/^[0-9]$/;
@@ -16,7 +16,7 @@ function pedagogicalHint(step,op){
   if(/sum|total|addition/i.test(kind+' '+role))return 'Сложи неполные произведения, каждое в своём разряде. Начни справа.';
   return 'Умножь цифру выбранного разряда на нужную цифру второго числа, добавь перенос, если он есть. В клетку впиши цифру нужного разряда.';
  }
- if(op==='-'&&/borrow/i.test(kind))return 'Из старшего разряда берём 1. После размена в младшем разряде добавляется 10. Запиши 10 в клетку размена и укажи, что осталось слева.';
+ if(op==='-'&&/borrow/i.test(kind))return 'Из старшего разряда берём 1. После размена в младшем разряде добавляется 10. Отметь −1 над разрядом, который отдаёт, и 10 в разряде, который получает. Отдельно запиши, что осталось после размена.';
  if(op==='-')return 'Сравни цифры в выделенном разряде. Если сверху не хватает, разменяй одну единицу ближайшего старшего разряда.';
  return 'Сложи цифры столбца и прибавь перенос, если он есть. Запиши в текущем разряде цифру единиц этой суммы.';
 }
@@ -54,9 +54,9 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
  let plan=null,state=null,activeId=null,destroyed=false,notified=false,nativeKeys=false;
  let slots=new Map(),rowNodes=new Map(),columnNodes=new Map(),lastTone='';
  const digitButtons=[];
- for(const n of [1,2,3,4,5,6,7,8,9,0,10]){
-  const button=node('button',{type:'button','data-digit':n},String(n));
-  if(n===10)button.hidden=true;
+ for(const n of [1,2,3,4,5,6,7,8,9,0,10,-1]){
+  const button=node('button',{type:'button','data-digit':n},n===-1?'−1':String(n));
+  if(n===10||n===-1)button.hidden=true;
   button.addEventListener('click',()=>submit(String(n),true));
   keypad.append(button);digitButtons.push(button);
  }
@@ -80,6 +80,7 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   const split=Number(plan.layout?.dividerAt);
   const quotient=mode()==='division-angle'&&cell.col>=split;
   if(quotient)return 'частное справа от уголка, колонка '+(cell.col-split+1);
+  if(cell.role==='borrow-donor')return 'отметка займа над разрядом, из которого заняли, колонка '+(cell.col+1);
   if(cell.role==='borrow-ten')return 'сколько прибавилось после размена, колонка '+(cell.col+1);
   return (row?.label??'текущая строка')+', колонка '+(cell.col+1);
  }
@@ -116,16 +117,16 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   for(const [id,slot] of slots){
    const digit=digitValue(state.values,id),selected=id===activeId;
    slot.input.hidden=!ids.has(id);slot.input.tabIndex=selected?0:-1;
-   slot.input.setAttribute('inputmode',nativeKeys?'numeric':'none');
+   slot.input.setAttribute('inputmode',nativeKeys?(slot.cell.role==='borrow-donor'?'text':'numeric'):'none');
    slot.input.value='';
-   slot.ink.hidden=ids.has(id);slot.ink.textContent=digit??'';
+   slot.ink.hidden=ids.has(id);slot.ink.textContent=digit==='-1'?'−1':digit??'';
    slot.square.setAttribute('data-filled',String(digit!==null));
    slot.square.setAttribute('data-active',String(selected));
    slot.square.setAttribute('data-editable',String(ids.has(id)));
   }
   for(const [key,row] of rowNodes)row.setAttribute('data-active',String(activeCell!==null&&key===String(activeCell.row)));
   for(const [col,items] of columnNodes)for(const square of items)square.setAttribute('data-column-active',String(activeCell?.col===col));
-  digitButtons.forEach((x,i)=>{x.disabled=state.complete;if(i===10)x.hidden=activeCell?.role!=='borrow-ten';});hintButton.disabled=state.complete;device.disabled=state.complete;
+  digitButtons.forEach((x,i)=>{x.disabled=state.complete;if(i===10)x.hidden=activeCell?.role!=='borrow-ten';if(i===11)x.hidden=activeCell?.role!=='borrow-donor';});hintButton.disabled=state.complete;device.disabled=state.complete;
   device.setAttribute('aria-pressed',String(nativeKeys));
   labelStepper();
  }
@@ -136,12 +137,12 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
  function submit(raw,keepFocus=false){
   if(destroyed||!plan||!state||state.complete||!activeId)return;
   const d=String(raw).trim();
-  const receiving=slots.get(activeId)?.cell.role==='borrow-ten';
-  if(!digitPattern.test(d)&&!(receiving&&d==='10')){markFeedback('В одну клетку вводится одна цифра от 0 до 9.','error');if(keepFocus)focusCell();return;}
+  const role=slots.get(activeId)?.cell.role,receiving=role==='borrow-ten',donating=role==='borrow-donor';
+  if(!digitPattern.test(d)&&!(receiving&&d==='10')&&!(donating&&/^[-−]1$/.test(d))){markFeedback(donating?'В этой клетке нужна отметка со знаком минус.':'Проверь, что записано в клетке.','error');if(keepFocus)focusCell();return;}
   const entry=applyColumnInput(plan,state,activeId,d);
   if(!entry||!entry.state)return;
   if(entry.status==='wrong'||entry.status==='invalid'||entry.status==='inactive'){
-   markFeedback(receiving?'Проверь, сколько единиц младшего разряда даёт размен, или открой подсказку.':'Цифра не подходит. Проверь выделенный разряд или открой подсказку.','error');
+   markFeedback(donating?'Здесь надо отметить, сколько взяли из старшего разряда.':receiving?'Проверь, сколько единиц младшего разряда даёт размен, или открой подсказку.':'Цифра не подходит. Проверь выделенный разряд или открой подсказку.','error');
    if(keepFocus)focusCell();
    return;
   }
@@ -166,7 +167,7 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   slot.input.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
    if(digitPattern.test(e.key)){
-    if(cell.role==='borrow-ten')return; // Let regular input handle both characters.
+    if(cell.role==='borrow-ten'||cell.role==='borrow-donor')return; // Let regular input handle both characters.
     e.preventDefault();choose(cell.id);submit(e.key,true);
    }
    else if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='ArrowUp'){
@@ -178,7 +179,7 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
   slot.input.addEventListener('input',e=>{
    if(e.isComposing)return;
    const value=slot.input.value;
-   if(cell.role==='borrow-ten'&&value==='1')return;
+   if(cell.role==='borrow-ten'&&value==='1'||cell.role==='borrow-donor'&&/^[-−]$/.test(value))return;
    slot.input.value='';
    if(value){choose(cell.id);submit(value,true);}
   });
@@ -213,8 +214,8 @@ export function mountColumnPractice(container,{a,b,op,onComplete}={}){
     if(c)square.append(node('span',{class:'column-widget-given'},String(c.digit)));
     else if(s){
      const ink=node('span',{class:'column-widget-digit'});
-     const input=node('input',{type:'text',maxlength:s.role==='borrow-ten'?'2':'1',autocomplete:'off',spellcheck:'false',inputmode:'none',
-      enterkeyhint:'next','aria-label':(s.role==='borrow-ten'?'Размен, ':'Цифра, ')+describe(s),'aria-describedby':uid+'-step '+uid+'-prompt'});
+     const input=node('input',{type:'text',maxlength:s.role==='borrow-ten'||s.role==='borrow-donor'?'2':'1',autocomplete:'off',spellcheck:'false',inputmode:'none',
+      enterkeyhint:'next','aria-label':(s.role==='borrow-ten'||s.role==='borrow-donor'?'Размен, ':'Цифра, ')+describe(s),'aria-describedby':uid+'-step '+uid+'-prompt'});
      const slot={square,ink,input,cell:s};slots.set(s.id,slot);wire(slot,s);
      square.append(ink,input);
     }
