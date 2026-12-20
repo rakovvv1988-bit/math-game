@@ -13,6 +13,7 @@ const projection=[
  [3,5,'7 response format',/options are not all recreated/i,[['7','response_options_partial']]],
  [3,6,'1.2, 1.3, 1.4*',/author and independently review/i,[['1.2','review_pending'],['1.3','review_pending'],['1.4*','review_pending']]],
  [3,6,'2.1',/author and independently review/i,[['2.1','review_pending']]],
+ [2,4,'9',/исходная таблица на девять чисел/u,[['9','insufficient_condition']],'reference-2025'],
  [2,29,'3',/детали конкретного чертежа/u,[['3','visual_unverified']],'reference-2025'],
  [2,30,'2',/однозначные фигуры/u,[['2','visual_unverified']],'reference-2025'],
  [2,31,'4',/80 и 89/u,[['4','insufficient_condition']],'reference-2025'],

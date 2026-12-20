@@ -1,0 +1,74 @@
+{
+  "id": "peterson-ref2025-workbook-2-006-1-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 3. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 6,
+  "exercise": "1.2",
+  "topic": "Подстановка в сумму",
+  "type": "reference_exercise",
+  "prompt_summary": "Вычисли m+n при m=2 985 804 и n=470 985.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "2 985 804 + 470 985 = 3 456 789",
+      "explanation": "Запиши слагаемые с выравниванием по единицам; при достижении десятка перенеси одну единицу в соседний старший разряд.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши слагаемые с выравниванием по единицам; при достижении десятка перенеси одну единицу в соседний старший разряд.",
+      "subtitles": "Запиши слагаемые с выравниванием по единицам; при достижении десятка перенеси одну единицу в соседний старший разряд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 3456789,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "2 985 804 + 470 985 = 3 456 789"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "2 985 804 + 470 985 = 3 456 789"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "36 840 + 2 965",
+      "answer": 39805
+    },
+    {
+      "prompt": "75 090 − 2798",
+      "answer": 72292
+    },
+    {
+      "prompt": "486 300 − 5146",
+      "answer": 481154
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-3/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

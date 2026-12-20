@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-2-007-2-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 3. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 7,
+  "exercise": "2.4*",
+  "topic": "Целое на 25 больше половины",
+  "type": "reference_exercise",
+  "prompt_summary": "Полный мешок муки на 25 кг тяжелее своей половины. Найди массу полного мешка.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "Целое = половина + половина",
+      "explanation": "Обе части по определению одинаковые.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Обе части по определению одинаковые.",
+      "subtitles": "Обе части по определению одинаковые.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Целое − половина = 25 кг",
+      "explanation": "Это масса второй половины.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это масса второй половины.",
+      "subtitles": "Это масса второй половины.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "25 + 25 = 50 кг",
+      "explanation": "Две одинаковые части возвращают целое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Две одинаковые части возвращают целое.",
+      "subtitles": "Две одинаковые части возвращают целое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 50,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "Одна половина",
+      "Другая половина"
+    ],
+    "values": [
+      25,
+      25
+    ],
+    "total": 50
+  },
+  "notebook": {
+    "lines": [
+      "Целое = половина + половина",
+      "Целое − половина = 25 кг",
+      "25 + 25 = 50 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Целое больше своей половины на 37. Чему равно целое?",
+      "answer": 74
+    },
+    {
+      "prompt": "Половина мешка 18 кг. Полная масса?",
+      "answer": 36
+    },
+    {
+      "prompt": "У числа половина 41. На сколько целое больше неё?",
+      "answer": 41
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-3/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
