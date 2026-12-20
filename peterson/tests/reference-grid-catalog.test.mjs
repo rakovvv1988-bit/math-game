@@ -35,6 +35,7 @@ test('catalog grid discovers reference-only pages across all parts with the orig
   {part:2,page_labels:{27:[['1','2-14-1'],['2','2-14-2']]}},
   {part:3,page_labels:{5:[['1','3-2-1'],['2','3-2-2']]}}
  ]};
+ payloads['WORKBOOK_EXPLICIT_HOLDS.json']={version:1,parts:{1:{8:[['1б','variant_conflict']]}}};
  const requests=[];
  globalThis.fetch=async p=>{
   const u=new URL(p);
@@ -62,10 +63,15 @@ test('catalog grid discovers reference-only pages across all parts with the orig
   assert.deepEqual(added,['№ 1 2025: 1']);assert.deepEqual(missing,['№ 2']);
   assert.match(root.textContent,/Карточки 2026: 0 Справочные карточки 2025: 1/);
   assert.match(root.textContent,/Номера взяты из прежнего указателя и могут отличаться/);
+  const known=find(x=>x.className==='worklist-holds');
+  assert.equal(known.length,i===0?1:0);
+  if(i===0)assert.match(known[0].textContent,/№ 1б В источниках разные варианты задания/);
  }
  const book=select('Пособие');book.value='textbook';book.handlers.change();
  assert.ok(find(x=>x.className==='panel coverage-panel')[0].hidden);
  assert.equal(link(refs[2].id),undefined);
  assert.equal(find(x=>x.className==='panel worklist-panel').length,0);
  assert.ok(requests.every(path=>path.startsWith('/math-game/peterson/registry/')));
+ assert.equal(requests.filter(path=>path.endsWith('/WORKBOOK_EXPLICIT_HOLDS.json')).length,1);
+ assert.ok(!requests.some(path=>path.endsWith('/WORKBOOK_COVERAGE_LEDGER.json')));
 });

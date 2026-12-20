@@ -1,0 +1,112 @@
+{
+  "id": "peterson-ref2025-workbook-2-054-1a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 35. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 54,
+  "exercise": "1а",
+  "topic": "Уравнение из равновесия",
+  "type": "reference_exercise",
+  "prompt_summary": "В справочном варианте массу кота обозначим x кг. Эта масса вместе с 2 кг уравновешивает грузы 5 кг и 3 кг. Запиши уравнение и найди массу кота.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "x + 2 = 5 + 3",
+      "explanation": "Две стороны весов в равновесии, поэтому их общие массы одинаковы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Две стороны весов в равновесии, поэтому их общие массы одинаковы.",
+      "subtitles": "Две стороны весов в равновесии, поэтому их общие массы одинаковы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5 + 3 = 8; x + 2 = 8",
+      "explanation": "Вычисли известную сторону; получится простое уравнение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычисли известную сторону; получится простое уравнение.",
+      "subtitles": "Вычисли известную сторону; получится простое уравнение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 8 − 2 = 6 кг",
+      "explanation": "Вычти добавленный груз и проверь: 6+2=8.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти добавленный груз и проверь: 6+2=8.",
+      "subtitles": "Вычти добавленный груз и проверь: 6+2=8.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 6,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "Масса кота",
+      "Дополнительный груз"
+    ],
+    "values": [
+      6,
+      2
+    ],
+    "total": 8
+  },
+  "notebook": {
+    "lines": [
+      "x + 2 = 5 + 3",
+      "5 + 3 = 8; x + 2 = 8",
+      "x = 8 − 2 = 6 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x + 3 = 4 + 8",
+      "answer": 9
+    },
+    {
+      "prompt": "y + 4 = 6 + 7",
+      "answer": 9
+    },
+    {
+      "prompt": "x + 7 = 9 + 12",
+      "answer": 14
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "self_check": [
+    "Рисунок выполнен как наша условная схема, не копия весов из тетради.",
+    "Личную цель и план формулируй сам: какое действие на известной стороне надо выполнить?"
+  ],
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-35/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

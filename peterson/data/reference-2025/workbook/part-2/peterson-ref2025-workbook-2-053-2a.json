@@ -1,0 +1,160 @@
+{
+  "id": "peterson-ref2025-workbook-2-053-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 34. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 53,
+  "exercise": "2а",
+  "topic": "Неизвестный компонент",
+  "type": "reference_exercise",
+  "prompt_summary": "Дополни список всех шести схем: x−a=b; a:x=b; x+a=b; a·x=b. Слева — действие с x, справа — правило нахождения. Для деления учитывай ненулевой делитель.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "x + a = b → x = b − a",
+      "explanation": "Из суммы вычти известное слагаемое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из суммы вычти известное слагаемое.",
+      "subtitles": "Из суммы вычти известное слагаемое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x − a = b → x = b + a",
+      "explanation": "Чтобы вернуть уменьшаемое, восстанавливаем отнятую часть.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы вернуть уменьшаемое, восстанавливаем отнятую часть.",
+      "subtitles": "Чтобы вернуть уменьшаемое, восстанавливаем отнятую часть.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "a − x = b → x = a − b",
+      "explanation": "Часть, которую отняли, — разница между исходным числом и остатком.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Часть, которую отняли, — разница между исходным числом и остатком.",
+      "subtitles": "Часть, которую отняли, — разница между исходным числом и остатком.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "a · x = b → x = b : a",
+      "explanation": "Найди число равных долей, если a ненулевое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Найди число равных долей, если a ненулевое.",
+      "subtitles": "Найди число равных долей, если a ненулевое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "a : x = b → x = a : b",
+      "explanation": "Если частное ненулевое, раздели делимое на частное. В целых числах эта запись требует делимости.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если частное ненулевое, раздели делимое на частное. В целых числах эта запись требует делимости.",
+      "subtitles": "Если частное ненулевое, раздели делимое на частное. В целых числах эта запись требует делимости.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x : a = b → x = b · a",
+      "explanation": "Из количества долей и размера каждой верни целое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из количества долей и размера каждой верни целое.",
+      "subtitles": "Из количества долей и размера каждой верни целое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Дописаны схемы a−x=b и x:a=b.",
+      "Для всех шести схем записано обратное действие.",
+      "При делении не допускается нулевой делитель; личная цель и план перечислены отдельно."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x + a = b → x = b − a",
+      "x − a = b → x = b + a",
+      "a − x = b → x = a − b",
+      "a · x = b → x = b : a",
+      "a : x = b → x = a : b",
+      "x : a = b → x = b · a"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x + a = b → x = b − a",
+      "x − a = b → x = b + a",
+      "a − x = b → x = a − b",
+      "a · x = b → x = b : a",
+      "a : x = b → x = a : b",
+      "x : a = b → x = b · a"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x + 7 = 13",
+      "answer": 6
+    },
+    {
+      "prompt": "x : 3 = 9",
+      "answer": 27
+    },
+    {
+      "prompt": "24 : x = 4",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "self_check": [
+    "Вариант цели: выяснить, когда можно переставить компоненты. План: решить два числовых примера и проверить подстановкой.",
+    "Личную цель приложение не оценивает."
+  ],
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-34/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

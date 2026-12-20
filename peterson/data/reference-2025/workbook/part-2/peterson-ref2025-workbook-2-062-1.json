@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-2-062-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 41. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 62,
+  "exercise": "1",
+  "topic": "Остатки ниже делителя",
+  "type": "reference_exercise",
+  "prompt_summary": "Назови все возможные остатки при делении на 2, 756, 6 и произвольный положительный делитель y. Длинные списки запиши диапазоном.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "Делитель 2 → 0, 1",
+      "explanation": "Остаток два или больше позволил бы вычесть ещё один делитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Остаток два или больше позволил бы вычесть ещё один делитель.",
+      "subtitles": "Остаток два или больше позволил бы вычесть ещё один делитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "756 → от 0 до 755",
+      "explanation": "Максимальный остаток на единицу меньше делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Максимальный остаток на единицу меньше делителя.",
+      "subtitles": "Максимальный остаток на единицу меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6 → от 0 до 5; y → от 0 до y−1",
+      "explanation": "Правило работает для любого положительного целого делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Правило работает для любого положительного целого делителя.",
+      "subtitles": "Правило работает для любого положительного целого делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Отметил ноль во всех диапазонах.",
+      "Для чисел указаны верхние пределы 1,755,5.",
+      "Для положительного целого y указан диапазон от 0 до y−1."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "Делитель 2 → 0, 1",
+      "756 → от 0 до 755",
+      "6 → от 0 до 5; y → от 0 до y−1"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "Делитель 2 → 0, 1",
+      "756 → от 0 до 755",
+      "6 → от 0 до 5; y → от 0 до y−1"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Максимальный остаток при делении на 8?",
+      "answer": 7
+    },
+    {
+      "prompt": "Минимальный остаток при делении на 325?",
+      "answer": 0
+    },
+    {
+      "prompt": "Сколько разных остатков при делении на 6?",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-41/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

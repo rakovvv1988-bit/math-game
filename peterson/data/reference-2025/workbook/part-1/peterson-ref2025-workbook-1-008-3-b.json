@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-1-008-3-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-01-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 8,
+  "exercise": "3б",
+  "topic": "Деление и умножение слева направо",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 450 : 9 × 70 + (8 × 60 − 300 : 5) : 70.",
+  "hints": [
+    "Внутри скобок сначала считаем произведение и частное, затем вычитание.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "8 × 60 = 480; 300 : 5 = 60; 480 − 60 = 420",
+      "explanation": "Внутри скобок сначала считаем произведение и частное, затем вычитание.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Внутри скобок сначала считаем произведение и частное, затем вычитание.",
+      "subtitles": "Внутри скобок сначала считаем произведение и частное, затем вычитание.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "450 : 9 × 70 = 3500; 420 : 70 = 6",
+      "explanation": "В первой части делим на девять и только потом умножаем на семьдесят.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В первой части делим на девять и только потом умножаем на семьдесят.",
+      "subtitles": "В первой части делим на девять и только потом умножаем на семьдесят.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3500 + 6 = 3506",
+      "explanation": "Когда обе части готовы, складываем.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Когда обе части готовы, складываем.",
+      "subtitles": "Когда обе части готовы, складываем.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 3506,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "8 × 60 = 480; 300 : 5 = 60; 480 − 60 = 420",
+      "450 : 9 × 70 = 3500; 420 : 70 = 6",
+      "3500 + 6 = 3506"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 72 : 8 × 6 + (7 × 8 − 16 : 2) : 12.",
+      "answer": 58
+    },
+    {
+      "prompt": "Вычисли 36 : 6 × 5 + (4 × 8 − 16 : 2) : 6.",
+      "answer": 34
+    },
+    {
+      "prompt": "Вычисли 48 : 8 × 7 + (7 × 8 − 20 : 2) : 2.",
+      "answer": 65
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-1/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

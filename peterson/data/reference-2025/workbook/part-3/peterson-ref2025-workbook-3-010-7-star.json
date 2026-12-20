@@ -1,0 +1,115 @@
+{
+  "id": "peterson-ref2025-workbook-3-010-7-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-05-7); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 10,
+  "exercise": "7*",
+  "topic": "Разложение суммы на доли",
+  "type": "guided_practice",
+  "prompt_summary": "Всего 12 кг двух овощей. Репы в 5 раз больше, чем брюквы. Найди массу каждого вида.",
+  "hints": [
+    "Если брюква — одна доля, репа состоит из пяти таких же долей.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "5 долей + 1 доля = 6 долей",
+      "explanation": "Если брюква — одна доля, репа состоит из пяти таких же долей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если брюква — одна доля, репа состоит из пяти таких же долей.",
+      "subtitles": "Если брюква — одна доля, репа состоит из пяти таких же долей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12 : 6 = 2 кг",
+      "explanation": "Из общей массы на каждую равную долю приходится по два килограмма.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из общей массы на каждую равную долю приходится по два килограмма.",
+      "subtitles": "Из общей массы на каждую равную долю приходится по два килограмма.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 × 5 = 10 кг репы; брюквы 2 кг",
+      "explanation": "Проверь, что десять плюс два дают двенадцать, а отношение равно пяти.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверь, что десять плюс два дают двенадцать, а отношение равно пяти.",
+      "subtitles": "Проверь, что десять плюс два дают двенадцать, а отношение равно пяти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    10,
+    2
+  ],
+  "input": {
+    "labels": [
+      "Репа, кг",
+      "Брюква, кг"
+    ],
+    "kind": "list"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "репа",
+      "брюква"
+    ],
+    "values": [
+      5,
+      1
+    ],
+    "total": 6
+  },
+  "notebook": {
+    "lines": [
+      "5 долей + 1 доля = 6 долей",
+      "12 : 6 = 2 кг",
+      "2 × 5 = 10 кг репы; брюквы 2 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Всего 18 кг, первого в 5 раз больше второго. Сколько кг второго?",
+      "answer": 3
+    },
+    {
+      "prompt": "Всего 21 кг, первого в 6 раз больше второго. Сколько кг первого?",
+      "answer": 18
+    },
+    {
+      "prompt": "Всего 25 кг, первого в 4 раза больше второго. Сколько кг первого?",
+      "answer": 20
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-5/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

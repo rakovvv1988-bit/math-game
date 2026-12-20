@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-2-064-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 42. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 64,
+  "exercise": "5",
+  "topic": "Шифр по убыванию",
+  "type": "reference_exercise",
+  "prompt_summary": "Посчитай четыре значения: Е — 58 486+974 569; В — 23 216 342−15 981; О — 26 040×900; Н — 303 600:60. Запиши буквы от наибольшего значения к наименьшему.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "Е = 1 033 055; В = 23 200 361",
+      "explanation": "Сложи и вычти по разрядам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сложи и вычти по разрядам.",
+      "subtitles": "Сложи и вычти по разрядам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "О = 26 040 × 9 × 100 = 23 436 000; Н = 30 360 : 6 = 5060",
+      "explanation": "Для круглых множителей и делителей перенеси общий масштаб.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для круглых множителей и делителей перенеси общий масштаб.",
+      "subtitles": "Для круглых множителей и делителей перенеси общий масштаб.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "О > В > Е > Н",
+      "explanation": "По порядку получается ОВЕН.",
+      "check": null,
+      "visual_state": null,
+      "narration": "По порядку получается ОВЕН.",
+      "subtitles": "По порядку получается ОВЕН.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": "ОВЕН",
+  "input": {
+    "kind": "text"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "Е = 1 033 055; В = 23 200 361",
+      "О = 26 040 × 9 × 100 = 23 436 000; Н = 30 360 : 6 = 5060",
+      "О > В > Е > Н"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "Е = 1 033 055; В = 23 200 361",
+      "О = 26 040 × 9 × 100 = 23 436 000; Н = 30 360 : 6 = 5060",
+      "О > В > Е > Н"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "31 050 × 300",
+      "answer": 9315000
+    },
+    {
+      "prompt": "Напиши наибольшее из 399, 3900 и 3090",
+      "answer": 3900
+    },
+    {
+      "prompt": "604 800 : 60",
+      "answer": 10080
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-42/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

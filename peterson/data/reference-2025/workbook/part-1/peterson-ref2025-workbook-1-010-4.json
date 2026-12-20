@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-1-010-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-03-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 10,
+  "exercise": "4",
+  "topic": "Скобки и действия одинакового приоритета",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 34 : 2 × (45 : 15) − 640 : 80 × 3.",
+  "hints": [
+    "Сначала вычисли результат в скобках.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "45 : 15 = 3",
+      "explanation": "Сначала вычисли результат в скобках.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала вычисли результат в скобках.",
+      "subtitles": "Сначала вычисли результат в скобках.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "34 : 2 × 3 = 51; 640 : 80 × 3 = 24",
+      "explanation": "В каждой части слева сначала выполняется деление, потом умножение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждой части слева сначала выполняется деление, потом умножение.",
+      "subtitles": "В каждой части слева сначала выполняется деление, потом умножение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "51 − 24 = 27",
+      "explanation": "Когда оба значения вычислены, вычитаем второе из первого.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Когда оба значения вычислены, вычитаем второе из первого.",
+      "subtitles": "Когда оба значения вычислены, вычитаем второе из первого.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 27,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "45 : 15 = 3",
+      "34 : 2 × 3 = 51; 640 : 80 × 3 = 24",
+      "51 − 24 = 27"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 24 : 3 × (18 : 6) − 40 : 10 × 2.",
+      "answer": 16
+    },
+    {
+      "prompt": "Вычисли 32 : 4 × (24 : 6) − 56 : 7 × 3.",
+      "answer": 8
+    },
+    {
+      "prompt": "Вычисли 42 : 7 × (35 : 5) − 72 : 8 × 2.",
+      "answer": 24
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-3/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

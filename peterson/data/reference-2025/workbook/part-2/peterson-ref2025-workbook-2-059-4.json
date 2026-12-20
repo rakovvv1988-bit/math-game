@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-2-059-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 39. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 59,
+  "exercise": "4",
+  "topic": "Два объёма",
+  "type": "reference_exercise",
+  "prompt_summary": "а) Найди объём коробки размером 8 × 5 × 4 метра. б) Найди объём куба с ребром 3 см.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "8 × 5 = 40 м²",
+      "explanation": "Вначале найди площадь основания коробки.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вначале найди площадь основания коробки.",
+      "subtitles": "Вначале найди площадь основания коробки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "40 × 4 = 160 м³",
+      "explanation": "Четыре одинаковых слоя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Четыре одинаковых слоя.",
+      "subtitles": "Четыре одинаковых слоя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 × 3 × 3 = 27 см³",
+      "explanation": "У куба все три измерения равны трём сантиметрам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У куба все три измерения равны трём сантиметрам.",
+      "subtitles": "У куба все три измерения равны трём сантиметрам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    160,
+    27
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · м³",
+      "б · см³"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "8 × 5 = 40 м²",
+      "40 × 4 = 160 м³",
+      "3 × 3 × 3 = 27 см³"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "8 × 5 = 40 м²",
+      "40 × 4 = 160 м³",
+      "3 × 3 × 3 = 27 см³"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Объём коробки 9×2×5?",
+      "answer": 90
+    },
+    {
+      "prompt": "Объём куба с ребром 4?",
+      "answer": 64
+    },
+    {
+      "prompt": "Объём коробки 1×7×3?",
+      "answer": 21
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-39/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

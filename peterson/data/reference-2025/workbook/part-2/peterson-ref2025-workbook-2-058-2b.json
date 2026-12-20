@@ -1,0 +1,110 @@
+{
+  "id": "peterson-ref2025-workbook-2-058-2b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 38. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 58,
+  "exercise": "2б",
+  "topic": "Когда равенство задаёт правило",
+  "type": "reference_exercise",
+  "prompt_summary": "Сравни формулу периметра с уравнением для неизвестного числа. Затем выпиши новые для тебя связи из указанного в тетради параграфа учебника.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "P = 4a",
+      "explanation": "Одно правило годится для разных длин стороны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Одно правило годится для разных длин стороны.",
+      "subtitles": "Одно правило годится для разных длин стороны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4x = 36 → x = 9",
+      "explanation": "Уравнение здесь просит найти конкретное значение x.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Уравнение здесь просит найти конкретное значение x.",
+      "subtitles": "Уравнение здесь просит найти конкретное значение x.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Подставь a=3, затем a=6",
+      "explanation": "Правило даёт разные значения периметра: 12 и 24.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Правило даёт разные значения периметра: 12 и 24.",
+      "subtitles": "Правило даёт разные значения периметра: 12 и 24.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "В примере объяснена разница между общим правилом и поиском конкретного корня.",
+      "Формулы из собственного учебника сверены по своей странице; карточка содержание указанной страницы не подменяет."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "P = 4a",
+      "4x = 36 → x = 9",
+      "Подставь a=3, затем a=6"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "P = 4a",
+      "4x = 36 → x = 9",
+      "Подставь a=3, затем a=6"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Периметр квадрата со стороной 3",
+      "answer": 12
+    },
+    {
+      "prompt": "Периметр квадрата со стороной 6",
+      "answer": 24
+    },
+    {
+      "prompt": "4x = 36",
+      "answer": 9
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-38/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

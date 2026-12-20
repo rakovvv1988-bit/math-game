@@ -28,6 +28,10 @@ for(const part of [1,3]){
     count++;
   }
 }
-assert.ok(!referenceCards(manifest,{book:'workbook',part:1,page:5}).some(e=>e.exercise==='6б'));
+const possible6b=referenceCards(manifest,{book:'workbook',part:1,page:5}).filter(e=>e.exercise==='6б');
+assert.deepEqual(possible6b.map(e=>e.id),['peterson-ref2025-workbook-1-005-6-b-variants']);
+const paired6b=await read(possible6b[0].path);
+assert.equal(paired6b.edition_verified,false);
+assert.equal(gradeFields(answerShape(paired6b.answer,paired6b.input),['418']),null);
 assert.ok(!referenceCards(manifest,{book:'workbook',part:1,page:6}).some(e=>['9.2','9.3*'].includes(e.exercise)));
 console.log(count+' reference examples verified; Part 2 retained; unpublished continuation held');
