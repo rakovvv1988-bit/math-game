@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "books": {
+    "workbook": {
+      "2": [
+        {
+          "id": "peterson-ref2025-workbook-2-033-1-1-a",
+          "page": 33,
+          "exercise": "1.1а",
+          "topic": "Отражение относительно вертикальной прямой",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-033-1-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-033-1-1-b",
+          "page": 33,
+          "exercise": "1.1б",
+          "topic": "Отражение относительно горизонтальной прямой",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-033-1-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-033-2-1-a",
+          "page": 33,
+          "exercise": "2.1а",
+          "topic": "Отражение относительно вертикальной прямой",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-033-2-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-033-2-1-b",
+          "page": 33,
+          "exercise": "2.1б",
+          "topic": "Отражение относительно горизонтальной прямой",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-033-2-1-b.json",
+          "reference_status": "independently_verified"
+        }
+      ]
+    }
+  }
+}
