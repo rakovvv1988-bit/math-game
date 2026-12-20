@@ -268,11 +268,20 @@ function divisionSignature(raw){
  const i=divisionIndex(raw,data),item=data.items[i];
  return {signature:i+':'+item.dividend+':'+item.divisor,item};
 }
+const divisionAction=step=>typeof step==='string'?step:step?.operation??step?.math??step?.action??'';
 const divisionSubtractions=step=>{
- const action=typeof step==='string'?step:step?.operation??step?.math??step?.action??'';
+ const action=divisionAction(step);
  if(typeof action!=='string')return [];
  return [...action.matchAll(/([0-9][0-9 \u00a0\u202f]*?)\s*[−-]\s*([0-9][0-9 \u00a0\u202f]*?)\s*=\s*([0-9][0-9 \u00a0\u202f]*)/gu)].map(m=>m.slice(1).map(x=>Number(x.replace(/\s/gu,''))));
 };
+// Accept a zero quotient digit only as a stand-alone operation for this row and divisor.
+function explicitZeroDigit(step,row,divisor){
+ if(row.digit!==0)return false;
+ const action=divisionAction(step);
+ if(typeof action!=='string')return false;
+ const m=/^([0-9]+(?:[ \u00a0\u202f][0-9]{3})*)\s*[:÷]\s*([0-9]+(?:[ \u00a0\u202f][0-9]{3})*)\s*=\s*0$/u.exec(action.trim());
+ return !!m&&Number(m[1].replace(/\s/gu,''))===row.partial&&Number(m[2].replace(/\s/gu,''))===divisor;
+}
 // On a setup/check step keep the same diagram. An explicit row explanation opens
 // exactly its own digit. Older summary-only cards fall back to per-example steps.
 export function divisionExplainRows(steps,stepIndex,fallback){
@@ -287,7 +296,8 @@ export function divisionExplainRows(steps,stepIndex,fallback){
  let matches=0,display=0;
  for(let i=first;i<=last;i++){
   const row=rowSet[matches];
-  if(row&&divisionSubtractions(steps[i]).some(([a,b,c])=>a===row.partial&&b===row.product&&c===row.remainder))matches++;
+  if(row&&(divisionSubtractions(steps[i]).some(([a,b,c])=>a===row.partial&&b===row.product&&c===row.remainder)
+   ||explicitZeroDigit(steps[i],row,current.item.divisor)))matches++;
   if(i===stepIndex)display=matches;
  }
  return matches>0?display:stepIndex-first+1;
