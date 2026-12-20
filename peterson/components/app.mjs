@@ -1,4 +1,5 @@
 import {createDeviceReader} from './device-reader.mjs?v=20261220-r38';
+import {verifiedVirtualCard} from './virtual-workbook-data.mjs?v=20261220-r38';
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r38';
 import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r38';
 import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r38';
@@ -215,6 +216,26 @@ async function catalog(){
  // A missing lesson-only manifest still falls back to the ordinary canonical catalog.
  update(s,{preserveAddress:params.get('view')!==LESSON_ONLY_VIEW});
 }
+const VIRTUAL_WORKBOOK_MODE='2026';
+const VIRTUAL_WORKBOOK_FROM='virtual-workbook';
+async function readVirtualWorkbookCard(query){
+ if([...query.keys()].length!==3||
+  !['mode','id','from'].every(name=>query.getAll(name).length===1)||
+  query.get('mode')!==VIRTUAL_WORKBOOK_MODE||query.get('from')!==VIRTUAL_WORKBOOK_FROM)return null;
+ const id=query.get('id'),match=/^peterson-workbook-([123])-(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*$/.exec(id);
+ if(!match)return null;
+ const part=Number(match[1]),page=Number(match[2]);
+ if(page<1||page>WORKBOOK_PAGES)return null;
+ const manifest=await index(),entries=manifest?.books?.workbook?.[part];
+ const matches=Array.isArray(entries)?entries.filter(row=>row?.id===id):[];
+ if(matches.length!==1)return null;
+ const [row]=matches,path='data/workbook/part-'+part+'/'+id+'.json';
+ if(row.path!==path||row.page!==page)return null;
+ try{
+  const card=await json(path);
+  return verifiedVirtualCard(card,row,part,page)?{card,href:route('virtual-workbook',{part,page})}:null;
+ }catch{return null;}
+}
 async function readLessonReferenceCard(entry){
  if(!entry)return null;
  try{const card=await json(entry.path);return validLessonReferenceCard(card,entry)?card:null}catch{return null}
@@ -250,7 +271,9 @@ const mentorNames={max:'Макс',alisa:'Алиса'};
 let voice,prefKey;
 try{prefKey=familyKey(localStorage,null)+':mentor';voice=localStorage.getItem(prefKey)==='alisa'?'alisa':'max'}catch{voice='max'}
 async function lesson(){
- const mode=params.get('mode'),reference=mode===REFERENCE_MODE,c=await loadCard(params.get('id'),mode,params.get('locator'));
+ const mode=params.get('mode'),reference=mode===REFERENCE_MODE;
+ const exactSheet=mode===VIRTUAL_WORKBOOK_MODE?await readVirtualWorkbookCard(params):null;
+ const c=exactSheet?.card??await loadCard(params.get('id'),mode,params.get('locator'));
  if(!c){header('Петерсон · 3 класс','Карточка недоступна',reference?'Справочный разбор не прошёл проверку или недоступен.':isReferenceId(params.get('id'))?'Для этого разбора нужна отдельная ссылка из режима решебника.':'Для этого номера пока нет подтверждённого материала.');main.append(A('index.html','Вернуться к выбору','button'));return}
  const demo=c.id===DEMO.id,lessonOnly=reference&&c.locator_mode===LESSON_ONLY_LOCATOR,s=demo?{}:{book:c.book,part:c.part,page:c.page,...(reference?{year:'2025'}:{})};
  const byline=demo?'Авторский пример':BOOKS[c.book]+' · Часть '+c.part+(lessonOnly?' · Урок '+c.lesson+' · печатная страница не подтверждена':(reference?' · Ориентир: стр. ':' · Страница ')+c.page)+' · № '+c.exercise;
@@ -260,8 +283,8 @@ async function lesson(){
   const now=performance.now();a=updateAttempt(a,{type:'time',ms:document.hidden?0:Math.min(now-last,30000)});last=now;
   let ok=saveAttempt(localStorage,key,a);saved.textContent=ok?'Записано на этом устройстве':'Запись на этом устройстве не удалась';
  };
- const fromVirtual=fromVirtualP27(params,c);
- const saved=P('Сохраняется на этом устройстве','muted'), top=E('div',{class:'row topbar'},A(fromVirtual?VIRTUAL_P27:lessonOnly?lessonReferenceCatalogUrl(c.part,c.lesson):route('index',s),fromVirtual?'← К виртуальной странице':'← К выбору','button'),saved);
+ const sheetBack=exactSheet?.href??(fromVirtualP27(params,c)?VIRTUAL_P27:null);
+ const saved=P('Сохраняется на этом устройстве','muted'), top=E('div',{class:'row topbar'},A(sheetBack??(lessonOnly?lessonReferenceCatalogUrl(c.part,c.lesson):route('index',s)),sheetBack?'← К виртуальной странице':'← К выбору','button'),saved);
  const status=E('p',{'aria-live':'polite',class:'muted'},a.status),mentor=E('strong',{},mentorNames[voice]),stage=E('section',{class:'panel','aria-label':'Текущий шаг'}),actions=E('div',{class:'actions','aria-label':'Режим работы'});
  const reader=createDeviceReader(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance);
  const sayText=E('p',{class:'muted','aria-live':'polite'});
