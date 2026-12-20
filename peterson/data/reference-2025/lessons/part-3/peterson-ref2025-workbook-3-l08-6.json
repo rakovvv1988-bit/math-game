@@ -1,0 +1,114 @@
+{
+  "id": "peterson-ref2025-workbook-3-l08-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 8. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "6",
+  "topic": "Схема вычисления с тремя ветвями",
+  "type": "guided_practice",
+  "prompt_summary": "Верхние действия в схеме: 100:20, 7+5 и 8×5. Соедини первые две ветви умножением. Из третьей вычти 24. К произведению первых двух прибавь 31, затем вычти результат третьей. Заполни шесть полей и запиши одно выражение.",
+  "hints": [
+    "В верхней строке три независимых результата.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "5, 12, 40",
+      "explanation": "В верхней строке три независимых результата.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В верхней строке три независимых результата.",
+      "subtitles": "В верхней строке три независимых результата.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5×12=60; 40−24=16",
+      "explanation": "Переходим к связям между промежуточными полями.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переходим к связям между промежуточными полями.",
+      "subtitles": "Переходим к связям между промежуточными полями.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(100:20)×(7+5)+31−(8×5−24)=75",
+      "explanation": "Скобки сохраняют работу ветвей при записи одной строкой.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Скобки сохраняют работу ветвей при записи одной строкой.",
+      "subtitles": "Скобки сохраняют работу ветвей при записи одной строкой.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    5,
+    12,
+    40,
+    60,
+    16,
+    75
+  ],
+  "input": {
+    "labels": [
+      "100:20",
+      "7+5",
+      "8×5",
+      "произведение",
+      "разность",
+      "итог"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "5, 12, 40",
+      "5×12=60; 40−24=16",
+      "(100:20)×(7+5)+31−(8×5−24)=75"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "(100:25)×(7+2)+14−(4×6−9)=?",
+      "answer": 35
+    },
+    {
+      "prompt": "(90:15)×(8+2)+12−(5×6−13)=?",
+      "answer": 55
+    },
+    {
+      "prompt": "(120:20)×(9+1)+25−(3×9−7)=?",
+      "answer": 65
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-8/",
+  "source_label": "Справочно · урок 8, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 8,
+  "locator_mode": "lesson-only"
+}

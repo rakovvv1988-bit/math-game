@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "kind": "reference-2025-by-lesson",
+  "books": {
+    "workbook": {
+      "3": [
+        {
+          "id": "peterson-ref2025-workbook-3-l07-1",
+          "lesson": 7,
+          "page": null,
+          "exercise": "1",
+          "topic": "Слово по результатам вычислений",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-1.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l07-2",
+          "lesson": 7,
+          "page": null,
+          "exercise": "2",
+          "topic": "Путь самолёта за четыре часа",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-2.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l07-3-a",
+          "lesson": 7,
+          "page": null,
+          "exercise": "3а",
+          "topic": "План решения с помощью таблицы",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-3-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l07-3-b",
+          "lesson": 7,
+          "page": null,
+          "exercise": "3б",
+          "topic": "Нумерация шагов алгоритма",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-3-b.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l07-4-a",
+          "lesson": 7,
+          "page": null,
+          "exercise": "4а",
+          "topic": "Сравнение скоростей двух групп",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-4-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l07-4-b",
+          "lesson": 7,
+          "page": null,
+          "exercise": "4б",
+          "topic": "Путь автобуса за три дня",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-4-b.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l07-5-star",
+          "lesson": 7,
+          "page": null,
+          "exercise": "5*",
+          "topic": "Одна часть и две части",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-5-star.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-1-a",
+          "lesson": 8,
+          "page": null,
+          "exercise": "1а",
+          "topic": "Дорога с двумя скоростями",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-1-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-1-b",
+          "lesson": 8,
+          "page": null,
+          "exercise": "1б",
+          "topic": "Время езды по участкам",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-1-b.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-2",
+          "lesson": 8,
+          "page": null,
+          "exercise": "2",
+          "topic": "Одно выражение по трём буквам",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-2.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-3-a",
+          "lesson": 8,
+          "page": null,
+          "exercise": "3а",
+          "topic": "Вырази скорость",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-3-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-3-b",
+          "lesson": 8,
+          "page": null,
+          "exercise": "3б",
+          "topic": "Вырази время",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-3-b.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-3-v",
+          "lesson": 8,
+          "page": null,
+          "exercise": "3в",
+          "topic": "Вырази остаток пути",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-3-v.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-4",
+          "lesson": 8,
+          "page": null,
+          "exercise": "4",
+          "topic": "Площади трёх фигур",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-4.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-5-a",
+          "lesson": 8,
+          "page": null,
+          "exercise": "5а",
+          "topic": "Сложение длин",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-5-a.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-5-b",
+          "lesson": 8,
+          "page": null,
+          "exercise": "5б",
+          "topic": "Вычитание длин",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-5-b.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-6",
+          "lesson": 8,
+          "page": null,
+          "exercise": "6",
+          "topic": "Схема вычисления с тремя ветвями",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-6.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-l08-7-star",
+          "lesson": 8,
+          "page": null,
+          "exercise": "7*",
+          "topic": "Сравнение чисел со скрытыми цифрами",
+          "path": "data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l08-7-star.json",
+          "reference_status": "independently_verified",
+          "locator_mode": "lesson-only"
+        }
+      ]
+    }
+  }
+}

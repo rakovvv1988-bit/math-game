@@ -1,0 +1,77 @@
+{
+  "id": "peterson-ref2025-workbook-3-l08-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 8. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "3а",
+  "topic": "Вырази скорость",
+  "type": "guided_practice",
+  "prompt_summary": "Спортсмен пробежал b метров за 8 минут. Как выразить его скорость? Запиши ответ с единицами в тетради.",
+  "hints": [
+    "Если участок занял восемь минут, деление на восемь даёт метры за минуту.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "b : 8",
+      "explanation": "Если участок занял восемь минут, деление на восемь даёт метры за минуту.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если участок занял восемь минут, деление на восемь даёт метры за минуту.",
+      "subtitles": "Если участок занял восемь минут, деление на восемь даёт метры за минуту.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "v=b:8 м/мин.",
+      "Расстояние делится на время, а не наоборот."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "b : 8"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "560 м за 8 мин. Какая скорость?",
+      "answer": 70
+    },
+    {
+      "prompt": "480 м за 8 мин. Какая скорость?",
+      "answer": 60
+    },
+    {
+      "prompt": "640 м за 8 мин. Какая скорость?",
+      "answer": 80
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-8/",
+  "source_label": "Справочно · урок 8, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 8,
+  "locator_mode": "lesson-only"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "peterson-ref2025-workbook-3-l07-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 7. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "3а",
+  "topic": "План решения с помощью таблицы",
+  "type": "guided_practice",
+  "prompt_summary": "Составь свой короткий план решения задачи, где есть таблица известных и неизвестных величин. Запиши, что тебе пока непонятно и какую проверку сделаешь.",
+  "hints": [
+    "Сначала отметь то, что известно, и то, что надо найти.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "От условия к таблице",
+      "explanation": "Сначала отметь то, что известно, и то, что надо найти.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь то, что известно, и то, что надо найти.",
+      "subtitles": "Сначала отметь то, что известно, и то, что надо найти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "От таблицы к действиям",
+      "explanation": "Продумай порядок, затем вычисляй.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Продумай порядок, затем вычисляй.",
+      "subtitles": "Продумай порядок, затем вычисляй.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "От ответа к проверке",
+      "explanation": "Проверь, отвечает ли число на исходный вопрос.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверь, отвечает ли число на исходный вопрос.",
+      "subtitles": "Проверь, отвечает ли число на исходный вопрос.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Сначала прочитай условие и вопрос.",
+      "Внеси данные и знак вопроса в таблицу, выбери порядок поиска неизвестных.",
+      "Выполни план и сверь ответ с вопросом и единицами; цель и способ проверки можно сформулировать своими словами."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "От условия к таблице",
+      "От таблицы к действиям",
+      "От ответа к проверке"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "До заполнения таблицы надо прочитать условие?",
+      "answer": {
+        "type": "text",
+        "value": "да",
+        "values": []
+      }
+    },
+    {
+      "prompt": "Можно сразу получить путь, если известны скорость и время?",
+      "answer": {
+        "type": "text",
+        "value": "да",
+        "values": []
+      }
+    },
+    {
+      "prompt": "Можно ли пропустить единицы измерения в ответе?",
+      "answer": {
+        "type": "text",
+        "value": "нет",
+        "values": []
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-7/",
+  "source_label": "Справочно · урок 7, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 7,
+  "locator_mode": "lesson-only"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "peterson-ref2025-workbook-3-l08-1-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру: отдельная версия «Решебник 2025 (углублённый уровень)» и независимый источник условий. Часть 3, урок 8. Печатная страница и тираж 2026 не подтверждены.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "1а",
+  "topic": "Дорога с двумя скоростями",
+  "type": "guided_practice",
+  "prompt_summary": "Автобус проехал 3 ч по шоссе со скоростью 70 км/ч, затем 2 ч по просёлку со скоростью 40 км/ч. Найди полный путь и заполни таблицу в тетради.",
+  "hints": [
+    "Вычисляем первый отрезок.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "70×3=210 км",
+      "explanation": "Вычисляем первый отрезок.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычисляем первый отрезок.",
+      "subtitles": "Вычисляем первый отрезок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "40×2=80 км",
+      "explanation": "Для второго отрезка используем другую скорость.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для второго отрезка используем другую скорость.",
+      "subtitles": "Для второго отрезка используем другую скорость.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "210+80=290 км",
+      "explanation": "Длины отрезков складываются.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Длины отрезков складываются.",
+      "subtitles": "Длины отрезков складываются.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 290,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "70×3=210 км",
+      "40×2=80 км",
+      "210+80=290 км"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2 ч по 60 и 3 ч по 50 км/ч. Каков весь путь?",
+      "answer": 270
+    },
+    {
+      "prompt": "3 ч по 50 и 4 ч по 40 км/ч. Каков путь?",
+      "answer": 310
+    },
+    {
+      "prompt": "2 ч по 80 и 1 ч по 45 км/ч. Каков путь?",
+      "answer": 205
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-8/",
+  "source_label": "Справочно · урок 8, версия 2025; печатная страница не подтверждена",
+  "page_provenance": "lesson_only_verified_secondary",
+  "lesson": 8,
+  "locator_mode": "lesson-only"
+}
