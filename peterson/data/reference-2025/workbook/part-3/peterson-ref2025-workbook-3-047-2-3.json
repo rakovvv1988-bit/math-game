@@ -1,0 +1,112 @@
+{
+  "id": "peterson-ref2025-workbook-3-047-2-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 25. Условия совпали с показанной печатной страницей 47 в варианте «Тетрадь 2016» на UGDZ; номер страницы точного издания 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 47,
+  "exercise": "2.3",
+  "topic": "Шесть переводов величин",
+  "type": "guided_practice",
+  "prompt_summary": "Переведи 7 м 4 см в сантиметры и в миллиметры; 7 км 4 дм в дециметры; 7 ц 4 кг в килограммы; 7 мин 4 с в секунды; 7 суток 4 ч в часы.",
+  "hints": [
+    "Сначала 7 м переводим в 700 см, затем сантиметры в миллиметры умножением на 10.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "7 м 4 см = 704 см = 7040 мм",
+      "explanation": "Сначала 7 м переводим в 700 см, затем сантиметры в миллиметры умножением на 10.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала 7 м переводим в 700 см, затем сантиметры в миллиметры умножением на 10.",
+      "subtitles": "Сначала 7 м переводим в 700 см, затем сантиметры в миллиметры умножением на 10.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 км 4 дм = 70004 дм; 7 ц 4 кг = 704 кг",
+      "explanation": "У километра 10 000 дм, у центнера 100 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У километра 10 000 дм, у центнера 100 кг.",
+      "subtitles": "У километра 10 000 дм, у центнера 100 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7×60+4=424 с; 7×24+4=172 ч",
+      "explanation": "Минута — 60 секунд, сутки — 24 часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Минута — 60 секунд, сутки — 24 часа.",
+      "subtitles": "Минута — 60 секунд, сутки — 24 часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    704,
+    7040,
+    70004,
+    704,
+    424,
+    172
+  ],
+  "input": {
+    "labels": [
+      "См",
+      "Мм",
+      "Дм",
+      "Кг",
+      "С",
+      "Ч"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "7 м 4 см = 704 см = 7040 мм",
+      "7 км 4 дм = 70004 дм; 7 ц 4 кг = 704 кг",
+      "7×60+4=424 с; 7×24+4=172 ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "5 км 8 дм в дм.",
+      "answer": 50008
+    },
+    {
+      "prompt": "3 мин 7 с в с.",
+      "answer": 187
+    },
+    {
+      "prompt": "2 суток 3 ч в ч.",
+      "answer": 51
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-25/",
+  "source_label": "Справочно · версия 2025; печатный ориентир из старой тетради, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
