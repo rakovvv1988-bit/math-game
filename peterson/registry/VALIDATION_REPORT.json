@@ -1,7 +1,7 @@
 {
   "catalog": "2 Node tests passed",
-  "engine": "41 Node checks passed in integrated staging",
-  "browser": "pending live verification",
+  "engine": "41 штатная + 21 независимая проверка движка; 11 локальных HTTP checks",
+  "browser": "awaiting first Pages check",
   "actual_iphone": false,
   "actual_android": false,
   "family_sync": "not verified"
