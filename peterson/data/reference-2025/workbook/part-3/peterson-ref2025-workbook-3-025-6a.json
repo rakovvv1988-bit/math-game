@@ -1,0 +1,76 @@
+{
+  "id": "peterson-ref2025-workbook-3-025-6a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-13-6); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 25,
+  "exercise": "6а",
+  "topic": "Умножение в столбик",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши в тетради столбиком 706 × 38. Проверь выравнивание разрядов; поля проверяют только произведения.",
+  "hints": [
+    "Умножь 706 на 8 единиц и на 3 десятков.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "706 × 38 = 5648 + 21180 = 26828",
+      "explanation": "Умножь 706 на 8 единиц и на 3 десятков. Вторая строка начинается на один разряд левее.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь 706 на 8 единиц и на 3 десятков. Вторая строка начинается на один разряд левее.",
+      "subtitles": "Умножь 706 на 8 единиц и на 3 десятков. Вторая строка начинается на один разряд левее.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 26828,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "column_digits",
+    "operator": "×",
+    "masks": [
+      "706",
+      "38"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "706 × 38 = 5648 + 21180 = 26828"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Выполни 506 × 38 столбиком.",
+      "answer": 19228
+    },
+    {
+      "prompt": "Выполни 706 × 28 столбиком.",
+      "answer": 19768
+    },
+    {
+      "prompt": "Выполни 708 × 63 столбиком.",
+      "answer": 44604
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-13/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
