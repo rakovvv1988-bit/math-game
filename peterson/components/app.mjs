@@ -71,7 +71,7 @@ async function lesson(){
   stop();if(muted)return;const item=c.audio?.[voice]?.[step],path=typeof item==='string'?null:item?.path;
   if(!item?.approved||typeof path!=='string'||!/^audio\/[a-zA-Z0-9._\/-]+\.mp3$/.test(path)||path.includes('..')){sayText.textContent='Для этого шага нет утверждённой записи. Прочитай текст.';return}
   const audio=new Audio(path);audio.playbackRate=rate;audio.preservesPitch=true;activeAudio=audio;
-  try{await audio.play();sayText.textContent='Воспроизводится запись: '+mentorNames[voice]}catch{sayText.textContent='Запись не загрузилась. Текст шага доступен.'}
+  try{await audio.play();if(activeAudio===audio)sayText.textContent='Воспроизводится запись: '+mentorNames[voice]}catch{if(activeAudio===audio)sayText.textContent='Запись не загрузилась. Текст шага доступен.'}
  };
  const move=(v)=>{stop();showPanel=v;if(v==='explain'||v==='notebook'){a=updateAttempt(a,{type:'view'});recorded()}render()};
  const modes=[['solve','Решить самостоятельно'],['hint','Дай подсказку'],['explain','Объясни решение'],['notebook','Показать в тетради'],['practice','Закрепить тему']];
@@ -116,7 +116,7 @@ function progress(){
  header('Кубосчёт · Журнал','Мой прогресс','Время Новосибирска · данные этого устройства. Семейный журнал старого тренажёра не меняется.');
  const demo=params.get('demo')==='1', key=familyKey(localStorage,demo?DEMO.id:null), rows=readAttempts(localStorage,key);
  const counts={};for(const r of rows)counts[r.status] = (counts[r.status]??0)+1;
- const list=rows.map(r=>E('li',{},E('strong',{},r.topic??'Задание'),E('br'),(r.book?BOOKS[r.book]+' · часть '+r.part+' · стр. '+r.page+' · № '+r.exercise+' · ':''),r.status+' · '+novDate(r.t),E('br'),'Попыток: '+r.answers.length+' · подсказки: '+r.hints+' · разбор: '+(r.viewed?'да':'нет')+' · закрепление: '+r.practiceCorrect.length+' · активное время: '+Math.round(r.activeMs/1000)+' с'));
+ const list=rows.map(r=>E('li',{},E('strong',{},r.topic??'Задание'),E('br'),(r.book?BOOKS[r.book]+' · часть '+r.part+' · стр. '+r.page+' · № '+r.exercise+' · ':''),r.status+' · '+novDate(r.t),E('br'),'Попыток: '+r.answers.length+' · первая проверка: '+(r.answers[0]?.result===true?'верно':r.answers[0]?.result===false?'неверно':'нет оценки')+' · подсказки: '+r.hints+' · разбор: '+(r.viewed?'да':'нет')+' · закрепление: '+r.practiceCorrect.length+' · активное время: '+Math.round(r.activeMs/1000)+' с'));
  main.append(section(h(demo?'Демонстрационные занятия':'Занятия Петерсон'),E('div',{class:'row'},A('progress.html','Задания Петерсон','button'),A('progress.html?demo=1','Авторский пример','button')),rows.length?E('div',{},E('div',{class:'stats'},Object.entries(counts).map(([k,v])=>E('div',{class:'stat'},k+': '+v))),E('ul',{class:'list'},list)):P('Завершённых попыток пока нет.','muted'),A('index.html','К заданиям','button primary')));
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
