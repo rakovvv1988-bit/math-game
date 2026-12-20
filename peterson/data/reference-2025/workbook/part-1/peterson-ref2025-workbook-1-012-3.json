@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-1-012-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-04-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 12,
+  "exercise": "3",
+  "topic": "Скобки в делителе",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 810 : 9 × 6 + 320 : (72 : 36) − 144.",
+  "hints": [
+    "Скобки задают целый делитель для числа триста двадцать.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "72 : 36 = 2",
+      "explanation": "Скобки задают целый делитель для числа триста двадцать.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Скобки задают целый делитель для числа триста двадцать.",
+      "subtitles": "Скобки задают целый делитель для числа триста двадцать.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "810 : 9 × 6 = 540; 320 : 2 = 160",
+      "explanation": "В первом слагаемом деление выполняется прежде умножения, потому что оно левее.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В первом слагаемом деление выполняется прежде умножения, потому что оно левее.",
+      "subtitles": "В первом слагаемом деление выполняется прежде умножения, потому что оно левее.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "540 + 160 − 144 = 556",
+      "explanation": "Сначала сложи, затем вычти: эти действия идут слева направо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала сложи, затем вычти: эти действия идут слева направо.",
+      "subtitles": "Сначала сложи, затем вычти: эти действия идут слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 556,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "72 : 36 = 2",
+      "810 : 9 × 6 = 540; 320 : 2 = 160",
+      "540 + 160 − 144 = 556"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 90 : 3 × 2 + 48 : (16 : 4) − 10.",
+      "answer": 62
+    },
+    {
+      "prompt": "Вычисли 80 : 4 × 3 + 30 : (9 : 3) − 12.",
+      "answer": 58
+    },
+    {
+      "prompt": "Вычисли 56 : 7 × 6 + 12 : (8 : 4) − 10.",
+      "answer": 44
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-4/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

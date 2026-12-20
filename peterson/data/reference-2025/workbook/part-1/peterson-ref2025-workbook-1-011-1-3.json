@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-1-011-1-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-04-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 11,
+  "exercise": "1.3",
+  "topic": "Сначала объединить, затем разделить",
+  "type": "guided_practice",
+  "prompt_summary": "В конкурсе певцов участвовали 34 человека, чтецов на 16 больше. Художников вчетверо меньше, чем певцов и чтецов вместе. Сколько художников?",
+  "hints": [
+    "Найдём отдельно вторую группу.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "34 + 16 = 50",
+      "explanation": "Найдём отдельно вторую группу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Найдём отдельно вторую группу.",
+      "subtitles": "Найдём отдельно вторую группу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "34 + 50 = 84",
+      "explanation": "Объединим певцов и чтецов, потому что сравнение относится к ним вместе.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Объединим певцов и чтецов, потому что сравнение относится к ним вместе.",
+      "subtitles": "Объединим певцов и чтецов, потому что сравнение относится к ним вместе.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "84 : 4 = 21",
+      "explanation": "Художники составляют четверть найденной суммы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Художники составляют четверть найденной суммы.",
+      "subtitles": "Художники составляют четверть найденной суммы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 21,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "певцы",
+      "чтецы"
+    ],
+    "values": [
+      34,
+      50
+    ],
+    "total": 84
+  },
+  "notebook": {
+    "lines": [
+      "34 + 16 = 50",
+      "34 + 50 = 84",
+      "84 : 4 = 21"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В первой группе 20, во второй на 8 больше. Третья в 4 раза меньше первых двух вместе. Сколько в третьей?",
+      "answer": 12
+    },
+    {
+      "prompt": "Две группы 36 и 28. Третья вчетверо меньше их суммы. Сколько в третьей?",
+      "answer": 16
+    },
+    {
+      "prompt": "Первая группа 15, вторая на 6 больше, третья в 3 раза меньше их суммы. Сколько в третьей?",
+      "answer": 12
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-4/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
