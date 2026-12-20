@@ -1362,6 +1362,174 @@
           "topic": "Сначала объединение, потом пересечение",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-036-5-b.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-037-1",
+          "page": 37,
+          "exercise": "1",
+          "topic": "Ряд с шагом 110",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-037-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-037-2-a",
+          "page": 37,
+          "exercise": "2а",
+          "topic": "Максимум в каждом столбце",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-037-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-037-2-b",
+          "page": 37,
+          "exercise": "2б",
+          "topic": "Два правила сравнения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-037-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-037-3",
+          "page": 37,
+          "exercise": "3",
+          "topic": "Шесть знаков сравнения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-037-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-037-4",
+          "page": 37,
+          "exercise": "4",
+          "topic": "Шифр из уравнений",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-037-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-1-1-a",
+          "page": 38,
+          "exercise": "1.1а",
+          "topic": "Классы большого числа",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-1-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-1-1-b",
+          "page": 38,
+          "exercise": "1.1б",
+          "topic": "Названия разрядов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-1-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-1-2-a",
+          "page": 38,
+          "exercise": "1.2а",
+          "topic": "Сложить число из классов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-1-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-1-2-b",
+          "page": 38,
+          "exercise": "1.2б",
+          "topic": "Сложить число из классов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-1-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-1-3",
+          "page": 38,
+          "exercise": "1.3",
+          "topic": "Сравнение многозначных чисел",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-1-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-1-4-star",
+          "page": 38,
+          "exercise": "1.4*",
+          "topic": "Наибольшее и наименьшее число из цифр",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-2-1-a",
+          "page": 38,
+          "exercise": "2.1а",
+          "topic": "Классы большого числа",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-2-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-2-1-b",
+          "page": 38,
+          "exercise": "2.1б",
+          "topic": "Названия разрядов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-2-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-2-2-a",
+          "page": 38,
+          "exercise": "2.2а",
+          "topic": "Сложить число из классов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-2-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-038-2-2-b",
+          "page": 38,
+          "exercise": "2.2б",
+          "topic": "Сложить число из классов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-038-2-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-039-3",
+          "page": 39,
+          "exercise": "3",
+          "topic": "Деление с остатком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-039-4-a",
+          "page": 39,
+          "exercise": "4а",
+          "topic": "Найти третью часть целого",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-4-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-039-4-b",
+          "page": 39,
+          "exercise": "4б",
+          "topic": "Сумма по трём коробкам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-4-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-039-4-v",
+          "page": 39,
+          "exercise": "4в",
+          "topic": "Группы разной вместимости",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-4-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-039-5-star",
+          "page": 39,
+          "exercise": "5*",
+          "topic": "Скобки и ноль",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-039-6-star",
+          "page": 39,
+          "exercise": "6*",
+          "topic": "От миллиарда отнять миллион",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-6-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
@@ -4997,6 +5165,110 @@
           "exercise": "4*",
           "topic": "Прибавить до трёхзначного",
           "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-047-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-048-1",
+          "page": 48,
+          "exercise": "1",
+          "topic": "Умножение чисел с нулевыми разрядами",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-048-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-048-2",
+          "page": 48,
+          "exercise": "2",
+          "topic": "Три количества, два умножения",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-048-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-049-3-star",
+          "page": 49,
+          "exercise": "3*",
+          "topic": "Сравни две покупки",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-049-3-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-049-4",
+          "page": 49,
+          "exercise": "4",
+          "topic": "Сложное выражение по трём частям",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-049-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-049-5-a",
+          "page": 49,
+          "exercise": "5а",
+          "topic": "Столбик с нулями во втором множителе",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-049-5-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-049-5-b",
+          "page": 49,
+          "exercise": "5б",
+          "topic": "Столбик с нулями во втором множителе",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-049-5-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-049-5-v",
+          "page": 49,
+          "exercise": "5в",
+          "topic": "Столбик с нулями во втором множителе",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-049-5-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-050-1",
+          "page": 50,
+          "exercise": "1",
+          "topic": "Цена деления и расстояние на шкале",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-050-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-051-2",
+          "page": 51,
+          "exercise": "2",
+          "topic": "Столбчатая и линейная диаграммы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-051-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-052-1-2-a",
+          "page": 52,
+          "exercise": "1.2а",
+          "topic": "Периметр прямоугольника",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-1-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-052-1-4",
+          "page": 52,
+          "exercise": "1.4",
+          "topic": "Диагональ на клетчатой бумаге",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-1-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-052-2-2-a",
+          "page": 52,
+          "exercise": "2.2а",
+          "topic": "Периметр при шестикратной длине",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-2-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-052-3",
+          "page": 52,
+          "exercise": "3",
+          "topic": "Сколько цифр в номерах страниц",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-3.json",
           "reference_status": "independently_verified"
         },
         {

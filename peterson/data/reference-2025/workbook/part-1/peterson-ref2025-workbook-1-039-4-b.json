@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-039-4-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-24-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 39,
+  "exercise": "4б",
+  "topic": "Сумма по трём коробкам",
+  "type": "guided_practice",
+  "prompt_summary": "В первой коробке 36 груш. Во второй на 12 меньше, в третьей втрое меньше, чем во второй. Составь выражение и найди общую сумму.",
+  "hints": [
+    "Вычитанием находим вторую коробку, делением — третью.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "36 − 12 = 24; 24 : 3 = 8",
+      "explanation": "Вычитанием находим вторую коробку, делением — третью.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычитанием находим вторую коробку, делением — третью.",
+      "subtitles": "Вычитанием находим вторую коробку, делением — третью.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "36 + (36−12) + (36−12):3 = 68",
+      "explanation": "Складываем три группы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Складываем три группы.",
+      "subtitles": "Складываем три группы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 68,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "36 − 12 = 24; 24 : 3 = 8",
+      "36 + (36−12) + (36−12):3 = 68"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В первой коробке 24, во второй на 6 меньше, в третьей втрое меньше, чем во второй. Сколько всего?",
+      "answer": 48
+    },
+    {
+      "prompt": "Посчитай 21 + 15 + 15:3.",
+      "answer": 41
+    },
+    {
+      "prompt": "В первой 40 груш, во второй на 8 меньше, в третьей в 4 раза меньше, чем во второй. Сколько всего?",
+      "answer": 80
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-24/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

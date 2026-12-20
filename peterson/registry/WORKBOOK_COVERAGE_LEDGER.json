@@ -2421,7 +2421,7 @@
         },
         "37": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -2442,9 +2442,41 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-1-037-1",
+            "peterson-ref2025-workbook-1-037-2-a",
+            "peterson-ref2025-workbook-1-037-2-b",
+            "peterson-ref2025-workbook-1-037-3",
+            "peterson-ref2025-workbook-1-037-4"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "1",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-037-1"
+            },
+            {
+              "display": "2а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-037-2-a"
+            },
+            {
+              "display": "2б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-037-2-b"
+            },
+            {
+              "display": "3",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-037-3"
+            },
+            {
+              "display": "4",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-037-4"
+            }
+          ],
           "holds": [
             {
               "scope": "exact-2026",
@@ -2455,7 +2487,7 @@
         },
         "38": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -2468,10 +2500,77 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-1-038-1-1-a",
+            "peterson-ref2025-workbook-1-038-1-1-b",
+            "peterson-ref2025-workbook-1-038-1-2-a",
+            "peterson-ref2025-workbook-1-038-1-2-b",
+            "peterson-ref2025-workbook-1-038-1-3",
+            "peterson-ref2025-workbook-1-038-1-4-star",
+            "peterson-ref2025-workbook-1-038-2-1-a",
+            "peterson-ref2025-workbook-1-038-2-1-b",
+            "peterson-ref2025-workbook-1-038-2-2-a",
+            "peterson-ref2025-workbook-1-038-2-2-b"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "1.1а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-1-1-a"
+            },
+            {
+              "display": "1.1б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-1-1-b"
+            },
+            {
+              "display": "1.2а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-1-2-a"
+            },
+            {
+              "display": "1.2б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-1-2-b"
+            },
+            {
+              "display": "1.3",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-1-3"
+            },
+            {
+              "display": "1.4*",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-1-4-star"
+            },
+            {
+              "display": "2.1а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-2-1-a"
+            },
+            {
+              "display": "2.1б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-2-1-b"
+            },
+            {
+              "display": "2.2а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-2-2-a"
+            },
+            {
+              "display": "2.2б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-038-2-2-b"
+            }
+          ],
           "holds": [
+            {
+              "scope": "reference-2025",
+              "display": "2.3/2.4*",
+              "reason": "Продолжение известно по материалам урока, но печатная страница продолжения не подтверждена."
+            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
@@ -2481,7 +2580,7 @@
         },
         "39": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -2502,9 +2601,47 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-1-039-3",
+            "peterson-ref2025-workbook-1-039-4-a",
+            "peterson-ref2025-workbook-1-039-4-b",
+            "peterson-ref2025-workbook-1-039-4-v",
+            "peterson-ref2025-workbook-1-039-5-star",
+            "peterson-ref2025-workbook-1-039-6-star"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "3",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-039-3"
+            },
+            {
+              "display": "4а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-039-4-a"
+            },
+            {
+              "display": "4б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-039-4-b"
+            },
+            {
+              "display": "4в",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-039-4-v"
+            },
+            {
+              "display": "5*",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-039-5-star"
+            },
+            {
+              "display": "6*",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-1-039-6-star"
+            }
+          ],
           "holds": [
             {
               "scope": "exact-2026",
@@ -10779,7 +10916,7 @@
         },
         "48": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -10792,9 +10929,23 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-3-048-1",
+            "peterson-ref2025-workbook-3-048-2"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "1",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-048-1"
+            },
+            {
+              "display": "2",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-048-2"
+            }
+          ],
           "holds": [
             {
               "scope": "exact-2026",
@@ -10805,7 +10956,7 @@
         },
         "49": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -10826,10 +10977,47 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-3-049-3-star",
+            "peterson-ref2025-workbook-3-049-4",
+            "peterson-ref2025-workbook-3-049-5-a",
+            "peterson-ref2025-workbook-3-049-5-b",
+            "peterson-ref2025-workbook-3-049-5-v"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "3*",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-049-3-star"
+            },
+            {
+              "display": "4",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-049-4"
+            },
+            {
+              "display": "5а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-049-5-a"
+            },
+            {
+              "display": "5б",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-049-5-b"
+            },
+            {
+              "display": "5в",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-049-5-v"
+            }
+          ],
           "holds": [
+            {
+              "scope": "reference-2025",
+              "display": "6*",
+              "reason": "Видны ответы, но условие задачи о массе не подтверждено."
+            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
@@ -10839,7 +11027,7 @@
         },
         "50": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -10848,10 +11036,23 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-3-050-1"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "1",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-050-1"
+            }
+          ],
           "holds": [
+            {
+              "scope": "reference-2025",
+              "display": "Урок 27, №3–6",
+              "reason": "Справочные решения есть, но печатная привязка выпусков не установлена. Для №5 также расходятся временные интервалы."
+            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
@@ -10861,7 +11062,7 @@
         },
         "51": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -10870,9 +11071,17 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-3-051-2"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "2",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-051-2"
+            }
+          ],
           "holds": [
             {
               "scope": "exact-2026",
@@ -10883,7 +11092,7 @@
         },
         "52": {
           "exactStatus": "no_exact_cards",
-          "referenceStatus": "no_reference_cards",
+          "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
             {
@@ -10900,10 +11109,46 @@
             }
           ],
           "exactCardIds": [],
-          "referenceCardIds": [],
+          "referenceCardIds": [
+            "peterson-ref2025-workbook-3-052-1-2-a",
+            "peterson-ref2025-workbook-3-052-1-4",
+            "peterson-ref2025-workbook-3-052-2-2-a",
+            "peterson-ref2025-workbook-3-052-3"
+          ],
           "candidateCardIds": [],
-          "knownSubtasks": [],
+          "knownSubtasks": [
+            {
+              "display": "1.2а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-052-1-2-a"
+            },
+            {
+              "display": "1.4",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-052-1-4"
+            },
+            {
+              "display": "2.2а",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-052-2-2-a"
+            },
+            {
+              "display": "3",
+              "status": "approved_reference_2025",
+              "cardId": "peterson-ref2025-workbook-3-052-3"
+            }
+          ],
           "holds": [
+            {
+              "scope": "reference-2025",
+              "display": "1.1/2.1",
+              "reason": "Не подтверждены исходные графики."
+            },
+            {
+              "scope": "reference-2025",
+              "display": "1.2б/1.3/2.2б/2.3",
+              "reason": "Разные варианты формул, операндов, знаков либо единиц; не подставлять соседнее издание."
+            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
@@ -11631,10 +11876,10 @@
   "derivedIndexCounts": {
     "pageSlots": 192,
     "exactCards": 90,
-    "referenceCards": 671,
+    "referenceCards": 705,
     "candidateCards": 0
   },
-  "snapshotLabel": "r25",
+  "snapshotLabel": "r26",
   "independentQaChecks": [
     {
       "draftCommit": "2b48f43ab3657c4faf5e7cec4b55b899921c2456",

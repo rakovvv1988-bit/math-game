@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-038-2-1-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-24-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 38,
+  "exercise": "2.1б",
+  "topic": "Названия разрядов",
+  "type": "guided_practice",
+  "prompt_summary": "В числе 215 048 309 600 подпиши в тетради разряды цифр 4, 5, 3 по порядку.",
+  "hints": [
+    "Сохрани границы классов, когда читаешь конкретную цифру.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "215 | 048 | 309 | 600",
+      "explanation": "Сохрани границы классов, когда читаешь конкретную цифру.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сохрани границы классов, когда читаешь конкретную цифру.",
+      "subtitles": "Сохрани границы классов, когда читаешь конкретную цифру.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4: десятки миллионов; 5: единицы миллиардов; 3: сотни тысяч",
+      "explanation": "В каждом классе справа налево стоят единицы, десятки, сотни.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждом классе справа налево стоят единицы, десятки, сотни.",
+      "subtitles": "В каждом классе справа налево стоят единицы, десятки, сотни.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "4 — десятки миллионов.",
+      "5 — единицы миллиардов.",
+      "3 — сотни тысяч."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "215 | 048 | 309 | 600",
+      "4: десятки миллионов; 5: единицы миллиардов; 3: сотни тысяч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какая цифра в разряде десятков тысяч в 2 153 614?",
+      "answer": 5
+    },
+    {
+      "prompt": "Какая цифра в разряде единиц миллионов в 801 387 260?",
+      "answer": 1
+    },
+    {
+      "prompt": "Какая цифра в разряде сотен миллионов в 341 028 600?",
+      "answer": 3
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-24/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

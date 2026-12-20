@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-049-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-26-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 49,
+  "exercise": "4",
+  "topic": "Сложное выражение по трём частям",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 360:(72:12) − (42+7×4):5 + 6×(270:30).",
+  "hints": [
+    "Сначала вычисли три выражения в скобках; во вторых скобках сначала умножение.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "72:12=6; 42+7×4=70; 270:30=9",
+      "explanation": "Сначала вычисли три выражения в скобках; во вторых скобках сначала умножение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала вычисли три выражения в скобках; во вторых скобках сначала умножение.",
+      "subtitles": "Сначала вычисли три выражения в скобках; во вторых скобках сначала умножение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "360:6=60; 70:5=14; 6×9=54",
+      "explanation": "Получи три слагаемых с нужными знаками.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Получи три слагаемых с нужными знаками.",
+      "subtitles": "Получи три слагаемых с нужными знаками.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "60−14+54=100",
+      "explanation": "Сложение и вычитание выполняй слева направо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сложение и вычитание выполняй слева направо.",
+      "subtitles": "Сложение и вычитание выполняй слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 100,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "72:12=6; 42+7×4=70; 270:30=9",
+      "360:6=60; 70:5=14; 6×9=54",
+      "60−14+54=100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 100:(20:4) − (3+2×7) + 2×(42:7).",
+      "answer": 15
+    },
+    {
+      "prompt": "Вычисли 60:(20:2) + 3×(45:5).",
+      "answer": 33
+    },
+    {
+      "prompt": "Вычисли (3+5×7):2−(5+3).",
+      "answer": 11
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-26/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
