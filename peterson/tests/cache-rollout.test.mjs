@@ -26,6 +26,8 @@ const page=await event(w.handlers.fetch,base+'?part=1&page=6');eq(await page.tex
 const manifest=base+'registry/engine-index.json?v=20261220-r14';eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);eq(w.calls.at(-1)[1],'no-cache');
 const blob=base+'data/workbook/part-1/sample.json?v=20261220-r14';eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
 w.opts.offline=true;
+const closure=base+'registry/EXACT_PAGE_CLOSURE_PUBLIC.json?v=20261220-r14';eq(await (await event(w.handlers.fetch,closure,'cors')).text(),'prefetched '+closure);
+eq(await event(w.handlers.fetch,base+'registry/EXACT_PAGE_CLOSURE_EVIDENCE.json?v=20261220-r14','cors'),null);
 const holds=base+'registry/WORKBOOK_EXPLICIT_HOLDS.json?v=20261220-r14';eq(await (await event(w.handlers.fetch,holds,'cors')).text(),'prefetched '+holds);
 eq(await event(w.handlers.fetch,base+'registry/WORKBOOK_COVERAGE_LEDGER.json?v=20261220-r14','cors'),null);
 eq(await (await event(w.handlers.fetch,base+'?part=3&page=30')).text(),'fresh '+base+'?part=1&page=6');
