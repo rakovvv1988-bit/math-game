@@ -26,3 +26,12 @@
 .coverage-count-reference,.coverage-page.coverage-reference{background:#edf1ff;border-color:#8194cf}
 .coverage-ref-mark{color:#334e98;font-weight:800}
 @media (forced-colors:active){.coverage-ref-mark{color:CanvasText}.coverage-page.coverage-reference{border-style:dashed}}
+
+.worklist-status{font-weight:760;margin:.35rem 0}.worklist-totals{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0}
+.worklist-panel summary{cursor:pointer;min-height:44px;padding:.6rem 0;font-weight:650}
+.worklist-panel summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.worklist-block{margin:.65rem 0}.worklist-block h3{margin:.3rem 0;font-size:1rem}
+.worklist-numbers{display:flex;flex-wrap:wrap;gap:.38rem;padding:0;list-style:none;margin:.25rem 0}
+.worklist-numbers li{padding:.25rem .55rem;border:1px solid var(--line);border-radius:.5rem}
+.worklist-numbers small{display:block;color:var(--muted)}
+.worklist-missing{background:#f6f7f5}.worklist-available{background:#f0f7f1}
