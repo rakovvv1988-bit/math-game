@@ -70,6 +70,26 @@ export function lessonReferenceCards(manifest,selected=null){
  }
  return items.sort((a,b)=>a.part-b.part||a.lesson-b.lesson||a.id.localeCompare(b.id,'ru',{numeric:true}));
 }
+
+const legacyReferenceLessonIds=Object.freeze({
+ "peterson-ref2025-workbook-3-048-1": "peterson-ref2025-workbook-3-l26-1",
+ "peterson-ref2025-workbook-3-048-2": "peterson-ref2025-workbook-3-l26-2",
+ "peterson-ref2025-workbook-3-049-3-star": "peterson-ref2025-workbook-3-l26-3-star",
+ "peterson-ref2025-workbook-3-050-1": "peterson-ref2025-workbook-3-l27-1",
+ "peterson-ref2025-workbook-3-051-2": "peterson-ref2025-workbook-3-l27-2",
+ "peterson-ref2025-workbook-3-052-1-2-a": "peterson-ref2025-workbook-3-l28-1-2-a",
+ "peterson-ref2025-workbook-3-052-1-4": "peterson-ref2025-workbook-3-l28-1-4",
+ "peterson-ref2025-workbook-3-052-2-2-a": "peterson-ref2025-workbook-3-l28-2-2-a",
+ "peterson-ref2025-workbook-3-052-3": "peterson-ref2025-workbook-3-l28-3"
+});
+export function legacyReferenceLessonTarget(id){
+ return typeof id==='string'&&Object.hasOwn(legacyReferenceLessonIds,id)?legacyReferenceLessonIds[id]:null;
+}
+export function legacyReferenceLessonEntry(manifest,id){
+ const target=legacyReferenceLessonTarget(id);
+ if(!target||!manifest?.legacy_page_aliases||!Object.hasOwn(manifest.legacy_page_aliases,id)||manifest.legacy_page_aliases[id]!==target)return null;
+ return lessonReferenceCards(manifest,{part:3}).find(e=>e.id===target)??null;
+}
 export function validLessonReferenceCard(card,entry){
  if(!entry||!lessonEntry(entry,entry.part)||!card||card.id!==entry.id||card.book!=='workbook'||card.part!==entry.part
   ||card.lesson!==entry.lesson||card.page!==null||card.locator_mode!==LESSON_ONLY_LOCATOR||String(card.exercise)!==String(entry.exercise)
