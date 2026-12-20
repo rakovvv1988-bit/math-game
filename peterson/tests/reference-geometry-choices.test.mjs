@@ -60,13 +60,13 @@ test('actual lesson app mounts three explicit reference Solve routes without spo
  }
  const expand=n=>[n,...n.children.filter(c=>c instanceof NodeShim).flatMap(expand)];
  const saved=new Map();
- for(const k of ['document','location','localStorage','fetch','Node'])saved.set(k,Object.getOwnPropertyDescriptor(globalThis,k));
+ for(const k of ['document','location','localStorage','fetch','Node','navigator'])saved.set(k,Object.getOwnPropertyDescriptor(globalThis,k));
  const scoped=(k,v)=>Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true});
  const answers=[['Илья','Добрыня','Алёша'],['в'],['C']],wrong=[['Алёша','Добрыня','Илья'],['б'],['D']];
  async function open(card,mode,seed){
   const main=new NodeShim('main');const requests=[];
   const loc=new URL('https://example.test/peterson/lesson.html');loc.searchParams.set('id',card.id);if(mode)loc.searchParams.set('mode',mode);
-  scoped('location',loc);scoped('Node',NodeShim);scoped('localStorage',{getItem:()=>null,setItem(){}});
+  scoped('location',loc);scoped('Node',NodeShim);scoped('navigator',{});scoped('localStorage',{getItem:()=>null,setItem(){}});
   scoped('document',{body:{dataset:{view:'lesson'}},hidden:false,getElementById:()=>main,createElement:t=>new NodeShim(t),createElementNS:(_,t)=>new NodeShim(t)});
   scoped('fetch',async raw=>{const key=new URL(raw).pathname;requests.push(key);const data=key.endsWith('/REFERENCE_INDEX_2025.json')?index:key.endsWith('/'+card.id+'.json')?card:null;return {ok:data!=null,json:async()=>data};});
   const moduleUrl=new URL('../components/app.mjs',import.meta.url);moduleUrl.searchParams.set('fixture',seed);
