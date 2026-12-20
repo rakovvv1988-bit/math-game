@@ -9,9 +9,17 @@ button,.op b,.logo b,nav button,.box,.stat{border-radius:8px}button{border:2px s
 .play .world{max-width:560px;margin:0 auto 15px}.play .sum{margin:12px auto}.play .box{padding:14px}.play .pad button{padding:9px}.play .link{margin:10px auto 0}.play .hud{font-size:13px}.play #msg{min-height:26px}
 @media(max-width:600px){.hud,.play .hud{font-size:11px;padding:8px 5px;gap:4px}.mission{font-size:14px}.grid button{font-size:13px}.pad button{font-size:22px}.play .sum{font-size:30px}.world{margin-bottom:13px}.box{padding:16px 10px}}
 @media(max-height:700px){.play canvas{max-height:88px;object-fit:cover}.play .pad button{padding:5px}}
-</style><link rel="stylesheet" href="mentor.css">
+</style><link rel="stylesheet" href="mentor.css"><style>
+.play .track canvas,.track canvas{width:100%;height:auto;max-height:none;object-fit:contain;filter:none}
+.play .track,.play .studio{max-width:530px;margin:auto}.play .track{margin-bottom:10px}.play .box{max-width:530px;margin:auto}
+.tip{font-size:14px}.matrix{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:580px;margin:auto}.matrix>*{display:grid;place-items:center;aspect-ratio:1;padding:0;font-size:clamp(11px,3vw,17px);border:0;border-radius:5px}
+.s1{background:#933e44}.s2{background:#efba58;color:#32210c}.s3{background:#62e8ae;color:#083629}.legend{font-size:13px;margin:12px auto}.extras{display:flex;gap:8px;margin-top:18px}.extras>*{flex:1;text-align:center;padding:11px 2px;font-size:14px}.extras a{background:#1b2935;color:white;border:1px solid #364553;border-radius:8px;text-decoration:none}
+.option{font-size:28px;padding:18px}.hint{margin:0 auto 10px;padding:7px 18px;color:#75efcf}#answers{max-width:410px;margin:auto}#answers .start{margin:0}
+details{margin:16px 0}summary{cursor:pointer;color:#65f4c8}.modes button{padding:12px 1px;font-size:clamp(11px,3.2vw,16px)}
+@media(max-height:760px){.play .studio{min-height:72px;height:72px}.play .sum{margin:4px auto}.play .pad button{padding:5px}.play .track{margin-bottom:5px}.play .box{padding:8px}.play .actions{margin-top:7px}.play .actions button{padding:8px 2px}.play .hud{padding:4px}.play #msg{margin-bottom:5px}}
+</style>
 <header><nav><div class=logo><b>±</b>Кубосчёт</div><div class=row><button id=train onclick="home()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3zM12 6v15"/></svg>Игра</button><button id=journal onclick="historyView()"><svg width="19" height="19" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 16v-5m6 5V3m6 13V7"/></svg>Журнал</button></div><button id=sound onclick="sound()">Звук вкл</button></nav></header><div id=warn></div><main id=app></main>
-<dialog id="end"><h3>Завершить урок?</h3><p>Сохраним ответы и покажем разбор. Текущий нерешённый пример не учитывается.</p><button class=start onclick="finish()">Завершить и сохранить</button><button onclick="document.getElementById('end').close()">Продолжить урок</button></dialog><script src="voice.js"></script><script src="coach.js"></script><script src="numbers.js"></script><script>
+<dialog id="end"><h3>Завершить урок?</h3><p>Сохраним ответы и покажем разбор. Текущий нерешённый пример не учитывается.</p><button class=start onclick="finish()">Завершить и сохранить</button><button onclick="document.getElementById('end').close()">Продолжить урок</button></dialog><script src="voice.js"></script><script src="coach.js"></script><script src="numbers.js"></script><script src="tutor.js"></script><script src="learn.js"></script><script>
 const worlds=['Небесный лес','Ледяные пики','Янтарные скалы','Лунный сад']
 let streak=0,jump=0,frame=0
 function score(){return log.reduce((sum,l)=>sum+right(l.answers),0)+(run?right(run.answers):0)}
@@ -25,7 +33,7 @@ function selection(){
  let a=[18],has=i=>ops.includes(i)
  if(has(0)||has(1))a.push(has(0)&&has(1)?36:has(0)?19:20,[23,25,26,27,28][digits])
  if(has(2)||has(3))a.push(has(2)&&has(3)?37:has(2)?21:22,23+(maxFactor-10)/5)
- return [...a,mins?28+mins/5:32]
+ return [greeting(),41+mode,...a.slice(1),mins?28+mins/5:32]
 }
 function reminders(){
  let left=run.limit-Math.floor((Date.now()-run.t)/1000)
@@ -46,10 +54,10 @@ let best=13,shape=0
 for(let [at,id] of (voice?.cues||[])){let d=Math.abs(pos-at);if(d<best){best=d;shape=id}}
 face.style.backgroundImage='var(--'+['speak','u','y','e','o'][shape]+')'
 face.style.opacity=Math.min(1,peak/19)*Math.min(1,(13-best)/5)}
-let total=score(),n=total%10,l=Math.floor(total/10),i=l%4,t=reduce?0:now/1000
-if(last===total&&(reduce||now-(canvas.prev||0)<33))return
+let total=score(),complete=total>0&&total%10===0&&jump>0&&now-jump<790,n=complete?10:total%10,l=Math.floor(total/10)-(complete?1:0),i=l%4,t=reduce?0:now/1000
+if(last===total+Number(complete)*.5&&(reduce||now-(canvas.prev||0)<33))return
 canvas.prev=now
-if(last!==total){$('zone').textContent='МИР '+(l+1)+' · '+worlds[i];$('xp').textContent='◆ '+total+'  ·  Мост '+n+'/10'+(streak>=2?'  ·  Серия ×'+streak:'');last=total}
+if(last!==total+Number(complete)*.5){$('zone').textContent='МИР '+(l+1)+' · '+worlds[i];$('xp').textContent='◆ '+total+'  ·  Мост '+n+'/10'+(streak>=2?'  ·  Серия ×'+streak:'');last=total+Number(complete)*.5}
 let [sky,haze,mount,leaf,light,shade]=[
 ['#43b9ff','#fff8c6','#68b9c9','#42b856','#a5ef53','#227456'],
 ['#587bf0','#ffdaef','#859ede','#64d8f3','#efffff','#407ac5'],
@@ -63,11 +71,11 @@ for(let a=0;a<41;a++){let y=66+Math.round(13*Math.sin(a*.51)+9*Math.cos(a*.94));
 function block(x,y,w,h,c,top,side){r(x,y,w,h,c);r(x,y,w,3,top);r(x+w-4,y,4,h,side)}
 function tree(x,y,s){g.save();g.translate(x,y);g.scale(s,s);block(-4,-32,9,32,'#945034','#da8445','#643540');block(-17,-44,35,23,leaf,light,shade);block(-11,-55,23,18,leaf,light,shade);r(-12,-37,5,4,light);r(0,-50,4,4,light);g.restore()}
 tree(26,86,1.45);tree(65,85,.78);tree(376,86,1.3);tree(344,85,.6)
-for(let x=0;x<400;x+=10)if(x<120||x>=280){block(x,84,10,36,'#965438','#bd7041','#784037');r(x,84,10,9+x%4,leaf);r(x,84,10,4,light);r(x+2,98+x%7,4,4,'#713c37')}
+for(let x=0;x<400;x+=10)if(x<90||x>=310){block(x,84,10,36,'#965438','#bd7041','#784037');r(x,84,10,9+x%4,leaf);r(x,84,10,4,light);r(x+2,98+x%7,4,4,'#713c37')}
 for(let a=0;a<10;a++){let d=(now-jump)/450,dy=a===n-1&&!reduce&&d<1?-Math.max(0,30*(1-d)**3):0
-if(a<n)block(120+a*16,84+dy,16,11,'#eb9022','#ffe16b','#b65026');else r(122+a*16,85,11,2,'#ffffff8c')}
-for(let a=0;a<3;a++){let x=291+a*9,y=66-Math.round(Math.sin(t*3+a)*3)-a%2*9;block(x,y,8,14,'#21e3fd','#ffffff','#3581f8')}
-let u=reduce?1:Math.min(1,(now-jump)/450),x=108+n*16-(n?16*(1-u):0),y=84-Math.sin(u*Math.PI)*15
+if(a<n)block(90+a*22,84+dy,22,17,'#eb9022','#ffe16b','#b65026');else block(91+a*22,86,20,11,'#19405a','#cee9f1','#112d44')}
+for(let a=0;a<3;a++){let x=316+a*9,y=66-Math.round(Math.sin(t*3+a)*3)-a%2*9;block(x,y,8,14,'#21e3fd','#ffffff','#3581f8')}
+let u=reduce?1:Math.min(1,(now-jump)/450),x=79+n*22-(n?22*(1-u):0),y=84-Math.sin(u*Math.PI)*15
 r(x-12,83,23,2,'#17264866')
 g.save();g.translate(Math.round(x),Math.round(y))
 for(let a of [-9,2])block(a,-10,8,10,'#223052','#3a4c78','#151d3c')
@@ -108,7 +116,7 @@ async function say(...ids){
  voice=null;document.body.classList.remove('talking')
 }
 function sound(){muted=!muted;localStorage.cubeMuted=+muted;$('sound').textContent=muted?'Звук выкл':'Звук вкл';if(muted){silence();if(introducing)beginExamples()}else{tone([520,780]);if(!run)intro();else if(!locked)readQuestion()}}
-function intro(){if(muted)return;greeted=true;say(0,lesson(),17)}
+function intro(){if(muted)return;greeted=true;say(greeting(),41+mode,lesson(),17)}
 function lesson(){return ops.length>1?5:ops[0]===2&&maxFactor===10?6:1+ops[0]}
 document.addEventListener('pointerup',e=>{let b=e.target.closest('button');if(b&&e.pointerType!=='mouse')requestAnimationFrame(()=>{if(document.activeElement===b)b.blur()})},true)
 document.addEventListener('click',e=>{if(e.target.closest('button'))tone([550],.035)},true)
@@ -168,7 +176,7 @@ function readQuestion(){
 }
 function replay(){if(!run||locked)return;if(muted){sound();return}silence();readQuestion()}
 document.getElementById('end').addEventListener?.('close',()=>{if(run)readQuestion()})
-function skip(){if(!run||locked||$('end').open)return;tick();if(!run)return;run.answers.push([...q,null]);streak=0;next()}
+function skip(){if(!run||locked||$('end').open)return;tick();if(!run)return;saveTry(null);streak=0;next()}
 function feedback(ok){if(priority){tone(ok?[660,880]:[260,190]);return}if(ok)tone([660,880],.025);speakMath(ok?['yes']:['no','no'],ok?'Правильно!':'А-а!',!ok)}
 let grade=3,digits=3,ops=[2],mins=10,maxFactor=10,names=['Сложение','Вычитание','Умножение','Деление'],symbols=['+','−','×','÷'],log=[],run=null,clock,q,val,locked,repeat=[]
 const $=id=>document.getElementById(id),btn=(label,action,on=false,cls='')=>'<button class="'+cls+(on?' on':'')+'" onclick="'+action+'">'+label+'</button>', grid=(a,n=a.length,cl='')=>'<div class="grid '+cl+'" style="--n:'+n+'">'+a.join('')+'</div>',sec=(t,x)=>'<section><h3>'+t+'</h3>'+x+'</section>',box=x=>'<div class=box>'+x+'</div>'
@@ -176,12 +184,12 @@ function toggle(a,i){if(a.includes(i)){if(a.length>1)a.splice(a.indexOf(i),1)}el
 function nav(j){$('train').className=j?'':'on';$('journal').className=j?'on':''}
 function home(){if(!leave())return;streak=0;nav(false)
 $('app').innerHTML=landscape()+box('<p class="mission">Собери мост из 10 блоков, чтобы открыть новый мир. Верный ответ даёт один блок.</p>'+
-sec('Класс',grid([1,2,3,4].map(i=>btn(i+' класс','preset('+i+')',grade===i))))+
+modePicker()+sec('Класс',grid([1,2,3,4].map(i=>btn(i+' класс','preset('+i+')',grade===i))))+
 sec('Что будем решать?',grid(names.map((s,i)=>btn('<b style="color:'+['#008f76','#3776dc','#ed8214','#9850df'][i]+';background:'+['#d7f8ee','#e1efff','#fff0d6','#f2e4ff'][i]+'">'+symbols[i]+'</b>'+s,'toggle(ops,'+i+')',ops.includes(i),'op')),4,'ops'))+
 (ops.some(i=>i<2)?sec('Числа',grid(['До 10','До 20','Двузначные','Трёхзначные','Четырёхзначные'].map((s,i)=>btn(s,'digits='+i+';home()',digits===i)),innerWidth<700?2:5)):'')+
 (ops.some(i=>i>=2)?sec('Множители и делители',grid([10,15,20].map(n=>btn('До '+n,'maxFactor='+n+';home()',maxFactor===n)))):'')+
 sec('Время урока',grid([5,10,15,0].map(i=>btn(i?i+' мин':'Без таймера','mins='+i+';home()',mins===i))))+
-btn('Начать урок　→','start()',false,'start'))}
+btn('Начать урок　→','start()',false,'start')+'<div class="extras">'+btn('Карта 10 × 10','progressMap()')+'<a href="books.html">Решения · 3 класс</a></div>')}
 
 function preset(i){grade=i;digits=i;ops=i===1?[0,1]:i===2?[0,1,2]:[0,1,2,3];maxFactor=i===4?15:10;home()}
 
@@ -201,21 +209,21 @@ function beginExamples(){
  $('warmup').remove();$('exercises').hidden=false
  run.t=Date.now();next();tick();clock=setInterval(tick,200)
 }
-function start(errors=null){repeat=errors?errors.map(a=>a.slice(0,2)):[]
-run={id:crypto.randomUUID(),t:Date.now(),grade,title:errors?'Работа над ошибками':ops.map(i=>names[i]+(i>=2?' до '+maxFactor:'')).join(', '),limit:errors?0:mins*60,answers:[],goal:errors?errors.length:mins?0:20}
-streak=0;nav(false);$('app').innerHTML='<div class=play>'+landscape()+box('<div id=warmup><button class=start onclick="beginExamples()">Сразу к примерам →</button></div><div id=exercises hidden><div class="row spread"><strong id=count></strong><button id="listenAgain" style="padding:5px 9px;font-size:13px" onclick="replay()">↻ Повторить</button><b id=timer></b></div><progress id=bar></progress><div class=center><div class=sum><span id=task></span> = <output id=out></output></div><h3 style="justify-content:center" id=msg></h3><div class=pad>'+grid([1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map((k,i)=>btn(k,'key('+i+')',i===11)),3)+'</div>'+'<div class=actions>'+btn('Пропустить','skip()')+btn('Завершить урок','leave()',false,'end')+'</div></div></div>')
+function start(errors=null){collect();review=[];repeat=errors?errors.map(a=>a.slice(0,2)):[]
+run={mode:errors?1:mode,retry:!!errors,id:crypto.randomUUID(),t:Date.now(),grade,title:errors?'Работа над ошибками':levels[mode]+' · '+ops.map(i=>names[i]+(i>=2?' до '+maxFactor:'')).join(', '),limit:errors?0:mins*60,answers:[],goal:errors?errors.length:mins?0:20}
+streak=0;nav(false);$('app').innerHTML='<div class=play>'+landscape()+box('<div id=warmup><button class=start onclick="beginExamples()">Сразу к примерам →</button></div><div id=exercises hidden><div class="row spread"><strong id=count></strong><button id="listenAgain" style="padding:5px 9px;font-size:13px" onclick="replay()">↻ Повторить</button><b id=timer></b></div><progress id=bar></progress><div class=center><div class=sum><span id=task></span> = <output id=out></output></div><h3 style="justify-content:center" id=msg></h3><div id=answers></div><div class=pad id=entry>'+grid([1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map((k,i)=>btn(k,'key('+i+')',i===11)),3)+'</div>'+'<div class=actions>'+btn('Пропустить','skip()')+btn('Завершить урок','leave()',false,'end')+'</div></div></div>')
 introducing=true;unlock();greeted=true;scrollTo(0,0)
 if(muted||!ac||!window.clips)beginExamples()
-else{let active=run;announce(...(errors?[35]:selection()));setTimeout(()=>{if(active===run&&introducing)beginExamples()},18000)}}
+else{let active=run;announce(...(errors?[greeting(),35]:selection()));setTimeout(()=>{if(active===run&&introducing)beginExamples()},28000)}}
 function next(){if(!run)return;if(run.goal&&run.answers.length>=run.goal)return finish()
-q=repeat.shift()||generate();if(!run.title.startsWith('Работа'))for(let i=0;i<8&&run.answers.slice(-5).some(a=>a[0]===q[0]);i++)q=generate()
-val='';locked=false;$('out').textContent='?';$('task').textContent=q[0];$('msg').textContent='Введи ответ и нажми ✓';$('msg').className='';$('count').textContent='Пример '+(run.answers.length+1)+(run.goal?' из '+run.goal:'');readQuestion()}
+q=newTask();began=Date.now()
+val='';locked=false;$('out').textContent='?';$('task').textContent=q[0];$('msg').textContent='Введи ответ и нажми ✓';$('msg').className='';$('count').textContent='Пример '+(run.answers.length+1)+(run.goal?' из '+run.goal:'');showInput();readQuestion()}
 function tick(){if(!run)return;let t=Math.floor((Date.now()-run.t)/1000);if(run.limit&&t>=run.limit)return finish()
 reminders();$('timer').textContent=time(run.limit?run.limit-t:t);$('bar').value=run.limit?t/run.limit:run.answers.length/run.goal}
-function key(i){if(!run||locked||$('end').open)return;tick();if(!run)return
-if(i===11){if(!val)return;locked=true;let ok=+val===q[1];run.answers.push([...q,+val]);streak=ok?streak+1:0;if(ok)jump=performance.now();feedback(ok);$('msg').className=ok?'good':'bad';$('msg').textContent=ok?(score()%10?'Верно! +1 блок':'Мост готов! Новый мир!'):'Ошибка. Разберём в конце!';let old=run;setTimeout(()=>{if(old===run)next()},ok?(score()%10?820:1500):1000);return}
+function key(i,choice=false){if(!run||(!choice&&helped)||locked||$('end').open)return;tick();if(!run)return
+if(i===11){if(!val)return;locked=true;let ok=+val===q[1];saveTry(+val);streak=ok?streak+1:0;if(ok)jump=performance.now();if(ok||run.mode!==0)feedback(ok);$('msg').className=ok?'good':'bad';$('msg').textContent=ok?(score()%10?'Верно! +1 блок':'Мост готов! Новый мир!'):'Ошибка. Разберём в конце!';if(!ok&&run.mode===0){explain();return}let old=run;setTimeout(()=>{if(old===run)next()},ok?(score()%10?820:1500):1000);return}
 val=i===9?val.slice(0,-1):(val+(i===10?0:i+1)).slice(0,6);$('out').textContent=val||'?'}
-document.onkeydown=e=>{if(!run||introducing||$('end').open||e.repeat)return;if(e.key==='Enter'&&e.target.closest('button:not(.pad button)'))return;let i=['1','2','3','4','5','6','7','8','9','Backspace','0','Enter'].indexOf(e.key);if(i>=0){e.preventDefault();tone([550],.035);key(i)}}
+document.onkeydown=e=>{if(!run||introducing||helped||$('end').open||e.repeat)return;if(e.key==='Enter'&&e.target.closest('button:not(.pad button)'))return;let i=['1','2','3','4','5','6','7','8','9','Backspace','0','Enter'].indexOf(e.key);if(i>=0){e.preventDefault();tone([550],.035);key(i)}}
 function finish(){if(!run)return;if($('end').open)$('end').close();clearInterval(clock);let l=run;run=null;l.duration=Math.min(l.limit||Infinity,Math.floor((Date.now()-l.t)/1000));log.unshift(l);detail(l,true);say(15);try{localStorage.setItem(prefix+l.id,JSON.stringify(l));sync()}catch{$('warn').textContent='Не удалось сохранить урок. Поделись отчётом до выхода.'}}
 function pending(){return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage[k]))}
 
@@ -267,9 +275,9 @@ async function sendReport(){
 let text=report
 try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert('Отчёт скопирован')}}catch(e){if(e.name!=='AbortError')prompt('Скопируй отчёт',text)}}
 const right=a=>a.filter(x=>x[1]===x[2]).length,pct=a=>a.length?Math.round(right(a)*100/a.length)+'%':'—',date=l=>new Date(l.t).toLocaleString('ru-RU',{timeZone:'Asia/Novosibirsk',dateStyle:'short',timeStyle:'short'}),stats=(a,n,label)=>grid([[n,label],[right(a)+' / '+a.length,'Верно'],[pct(a),'Точность']].map(([v,s])=>'<div class="stat center"><b>'+v+'</b>'+s+'</div>'))
-function historyView(){if(!leave())return;silence();nav(true);$('app').innerHTML=box('<h1>Журнал уроков</h1><p>Время Новосибирска</p><p id=cloud>'+statusText+'</p>'+btn('Подключить второе устройство','pair()',false,'link')+'<p><small>Открой личную ссылку на втором устройстве. У каждого, кто её получит, будет доступ к журналу.</small></p><div id=list></div>');renderList();sync();scrollTo(0,0)}
+function historyView(){if(!leave())return;silence();nav(true);$('app').innerHTML=box('<h1>Журнал уроков</h1><p>Время Новосибирска</p><p id=cloud>'+statusText+'</p>'+btn('Подключить второе устройство','pair()',false,'link')+'<p><small>Открой личную ссылку на втором устройстве. У каждого, кто её получит, будет доступ к журналу.</small></p><button class="link" onclick="progressMap()">Карта умножения 10 × 10</button><div id=list></div>');renderList();sync();scrollTo(0,0)}
 function renderList(){$('list').innerHTML=stats(log.flatMap(l=>l.answers),log.length,'Уроков')+(log.length?log.map((l,i)=>btn('<span>'+l.title+'<br><small>'+date(l)+' · '+l.grade+' класс · '+time(l.duration)+'</small></span><span>'+right(l.answers)+' из '+l.answers.length+' · '+pct(l.answers)+' ›</span>','detail(log['+i+'])',false,'lesson spread')).join(''):'<p>Здесь появится результат первого урока.</p>'+btn('Начать тренировку','home()',false,'link'))}
 let mistakes
-function detail(l,done=false){report=[date(l),l.title,'Время '+time(l.duration),'Верно '+right(l.answers)+' из '+l.answers.length,...l.answers.map(([s,v,u])=>s+(u===null?' · пропущено':' = '+u)+(v===u?' ✓':' (верно '+v+')'))].join('\n');streak=0;mistakes=l.answers.filter(x=>x[1]!==x[2]);$('app').innerHTML=(done?landscape():'')+box('<h1>'+(done?'Урок завершён!':l.title)+'</h1><p>'+date(l)+' · '+l.grade+' класс · '+(l.limit?'Таймер '+time(l.limit):'Без таймера')+'</p>'+stats(l.answers,time(l.duration),'Время')+(mistakes.length?btn('Повторить ошибки и пропуски ('+mistakes.length+')','start(mistakes)',false,'start'):'')+btn('Поделиться отчётом','sendReport()',false,'link')+btn('К журналу','historyView()',false,'link')+btn('Новый урок','home()',false,'link')+'<h3>Разбор ответов</h3><p>Ошибок — '+l.answers.filter(a=>a[2]!==null&&a[1]!==a[2]).length+' · Пропущено — '+l.answers.filter(a=>a[2]===null).length+'</p>'+l.answers.map(([s,v,u])=>'<p class="'+(v===u?'good':'bad')+'">'+s+(u===null?' · пропущено':' = '+u)+(v===u?' ✓':' · Верно — '+v)+'</p>').join(''));scrollTo(0,0)}
+function detail(l,done=false){report=[date(l),l.title,'Время '+time(l.duration),'Верно '+right(l.answers)+' из '+l.answers.length,...l.answers.map(([s,v,u])=>s+(u===null?' · пропущено':' = '+u)+(v===u?' ✓':' (верно '+v+')'))].join('\n');streak=0;mistakes=l.answers.filter(x=>x[1]!==x[2]);$('app').innerHTML=(done?landscape():'')+box('<h1>'+(done?'Урок завершён!':l.title)+'</h1><p>'+date(l)+' · '+l.grade+' класс · '+(l.limit?'Таймер '+time(l.limit):'Без таймера')+'</p>'+stats(l.answers,time(l.duration),'Время')+(mistakes.length?btn('Повторить ошибки и пропуски ('+mistakes.length+')','start(mistakes)',false,'start'):'')+btn('Поделиться отчётом','sendReport()',false,'link')+btn('К журналу','historyView()',false,'link')+btn('Новый урок','home()',false,'link')+breakdown(l)+'<h3>Разбор ответов</h3><p>Ошибок — '+l.answers.filter(a=>a[2]!==null&&a[1]!==a[2]).length+' · Пропущено — '+l.answers.filter(a=>a[2]===null).length+'</p>'+l.answers.map(([s,v,u])=>'<p class="'+(v===u?'good':'bad')+'">'+s+(u===null?' · пропущено':' = '+u)+(v===u?' ✓':' · Верно — '+v)+'</p>').join(''));scrollTo(0,0)}
 $('sound').textContent=muted?'Звук выкл':'Звук вкл';log=pending();home();sync();window.addEventListener('online',sync)
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})</script></html>
