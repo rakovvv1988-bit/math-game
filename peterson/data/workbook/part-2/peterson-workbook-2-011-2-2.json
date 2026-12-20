@@ -1,0 +1,311 @@
+{
+  "id": "peterson-workbook-2-011-2-2",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 11, № 2.2.",
+  "book": "workbook",
+  "part": 2,
+  "page": 11,
+  "exercise": "2.2",
+  "topic": "Умножение столбиком",
+  "type": "column_multiplication",
+  "prompt_summary": "Вычисли произведения и сначала проверь разряд единиц.",
+  "hints": [
+    "Разряды запиши друг под другом, начиная справа.",
+    "Двигайся справа налево; если число не входит в один разряд, перенеси десяток.",
+    "При умножении круглых чисел учти общий сдвиг на десятки или сотни."
+  ],
+  "steps": [
+    {
+      "action": "4 × 7 = 28",
+      "explanation": "Запиши 8 в этом разряде и перенеси 2 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 8 в этом разряде и перенеси 2 в следующий.",
+      "subtitles": "Запиши 8 в этом разряде и перенеси 2 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 × 7 + 2 = 51",
+      "explanation": "Запиши 1 в этом разряде и перенеси 5 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 1 в этом разряде и перенеси 5 в следующий.",
+      "subtitles": "Запиши 1 в этом разряде и перенеси 5 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 7 + 5 = 5",
+      "explanation": "Запиши 5 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 5 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 5 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 × 7 = 14",
+      "explanation": "Запиши 4 в этом разряде и перенеси 1 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 4 в этом разряде и перенеси 1 в следующий.",
+      "subtitles": "Запиши 4 в этом разряде и перенеси 1 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 074 × 700 = 1 451 800",
+      "explanation": "Вернули разрядный множитель 100.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вернули разрядный множитель 100.",
+      "subtitles": "Вернули разрядный множитель 100.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 8 = 0",
+      "explanation": "Запиши 0 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 0 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 0 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "9 × 8 = 72",
+      "explanation": "Запиши 2 в этом разряде и перенеси 7 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 2 в этом разряде и перенеси 7 в следующий.",
+      "subtitles": "Запиши 2 в этом разряде и перенеси 7 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 8 + 7 = 7",
+      "explanation": "Запиши 7 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 7 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 7 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 × 8 = 56",
+      "explanation": "Запиши 6 в этом разряде и перенеси 5 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 6 в этом разряде и перенеси 5 в следующий.",
+      "subtitles": "Запиши 6 в этом разряде и перенеси 5 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 × 8 + 5 = 69",
+      "explanation": "Запиши 9 в этом разряде и перенеси 6 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 9 в этом разряде и перенеси 6 в следующий.",
+      "subtitles": "Запиши 9 в этом разряде и перенеси 6 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "87 090 × 800 = 69 672 000",
+      "explanation": "Вернули разрядный множитель 100.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вернули разрядный множитель 100.",
+      "subtitles": "Вернули разрядный множитель 100.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 5 = 0",
+      "explanation": "Запиши 0 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 0 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 0 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 5 = 0",
+      "explanation": "Запиши 0 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 0 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 0 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 5 = 0",
+      "explanation": "Запиши 0 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 0 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 0 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 × 5 = 10",
+      "explanation": "Запиши 0 в этом разряде и перенеси 1 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 0 в этом разряде и перенеси 1 в следующий.",
+      "subtitles": "Запиши 0 в этом разряде и перенеси 1 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 × 5 + 1 = 6",
+      "explanation": "Запиши 6 в этом разряде, перенос не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 6 в этом разряде, перенос не нужен.",
+      "subtitles": "Запиши 6 в этом разряде, перенос не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5 × 5 = 25",
+      "explanation": "Запиши 5 в этом разряде и перенеси 2 в следующий.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Запиши 5 в этом разряде и перенеси 2 в следующий.",
+      "subtitles": "Запиши 5 в этом разряде и перенеси 2 в следующий.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "512 000 × 50 = 25 600 000",
+      "explanation": "Вернули разрядный множитель 10.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вернули разрядный множитель 10.",
+      "subtitles": "Вернули разрядный множитель 10.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1451800,
+    69672000,
+    25600000
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "2 074 × 700",
+      "87 090 × 800",
+      "512 000 × 50"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "2 074 × 700",
+      "87 090 × 800",
+      "512 000 × 50"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "     2074\n×     700\n─────────\n  1451800",
+      "     87090\n×      800\n──────────\n  69672000",
+      "    512000\n×       50\n──────────\n  25600000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "347 × 5",
+      "answer": 1735
+    },
+    {
+      "prompt": "682 × 7",
+      "answer": 4774
+    },
+    {
+      "prompt": "4 106 × 8",
+      "answer": 32848
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

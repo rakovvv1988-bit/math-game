@@ -46,6 +46,104 @@
       ],
       "2": [
         {
+          "id": "peterson-workbook-2-003-1",
+          "page": 3,
+          "exercise": "1",
+          "topic": "Площадь прямоугольника по частям",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-2a",
+          "page": 3,
+          "exercise": "2а",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-2a.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-2b",
+          "page": 3,
+          "exercise": "2б",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-2b.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-3",
+          "page": 3,
+          "exercise": "3",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-4",
+          "page": 3,
+          "exercise": "4",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-5",
+          "page": 3,
+          "exercise": "5",
+          "topic": "Сравнение многозначных чисел",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-5.json"
+        },
+        {
+          "id": "peterson-workbook-2-009-4",
+          "page": 9,
+          "exercise": "4",
+          "topic": "Стороны, площадь и периметр",
+          "path": "data/workbook/part-2/peterson-workbook-2-009-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-009-5",
+          "page": 9,
+          "exercise": "5",
+          "topic": "Сравнение выражений со скобками",
+          "path": "data/workbook/part-2/peterson-workbook-2-009-5.json"
+        },
+        {
+          "id": "peterson-workbook-2-009-6-star",
+          "page": 9,
+          "exercise": "6*",
+          "topic": "Области пересечения и объединения",
+          "path": "data/workbook/part-2/peterson-workbook-2-009-6-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-2-2",
+          "page": 11,
+          "exercise": "2.2",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-2-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-2-3",
+          "page": 11,
+          "exercise": "2.3",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-2-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-2-4-star",
+          "page": 11,
+          "exercise": "2.4*",
+          "topic": "Как восстановить делимое",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-2-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-3",
+          "page": 11,
+          "exercise": "3",
+          "topic": "Единицы длины и массы",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-4-star",
+          "page": 11,
+          "exercise": "4*",
+          "topic": "Дороги: исключаем варианты",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-4-star.json"
+        },
+        {
           "id": "peterson-workbook-2-014-1-1",
           "page": 14,
           "exercise": "1.1",

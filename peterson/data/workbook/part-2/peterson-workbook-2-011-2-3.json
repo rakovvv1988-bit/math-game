@@ -1,0 +1,105 @@
+{
+  "id": "peterson-workbook-2-011-2-3",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 11, № 2.3.",
+  "book": "workbook",
+  "part": 2,
+  "page": 11,
+  "exercise": "2.3",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "x + 2 534 = 406 000",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 406 000 − 2 534 = 403 466",
+      "explanation": "От суммы отними известное слагаемое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "От суммы отними известное слагаемое.",
+      "subtitles": "От суммы отними известное слагаемое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "403 466 + 2 534 = 406 000",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 403466,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x + 2 534 = 406 000"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x + 2 534 = 406 000",
+      "x = 406 000 − 2 534 = 403 466",
+      "Проверка: 403 466 + 2 534 = 406 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x + 21 = 90",
+      "answer": 69
+    },
+    {
+      "prompt": "x + 52 = 109",
+      "answer": 57
+    },
+    {
+      "prompt": "x + 70 = 215",
+      "answer": 145
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

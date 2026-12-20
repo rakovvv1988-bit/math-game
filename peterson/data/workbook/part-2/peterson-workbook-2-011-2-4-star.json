@@ -1,0 +1,104 @@
+{
+  "id": "peterson-workbook-2-011-2-4-star",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 11, № 2.4*.",
+  "book": "workbook",
+  "part": 2,
+  "page": 11,
+  "exercise": "2.4*",
+  "topic": "Как восстановить делимое",
+  "type": "division_remainder",
+  "prompt_summary": "Найди делимое для делителя 308, неполного частного 5 и остатка 216.",
+  "hints": [
+    "Умножь делитель на неполное частное.",
+    "К этому числу прибавь остаток.",
+    "Убедись, что остаток меньше делителя."
+  ],
+  "steps": [
+    {
+      "action": "308 × 5 = 1 540",
+      "explanation": "Пять полных групп по триста восемь.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Пять полных групп по триста восемь.",
+      "subtitles": "Пять полных групп по триста восемь.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 540 + 216 = 1 756",
+      "explanation": "Добавили остаток к полным группам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Добавили остаток к полным группам.",
+      "subtitles": "Добавили остаток к полным группам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "216 < 308",
+      "explanation": "Ещё одной полной группы из остатка не получится.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ещё одной полной группы из остатка не получится.",
+      "subtitles": "Ещё одной полной группы из остатка не получится.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 1756,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "делитель × частное + остаток"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "308 × 5 + 216 = 1 756",
+      "216 < 308"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Делитель 17, частное 4, остаток 3. Найди делимое.",
+      "answer": 71
+    },
+    {
+      "prompt": "Делитель 12, частное 7, остаток 2. Найди делимое.",
+      "answer": 86
+    },
+    {
+      "prompt": "Делитель 15, частное 0, остаток 8. Найди делимое.",
+      "answer": 8
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}
