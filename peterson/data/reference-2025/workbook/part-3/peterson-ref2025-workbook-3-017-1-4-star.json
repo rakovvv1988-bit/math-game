@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-017-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-09-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 17,
+  "exercise": "1.4*",
+  "topic": "Из километров в час в метры в минуту",
+  "type": "guided_practice",
+  "prompt_summary": "Велосипедист едет 18 км/ч. Вырази скорость в метрах в минуту.",
+  "hints": [
+    "Сначала переведи обе единицы: километры в метры, час в минуты.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "18 км = 18 000 м; 1 ч = 60 мин",
+      "explanation": "Сначала переведи обе единицы: километры в метры, час в минуты.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала переведи обе единицы: километры в метры, час в минуты.",
+      "subtitles": "Сначала переведи обе единицы: километры в метры, час в минуты.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "18 000 : 60 = 300 м/мин",
+      "explanation": "Разложи весь путь на шестьдесят минут. Не дели на триста шестьдесят: в одном часе шестьдесят минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разложи весь путь на шестьдесят минут. Не дели на триста шестьдесят: в одном часе шестьдесят минут.",
+      "subtitles": "Разложи весь путь на шестьдесят минут. Не дели на триста шестьдесят: в одном часе шестьдесят минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 300,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "18 км = 18 000 м; 1 ч = 60 мин",
+      "18 000 : 60 = 300 м/мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вырази 12 км/ч в м/мин.",
+      "answer": 200
+    },
+    {
+      "prompt": "Вырази 24 км/ч в м/мин.",
+      "answer": 400
+    },
+    {
+      "prompt": "Вырази 30 км/ч в м/мин.",
+      "answer": 500
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-9/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

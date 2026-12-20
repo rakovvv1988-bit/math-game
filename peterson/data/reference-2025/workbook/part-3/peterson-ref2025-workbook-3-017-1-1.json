@@ -1,0 +1,116 @@
+{
+  "id": "peterson-ref2025-workbook-3-017-1-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-09-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 17,
+  "exercise": "1.1",
+  "topic": "На сколько увеличить скорость",
+  "type": "guided_practice",
+  "prompt_summary": "Один и тот же путь, 192 км, грузовик проехал сначала за 4 часа. Обратно нужно уложиться в 3 часа. На сколько увеличить скорость?",
+  "hints": [
+    "Для исходной скорости делим длину пути на четыре часа.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "192 : 4 = 48 км/ч",
+      "explanation": "Для исходной скорости делим длину пути на четыре часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для исходной скорости делим длину пути на четыре часа.",
+      "subtitles": "Для исходной скорости делим длину пути на четыре часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "192 : 3 = 64 км/ч",
+      "explanation": "Обратно проезжают то же расстояние за три часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Обратно проезжают то же расстояние за три часа.",
+      "subtitles": "Обратно проезжают то же расстояние за три часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "64 − 48 = 16 км/ч",
+      "explanation": "«На сколько» спрашивает о разности двух скоростей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "«На сколько» спрашивает о разности двух скоростей.",
+      "subtitles": "«На сколько» спрашивает о разности двух скоростей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 16,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Путь",
+      "Расстояние, км",
+      "Время, ч"
+    ],
+    "rows": [
+      [
+        "туда",
+        192,
+        4
+      ],
+      [
+        "обратно",
+        192,
+        3
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "192 : 4 = 48 км/ч",
+      "192 : 3 = 64 км/ч",
+      "64 − 48 = 16 км/ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Путь 180 км. Сначала 6 ч, обратно 4 ч. На сколько повысить скорость?",
+      "answer": 15
+    },
+    {
+      "prompt": "Путь 216 км. Сначала 6 ч, обратно 4 ч. На сколько повысить скорость?",
+      "answer": 18
+    },
+    {
+      "prompt": "Путь 240 км. Сначала 5 ч, обратно 4 ч. На сколько повысить скорость?",
+      "answer": 12
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-9/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
