@@ -64,3 +64,14 @@
 @media (forced-colors:active){.fan-ray,.fan-base,.fan-point,.fan-triangle{stroke:CanvasText}.fan-label,.fan-point{fill:CanvasText}.fan-fill{fill:Canvas;opacity:1}.fan-triangle{stroke:Highlight;stroke-width:3}.fan-choice[aria-pressed=true]{border:2px solid Highlight}}
 
 .clock-dial-group{margin:1rem 0}.clock-dial-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem 1rem;margin:.5rem 0;padding-left:1.75rem}.clock-dial-item{font-variant-numeric:tabular-nums}.clock-dial-item svg{display:block;width:100%;max-width:160px;height:auto;margin-inline:auto}.clock-dial-item p{text-align:center}
+
+.division-figure,.division-examples,.division-scroll{min-width:0;max-width:100%}
+.division-scroll{overflow-x:auto;margin:.35rem 0;padding:.1rem .15rem .3rem}
+.division-paper{--division-cell:.86em;display:grid;grid-template-columns:max-content max-content;width:max-content;align-items:start;font:750 clamp(.95rem,3.8vw,1.15rem)/1.26 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--text);padding-inline-end:.15rem}
+.division-left{padding-right:.27em}.division-line{display:grid;grid-template-columns:repeat(var(--division-columns),var(--division-cell));min-height:1.26em;text-align:center}
+.division-value{display:grid;grid-auto-flow:column;grid-auto-columns:var(--division-cell);white-space:nowrap;justify-content:start}
+.division-rule-row{min-height:2px}.division-rule{border-top:1px solid currentColor}.division-minus{font-weight:550}
+.division-right{border-left:2px solid currentColor}.division-divisor,.division-quotient{padding:0 .45em;min-height:1.26em;white-space:nowrap}
+.division-divisor{border-bottom:2px solid currentColor}.division-brought{text-decoration:underline;text-underline-offset:.14em}
+.division-verbal summary{cursor:pointer;min-height:44px;padding:.45rem 0}.division-verbal ol{margin:.25rem 0}.division-result{margin:.35rem 0}
+.division-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
