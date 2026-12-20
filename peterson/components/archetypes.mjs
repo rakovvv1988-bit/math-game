@@ -38,8 +38,73 @@ function numericDivision(o){
  const a=o?.dividend??o?.numerator??o?.a,b=o?.divisor??o?.denominator??o?.b;
  try{return divisionArchetype(a,b)}catch{return null}
 }
+
+const REFLECTION_LIMIT=12;
+const coordinate=value=>Number.isSafeInteger(value)&&Math.abs(value)<=REFLECTION_LIMIT;
+export function reflectionData(raw){
+ const {axis,vertices,closed=false,reveal_at_step=1}=raw??{};
+ const orientation=axis?.orientation, at=axis?.at===0?0:axis?.at;
+ if(!['vertical','horizontal'].includes(orientation)||!coordinate(at)||typeof closed!=='boolean'
+  ||!Number.isSafeInteger(reveal_at_step)||reveal_at_step<1||reveal_at_step>120
+  ||!Array.isArray(vertices)||vertices.length<(closed?3:1)||vertices.length>12)return null;
+ const originals=[];
+ for(const point of vertices){
+  if(!Array.isArray(point)||point.length!==2||!coordinate(point[0])||!coordinate(point[1]))return null;
+  if(originals.some(([x,y])=>x===point[0]&&y===point[1]))return null;
+  originals.push(point.map(v=>v===0?0:v));
+ }
+ const reflected=originals.map(([x,y])=>orientation==='vertical'?[2*at-x,y]:[x,2*at-y]);
+ if(reflected.some(([x,y])=>!coordinate(x)||!coordinate(y)))return null;
+ return {kind:'line_reflection',orientation,at,originals,reflected,closed,revealAt:reveal_at_step};
+}
+const reflectionSVG=(d,show,doc)=>{
+ const scale=24, left=28, top=13, right=13, bottom=28;
+ const visible=show?d.originals.concat(d.reflected):d.originals;
+ // With the solution hidden, scale depends only on the given data, never on a hidden point.
+ const windowFor=(points,axisHere)=>{
+  const values=axisHere==null?[0,...points]:[0,axisHere,...points];
+  return [Math.max(-REFLECTION_LIMIT,Math.min(...values)-2),Math.min(REFLECTION_LIMIT,Math.max(...values)+2)];
+ };
+ const [loX,hiX]=windowFor(visible.map(p=>p[0]),d.orientation==='vertical'?d.at:null);
+ const [loY,hiY]=windowFor(visible.map(p=>p[1]),d.orientation==='horizontal'?d.at:null);
+ const x=v=>left+(v-loX)*scale,y=v=>top+(hiY-v)*scale;
+ const svg=(tag,attrs={},children=[])=>{
+  const n=doc.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+  for(const c of children)n.append(c);
+  return n;
+ };
+ const line=(x1,y1,x2,y2,cls)=>svg('line',{x1,y1,x2,y2,class:cls});
+ const tick=(px,py,n,anchor)=>svg('text',{x:px,y:py,'text-anchor':anchor,class:'refl-tick'},[String(n)]);
+ const ticks=[],grid=[];
+ const strideX=Math.max(1,Math.ceil((hiX-loX)/8)),strideY=Math.max(1,Math.ceil((hiY-loY)/8));
+ for(let i=loX;i<=hiX;i++){
+  grid.push(line(x(i),y(loY),x(i),y(hiY),i===0?'refl-grid refl-zero':'refl-grid'));
+  if(i%strideX===0)ticks.push(tick(x(i),y(loY)+16,i,'middle'));
+ }
+ for(let i=loY;i<=hiY;i++){
+  grid.push(line(x(loX),y(i),x(hiX),y(i),i===0?'refl-grid refl-zero':'refl-grid'));
+  if(i%strideY===0)ticks.push(tick(x(loX)-5,y(i)+4,i,'end'));
+ }
+ const axis=d.orientation==='vertical'?line(x(d.at),y(loY),x(d.at),y(hiY),'refl-axis')
+  :line(x(loX),y(d.at),x(hiX),y(d.at),'refl-axis');
+ const path=(points,cls)=>{
+  const coords=points.map(([a,b])=>x(a)+','+y(b)).join(' ');
+  return points.length>1?svg(d.closed?'polygon':'polyline',{points:coords,class:cls}):null;
+ };
+ const shapes=[path(d.originals,'refl-original')];
+ if(show)shapes.push(path(d.reflected,'refl-reflected'));
+ const originals=d.originals.map(([a,b])=>svg('circle',{cx:x(a),cy:y(b),r:3.3,class:'refl-dot'}));
+ const copies=show?d.reflected.map(([a,b])=>svg('rect',{x:x(a)-5,y:y(b)-5,width:10,height:10,class:'refl-square'})):[];
+ return svg('svg',{class:'refl-plot',viewBox:'0 0 '+(x(hiX)+right)+' '+(y(loY)+bottom),'aria-hidden':'true',focusable:'false'},[
+  svg('rect',{x:x(loX),y:y(hiY),width:(hiX-loX)*scale,height:(hiY-loY)*scale,class:'refl-background'}),
+  ...grid,axis,...shapes.filter(Boolean),...originals,...copies,...ticks,
+ ]);
+};
+
 function diagramData(raw){
  if(!raw||typeof raw!=='object')return null;
+ if(raw.kind==='line_reflection')return reflectionData(raw);
  if(['division','division_column','long_division','division_sequence'].includes(raw.kind)){
   let one=numericDivision(raw);if(one)return {kind:'division',items:[one]};
   let sub=(Array.isArray(raw.problems)?raw.problems:raw.examples??[]);if(!Array.isArray(sub))return null;
@@ -89,8 +154,22 @@ function diagramData(raw){
  return null;
 }
 export {diagramData};
-export function lessonDiagram(raw,shown,make){
+export function lessonDiagram(raw,shown,make,doc=globalThis.document){
  const d=diagramData(raw);if(!d)return null;
+ if(d.kind==='line_reflection'){
+  const show=Number.isSafeInteger(shown)&&shown>=d.revealAt;
+  const vertical=d.orientation==='vertical', axis=(vertical?'x':'y')+' = '+d.at;
+  const describe=([x,y])=>'('+x+'; '+y+')';
+  return make('figure',{class:'reflection-diagram'},make('figcaption',{},'Отражение относительно прямой'),
+   make('p',{class:'reflection-axis'}, (vertical?'Вертикальная ось: ':'Горизонтальная ось: ')+axis+'.'),
+   doc?.createElementNS?reflectionSVG(d,show,doc):null,
+   make('ul',{class:'reflection-legend'},
+    make('li',{class:'refl-key-original'},'Исходная фигура: сплошная линия, точки'),
+    show?make('li',{class:'refl-key-reflected'},'Отражение: пунктир, квадраты'):null),
+   make('details',{},make('summary',{},show?'Координаты вершин и отражений':'Координаты исходных вершин'),
+    make('ol',{},d.originals.map((point,i)=>make('li',{},describe(point)+(show?' → '+describe(d.reflected[i]):'')))),
+    show?make('p',{},'Точки на оси остаются на месте. '+(vertical?'Для остальных точек меняется первая координата.':'Для остальных точек меняется вторая координата.')):null));
+ }
  if(d.kind==='equations')return make('ul',{class:'list'},d.problems.slice(0,Math.max(1,shown)).map(a=>make('li',{},a)));
  if(d.kind==='sequence')return make('ol',{class:'number-sequence','aria-label':'Последовательность'},d.items.map(v=>make('li',{},v)));
  if(d.kind==='number_line')return make('figure',{class:'math-line'},make('figcaption',{},'Числовой луч'),make('ol',{},d.points.map(x=>make('li',{style:'--point:'+(100*x.pos)+'%'},make('span',{},x.label)))));
