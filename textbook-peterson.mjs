@@ -1,4 +1,5 @@
 import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22j';
+import {notes2022 as notes2022Extra,models2022 as models2022Extra} from './textbook-peterson-22-extra.mjs?v=20261221-22k';
 // Bibliographic page bounds, not a claim that the corresponding content is available.
 export const editions = Object.freeze({2022:Object.freeze([112,96,80]),2024:Object.freeze([112,96,80])});
 const pick=(p,key,re,fallback)=>{const a=p.getAll(key);return a.length===1&&re.test(a[0])?Number(a[0]):fallback;};
@@ -9,6 +10,7 @@ export function editionSelection(search){
 }
 const notes={
  ...notes2022,
+ ...notes2022Extra,
  '2022/1/82':{
   title:'Как упростить действия с большими числами',
   provenance:'Правила и схемы написаны заново. Числа и действия сверены с присланной страницей.',
@@ -30,6 +32,7 @@ const notes={
 // These models use our own examples, not images or exercise text from a book.
 const models={
  ...models2022,
+ ...models2022Extra,
  '2022/1/82':{label:'Пример: удобная группировка',cells:['15 200 + 180 + 820','15 200 + (180 + 820)','15 200 + 1 000 = 16 200']},
  '2024/1/82':{label:'Пример: группы разрядов',cells:['Число: 173 046','Класс тысяч: 173','Класс единиц: 046']},
  '2024/1/95':{label:'Пример: переход к сантиметрам',cells:['1 м 75 см','100 см + 75 см','175 см']}
