@@ -5,6 +5,8 @@ import {normalizeCatalog,normalizePractice,pickRoute} from '../../school-russia/
 import {RUSSIAN_NIGHT} from '../../school-russia/school-russia-russian-night.mjs';
 import {RUSSIAN_EXTRA} from '../../school-russia/school-russia-russian-night-extra.mjs';
 import {WORLD_NIGHT} from '../../school-russia/school-russia-world-night.mjs';
+import {RUSSIAN_MORE} from '../../school-russia/school-russia-russian-more.mjs';
+import {WORLD_MORE} from '../../school-russia/school-russia-world-more.mjs';
 const catalog=normalizeCatalog(JSON.parse(await readFile(new URL('../../school-russia/catalog.json',import.meta.url))));
 const fixture={volume:'ru-textbook-1',title:'Текст',prompt:'Найди главную мысль.',hint:'Сначала прочитай.',steps:['Сравни две мысли.'],answer:'Ответ.',surface:{title:'План',cells:['Факт','Мысль']}};
 test('author cards are separate from print edition cards',()=>{
@@ -14,10 +16,10 @@ test('author cards are separate from print edition cards',()=>{
  assert.equal(normalizePractice([fixture,{...fixture,title:'текст'}],catalog.volumes).length,1);
  assert.deepEqual(normalizePractice([fixture],catalog.volumes)[0].surface,fixture.surface);
  assert.equal(normalizePractice([{...fixture,surface:{title:'x',cells:Array(7).fill('X')}}],catalog.volumes)[0].surface,null);
- assert.equal(catalog.cards.length,8);
+ assert.equal(catalog.cards.length,13);
 });
 test('all books with authored material have clean, unique and visible content',()=>{
- const raw=[...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...WORLD_NIGHT];
+ const raw=[...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...RUSSIAN_MORE,...WORLD_NIGHT,...WORLD_MORE];
  const cards=normalizePractice(raw,catalog.volumes);
  assert.equal(cards.length,raw.length);
  assert.ok(cards.every(c=>!Object.hasOwn(c,'year')&&!Object.hasOwn(c,'page')));

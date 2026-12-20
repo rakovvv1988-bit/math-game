@@ -1,7 +1,9 @@
 import {RUSSIAN_NIGHT} from './school-russia-russian-night.mjs?v=20261221-night1';
 import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-night3';
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
-const VERSION='20261221-s2';
+import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
+import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
+const VERSION='20261221-school6';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -100,9 +102,6 @@ const titleOf=v=>TYPES[v.type]+' · Часть '+v.part;
 const publisher=v=>v.edition2026?A(v.edition2026.url,'Карточка издателя · 2026','sr-source'):
  v.publisher?A(v.publisher,'Карточка издателя','sr-source'):null;
 
-const modeNav=(c,v,y)=>el('nav',{class:'sr-mode','aria-label':'Задания по изданию'},YEARS.map(a=>
- el('a',{href:url({subject:v.subject,volume:v.id,year:a}),class:'button','aria-current':a===y?'page':null},
-  a===2026?'Сверено с изданием':'Для сверки',' · '+c.cards.filter(card=>card.year===a&&card.volume===v.id).length)));
 function disclosure(label,contents,cls){
  const disclosure=button(label,{'aria-expanded':'false'});
  const block=el('div',{class:cls,hidden:''});
@@ -116,6 +115,10 @@ function disclosure(label,contents,cls){
 // Author-created planning tools for the current sample cards only. No page shape or
 // exercise numbering is inferred, and none of these scaffolds reveals the response.
 const sampleSurfaces=Object.freeze({
+ 'world-workbook-1|2025|1':['От наблюдения к ответу',['Явление','Одна деталь','Что запомнилось']],
+ 'world-workbook-1|2025|3':['Справочник',['Растения','Животные','Грибы']],
+ 'world-workbook-1|2025|5':['Школьный двор',['Наблюдаю','Ставлю опыт','Измеряю']],
+
  'ru-workbook-1|2025|1':['План ответа',['Смысл пословицы','Мой пример','Проверка записи']],
  'ru-workbook-1|2025|2':['Разложи слова по трём группам',['Устная речь','Письменная речь','Внутренняя речь']],
  'ru-workbook-1|2025|3':['Сравни три высказывания',['О чём говорится?','Какой совет даёт?','Какой вид речи?']],
@@ -138,7 +141,7 @@ function activity(card){
   disclosure('Подсказка',()=>[P(card.hint)],'sr-steps'),
   disclosure('Показать разбор',()=>[el('ol',{},card.steps.map(x=>el('li',{},x))),P(card.answer)],'sr-steps'),
   card.year===2026?el('div',{},A(card.source,'Фрагмент издателя','sr-source')):
-    P('Сверь номер и условие со своим экземпляром.','sr-meta'));
+    P('Справочный разбор · 2025. Сверь номер и условие со своим экземпляром.','sr-meta'));
 }
 function authorPractice(items){
  if(!items.length)return null;
@@ -168,7 +171,7 @@ function authorPractice(items){
   el('div',{class:'sr-practice-nav'},el('label',{for:'sr-practice-pick'},'Выбери тему'),select,
    el('div',{class:'sr-mode'},previous,next,position)),body);
 }
-function display(main,route,c){
+function display(main,route,c,explicitYear=false){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет и часть в каталоге.'}));return;}
  const {subject,volume,year,book}=route;
  if(!subject){
@@ -194,20 +197,19 @@ function display(main,route,c){
   })));
   return;
  }
- const items=c.cards.filter(x=>x.volume===volume.id&&x.year===year).sort((a,b)=>(a.page??999)-(b.page??999)||ordered(a.number,b.number));
+ const items=c.cards.filter(x=>x.volume===volume.id&&(!explicitYear||x.year===year)).sort((a,b)=>b.year-a.year||(a.page??999)-(b.page??999)||ordered(a.number,b.number));
  main.replaceChildren(A(url({subject,...(book?{book}:{})}),'← '+s.name+' · '+(book?TYPES[book]:'все части'),'sr-source'),
   cover({title:s.name+' · '+titleOf(volume),detail:volume.author}),
   authorPractice(c.practice.filter(x=>x.volume===volume.id)),
-  modeNav(c,volume,year),
   el('article',{class:'panel sr-panel sr-paper study-sheet'+(items.length?'':' study-sheet--empty')},
    el('header',{class:'study-sheet-heading'},
-    P(year===2026?'Издание 2026':'Справочная версия 2025','sr-kicker'),
+    P(explicitYear?(year===2026?'Издание 2026':'Справочная версия 2025'):'Подборка 2025/26','sr-kicker'),
     el('h2',{},items.length?'Упражнения и разборы':'Разборы ещё не добавлены'),
-    P(year===2026?'В этом режиме показываются только задания, сверенные с содержанием выпуска 2026.':
-     'Это справочные разборы. Условие и номер сверь со своим экземпляром.','sr-meta study-sheet-status')),
+    P(explicitYear&&year===2026?'В этом режиме показываются только задания, сверенные с содержанием выпуска 2026.':
+     'Разборы по номерам и авторская практика дополняют пособие. Сверь условие со своим экземпляром.','sr-meta study-sheet-status')),
    items.length?el('div',{class:'study-worklist'},items.map(activity)):
     el('section',{class:'sr-note'},
-     P('Карточка пособия не подтверждает содержание его упражнений. Другой год не подставляется автоматически.'),
+     P(explicitYear?'Для этого года разборы пока не добавлены. Другой год не подставляется автоматически.':'Пока можно открыть авторскую практику. Номера упражнений добавятся после сверки с пособием.'),
      el('div',{class:'sr-mode'},publisher(volume)))));
 
 }
@@ -217,7 +219,8 @@ if(typeof document!=='undefined'){
   if(!r.ok)throw Error('catalog');return r.json();
  }).then(data=>{
   const c=normalizeCatalog(data);if(!c)throw Error('catalog format');
-  c.practice=normalizePractice([...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...WORLD_NIGHT],c.volumes);
-  display(main,pickRoute(new URLSearchParams(location.search),c),c);
+  c.practice=normalizePractice([...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...RUSSIAN_MORE,...WORLD_NIGHT,...WORLD_MORE],c.volumes);
+  const params=new URLSearchParams(location.search);
+  display(main,pickRoute(params,c),c,params.has('year'));
  }).catch(()=>main.replaceChildren(home(),cover({title:'Материалы не загрузились',detail:'Обнови страницу или вернись в школьное демо.'}),A('school.html','Вернуться в школьное демо','button')));
 }

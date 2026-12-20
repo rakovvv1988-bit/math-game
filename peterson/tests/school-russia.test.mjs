@@ -18,13 +18,15 @@ test('all eight specific School of Russia volumes, two textbook and workbook par
  }
 });
 test('publisher bibliographic record never relabels 2025 restatements; starter groups complete at source',()=>{
- assert.equal(c.cards.length,8);
+ assert.equal(c.cards.length,raw.cards.length);
  assert.ok(c.cards.every(x=>x.year===2025&&x.evidence==='gdz-2025'));
  assert.deepEqual(c.cards.filter(x=>x.volume==='ru-workbook-1').map(x=>[x.page,x.number]),[[null,'1'],[null,'2'],[null,'3']]);
  assert.deepEqual(c.cards.filter(x=>x.volume==='world-textbook-1').map(x=>[x.page,x.number]),Array.from({length:5},(_,i)=>[9,String(i+1)]));
  assert.equal(availableFor(c,'ru-workbook-1'),2025);
  assert.equal(q('subject=ru&volume=ru-workbook-1&year=2026').year,2026);
- assert.equal(availableFor(c,'ru-textbook-1'),2026);
+ assert.equal(availableFor(c,'ru-textbook-1'),2025);
+ assert.deepEqual(c.cards.filter(x=>x.volume==='ru-textbook-1').map(x=>[x.page,x.number]),[[6,'1'],[6,'2']]);
+ assert.deepEqual(c.cards.filter(x=>x.volume==='world-workbook-1').map(x=>[x.page,x.number]),[[3,'1'],[3,'3'],[4,'5']]);
 });
 test('inadmissible sources, synthetic ISBN, duplicate or wrong routes fail closed',()=>{
  const first=raw.cards[0];
