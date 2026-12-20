@@ -1,0 +1,71 @@
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {webcrypto} from 'node:crypto';
+import {canVerifyExactPageClosure,exactClosureInputs,verifyExactPageClosure,digestExactPageCard,exactClosureBadge} from '../components/workbook-coverage.mjs';
+import {lessonDiagram} from '../components/archetypes.mjs';
+import {projectExactPageClosure} from '../scripts/project-page-closure.mjs';
+
+const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
+const q={book:'workbook',part:2,page:24}, signer={subtle:webcrypto.subtle};
+const proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
+const evidence=await read('registry/EXACT_PAGE_CLOSURE_EVIDENCE.json');
+const registry=await read('registry/engine-index.json');
+const entries=registry.books.workbook[2].filter(x=>x.page===24), star=entries.find(x=>x.exercise==='1.4*');
+const cards=new Map(await Promise.all(entries.map(async e=>[e.path,await read(e.path)])));
+const load=path=>structuredClone(cards.get(path));
+
+test('independent source proof reproduces exactly from six current approved cards and printed positions',async()=>{
+ assert.deepEqual(await projectExactPageClosure(evidence,registry,load),proof);
+ assert.ok(await verifyExactPageClosure(proof,q,entries,load,signer));
+ assert.equal(proof.items.length,6);assert.equal(proof.items.reduce((n,x)=>n+x.manual,0),2);
+ assert.equal(JSON.stringify(proof).includes('sourceBasis'),false);
+});
+test('wrong page, textbook, unknown/missing proof, pending confirmation and untrusted editions fail closed before fetching cards',async()=>{
+ let calls=0;const tryLoad=()=>{calls++;return {}};
+ for(const where of [{...q,page:25},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
+  assert.equal(canVerifyExactPageClosure(where),false);assert.equal(await verifyExactPageClosure(proof,where,entries,tryLoad,signer),false);
+ }
+ for(const p of [null,{...proof,isbn:'978-5-09-128687-8'},{...proof,independentReview:'pending'},{...proof,fullLeafVerified:false},{...proof,contentStatus:'partial'},{...proof,continuesOnNextPage:'1'},{...proof,items:proof.items.slice(1)},{...proof,items:[...proof.items.slice(1),proof.items[1]]}]){
+  assert.equal(await verifyExactPageClosure(p,q,entries,tryLoad,signer),false);
+ }
+ assert.equal(calls,0);
+});
+test('exact manifest membership must have all distinct IDs, names and canonical paths; demo and references cannot replace an exact card',async()=>{
+ const [first,...rest]=entries;
+ for(const malformed of [rest,[...entries,first],[{...first,path:'../bad.json'},...rest],[{...first,id:'peterson-ref2025-workbook-2-fake'},...rest],[{...first,exercise:'1'},...rest],[{...first,page:25},...rest]]){
+  assert.equal(exactClosureInputs(proof,q,malformed),null);
+ }
+});
+test('no valid badge after card drift, wrong edition, changed approval, old diagram or unavailable card',async()=>{
+ const [first]=entries;
+ for(const edit of [c=>({...c,edition_verified:false}),c=>({...c,verification_status:'published'}),c=>({...c,edition:{...c.edition,isbn:'978-5-09-128687-8'}}),c=>({...c,answer:0}),c=>({...c,mode:'reference-2025'})]){
+  assert.equal(await verifyExactPageClosure(proof,q,entries,path=>path===first.path?edit(load(path)):load(path),signer),false);
+ }
+ const old=load(star.path);old.visualization={kind:'number_line',points:['А','Б','В','Г','Д','Е']};
+ const oldHash=await digestExactPageCard(old,webcrypto.subtle);
+ const oldProof={...proof,items:proof.items.map(x=>x.cardId===star.id?{...x,digest:oldHash}:x)};
+ assert.equal(await verifyExactPageClosure(oldProof,q,entries,path=>path===star.path?old:load(path),signer),false);
+ assert.equal(await verifyExactPageClosure(proof,q,entries,path=>{throw Error('offline cache miss')},signer),false);
+ assert.equal(await verifyExactPageClosure(proof,q,entries,load,{subtle:null}),false);
+});
+test('audio and timecode updates do not alter educational closure and no runtime secret is used',async()=>{
+ const changed=path=>{const c=load(path);c.audio={max:[]};c.steps[0].audio={max:'changed'};c.steps[0].timecodes=[0,5];return c};
+ assert.ok(await verifyExactPageClosure(proof,q,entries,changed,signer));
+});
+test('star card uses the graded quantity and an actual original six-point segment, with accessible order',()=>{
+ const make=(tag,attrs,...kids)=>({tag,attrs,kids:kids.flat(Infinity).filter(x=>x!=null),setAttribute(k,v){this.attrs[k]=v},append(...ch){this.kids.push(...ch)}});
+ const doc={createElementNS(ns,n){assert.equal(ns,'http://www.w3.org/2000/svg');return make(n,{})}};
+ const card=load(star.path),n=lessonDiagram(card.visualization,0,make,doc);
+ assert.equal(card.answer,15);assert.match(card.prompt_summary,/Посчитай отрезки.*Введи количество отрезков/);assert.doesNotMatch(card.prompt_summary,/Назови/);
+ const descend=(n,tag)=>typeof n!=='object'?[]:(n.tag===tag?[n]:[]).concat(n.kids.flatMap(k=>descend(k,tag)));
+ const [line]=descend(n,'line'),dots=descend(n,'circle');
+ assert.equal(dots.length,6);assert.equal(line.attrs.x1,dots[0].attrs.cx);assert.equal(line.attrs.x2,dots[5].attrs.cx);
+ assert.ok(dots.every(d=>d.attrs.cy===line.attrs.y1));assert.equal(descend(n,'svg')[0].attrs['aria-hidden'],'true');
+ assert.match(descend(n,'p')[0].kids.join(''),/А, Б, В, Г, Д, Е/);
+ assert.equal(lessonDiagram({kind:'marked_segment',labels:['А','А']},0,make,doc),null);
+ const badge=exactClosureBadge(make);
+ assert.match(badge[0].kids[0],/Все задания на этой странице сверены/);
+ assert.match(badge[1].kids[0],/№ 2 продолжается на стр\. 25/);assert.match(badge[1].kids[0],/озвучка в эту отметку не входит/);
+});

@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-012-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-06-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 12,
+  "exercise": "3",
+  "topic": "Сгруппируй множители до круглых чисел",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли (125 × 96) × (8 × 500) × 20.",
+  "hints": [
+    "Множители можно перегруппировать.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "125 × 8 = 1000; 500 × 20 = 10 000",
+      "explanation": "Множители можно перегруппировать. Выбери пары, которые дают круглые числа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Множители можно перегруппировать. Выбери пары, которые дают круглые числа.",
+      "subtitles": "Множители можно перегруппировать. Выбери пары, которые дают круглые числа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1000 × 10 000 × 96 = 960 000 000",
+      "explanation": "Тысяча раз десять тысяч — десять миллионов. При умножении на девяносто шесть получаем девятьсот шестьдесят миллионов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Тысяча раз десять тысяч — десять миллионов. При умножении на девяносто шесть получаем девятьсот шестьдесят миллионов.",
+      "subtitles": "Тысяча раз десять тысяч — десять миллионов. При умножении на девяносто шесть получаем девятьсот шестьдесят миллионов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 960000000,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "125 × 8 = 1000; 500 × 20 = 10 000",
+      "1000 × 10 000 × 96 = 960 000 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли (125 × 4) × 8.",
+      "answer": 4000
+    },
+    {
+      "prompt": "Вычисли (50 × 27) × 20.",
+      "answer": 27000
+    },
+    {
+      "prompt": "Вычисли (25 × 32) × 4.",
+      "answer": 3200
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-6/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

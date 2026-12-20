@@ -282,6 +282,134 @@
           "topic": "Шесть записей одного множества",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-6-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-1-1a",
+          "page": 11,
+          "exercise": "1.1а",
+          "topic": "В множестве не повторяют буквы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-1-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-1-1b",
+          "page": 11,
+          "exercise": "1.1б",
+          "topic": "Форма и цвет определяют элемент",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-1-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-1-2",
+          "page": 11,
+          "exercise": "1.2",
+          "topic": "Устное умножение и деление",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-1-3",
+          "page": 11,
+          "exercise": "1.3",
+          "topic": "Сначала объединить, затем разделить",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-1-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-2-1a",
+          "page": 11,
+          "exercise": "2.1а",
+          "topic": "Согласные без повторов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-2-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-2-1b",
+          "page": 11,
+          "exercise": "2.1б",
+          "topic": "Проверяй совпадение цвета и формы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-2-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-011-2-2",
+          "page": 11,
+          "exercise": "2.2",
+          "topic": "Проверка устного счёта",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-011-2-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-012-3",
+          "page": 12,
+          "exercise": "3",
+          "topic": "Скобки в делителе",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-012-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-012-4",
+          "page": 12,
+          "exercise": "4а, б, в",
+          "topic": "Примеры элементов множества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-012-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-012-5-star",
+          "page": 12,
+          "exercise": "5*",
+          "topic": "Найди делитель по остатку",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-012-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-013-1",
+          "page": 13,
+          "exercise": "1",
+          "topic": "Элемент принадлежит множеству или нет",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-013-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-013-2",
+          "page": 13,
+          "exercise": "2",
+          "topic": "Состав множества на диаграмме",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-013-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-013-3",
+          "page": 13,
+          "exercise": "3",
+          "topic": "Два множества без общих элементов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-013-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-013-4",
+          "page": 13,
+          "exercise": "4",
+          "topic": "Часть выражения обнуляется",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-013-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-013-5",
+          "page": 13,
+          "exercise": "5а, б",
+          "topic": "Деление с остатком и обратная проверка",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-013-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-013-6-star",
+          "page": 13,
+          "exercise": "6*",
+          "topic": "Восстановление делителя",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-013-6-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
@@ -2269,6 +2397,78 @@
           "exercise": "7*",
           "topic": "Разложение суммы на доли",
           "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-010-7-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-011-1-1a",
+          "page": 11,
+          "exercise": "1.1а",
+          "topic": "Читай направление на луче",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-011-1-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-011-1-1b",
+          "page": 11,
+          "exercise": "1.1б",
+          "topic": "Три ряда расстояний в метрах",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-011-1-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-011-1-2",
+          "page": 11,
+          "exercise": "1.2",
+          "topic": "Четыре действия с многозначными числами",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-011-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-011-1-3-star",
+          "page": 11,
+          "exercise": "1.3*",
+          "topic": "Почему нельзя сократить множитель ноль",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-011-1-3-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-012-2-1a",
+          "page": 12,
+          "exercise": "2.1а",
+          "topic": "Движение от школы к стадиону",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-012-2-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-012-2-1b",
+          "page": 12,
+          "exercise": "2.1б",
+          "topic": "Путь и расстояния до дома и стадиона",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-012-2-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-012-2-2",
+          "page": 12,
+          "exercise": "2.2",
+          "topic": "Точное вычисление в больших разрядах",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-012-2-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-012-3",
+          "page": 12,
+          "exercise": "3",
+          "topic": "Сгруппируй множители до круглых чисел",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-012-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-012-4-star",
+          "page": 12,
+          "exercise": "4*",
+          "topic": "Миллион миллиардов",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-012-4-star.json",
           "reference_status": "independently_verified"
         }
       ]

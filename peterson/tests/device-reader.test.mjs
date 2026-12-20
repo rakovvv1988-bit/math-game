@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {createDeviceReader,localNarration,localRussianVoice} from '../components/device-reader.mjs';
+let voices=[], calls=[], signals=[];
+class Utterance{constructor(text){this.text=text}}
+const os={getVoices:()=>voices,speak:x=>calls.push(x),cancel:()=>calls.push('cancel')};
+const say=createDeviceReader(os,Utterance);
+assert.equal(say.available,true);assert.equal(createDeviceReader(null,null).available,false);
+assert.equal(say.speak({explanation:'Текст шага'},1,k=>signals.push(k)),false);assert.deepEqual(signals,['no_voice']);
+const russian={name:'Local',lang:'ru-RU',localService:true};
+voices=[{name:'Network',lang:'ru-RU',localService:false},{lang:'en-US',localService:true},russian];
+assert.equal(localRussianVoice(os),russian);
+assert.equal(localNarration({narration:'',explanation:'32 − 12 = 20'}),'32 минус 12 равно 20');
+assert.equal(say.speak({explanation:'Решаем пример 8×4=32.'},1.2,k=>signals.push(k)),true);
+const current=calls[0];
+assert.equal(current.voice,russian);assert.equal(current.lang,'ru-RU');assert.equal(current.rate,1.2);assert.match(current.text,/8 умножить на 4 равно 32/);
+current.onstart();assert.equal(signals.at(-1),'playing');
+assert.equal(say.stop(),true);assert.equal(calls.at(-1),'cancel');
+current.onerror();assert.equal(signals.at(-1),'playing');
+assert.equal(say.speak('Следующий шаг',1,k=>signals.push(k)),true);
+calls.at(-1).onend();assert.equal(signals.at(-1),'done');assert.equal(say.stop(),false);
+voices=[{lang:'ru',localService:false}];assert.equal(localRussianVoice(os),null);
+console.log('device-reader: local voice only, no-voice states, text, rate, cancellation passed');

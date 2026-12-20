@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-012-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-04-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 12,
+  "exercise": "5*",
+  "topic": "Найди делитель по остатку",
+  "type": "guided_practice",
+  "prompt_summary": "26 разделили на неизвестное число, вышло частное 3 и остаток 5. Найди делитель.",
+  "hints": [
+    "Отдели остаток: остаётся ровно три полные одинаковые группы.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "26 − 5 = 21",
+      "explanation": "Отдели остаток: остаётся ровно три полные одинаковые группы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отдели остаток: остаётся ровно три полные одинаковые группы.",
+      "subtitles": "Отдели остаток: остаётся ровно три полные одинаковые группы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "21 : 3 = 7",
+      "explanation": "В каждой полной группе семь. Проверка: семь раз три плюс пять равно двадцать шесть; остаток пять меньше семи.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждой полной группе семь. Проверка: семь раз три плюс пять равно двадцать шесть; остаток пять меньше семи.",
+      "subtitles": "В каждой полной группе семь. Проверка: семь раз три плюс пять равно двадцать шесть; остаток пять меньше семи.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 7,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "26 − 5 = 21",
+      "21 : 3 = 7"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Делимое 33, частное 4, остаток 1. Найди делитель.",
+      "answer": 8
+    },
+    {
+      "prompt": "Делимое 34, частное 3, остаток 4. Найди делитель.",
+      "answer": 10
+    },
+    {
+      "prompt": "Делимое 23, частное 4, остаток 3. Найди делитель.",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-4/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

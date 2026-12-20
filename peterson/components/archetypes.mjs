@@ -1,4 +1,4 @@
-import {evaluateReply} from './core.mjs?v=20261220-r14';
+import {evaluateReply} from './core.mjs?v=20261220-r15';
 const m=(n,p)=>Number.isInteger(n)&&n>=0&&n<=p;
 const bounded=(x,n=120)=>String(x??'').slice(0,n);
 const qr=x=>x&&typeof x==='object'&&Object.hasOwn(x,'quotient')&&Object.hasOwn(x,'remainder');
@@ -102,9 +102,39 @@ const reflectionSVG=(d,show,doc)=>{
  ]);
 };
 
+function markedSegmentData(raw){
+ const labels=raw?.labels;
+ if(!Array.isArray(labels)||labels.length<2||labels.length>12)return null;
+ const names=[];
+ for(const rawLabel of labels){
+  if(typeof rawLabel!=='string')return null;
+  const label=rawLabel.trim();
+  if(!/^[a-zа-яё0-9]{1,3}$/iu.test(label)||names.includes(label.toUpperCase()))return null;
+  names.push(label.toUpperCase());
+ }
+ return {kind:'marked_segment',labels:names};
+}
+function markedSegmentSvg(labels,doc){
+ const width=340,left=24,right=316,y=21;
+ const x=i=>left+(right-left)*i/(labels.length-1);
+ const node=(name,attrs,children=[])=>{
+  const n=doc.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+  for(const v of children)n.append(v);
+  return n;
+ };
+ return node('svg',{viewBox:'0 0 '+width+' 58',class:'marked-segment-svg','aria-hidden':'true',focusable:'false'},[
+  node('line',{x1:left,y1:y,x2:right,y2:y,class:'marked-segment-stroke'}),
+  ...labels.flatMap((label,i)=>[
+   node('circle',{cx:x(i),cy:y,r:4.2,class:'marked-segment-dot'}),
+   node('text',{x:x(i),y:46,'text-anchor':'middle',class:'marked-segment-label'},[label]),
+  ]),
+ ]);
+}
 function diagramData(raw){
  if(!raw||typeof raw!=='object')return null;
  if(raw.kind==='line_reflection')return reflectionData(raw);
+ if(raw.kind==='marked_segment')return markedSegmentData(raw);
  if(['division','division_column','long_division','division_sequence'].includes(raw.kind)){
   let one=numericDivision(raw);if(one)return {kind:'division',items:[one]};
   let sub=(Array.isArray(raw.problems)?raw.problems:raw.examples??[]);if(!Array.isArray(sub))return null;
@@ -156,6 +186,8 @@ function diagramData(raw){
 export {diagramData};
 export function lessonDiagram(raw,shown,make,doc=globalThis.document){
  const d=diagramData(raw);if(!d)return null;
+ if(d.kind==='marked_segment')return make('figure',{class:'marked-segment'},make('figcaption',{},'Отрезок с отмеченными точками'),doc?.createElementNS?markedSegmentSvg(d.labels,doc):null,make('p',{class:'muted'},'Отметки слева направо: '+d.labels.join(', ')+'.'));
+
  if(d.kind==='line_reflection'){
   const show=Number.isSafeInteger(shown)&&shown>=d.revealAt;
   const vertical=d.orientation==='vertical', axis=(vertical?'x':'y')+' = '+d.at;

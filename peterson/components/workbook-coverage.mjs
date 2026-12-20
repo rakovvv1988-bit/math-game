@@ -1,4 +1,5 @@
-import {referenceCards} from './reference-mode.mjs?v=20261220-r14';
+import {isApproved} from './core.mjs?v=20261220-r15';
+import {referenceCards} from './reference-mode.mjs?v=20261220-r15';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -143,14 +144,70 @@ export function knownWorkbookHolds(manifest,selection,exactEntries=[],referenceE
  return out;
 }
 
-export function createWorkbookPageWorklist(E,model,holds=[]){
+
+const CLOSURE_ISBN='978-5-09-128688-5';
+const closurePart=2,closurePage=24,closurePrefix='peterson-workbook-2-024-';
+const closurePlan=[
+ ['1.1','1-1',4,0],['1.2','1-2',2,1],['1.3','1-3',2,0],
+ ['1.4*','1-4-star',1,0],['2.1','2-1',4,0],['2.2','2-2',2,1],
+];
+export const canVerifyExactPageClosure=q=>q?.book==='workbook'&&q.part===closurePart&&q.page===closurePage;
+const normalizeEducation=value=>{
+ if(Array.isArray(value))return value.map(normalizeEducation);
+ if(value!==null&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().filter(k=>k!=='audio'&&k!=='timecodes').map(k=>[k,normalizeEducation(value[k])]));
+ return value;
+};
+export async function digestExactPageCard(card,subtle=globalThis.crypto?.subtle){
+ const content=new TextEncoder().encode(JSON.stringify(normalizeEducation(card)));
+ const bytes=await subtle.digest('SHA-256',content);
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+}
+export function exactClosureInputs(proof,selection,entries){
+ if(!canVerifyExactPageClosure(selection)||proof?.version!==1||proof.book!=='workbook'||proof.part!==closurePart||proof.page!==closurePage
+  ||proof.year!==2026||proof.isbn!==CLOSURE_ISBN||proof.fullLeafVerified!==true||proof.independentReview!=='passed'
+  ||proof.contentStatus!=='complete_printed_exercise_coverage'||proof.continuesOnNextPage!=='2'
+  ||!Array.isArray(proof.items)||proof.items.length!==closurePlan.length||!Array.isArray(entries)||entries.length!==closurePlan.length)return null;
+ const inputs=[];
+ for(const [display,suffix,positions,manual] of closurePlan){
+  const id=closurePrefix+suffix,path='data/workbook/part-2/'+id+'.json';
+  const lines=proof.items.filter(item=>item?.cardId===id);
+  const known=entries.filter(item=>item?.id===id);
+  const [stamp]=lines,[indexed]=known;
+  if(lines.length!==1||known.length!==1||stamp.display!==display||stamp.positions!==positions||stamp.manual!==manual
+   ||typeof stamp.digest!=='string'||!/^[a-f0-9]{64}$/.test(stamp.digest)||indexed.page!==closurePage
+   ||indexed.exercise!==display||indexed.path!==path)return null;
+  inputs.push({id,path,display,digest:stamp.digest});
+ }
+ return inputs;
+}
+export async function verifyExactPageClosure(proof,selection,entries,load,{subtle=globalThis.crypto?.subtle}={}){
+ const expected=exactClosureInputs(proof,selection,entries);
+ if(!expected||typeof load!=='function'||!subtle)return false;
+ try{
+  return (await Promise.all(expected.map(async row=>{
+   const card=await load(row.path);
+   return isApproved(card)&&card.mode==null&&card.id===row.id&&card.book==='workbook'&&card.part===closurePart&&card.page===closurePage
+    &&card.exercise===row.display&&card.edition?.year===2026&&card.edition?.isbn===CLOSURE_ISBN
+    &&card.verification_status==='independently_verified'&&card.math_review_status==='independently_matched'
+    &&(row.display!=='1.4*'||card.visualization?.kind==='marked_segment'&&Array.isArray(card.visualization.labels)
+      &&card.visualization.labels.join(',')==='А,Б,В,Г,Д,Е'&&card.answer===15)
+    &&await digestExactPageCard(card,subtle)===row.digest;
+  }))).every(Boolean);
+ }catch{return false;}
+}
+export function exactClosureBadge(E){
+ return [E('p',{class:'closure-badge'},'Все задания на этой странице сверены'),
+  E('p',{class:'muted closure-note'},'Рабочая тетрадь 2026 года, часть 2, стр. 24. № 2 продолжается на стр. 25. Письменные проверки сверяются по образцу; озвучка в эту отметку не входит.')];
+}
+
+export function createWorkbookPageWorklist(E,model,holds=[],statusSlot=null){
  if(!model)return null;
  const {totals,unmatched,groups}=model;
  const missing=groups.filter(g=>g.exact===0&&g.reference===0);
  const available=groups.filter(g=>g.exact>0||g.reference>0);
  const numbers=(title,key,list)=>list.length?E('div',{class:'worklist-block'},E('h3',{},title),E('ul',{'aria-label':title,class:'worklist-numbers'},list.map(g=>E('li',{class:'worklist-'+key},'№ '+g.number,key==='available'?E('small',{},[g.exact?'2026: '+g.exact:null,g.reference?'2025: '+g.reference:null].filter(Boolean).join(' · ')):null)))):null;
  return E('section',{class:'panel worklist-panel'},E('h2',{},'Разборы по номерам'),
-  E('p',{class:'worklist-status'},totals.exact||totals.reference?'Разборы есть. Полнота страницы не сверена.':'Разборов пока нет. Полнота страницы не сверена.'),
+  statusSlot??E('p',{class:'worklist-status'},totals.exact||totals.reference?'Разборы есть. Полнота страницы не сверена.':'Разборов пока нет. Полнота страницы не сверена.'),
   E('p',{class:'worklist-totals'},E('span',{},'Карточки 2026: '+totals.exact),E('span',{},'Справочные карточки 2025: '+totals.reference)),
   holds.length?E('div',{class:'worklist-holds'},E('h3',{},'Известные пробелы в заданиях'),
    E('p',{class:'muted'},'Это не полный список. У номера может быть карточка, даже если отдельный подпункт ещё не разобран.'),
