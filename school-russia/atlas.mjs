@@ -1,0 +1,153 @@
+const VERSION='20261220-s1';
+export const SUBJECTS=Object.freeze({
+ ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
+ world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
+});
+const TYPES={textbook:'Учебник',workbook:'Рабочая тетрадь'};
+const YEARS=[2026,2025];
+const cleanText=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\x00-\x09\x0B-\x1F\u202A-\u202E\u202F\u2066-\u2069]/u.test(x.replace(/\u202f/g,''));
+const ordered=(a,b)=>a.localeCompare(b,'ru',{numeric:true});
+export function sourceURL(raw,kind){
+ try{
+  const u=new URL(raw);
+  if(u.protocol!=='https:'||u.port||u.username||u.password||!u.pathname.startsWith('/'))return null;
+  const h=u.hostname;
+  if(kind==='gdz-2025')return (['gdz.ru','www.gdz.ru'].includes(h)&&/^\/class-3\//.test(u.pathname))||
+    (h==='gdzbakulin.ru'&&/^\/3-klass\/okruzhayushchij-mir\//.test(u.pathname))?u.href:null;
+  if(!['prosv.ru','www.prosv.ru','media.prosv.ru','cdn.prod.yc.prosv.ru'].includes(h))return null;
+  if(kind==='publisher-content-2026'&&/^\/product\//.test(u.pathname))return null;
+  return u.href;
+ }catch{return null;}
+}
+export function normalizeCatalog(raw){
+ if(raw?.version!==1||raw.grade!==3||raw.programme!=='Школа России'||!Array.isArray(raw.volumes)||!Array.isArray(raw.cards))return null;
+ const volumes=[], seenVolumes=new Set();
+ for(const x of raw.volumes){
+  if(!x||!Object.hasOwn(SUBJECTS,x.subject)||!Object.hasOwn(TYPES,x.type)||![1,2].includes(x.part)||
+     x.id!==x.subject+'-'+x.type+'-'+x.part||seenVolumes.has(x.id)||!cleanText(x.author,100))continue;
+  const edition=x.edition2026, isbn=edition?.isbn;
+  const catalog=edition&&/^978-(?:\d+-){2,4}\d$/.test(isbn??'')?sourceURL(edition.url,'publisher'):null;
+  const fallback=sourceURL(x.publisher?.url,'publisher');
+  const reference2025=sourceURL(x.reference2025,'gdz-2025');
+  volumes.push({id:x.id,subject:x.subject,type:x.type,part:x.part,author:x.author,
+   edition2026:catalog?{isbn,url:catalog}:null,publisher:fallback,reference2025});
+  seenVolumes.add(x.id);
+ }
+ if(volumes.length!==8)return null;
+ const cards=[],seen=new Set();
+ for(const x of raw.cards){
+  if(!x||!seenVolumes.has(x.volume)||!YEARS.includes(x.year)||!cleanText(x.title,110)||!cleanText(x.prompt,450)||
+     !cleanText(x.hint,220)||!cleanText(x.answer,520)||!Array.isArray(x.steps)||!x.steps.length||x.steps.length>6||
+     x.steps.some(t=>!cleanText(t,275))||!cleanText(String(x.number??''),50)||!/[а-яё0-9]/iu.test(String(x.number)))continue;
+  if(x.page!=null&&(!Number.isSafeInteger(x.page)||x.page<1||x.page>255))continue;
+  const evidence=x.year===2026?'publisher-content-2026':'gdz-2025';
+  const volume=volumes.find(v=>v.id===x.volume);
+  if(x.evidence!==evidence||x.year===2026&&(!volume.edition2026||x.isbn!==volume.edition2026.isbn))continue;
+  const source=sourceURL(x.source,evidence);
+  if(!source)continue;
+  const number=String(x.number).trim(), key=[x.volume,x.year,x.page??'',number].join('|');
+  if(seen.has(key))continue;
+  seen.add(key);cards.push({volume:x.volume,year:x.year,number,page:x.page??null,title:x.title,prompt:x.prompt,hint:x.hint,steps:x.steps,answer:x.answer,source,evidence});
+ }
+ return {volumes,cards};
+}
+export function pickRoute(params,catalog){
+ if([...params.keys()].some(k=>!['subject','volume','year','v'].includes(k))||
+  ['subject','volume','year','v'].some(k=>params.getAll(k).length>1))return null;
+ const vol=params.get('volume'), claimedSubject=params.get('subject'), y=params.get('year');
+ if(claimedSubject&&!Object.hasOwn(SUBJECTS,claimedSubject)||y!==null&&!['2025','2026'].includes(y)||!vol&&y!==null)return null;
+ const volume=vol?catalog.volumes.find(x=>x.id===vol):null;
+ if(vol&&(!volume||claimedSubject&&volume.subject!==claimedSubject))return null;
+ if(!volume)return {subject:claimedSubject,volume:null,year:null};
+ const selected=availableFor(catalog,volume.id);
+ return {subject:volume.subject,volume,year:y?Number(y):selected};
+}
+export function availableFor(catalog,id){
+ return YEARS.find(year=>catalog.cards.some(card=>card.volume===id&&card.year===year))??2026;
+}
+const el=(tag,attrs={},...children)=>{
+ const node=document.createElement(tag);
+ for(const [k,v] of Object.entries(attrs))if(v!=null)node.setAttribute(k,String(v));
+ for(const child of children.flat(Infinity))if(child!=null)node.append(child);
+ return node;
+};
+const P=(text,cls)=>el('p',{class:cls},text), A=(href,text,cls)=>el('a',{href,class:cls},text);
+const url=parts=>'shkola-rossii.html'+(Object.keys(parts).length?'?'+new URLSearchParams(parts):'');
+const button=(text,extra={})=>el('button',{type:'button',class:'sr-control button',...extra},text);
+const home=()=>A(url({}),'← К предметам','sr-source');
+const cover=(p={})=>el('section',{class:'panel sr-cover'},
+ P('Школа России · 3 класс','sr-kicker'),el('h1',{},p.title??'Выбери предмет'),
+ P(p.detail??'Учебники и рабочие тетради. Разборы добавляются после сверки издания.','muted'));
+const titleOf=v=>TYPES[v.type]+' · Часть '+v.part;
+const publisher=v=>v.edition2026?A(v.edition2026.url,'Карточка издателя · 2026','sr-source'):
+ v.publisher?A(v.publisher,'Карточка издателя','sr-source'):null;
+const refIndex=v=>v.reference2025?A(v.reference2025,'Проверенный указатель ГДЗ · 2025','sr-source'):null;
+const modeNav=(c,v,y)=>el('nav',{class:'sr-mode','aria-label':'Режим года'},YEARS.map(a=>
+ el('a',{href:url({subject:v.subject,volume:v.id,year:a}),class:'button','aria-current':a===y?'page':null},
+  a===2026?'Издание 2026':'Справочно 2025',' · '+c.cards.filter(card=>card.year===a&&card.volume===v.id).length)));
+function disclosure(label,contents,cls){
+ const disclosure=button(label,{'aria-expanded':'false'});
+ const block=el('div',{class:cls,hidden:''});
+ disclosure.addEventListener('click',()=>{
+  const visible=disclosure.getAttribute('aria-expanded')!=='true';
+  disclosure.setAttribute('aria-expanded',String(visible));block.hidden=!visible;
+  if(visible)block.replaceChildren(...contents());else block.replaceChildren();
+ });
+ return [disclosure,block];
+}
+function activity(card){
+ return el('section',{class:'sr-exercise'},
+  el('div',{class:'sr-leaf-head'},el('h2',{},card.title),
+   el('span',{class:'sr-year'},card.page?(card.year===2025?'Ориентир: стр. ':'Стр. ')+card.page+' · № '+card.number:'№ '+card.number)),
+  P(card.prompt),
+  disclosure('Подсказка',()=>[P(card.hint)],'sr-steps'),
+  disclosure('Показать разбор',()=>[el('ol',{},card.steps.map(x=>el('li',{},x))),P(card.answer)],'sr-steps'),
+  el('div',{},A(card.source,card.year===2026?'Фрагмент издателя · 2026':'Сверить ориентир в ГДЗ · 2025','sr-source')));
+}
+function display(main,route,c){
+ if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет и часть в каталоге.'}));return;}
+ const {subject,volume,year}=route;
+ if(!subject){
+  main.replaceChildren(cover(),el('div',{class:'sr-grid'},Object.entries(SUBJECTS).map(([id,s])=>{
+   const counts=c.cards.filter(x=>x.volume.startsWith(id+'-')).length;
+   return el('article',{class:'panel sr-tile'},el('span',{class:'sr-art','aria-hidden':'true'},s.icon),el('h2',{},s.name),
+    P(s.caption,'muted'),P('Учебник и рабочая тетрадь · по 2 части','sr-meta'),
+    P(counts?'Разборов доступно: '+counts:'Разборы пока сверяются','sr-meta'),
+    A(url({subject:id}),'Открыть предмет','button primary'));
+  })),
+  P('Это первый выпуск. Каталог пособий не означает, что все уроки или страницы уже разобраны.','sr-note'));
+  return;
+ }
+ const s=SUBJECTS[subject];
+ if(!volume){
+  main.replaceChildren(home(),cover({title:s.name,detail:s.caption}),el('div',{class:'sr-grid'},c.volumes.filter(v=>v.subject===subject).map(v=>{
+   const N=c.cards.filter(x=>x.volume===v.id).length;
+   return el('article',{class:'panel sr-tile'},el('span',{class:'sr-art','aria-hidden':'true'},v.part),el('h2',{},titleOf(v)),P(v.author,'muted'),
+    P(v.edition2026?'У издателя есть выпуск 2026 года · ISBN '+v.edition2026.isbn:'Издание 2026 года ещё проверяется','sr-meta'),
+    P(N?'Разборов на сайте: '+N:'Разборов на сайте пока нет','sr-meta'),
+    el('div',{class:'sr-mode'},A(url({subject,volume:v.id}),'Открыть часть','button primary'),publisher(v)));
+  })));
+  return;
+ }
+ const items=c.cards.filter(x=>x.volume===volume.id&&x.year===year).sort((a,b)=>(a.page??999)-(b.page??999)||ordered(a.number,b.number));
+ main.replaceChildren(A(url({subject}),'← '+s.name+' · все части','sr-source'),
+  cover({title:s.name+' · '+titleOf(volume),detail:volume.author}),
+  modeNav(c,volume,year),
+  el('article',{class:'panel sr-panel sr-paper'},
+   P(year===2026?'Сверка с изданием 2026':'Справочные разборы · 2025','sr-kicker'),
+   P(year===2026?'В этом режиме показываются только задания, сверенные с содержанием выпуска 2026.':
+    'Это авторские разборы по ориентирам ГДЗ 2025. Условие и номер сверь со своей тетрадью.','sr-meta'),
+   items.length?items.map(activity):
+    el('section',{class:'sr-note'},el('h2',{},'Разборы ещё не добавлены'),
+     P('Карточка пособия не подтверждает содержание его упражнений. Другой год не подставляется автоматически.'),
+     el('div',{class:'sr-mode'},publisher(volume),year===2025?refIndex(volume):null))));
+}
+if(typeof document!=='undefined'){
+ const main=document.getElementById('sr-main');
+ if(main)fetch(new URL('catalog.json?v='+VERSION,import.meta.url),{credentials:'same-origin'}).then(r=>{
+  if(!r.ok)throw Error('catalog');return r.json();
+ }).then(data=>{
+  const c=normalizeCatalog(data);if(!c)throw Error('catalog format');
+  display(main,pickRoute(new URLSearchParams(location.search),c),c);
+ }).catch(()=>main.replaceChildren(home(),cover({title:'Материалы не загрузились',detail:'Обнови страницу или вернись в школьное демо.'}),A('school.html','Вернуться в школьное демо','button')));
+}
