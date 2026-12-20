@@ -1,3 +1,5 @@
+import {RUSSIAN_NIGHT} from './school-russia-russian-night.mjs?v=20261221-night1';
+import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night1';
 const VERSION='20261221-s2';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
@@ -51,6 +53,21 @@ export function normalizeCatalog(raw){
  }
  return {volumes,cards};
 }
+// Author practice is edition-independent and never added to the verified page index.
+export function normalizePractice(raw,volumes){
+ const ids=new Set(volumes.map(v=>v.id)), seen=new Set(), practice=[];
+ for(const x of raw){
+  if(!x||!ids.has(x.volume)||['year','page','number','source'].some(k=>Object.hasOwn(x,k))||
+   !cleanText(x.title,110)||!cleanText(x.prompt,450)||!cleanText(x.hint,220)||!cleanText(x.answer,520)||
+   !Array.isArray(x.steps)||!x.steps.length||x.steps.length>6||x.steps.some(t=>!cleanText(t,275)))continue;
+  const key=x.volume+'|'+x.title.toLowerCase();if(seen.has(key))continue;seen.add(key);
+  const a=x.surface;
+  const surface=cleanText(a?.title,110)&&Array.isArray(a.cells)&&a.cells.length&&a.cells.length<=6&&
+   a.cells.every(t=>cleanText(t,85))?{title:a.title,cells:a.cells}:null;
+  practice.push({volume:x.volume,title:x.title,prompt:x.prompt,hint:x.hint,steps:x.steps,answer:x.answer,surface});
+ }
+ return practice;
+}
 export function pickRoute(params,catalog){
  if([...params.keys()].some(k=>!['subject','volume','year','book','v'].includes(k))||
   ['subject','volume','year','book','v'].some(k=>params.getAll(k).length>1))return null;
@@ -82,7 +99,7 @@ const titleOf=v=>TYPES[v.type]+' · Часть '+v.part;
 const publisher=v=>v.edition2026?A(v.edition2026.url,'Карточка издателя · 2026','sr-source'):
  v.publisher?A(v.publisher,'Карточка издателя','sr-source'):null;
 
-const modeNav=(c,v,y)=>el('nav',{class:'sr-mode','aria-label':'Режим года'},YEARS.map(a=>
+const modeNav=(c,v,y)=>el('nav',{class:'sr-mode','aria-label':'Задания по изданию'},YEARS.map(a=>
  el('a',{href:url({subject:v.subject,volume:v.id,year:a}),class:'button','aria-current':a===y?'page':null},
   a===2026?'Сверено с изданием':'Для сверки',' · '+c.cards.filter(card=>card.year===a&&card.volume===v.id).length)));
 function disclosure(label,contents,cls){
@@ -120,7 +137,35 @@ function activity(card){
   disclosure('Подсказка',()=>[P(card.hint)],'sr-steps'),
   disclosure('Показать разбор',()=>[el('ol',{},card.steps.map(x=>el('li',{},x))),P(card.answer)],'sr-steps'),
   card.year===2026?el('div',{},A(card.source,'Фрагмент издателя','sr-source')):
-    el('div',{},P('Сверь номер и условие со своим экземпляром.','sr-meta'),A(card.source,'Источник · версия 2025','sr-source')));
+    P('Сверь номер и условие со своим экземпляром.','sr-meta'));
+}
+function authorPractice(items){
+ if(!items.length)return null;
+ const select=el('select',{id:'sr-practice-pick',class:'sr-practice-pick'},
+  items.map((card,i)=>el('option',{value:i},(i+1)+'. '+card.title)));
+ const previous=button('← Назад'),next=button('Дальше →');
+ const body=el('div',{class:'study-worklist'});
+ const position=P('','sr-meta');position.setAttribute('aria-live','polite');
+ const render=()=>{
+  const i=Number(select.value), card=items[i];if(!card)return;
+  previous.disabled=i===0;next.disabled=i===items.length-1;
+  position.textContent=(i+1)+' из '+items.length;
+  body.replaceChildren(el('section',{class:'sr-exercise study-sheet-exercise'},
+   el('h3',{},card.title),P(card.prompt),
+   card.surface?el('figure',{class:'study-surface'},el('figcaption',{},card.surface.title),
+    el('ol',{class:'study-diagram'},card.surface.cells.map(cell=>el('li',{class:'study-diagram-cell'},cell)))):null,
+   disclosure('Подсказка',()=>[P(card.hint)],'sr-steps'),
+   disclosure('Показать разбор',()=>[el('ol',{},card.steps.map(x=>el('li',{},x))),P(card.answer)],'sr-steps')));
+ };
+ const step=n=>{select.value=String(Number(select.value)+n);render()};
+ select.addEventListener('change',render);
+ previous.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+ render();
+ return el('article',{class:'panel sr-panel sr-paper study-sheet',id:'author-practice'},
+  el('header',{class:'study-sheet-heading'},P('Свои примеры и объяснения','sr-kicker'),el('h2',{},'Авторская практика'),
+   P('Тренировка по темам этой части. Упражнения не привязаны к страницам или году издания.','sr-meta study-sheet-status')),
+  el('div',{class:'sr-practice-nav'},el('label',{for:'sr-practice-pick'},'Выбери тему'),select,
+   el('div',{class:'sr-mode'},previous,next,position)),body);
 }
 function display(main,route,c){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет и часть в каталоге.'}));return;}
@@ -128,21 +173,22 @@ function display(main,route,c){
  if(!subject){
   main.replaceChildren(cover(),el('div',{class:'sr-grid'},Object.entries(SUBJECTS).map(([id,s])=>{
    const counts=c.cards.filter(x=>x.volume.startsWith(id+'-')).length;
+   const practice=c.practice.filter(x=>x.volume.startsWith(id+'-')).length;
    return el('article',{class:'panel sr-tile'},el('span',{class:'sr-art','aria-hidden':'true'},s.icon),el('h2',{},s.name),
     P(s.caption,'muted'),P('Учебник и рабочая тетрадь · по 2 части','sr-meta'),
-    P(counts?'Разборов доступно: '+counts:'Разборы пока сверяются','sr-meta'),
+    P('Авторских заданий: '+practice+' · Разборов по изданию: '+counts,'sr-meta'),
     A(url({subject:id,...(book?{book}:{})}),'Открыть предмет','button primary'));
   })),
-  P('Это первый выпуск. Каталог пособий не означает, что все уроки или страницы уже разобраны.','sr-note'));
+  P('Авторская практика и разборы по изданиям показаны отдельно.','sr-note'));
   return;
  }
  const s=SUBJECTS[subject];
  if(!volume){
   main.replaceChildren(home(),cover({title:s.name,detail:s.caption}),el('div',{class:'sr-grid'},c.volumes.filter(v=>v.subject===subject&&(!book||v.type===book)).map(v=>{
-   const N=c.cards.filter(x=>x.volume===v.id).length;
+   const N=c.cards.filter(x=>x.volume===v.id).length, practice=c.practice.filter(x=>x.volume===v.id).length;
    return el('article',{class:'panel sr-tile'},el('span',{class:'sr-art','aria-hidden':'true'},v.part),el('h2',{},titleOf(v)),P(v.author,'muted'),
     P(v.edition2026?'У издателя есть выпуск 2026 года · ISBN '+v.edition2026.isbn:'Издание 2026 года ещё проверяется','sr-meta'),
-    P(N?'Разборов на сайте: '+N:'Разборов на сайте пока нет','sr-meta'),
+    P('Авторских заданий: '+practice+' · Разборов по изданию: '+N,'sr-meta'),
     el('div',{class:'sr-mode'},A(url({subject,volume:v.id,...(book?{book}:{})}),'Открыть часть','button primary'),publisher(v)));
   })));
   return;
@@ -150,6 +196,7 @@ function display(main,route,c){
  const items=c.cards.filter(x=>x.volume===volume.id&&x.year===year).sort((a,b)=>(a.page??999)-(b.page??999)||ordered(a.number,b.number));
  main.replaceChildren(A(url({subject,...(book?{book}:{})}),'← '+s.name+' · '+(book?TYPES[book]:'все части'),'sr-source'),
   cover({title:s.name+' · '+titleOf(volume),detail:volume.author}),
+  authorPractice(c.practice.filter(x=>x.volume===volume.id)),
   modeNav(c,volume,year),
   el('article',{class:'panel sr-panel sr-paper study-sheet'+(items.length?'':' study-sheet--empty')},
    el('header',{class:'study-sheet-heading'},
@@ -169,6 +216,7 @@ if(typeof document!=='undefined'){
   if(!r.ok)throw Error('catalog');return r.json();
  }).then(data=>{
   const c=normalizeCatalog(data);if(!c)throw Error('catalog format');
+  c.practice=normalizePractice([...RUSSIAN_NIGHT,...WORLD_NIGHT],c.volumes);
   display(main,pickRoute(new URLSearchParams(location.search),c),c);
  }).catch(()=>main.replaceChildren(home(),cover({title:'Материалы не загрузились',detail:'Обнови страницу или вернись в школьное демо.'}),A('school.html','Вернуться в школьное демо','button')));
 }

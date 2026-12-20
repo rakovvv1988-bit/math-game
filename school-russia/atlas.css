@@ -24,3 +24,9 @@ html[data-kubo-theme="child"] .sr-steps{background:#252943}
 .sr-atlas a:focus-visible,.sr-atlas button:focus-visible{outline:2px solid var(--kb-accent,#4163b2);outline-offset:3px}
 #sr-main [hidden]{display:none!important}
 @media(max-width:600px){.sr-grid{grid-template-columns:minmax(0,1fr)}.sr-leaf-head{flex-wrap:wrap}.sr-atlas .sr-mode{gap:.15rem .4rem}}
+.sr-practice-nav{display:grid;gap:.45rem;margin-block:.6rem;min-width:0}
+.sr-practice-nav label{font-weight:750}
+.sr-practice-pick{font:inherit;color:var(--kb-ink,#182238);background:var(--kb-panel,#fff);border:1px solid var(--kb-border,#bac8d9);border-radius:.5rem;padding:.45rem;min-height:44px;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.sr-practice-nav button:disabled{opacity:.5;cursor:default}
+.sr-practice-nav select:focus-visible{outline:2px solid var(--kb-accent,#4163b2);outline-offset:3px}
+#author-practice{margin-block:1rem}
