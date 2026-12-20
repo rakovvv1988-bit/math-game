@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-053-2-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-35-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 53,
+  "exercise": "2.3",
+  "topic": "Два месяца посещений",
+  "type": "guided_practice",
+  "prompt_summary": "В предыдущем месяце в музее было 2986 посетителей, в текущем 3014. На сколько меньше было в предыдущем месяце и сколько было за два месяца?",
+  "hints": [
+    "Округли для мысленного расчёта: от 2986 до 3000 не хватает 14, от 3000 до 3014 ещё 14.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "3014−2986=28",
+      "explanation": "Округли для мысленного расчёта: от 2986 до 3000 не хватает 14, от 3000 до 3014 ещё 14.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Округли для мысленного расчёта: от 2986 до 3000 не хватает 14, от 3000 до 3014 ещё 14.",
+      "subtitles": "Округли для мысленного расчёта: от 2986 до 3000 не хватает 14, от 3000 до 3014 ещё 14.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3014+2986=6000",
+      "explanation": "В сумме отклонения на 14 от 3000 компенсируют друг друга.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В сумме отклонения на 14 от 3000 компенсируют друг друга.",
+      "subtitles": "В сумме отклонения на 14 от 3000 компенсируют друг друга.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    28,
+    6000
+  ],
+  "input": {
+    "labels": [
+      "Разница",
+      "Всего"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "3014−2986=28",
+      "3014+2986=6000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В понедельник 287, во вторник 313. Разница?",
+      "answer": 26
+    },
+    {
+      "prompt": "В понедельник 287, во вторник 313. Сумма?",
+      "answer": 600
+    },
+    {
+      "prompt": "2600 и 3100 посещений. Сколько всего?",
+      "answer": 5700
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-35/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
