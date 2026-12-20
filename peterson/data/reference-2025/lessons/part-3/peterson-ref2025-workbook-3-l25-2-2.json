@@ -1,0 +1,99 @@
+{
+  "id": "peterson-ref2025-workbook-3-l25-2-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 25. Справочная карточка только по уроку: печатная страница не подтверждена. Издание 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "2.2",
+  "topic": "Уравнение с неизвестным делителем",
+  "type": "guided_practice",
+  "prompt_summary": "Реши 480:(150−x)+19=25. После вычисления подставь x в исходную запись.",
+  "hints": [
+    "Сначала убери прибавленное число 19, вычитая его из обеих частей.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "480:(150−x)=25−19=6",
+      "explanation": "Сначала убери прибавленное число 19, вычитая его из обеих частей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала убери прибавленное число 19, вычитая его из обеих частей.",
+      "subtitles": "Сначала убери прибавленное число 19, вычитая его из обеих частей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "150−x=480:6=80",
+      "explanation": "Неизвестный делитель равен делимому, делённому на частное.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестный делитель равен делимому, делённому на частное.",
+      "subtitles": "Неизвестный делитель равен делимому, делённому на частное.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x=150−80=70",
+      "explanation": "Проверка: 480:(150−70)+19=480:80+19=6+19=25.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка: 480:(150−70)+19=480:80+19=6+19=25.",
+      "subtitles": "Проверка: 480:(150−70)+19=480:80+19=6+19=25.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 70,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "480:(150−x)=25−19=6",
+      "150−x=480:6=80",
+      "x=150−80=70"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Реши 120:(45−x)+8=12.",
+      "answer": 15
+    },
+    {
+      "prompt": "Реши 60:(25−x)+3=7.",
+      "answer": 10
+    },
+    {
+      "prompt": "Реши 78:(43−x)+5=11.",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-25/",
+  "source_label": "Справочно · версия 2025; только урок, без номера печатной страницы.",
+  "page_provenance": "no_page_claim",
+  "lesson": 25,
+  "locator_mode": "lesson-only"
+}
