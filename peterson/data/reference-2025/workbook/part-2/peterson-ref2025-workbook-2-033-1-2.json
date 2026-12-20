@@ -1,0 +1,102 @@
+{
+  "id": "peterson-ref2025-workbook-2-033-1-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 19. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 33,
+  "exercise": "1.2",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "3 068 100 : x = 90",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 3 068 100 : 90 = 34 090",
+      "explanation": "Делимое уже разложено на известное количество равных частей. Раздели его на частное, чтобы узнать размер части.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Делимое уже разложено на известное количество равных частей. Раздели его на частное, чтобы узнать размер части.",
+      "subtitles": "Делимое уже разложено на известное количество равных частей. Раздели его на частное, чтобы узнать размер части.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 068 100 : 34 090 = 90",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 34090,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "3 068 100 : x = 90"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "3 068 100 : x = 90",
+      "x = 3 068 100 : 90 = 34 090",
+      "Проверка: 3 068 100 : 34 090 = 90"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "42 : x = 7",
+      "answer": 6
+    },
+    {
+      "prompt": "120 : x = 8",
+      "answer": 15
+    },
+    {
+      "prompt": "225 : x = 9",
+      "answer": 25
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-19/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

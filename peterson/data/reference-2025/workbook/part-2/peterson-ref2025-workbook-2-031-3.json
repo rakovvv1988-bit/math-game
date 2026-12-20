@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-2-031-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 17. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 31,
+  "exercise": "3",
+  "topic": "Деление с остатком в задаче на массу",
+  "type": "word_problem",
+  "prompt_summary": "Посчитай полные порции из 243 кг муки, по 700 г на порцию.",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "243 кг = 243 000 г",
+      "explanation": "Масса мешка и порции должна быть в одних единицах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Масса мешка и порции должна быть в одних единицах.",
+      "subtitles": "Масса мешка и порции должна быть в одних единицах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2430 : 7 = 347 (ост. 1)",
+      "explanation": "Уменьшили оба числа в сто раз. Для исходного деления нужно вернуть масштаб остатка.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Уменьшили оба числа в сто раз. Для исходного деления нужно вернуть масштаб остатка.",
+      "subtitles": "Уменьшили оба числа в сто раз. Для исходного деления нужно вернуть масштаб остатка.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "243 000 = 700 × 347 + 100",
+      "explanation": "Триста сорок семь полных порций. Остаток сто граммов меньше следующей порции.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Триста сорок семь полных порций. Остаток сто граммов меньше следующей порции.",
+      "subtitles": "Триста сорок семь полных порций. Остаток сто граммов меньше следующей порции.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    347,
+    100
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Полные порции",
+      "Остаток, г"
+    ]
+  },
+  "visualization": {
+    "kind": "division",
+    "dividend": 2430,
+    "divisor": 7
+  },
+  "notebook": {
+    "lines": [
+      "243 кг = 243 000 г",
+      "2430 : 7 = 347 (ост. 1)",
+      "243 000 = 700 × 347 + 100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2800 г муки, порция 700 г. Сколько полных порций?",
+      "answer": 4
+    },
+    {
+      "prompt": "2950 г муки, порция 700 г. Сколько граммов останется?",
+      "answer": 150
+    },
+    {
+      "prompt": "8700 г муки, порция 500 г. Сколько полных порций?",
+      "answer": 17
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-17/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

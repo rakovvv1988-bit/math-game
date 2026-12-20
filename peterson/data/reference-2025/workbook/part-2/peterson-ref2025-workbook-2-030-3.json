@@ -1,0 +1,146 @@
+{
+  "id": "peterson-ref2025-workbook-2-030-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 16. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 30,
+  "exercise": "3",
+  "topic": "Числовой шифр",
+  "type": "arithmetic_code",
+  "prompt_summary": "Реши четыре примера, затем составь слово по убыванию ответов.",
+  "hints": [
+    "Сохрани букву рядом с каждым результатом.",
+    "Отсортируй числа от самого большого к самому маленькому.",
+    "Прочитай буквы в новом порядке."
+  ],
+  "steps": [
+    {
+      "action": "О: 6 326 400 : 800 = 7 908",
+      "explanation": "Результат запиши рядом с буквой О.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой О.",
+      "subtitles": "Результат запиши рядом с буквой О.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "А: 400 502 − 74 328 = 326 174",
+      "explanation": "Результат запиши рядом с буквой А.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой А.",
+      "subtitles": "Результат запиши рядом с буквой А.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "С: 35 070 × 90 = 3 156 300",
+      "explanation": "Результат запиши рядом с буквой С.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой С.",
+      "subtitles": "Результат запиши рядом с буквой С.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Б: 24 519 + 301 589 = 326 108",
+      "explanation": "Результат запиши рядом с буквой Б.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой Б.",
+      "subtitles": "Результат запиши рядом с буквой Б.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 156 300 > 326 174 > 326 108 > 7 908",
+      "explanation": "Прочитай буквы в том же порядке: САБО.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прочитай буквы в том же порядке: САБО.",
+      "subtitles": "Прочитай буквы в том же порядке: САБО.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    7908,
+    326174,
+    3156300,
+    326108,
+    "САБО"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "О: 6 326 400 : 800",
+      "А: 400 502 − 74 328",
+      "С: 35 070 × 90",
+      "Б: 24 519 + 301 589",
+      "Слово"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "О: 6 326 400 : 800",
+      "А: 400 502 − 74 328",
+      "С: 35 070 × 90",
+      "Б: 24 519 + 301 589"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "О: 6 326 400 : 800 = 7 908",
+      "А: 400 502 − 74 328 = 326 174",
+      "С: 35 070 × 90 = 3 156 300",
+      "Б: 24 519 + 301 589 = 326 108",
+      "Слово: САБО"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 4600 : 20.",
+      "answer": 230
+    },
+    {
+      "prompt": "Вычисли 12 040 − 890.",
+      "answer": 11150
+    },
+    {
+      "prompt": "Какая буква первая по убыванию? К = 475, П = 785, Т = 758.",
+      "answer": "П"
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-16/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

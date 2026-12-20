@@ -1,0 +1,102 @@
+{
+  "id": "peterson-ref2025-workbook-2-034-2-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 19. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 34,
+  "exercise": "2.2",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "x × 80 = 2 244 000",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 2 244 000 : 80 = 28 050",
+      "explanation": "Чтобы найти неизвестный множитель, делим произведение на известный множитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти неизвестный множитель, делим произведение на известный множитель.",
+      "subtitles": "Чтобы найти неизвестный множитель, делим произведение на известный множитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "28 050 × 80 = 2 244 000",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 28050,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x × 80 = 2 244 000"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x × 80 = 2 244 000",
+      "x = 2 244 000 : 80 = 28 050",
+      "Проверка: 28 050 × 80 = 2 244 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x × 6 = 48",
+      "answer": 8
+    },
+    {
+      "prompt": "x × 9 = 180",
+      "answer": 20
+    },
+    {
+      "prompt": "x × 5 = 150",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-19/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

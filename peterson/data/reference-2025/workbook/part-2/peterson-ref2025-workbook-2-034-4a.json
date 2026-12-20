@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-2-034-4a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 19. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 34,
+  "exercise": "4а",
+  "topic": "Переход к норме на одну постройку",
+  "type": "word_problem",
+  "prompt_summary": "При одинаковом темпе 6 построек заняли 30 дней. Сколько займут 8?",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "30 : 6 = 5 дней",
+      "explanation": "Найди время на одну постройку при этом темпе.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Найди время на одну постройку при этом темпе.",
+      "subtitles": "Найди время на одну постройку при этом темпе.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5 × 8 = 40 дней",
+      "explanation": "Умножь норму на новое число построек.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь норму на новое число построек.",
+      "subtitles": "Умножь норму на новое число построек.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 40,
+  "input": {
+    "kind": "number",
+    "unit": "дней"
+  },
+  "visualization": {
+    "kind": "table",
+    "columns": [
+      "Постройки",
+      "Дни"
+    ],
+    "rows": [
+      [
+        6,
+        30
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        "?"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "30 : 6 = 5 дней",
+      "5 × 8 = 40 дней"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "5 одинаковых деталей за 20 минут. Сколько минут для 8?",
+      "answer": 32
+    },
+    {
+      "prompt": "8 одинаковых деталей за 24 минуты. Сколько для одной?",
+      "answer": 3
+    },
+    {
+      "prompt": "5 минут на деталь. Сколько минут для 11?",
+      "answer": 55
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-19/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
