@@ -156,3 +156,8 @@ html[data-kubo-theme="child"] .kb-virtual-workbook{
 .kb-virtual-workbook .vw-illustrated-head>.vp-sheet-head{min-width:0;flex:1}
 .kb-virtual-workbook .vw-illustrated-head>.vw-figure{flex:0 0 clamp(58px,15vw,106px);margin:0}
 .kb-virtual-workbook .vw-illustrated-head>.vw-figure svg{width:100%;height:auto}
+.kb-virtual-workbook .vw-writing-paper-block{
+  display:block;overflow:auto;max-width:100%;margin:.22rem 0;padding:.3rem .47rem;
+  color:var(--vw-writing-ink);font:730 .93rem/1.42 ui-monospace,SFMono-Regular,Consolas,monospace;
+  white-space:pre;background:transparent;
+}

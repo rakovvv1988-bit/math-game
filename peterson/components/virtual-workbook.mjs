@@ -1,13 +1,14 @@
-import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r41';
-import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl,referenceVirtualUrl,VIRTUAL_ROLLOUT_LIMIT,inWorkbookRollout} from './virtual-workbook-data.mjs?v=20261220-r41';
-import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r41';
+import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r42';
+import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl,referenceVirtualUrl,VIRTUAL_ROLLOUT_LIMIT,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261220-r42';
+import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r42';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r41';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r42';
 
-import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl,lessonReferenceCatalogUrl} from './reference-mode.mjs?v=20261220-r41';
-import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r41';
+import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl} from './reference-mode.mjs?v=20261220-r42';
+import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261220-r42';
+import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r42';
 
-const release='20261220-r41';
+const release='20261220-r42';
 const main=document.getElementById('virtual-page-main');
 const E=(tag,attrs={},...children)=>{
  const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));
@@ -120,11 +121,20 @@ function overview(index,refs,state){
    })),
    lastRange>1?nav('Другие диапазоны',current>1?A(overviewHref(shelf,current-1),'← Предыдущие страницы'):null,
     current<lastRange?A(overviewHref(shelf,current+1),'Следующие страницы →'):null):null,
-   shelf===3?A(lessonReferenceCatalogUrl(3),'Найти материалы по номеру урока','vp-back'):null)));
+   shelf===3?A(unpagedVirtualUrl(),'Виртуальные листы по урокам без номера страницы','vp-back'):null)));
 }
 async function render(){
  const state=parseVirtualWorkbook(new URLSearchParams(location.search));
  if(!state)return failure('Выбери номер страницы и часть в указателе виртуальной тетради.');
+ if(state.lessonView){
+  document.title=state.lesson==null?'Листы по урокам · Часть 3 · Справочно 2025':'Урок '+state.lesson+' · Часть 3 · Справочно 2025';
+  document.getElementById('vw-header-workbook').setAttribute('href',catalog(3,1,'2025'));
+  const manifest=await json('registry/REFERENCE_LESSON_INDEX_2025.json').catch(()=>null);
+  const elements=await renderLessonSheets({E,manifest,part:3,lesson:state.lesson,load:json,renderWriting:renderVirtualWriting});
+  if(!Array.isArray(elements)||!elements.length)return failure('Справочные карточки этого урока пока не открылись.');
+  main.replaceChildren(A(overviewHref(3,1),'← К листам третьей части по страницам','vp-back'),...elements);
+  return;
+ }
  const [index,refs]=await Promise.all([json('registry/engine-index.json'),json('registry/REFERENCE_INDEX_2025.json').catch(()=>null)]);
  if(state.overview)return overview(index,refs,state);
  const {part,page,reference=false}=state;

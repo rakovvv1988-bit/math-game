@@ -1,4 +1,4 @@
-import {isApproved} from './core.mjs?v=20261220-r41';
+import {isApproved} from './core.mjs?v=20261220-r42';
 
 const isbn={1:'978-5-09-128687-8',2:'978-5-09-128688-5',3:'978-5-09-128689-2'};
 export function virtualWorkbookRows(index,part,page){
@@ -29,6 +29,14 @@ export function virtualWorkbookUrl(part,page){
 }
 export function parseVirtualWorkbook(params){
  const part=params.get('part'), page=params.get('page');
+ if(params.has('lesson')){
+  const lesson=params.get('lesson');
+  if([...params.keys()].some(k=>!['shelf','lesson','v'].includes(k))||
+   params.getAll('shelf').length!==1||params.get('shelf')!=='3'||params.getAll('lesson').length!==1||
+   params.getAll('v').length>1||!(lesson==='all'||/^(?:[1-9]|[1-5][0-9]|6[0-4])$/.test(lesson))||
+   !VIRTUAL_ROLLOUT_LIMIT[3])return null;
+  return {lessonView:true,part:3,lesson:lesson==='all'?null:Number(lesson)};
+ }
  if(!params.has('part')&&!params.has('page')){
   if(params.has('year'))return null;
   const shelf=params.get('shelf'),range=params.get('range');
@@ -44,6 +52,8 @@ export function parseVirtualWorkbook(params){
 }
 
 // Release scope is independent of evidence: inclusion here never certifies a printed leaf.
-export const VIRTUAL_ROLLOUT_LIMIT=Object.freeze({2:50,3:0});
+export const VIRTUAL_ROLLOUT_LIMIT=Object.freeze({2:64,3:64});
 export const inWorkbookRollout=(part,page)=>Number.isInteger(part)&&Number.isInteger(page)&&page>=1&&page<=(VIRTUAL_ROLLOUT_LIMIT[part]??0);
 export const referenceVirtualUrl=(part,page)=>'virtual-workbook.html?'+new URLSearchParams({part,page,year:'2025'});
+
+export const unpagedVirtualUrl=(lesson=null)=>'virtual-workbook.html?'+new URLSearchParams({shelf:3,lesson:lesson??'all'});

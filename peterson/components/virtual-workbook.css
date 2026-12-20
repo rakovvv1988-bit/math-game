@@ -281,3 +281,13 @@
   .kb-virtual-workbook .p27-verify-grid{grid-template-columns:minmax(0,1fr)}
   .kb-virtual-workbook .p27-verify-grid>.p27-op+.p27-op{border-top:1px solid var(--vp-rule)}
 }
+.kb-virtual-workbook .p27-reduction-pair{min-width:0}
+.kb-virtual-workbook .p27-reduction-line{
+  margin:0;padding:.16rem .24rem;line-height:var(--pc);min-height:var(--pc);
+  color:var(--vp-action);font-size:clamp(.86rem,2.4vw,1.05rem);
+}
+.kb-virtual-workbook .p27-reduction-number{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kb-virtual-workbook .p27-cancel{text-decoration-thickness:2px;text-decoration-color:var(--vp-side);color:var(--vp-ink)}
+@media(max-width:830px){
+  .kb-virtual-workbook .p27-reduced-grid>.p27-reduction-pair+.p27-reduction-pair{border-top:1px solid var(--vp-rule)}
+}

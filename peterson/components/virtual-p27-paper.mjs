@@ -1,11 +1,11 @@
 /* Author-drawn writable zones for the observed 2026 leaf. No scan or private source is served. */
 export const PAPER27={
- '1-1a':{label:'1а',art:[5403000,60]},
- '1-1b':{label:'1б',art:[1704500,500]},
- '1-2':{label:'2'},
- '1-3a':{label:'3а'},
- '1-3b':{label:'3б'},
- '1-4-star':{label:'4*'},
+ '1-1a':{answer:90050,label:'1а',art:[5403000,60]},
+ '1-1b':{answer:3409,label:'1б',art:[1704500,500]},
+ '1-2':{answer:4,label:'2'},
+ '1-3a':{answer:970,label:'3а'},
+ '1-3b':{answer:6095,label:'3б'},
+ '1-4-star':{answer:50,label:'4*'},
 };
 const prefix='peterson-workbook-2-027-';
 const nfmt=new Intl.NumberFormat('ru-RU');
@@ -13,7 +13,7 @@ const n=x=>nfmt.format(x);
 export function paper27Ready(cards){
  const ids=cards.map(c=>c.id);
  return cards.length===Object.keys(PAPER27).length&&Object.entries(PAPER27).every(([key,v])=>
-  ids.filter(x=>x===prefix+key).length===1&&cards.some(c=>c.id===prefix+key&&c.exercise===v.label));
+  ids.filter(x=>x===prefix+key).length===1&&cards.some(c=>c.id===prefix+key&&c.exercise===v.label&&c.answer===v.answer));
 }
 // Five/seven printed grid lines suffice if subtraction by zero is not repeated on paper.
 // Every zero remains in the quotient and in the accessible worked trace.
@@ -39,6 +39,13 @@ export function longDivisionPaper(dividend,divisor){
  rows.push({text:String(carry),end:digits.length-1,start:digits.length-String(carry).length,row});
  return {rows,steps,quotient,remainder:carry};
 }
+// Page-27 teaching choice: remove only paired trailing zeros, never internal zeros.
+export function cancelPaper27Zeros(a,b){
+ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<1||b<1)throw new RangeError('whole positive operands required');
+ let x=a,y=b,count=0;
+ while(x%10===0&&y%10===0){x/=10;y/=10;count++;}
+ return {a:x,b:y,count};
+}
 const notes={
  bus:['150 : 40 = 3 (ост. 30)','3 + 1 = 4 (авт.)','Ответ: 4 автобуса.'],
  roe:['120 + 30 = 150 (кг) — масса 3 косуль.','150 : 3 = 50 (кг).','Ответ: 50 кг.'],
@@ -56,8 +63,8 @@ export function renderPaper27(E,cards){
   E('span',{class:'p27-row p27-ink','data-p27-answer':'',hidden:'','data-line':i+1},l)));
  const answerLine=(key,expr,result)=>E('div',{class:'p27-expression'},lesson(key,expr,expr),
   E('span',{class:'p27-answer-space'},solution(result,'p27-inline')));
- const angle=(a,b,key)=>{
-  const d=longDivisionPaper(a,b);
+ const angle=(a,b,key,worked=false)=>{
+  const d=longDivisionPaper(a,b), bar=String(a).length+2;
   const expanded=d.steps.map(s=>s.chunk+':'+b+' — цифра '+s.digit+
    (s.digit?' в частном; '+s.chunk+' − '+s.product+' = '+s.remainder: ' в частном')).join('. ');
   const rowCells=(r,i)=>Array.from(r.text,(char,j)=>E('span',{
@@ -65,14 +72,29 @@ export function renderPaper27(E,cards){
    style:'grid-column:'+(r.start+j+2)+';grid-row:'+(r.row+1),
    'data-p27-answer':i>0?'':null,hidden:i>0?'':null,'aria-hidden':'true'
   },char));
-  return E('div',{class:'p27-angle','data-p27-angle':key,role:'group','aria-label':n(a)+' разделить на '+b},
-   d.rows.map(rowCells),d.rows.filter(r=>r.subtract).map(r=>E('span',{
+  return E('div',{class:'p27-angle','data-p27-angle':key,'data-p27-worked':worked?'true':'false',
+   'data-p27-answer':worked?'':null,'data-p27-unrevealed':!worked?'':null,hidden:worked?'':null,
+   role:'group','aria-label':n(a)+' разделить на '+b},
+
+   (worked?d.rows:d.rows.slice(0,1)).map(rowCells),(worked?d.rows:[]).filter(r=>r.subtract).map(r=>E('span',{
     class:'p27-dotdigit p27-minus',style:'grid-column:'+(r.start+1)+';grid-row:'+(r.row+1),
     'data-p27-answer':'',hidden:'','aria-hidden':'true'},'−')),
-   E('span',{class:'p27-angle-rule','aria-hidden':'true'}),
-   Array.from(String(b),(digit,j)=>E('span',{class:'p27-angle-digit p27-angle-top',style:'grid-row:1;grid-column:'+(9+j),'aria-hidden':'true'},digit)),
-   Array.from(d.quotient,(digit,j)=>E('span',{class:'p27-angle-digit p27-angle-quotient','data-p27-answer':'',hidden:'','aria-hidden':'true',style:'grid-row:2;grid-column:'+(9+j)},digit)),
-   E('span',{class:'vw-sr-only','data-p27-answer':'',hidden:''},'Частное '+d.quotient+'. '+expanded+'. Остаток '+d.remainder+'.'));
+   E('span',{class:'p27-angle-rule','aria-hidden':'true',style:'grid-column:'+bar+'/14'}),
+   Array.from(String(b),(digit,j)=>E('span',{class:'p27-angle-digit p27-angle-top',style:'grid-row:1;grid-column:'+(bar+j),'aria-hidden':'true'},digit)),
+   worked?Array.from(d.quotient,(digit,j)=>E('span',{class:'p27-angle-digit p27-angle-quotient','data-p27-answer':'',hidden:'','aria-hidden':'true',style:'grid-row:2;grid-column:'+(bar+j)},digit)):null,
+   worked?E('span',{class:'vw-sr-only','data-p27-answer':'',hidden:''},'Частное '+d.quotient+'. '+expanded+'. Остаток '+d.remainder+'.'):null);
+ };
+ const pair=(a,b,key,label)=>{
+  const d=cancelPaper27Zeros(a,b);
+  const mark=x=>{
+   const text=n(x);
+   return S('p27-reduction-number',text.slice(0,-d.count),E('del',{class:'p27-cancel'},text.slice(-d.count)));
+  };
+  return E('div',{class:'p27-reduction-pair'},
+    E('p',{class:'p27-reduction-line p27-ink','data-p27-answer':'',hidden:'',
+         'aria-label':label+' Убираем '+(d.count===1?'по одному нулю':'по два нуля')+' и получаем '+n(d.a)+' разделить на '+d.b},
+      label+' ',mark(a),' : ',mark(b),' = ',S('p27-reduction-number',n(d.a)),' : ',n(d.b)),
+    angle(a,b,key),angle(d.a,d.b,key,true));
  };
  const operation=(key,a,b,sign,result,unit='')=>{
   const numbers=[String(a),String(b),String(result)], count=Math.max(...numbers.map(t=>t.length))+1;
@@ -97,7 +119,8 @@ export function renderPaper27(E,cards){
    subtitle('1','Раздели уголком и сделай проверку'),
    answerLine('1-1a','а) 5 403 000 : 60 =','90 050'),
    answerLine('1-1b','б) 1 704 500 : 500 =','3 409'),
-   E('div',{class:'p27-angle-grid','data-p27-grid':'division','data-rows':7},angle(...PAPER27['1-1a'].art,'a'),angle(...PAPER27['1-1b'].art,'b')),
+   E('p',{class:'p27-check-title','data-p27-answer':'',hidden:''},'Сначала зачеркни одинаковое число нулей в конце обоих чисел. Затем раздели уголком.'),
+   E('div',{class:'p27-angle-grid p27-reduced-grid','data-p27-grid':'division','data-rows':7},pair(...PAPER27['1-1a'].art,'a','а)'),pair(...PAPER27['1-1b'].art,'b','б)')),
    E('p',{class:'p27-check-title'},'Проверка'),
    operations('verify',operation('check-a',90050,60,'×',5403000),operation('check-b',3409,500,'×',1704500))),
   area('2',
@@ -122,6 +145,7 @@ export function renderPaper27(E,cards){
  button.addEventListener('click',()=>{
   const show=button.getAttribute('aria-pressed')!=='true';
   for(const entry of letter.querySelectorAll('[data-p27-answer]'))entry.hidden=!show;
+  for(const entry of letter.querySelectorAll('[data-p27-unrevealed]'))entry.hidden=show;
   button.textContent=show?'Скрыть запись в клетках':'Показать запись в клетках';
   button.setAttribute('aria-pressed',String(show));letter.toggleAttribute('data-p27-revealed',show);
  });
