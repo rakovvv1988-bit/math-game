@@ -5020,6 +5020,14 @@
           "topic": "Скобки меняют порядок",
           "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-064-6.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-044-4-star",
+          "page": 44,
+          "exercise": "4*",
+          "topic": "Последний день по календарю",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-044-4-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "3": [
