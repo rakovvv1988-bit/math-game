@@ -1,5 +1,5 @@
 import {RUSSIAN_NIGHT} from './school-russia-russian-night.mjs?v=20261221-night1';
-import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night1';
+import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 const VERSION='20261221-s2';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
