@@ -1,7 +1,7 @@
-import {isApproved} from './core.mjs?v=20261220-r42';
-import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r42';
-import {validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r42';
-import {buildColumnPlan} from '../column-engine.mjs?v=20261220-r42';
+import {isApproved} from './core.mjs?v=20261220-r43';
+import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r43';
+import {validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r43';
+import {buildColumnPlan} from '../column-engine.mjs?v=20261220-r43';
 
 const MAX_LINES=18, MAX_LINE=320, MAX_EXAMPLES=12;
 const DIVISION_KINDS=new Set(['division','division_column','long_division','division_sequence']);
@@ -76,6 +76,9 @@ function writingAngles(card){
     const consistent=(raw.originalDividend==null||raw.originalDividend===originalA)&&
      (raw.originalDivisor==null||raw.originalDivisor===originalB);
     if(!consistent)continue;
+    const isP27School=card.mode==='reference-2025'&&card.part===2&&card.page===27&&
+     ['peterson-ref2025-workbook-2-027-1-1a','peterson-ref2025-workbook-2-027-1-1b'].includes(card.id);
+    if(isP27School)return {kind:'division',...one,scale};
     const restored=operands([originalA,originalB]);
     if(restored)return {kind:'division',...restored};
     return {kind:'division',...one,scale};

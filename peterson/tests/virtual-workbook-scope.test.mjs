@@ -41,7 +41,7 @@ test('Part 3 lesson-only cards bind to real independent reference entries, not a
 });
 test('strict sites distinguish exact pages, 2025 numbered references, and unpaged lesson locator',()=>{
  assert.deepEqual(P('shelf=3&lesson=all'),{lessonView:true,part:3,lesson:null});
- assert.deepEqual(P('shelf=3&lesson=27&v=20261220-r42'),{lessonView:true,part:3,lesson:27});
+ assert.deepEqual(P('shelf=3&lesson=27&v=20261220-r43'),{lessonView:true,part:3,lesson:27});
  for(const q of ['shelf=3&lesson=0','shelf=3&lesson=65','shelf=2&lesson=27','shelf=3&lesson=7&lesson=8','shelf=3&lesson=7&page=13','shelf=3&lesson=7&year=2026','shelf=3&lesson=7&mode=2026','shelf=3&lesson=7&shelf=3'])assert.equal(P(q),null,q);
  assert.equal(unpagedVirtualUrl(7),'virtual-workbook.html?shelf=3&lesson=7');
  assert.deepEqual(P('part=3&page=13&year=2025'),{part:3,page:13,reference:true});

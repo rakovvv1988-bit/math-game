@@ -44,6 +44,8 @@ test('same paper component renders exact 314 : 5 rows and both examples of a div
  assert.deepEqual(all(original,'division-remainder').map(text),['600']);
  const ref=renderVirtualWriting(p27,{E,revealed:true});
  assert.deepEqual(all(ref,'division-quotient').map(text),['90050']);
+ assert.deepEqual(all(ref,'division-dividend').map(text),['540300']);
+ assert.deepEqual(all(ref,'division-divisor').map(text),['6']);
 });
 
 test('safe notebook fallback respects original order, mathematical signs and text-only widgets',()=>{

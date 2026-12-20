@@ -1,14 +1,14 @@
-import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r42';
-import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl,referenceVirtualUrl,VIRTUAL_ROLLOUT_LIMIT,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261220-r42';
-import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r42';
+import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r43';
+import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl,referenceVirtualUrl,VIRTUAL_ROLLOUT_LIMIT,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261220-r43';
+import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r43';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r42';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r43';
 
-import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl} from './reference-mode.mjs?v=20261220-r42';
-import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261220-r42';
-import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r42';
+import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl} from './reference-mode.mjs?v=20261220-r43';
+import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261220-r43';
+import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r43';
 
-const release='20261220-r42';
+const release='20261220-r43';
 const main=document.getElementById('virtual-page-main');
 const E=(tag,attrs={},...children)=>{
  const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));

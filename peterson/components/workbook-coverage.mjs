@@ -1,6 +1,6 @@
-import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r42';
-import {isApproved} from './core.mjs?v=20261220-r42';
-import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r42';
+import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r43';
+import {isApproved} from './core.mjs?v=20261220-r43';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r43';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
