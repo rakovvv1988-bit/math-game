@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-030-7-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-16-7); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 30,
+  "exercise": "7*",
+  "topic": "Пешком и на велосипеде",
+  "type": "guided_practice",
+  "prompt_summary": "Дорога к реке пешком и обратно на велосипеде заняла 40 мин. На велосипеде туда и обратно с той же скоростью можно проехать за 20 мин. Сколько минут идти пешком в оба конца? Считай, что длительность одного пешего отрезка одинакова в обоих направлениях; то же верно для велосипеда.",
+  "hints": [
+    "Один отрезок на велосипеде занял десять минут.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "20:2=10 мин",
+      "explanation": "Один отрезок на велосипеде занял десять минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Один отрезок на велосипеде занял десять минут.",
+      "subtitles": "Один отрезок на велосипеде занял десять минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "40−10=30 мин",
+      "explanation": "Столько занимает тот же отрезок пешком.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Столько занимает тот же отрезок пешком.",
+      "subtitles": "Столько занимает тот же отрезок пешком.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30×2=60 мин",
+      "explanation": "Это время для двух пеших отрезков, то есть один час.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это время для двух пеших отрезков, то есть один час.",
+      "subtitles": "Это время для двух пеших отрезков, то есть один час.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 60,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "20:2=10 мин",
+      "40−10=30 мин",
+      "30×2=60 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Смешанная поездка 35 мин, на велосипеде в оба конца 20 мин. Сколько пешком в оба конца?",
+      "answer": 50
+    },
+    {
+      "prompt": "Смешанная 45 мин, велосипед в оба конца 30 мин. Сколько пешком в оба конца?",
+      "answer": 60
+    },
+    {
+      "prompt": "Смешанная 50 мин, велосипед в оба конца 24 мин. Сколько пешком в оба конца?",
+      "answer": 76
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-16/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

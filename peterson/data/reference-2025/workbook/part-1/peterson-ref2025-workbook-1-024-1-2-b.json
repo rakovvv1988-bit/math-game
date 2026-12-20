@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-1-024-1-2-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-12-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 24,
+  "exercise": "1.2б",
+  "topic": "Разность количеств через букву",
+  "type": "guided_practice",
+  "prompt_summary": "В коробке a килограммов лука, в мешке в 4 раза больше. На сколько килограммов в коробке меньше? Запиши выражение.",
+  "hints": [
+    "Показывает в четыре раза больше, а не на четыре больше.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4a",
+      "explanation": "Показывает в четыре раза больше, а не на четыре больше.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Показывает в четыре раза больше, а не на четыре больше.",
+      "subtitles": "Показывает в четыре раза больше, а не на четыре больше.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4a−a=3a",
+      "explanation": "Из большего вычитаем меньшее.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из большего вычитаем меньшее.",
+      "subtitles": "Из большего вычитаем меньшее.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "В мешке 4a кг.",
+      "Разность 4a−a кг или 3a кг."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4a",
+      "4a−a=3a"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Если в коробке 11 кг, в мешке вчетверо больше, какова разность масс?",
+      "answer": 33
+    },
+    {
+      "prompt": "Если в коробке 7 кг, а в мешке вчетверо больше, разность масс?",
+      "answer": 21
+    },
+    {
+      "prompt": "Если a=6, сколько составляет 4a−a?",
+      "answer": 18
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-12/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

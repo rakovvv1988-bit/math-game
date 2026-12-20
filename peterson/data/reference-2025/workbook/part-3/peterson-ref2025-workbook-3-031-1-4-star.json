@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-031-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-17-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 31,
+  "exercise": "1.4*",
+  "topic": "Увеличение площади квадрата",
+  "type": "guided_practice",
+  "prompt_summary": "Сторону квадрата увеличили в 5 раз. Во сколько раз увеличилась площадь? Покажи рассуждение и проверь числовым примером.",
+  "hints": [
+    "У площади два одинаковых линейных множителя.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "S=a×a",
+      "explanation": "У площади два одинаковых линейных множителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У площади два одинаковых линейных множителя.",
+      "subtitles": "У площади два одинаковых линейных множителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(5a)×(5a)=25a²",
+      "explanation": "Каждый множитель вырос в 5 раз, поэтому рост площади — в 25 раз.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Каждый множитель вырос в 5 раз, поэтому рост площади — в 25 раз.",
+      "subtitles": "Каждый множитель вырос в 5 раз, поэтому рост площади — в 25 раз.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Например: 2×2=4; 10×10=100",
+      "explanation": "Сверка: 100:4=25.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сверка: 100:4=25.",
+      "subtitles": "Сверка: 100:4=25.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 25,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "S=a×a",
+      "(5a)×(5a)=25a²",
+      "Например: 2×2=4; 10×10=100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сторона квадрата выросла втрое. Во сколько раз выросла площадь?",
+      "answer": 9
+    },
+    {
+      "prompt": "Сторона выросла вчетверо. Во сколько раз выросла площадь?",
+      "answer": 16
+    },
+    {
+      "prompt": "Сторона удвоилась. Во сколько раз увеличилась площадь?",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

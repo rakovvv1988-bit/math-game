@@ -1,0 +1,122 @@
+{
+  "id": "peterson-ref2025-workbook-1-023-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-11-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 23,
+  "exercise": "5а–г",
+  "topic": "Удобные перестановки",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли с удобной группировкой: а) (94+145)+55; б) 147+28+53+272; в) 25×89×4; г) 36×15. Покажи преобразования в тетради.",
+  "hints": [
+    "Подбери слагаемые с круглой суммой.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "а) 94+(145+55)=294",
+      "explanation": "Подбери слагаемые с круглой суммой.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подбери слагаемые с круглой суммой.",
+      "subtitles": "Подбери слагаемые с круглой суммой.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) (147+53)+(28+272)=500",
+      "explanation": "Сразу видны 200 и 300.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сразу видны 200 и 300.",
+      "subtitles": "Сразу видны 200 и 300.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "в) (25×4)×89=8900",
+      "explanation": "Умножение на сто удобнее вычислять.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножение на сто удобнее вычислять.",
+      "subtitles": "Умножение на сто удобнее вычислять.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "г) 36×(10+5)=360+180=540",
+      "explanation": "Разложи второй множитель на десятки и единицы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разложи второй множитель на десятки и единицы.",
+      "subtitles": "Разложи второй множитель на десятки и единицы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    294,
+    500,
+    8900,
+    540
+  ],
+  "input": {
+    "labels": [
+      "а",
+      "б",
+      "в",
+      "г"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "а) 94+(145+55)=294",
+      "б) (147+53)+(28+272)=500",
+      "в) (25×4)×89=8900",
+      "г) 36×(10+5)=360+180=540"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "(72+124)+76=?",
+      "answer": 272
+    },
+    {
+      "prompt": "25×17×4=?",
+      "answer": 1700
+    },
+    {
+      "prompt": "42×15=?",
+      "answer": 630
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-11/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

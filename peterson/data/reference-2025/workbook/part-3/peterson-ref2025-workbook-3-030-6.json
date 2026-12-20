@@ -1,0 +1,93 @@
+{
+  "id": "peterson-ref2025-workbook-3-030-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-16-6); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 30,
+  "exercise": "6",
+  "topic": "Разница в сутках и часах",
+  "type": "guided_practice",
+  "prompt_summary": "По данным упражнения возьми 226 земных суток для года Венеры и 365 дней для невисокосного года Земли. На сколько часов первое число меньше?",
+  "hints": [
+    "Для вычисления используем числа из условия, а не измерения из справочника.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "365−226=139 суток",
+      "explanation": "Для вычисления используем числа из условия, а не измерения из справочника.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для вычисления используем числа из условия, а не измерения из справочника.",
+      "subtitles": "Для вычисления используем числа из условия, а не измерения из справочника.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "139×24=3336 ч",
+      "explanation": "Умножаем разность суток на количество часов в сутках.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "139",
+          "24",
+          "556",
+          "2780",
+          "= 3336"
+        ]
+      },
+      "narration": "Умножаем разность суток на количество часов в сутках.",
+      "subtitles": "Умножаем разность суток на количество часов в сутках.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 3336,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "365−226=139 суток",
+      "139×24=3336 ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "На сколько часов 15 суток больше 9?",
+      "answer": 144
+    },
+    {
+      "prompt": "На сколько часов 8 суток меньше 13?",
+      "answer": 120
+    },
+    {
+      "prompt": "На сколько часов 72 суток больше 62?",
+      "answer": 240
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-16/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

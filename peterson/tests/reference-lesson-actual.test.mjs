@@ -6,7 +6,7 @@ import {lessonReferenceCards,validLessonReferenceCard,lessonReferenceJournalKey,
 import {familyKey} from '../components/core.mjs';
 const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
 
-test('actual approved lessons 7 and 8 resolve page-free in the R17 app',async()=>{
+test('actual approved lessons 7 and 8 resolve page-free in the actual app',async()=>{
  const manifest=await read('registry/REFERENCE_LESSON_INDEX_2025.json'),rows=lessonReferenceCards(manifest);
  const counts=lesson=>rows.filter(r=>r.part===3&&r.lesson===lesson).length;
  assert.deepEqual([counts(7),counts(8),rows.length],[7,11,18]);
