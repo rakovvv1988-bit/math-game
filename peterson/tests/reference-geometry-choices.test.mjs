@@ -20,7 +20,7 @@ test('new cards belong exclusively to explicit reference routes',()=>{
  for(const c of cards){
   const row=index.books.workbook[2].find(x=>x.id===c.id);
   assert.ok(row);
-  assert.ok(validReferenceCard(c,row));
+  assert.ok(validReferenceCard(c,{...row,part:2}));
   assert.equal(c.edition_verified,false);
   assert.ok(!engine.books.workbook[2].some(x=>x.id===c.id));
  }
