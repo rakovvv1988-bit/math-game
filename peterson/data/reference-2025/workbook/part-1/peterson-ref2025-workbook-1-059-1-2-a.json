@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-1-059-1-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-40-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 59,
+  "exercise": "1.2а",
+  "topic": "Сложение длин в разных мерках",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 68 м 3 дм + 82 дм 5 см. Ответ дай в метрах и сантиметрах.",
+  "hints": [
+    "1 дм = 10 см, 1 м = 100 см.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "6830 см + 825 см = 7655 см",
+      "explanation": "1 дм = 10 см, 1 м = 100 см.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "6830",
+          "825",
+          "= 7655"
+        ],
+        "operator": "+"
+      },
+      "narration": "1 дм = 10 см, 1 м = 100 см.",
+      "subtitles": "1 дм = 10 см, 1 м = 100 см.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7655 см = 76 м 55 см",
+      "explanation": "Отдели полный метр как группу по 100 см.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отдели полный метр как группу по 100 см.",
+      "subtitles": "Отдели полный метр как группу по 100 см.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    76,
+    55
+  ],
+  "input": {
+    "labels": [
+      "Метры",
+      "Сантиметры"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "6830 см + 825 см = 7655 см",
+      "7655 см = 76 м 55 см"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько сантиметров в 8 дм?",
+      "answer": 80
+    },
+    {
+      "prompt": "Два километра в метрах?",
+      "answer": 2000
+    },
+    {
+      "prompt": "Сколько миллиметров в 4 см 7 мм?",
+      "answer": 47
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-40/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

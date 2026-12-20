@@ -1,0 +1,114 @@
+{
+  "id": "peterson-ref2025-workbook-1-058-1-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-39-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 58,
+  "exercise": "1б",
+  "topic": "Три записи длины 348 см",
+  "type": "guided_practice",
+  "prompt_summary": "Заполни значения по порядку: 348 см в м и см; 348 см в дм и см; 348 см в м, дм, см. Если в строке две или три мерки, используй сначала все полные крупные единицы, затем меньшие.",
+  "hints": [
+    "100 см составляют метр.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "348 см в м и см: 3, 48",
+      "explanation": "100 см составляют метр.",
+      "check": null,
+      "visual_state": null,
+      "narration": "100 см составляют метр.",
+      "subtitles": "100 см составляют метр.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "348 см в дм и см: 34, 8",
+      "explanation": "Дециметр содержит 10 см.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Дециметр содержит 10 см.",
+      "subtitles": "Дециметр содержит 10 см.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "348 см в м, дм, см: 3, 4, 8",
+      "explanation": "После метров остаток 48 см, в нём 4 дм и 8 см.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После метров остаток 48 см, в нём 4 дм и 8 см.",
+      "subtitles": "После метров остаток 48 см, в нём 4 дм и 8 см.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    3,
+    48,
+    34,
+    8,
+    3,
+    4,
+    8
+  ],
+  "input": {
+    "labels": [
+      "348 см в м и см · 1",
+      "348 см в м и см · 2",
+      "348 см в дм и см · 1",
+      "348 см в дм и см · 2",
+      "348 см в м, дм, см · 1",
+      "348 см в м, дм, см · 2",
+      "348 см в м, дм, см · 3"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "348 см в м и см: 3, 48",
+      "348 см в дм и см: 34, 8",
+      "348 см в м, дм, см: 3, 4, 8"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько сантиметров в 8 дм?",
+      "answer": 80
+    },
+    {
+      "prompt": "Два километра в метрах?",
+      "answer": 2000
+    },
+    {
+      "prompt": "Сколько миллиметров в 4 см 7 мм?",
+      "answer": 47
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-39/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

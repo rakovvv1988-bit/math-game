@@ -1,0 +1,273 @@
+/*
+ * Кубосчёт: «Спокойная» and «Игровая». Presentational only.
+ * Shared structure, focus order and answer states stay the same in both skins.
+ */
+html[data-kubo-theme="adult"] {
+  color-scheme: light;
+  --kb-background:#f7f6f2; --kb-header:#faf9f6; --kb-panel:#fff;
+  --kb-inset:#f4f6fa; --kb-surface:#fff; --kb-border:#cdd4e0;
+  --kb-text:#192236; --kb-muted:#4f5c70; --kb-mint:#224ac8;
+  --kb-ink:#fff; --kb-gold:#224ac8; --kb-shadow:#16264b13; --kb-grid:none;
+  --kt-control-border:#8d9ab1; --kt-selected:#e8efff; --kt-selected-ink:#1d3f9f;
+  --kt-selected-border:#3256c6; --kt-active:#163ba9; --kt-hover:#eef2f9;
+  --kt-good-bg:#e9f4ed; --kt-good:#18563a; --kt-good-border:#66957a;
+  --kt-ref-bg:#edeefe; --kt-ref:#393e8d; --kt-ref-border:#8288b4;
+  --kt-warn-bg:#fff3dd; --kt-warn:#634410; --kt-warn-border:#9b7541;
+  --kt-bad:#9d261e; --kt-plot-grid:#c9d2e1; --kt-plot-rule:#65758d;
+  --kt-plot-alt:#7843ab; --kt-fan-fill:#c9adf0;
+  --kt-card-radius:20px; --kt-control-radius:11px; --kt-card-shadow:0 6px 23px #263d6310;
+  --kt-key-shadow:none; --kt-header-shadow:0 1px 0 #d9deea;
+  --kt-hero:linear-gradient(112deg,#eef2ff,#fbfaf7 70%);
+  --kt-cube-top:#b8caff; --kt-cube-face:#426be0; --kt-cube-side:#2546a5;
+  --kt-hud:#f0f3f9; --kt-canvas-filter:saturate(.64) brightness(1.05);
+}
+html[data-kubo-theme="child"] {
+  color-scheme: dark;
+  --kb-background:#161827; --kb-header:#1c1e30; --kb-panel:#232741;
+  --kb-inset:#1b2036; --kb-surface:#31365a; --kb-border:#555e91;
+  --kb-text:#fbfaff; --kb-muted:#c6cae3; --kb-mint:#c8f76d;
+  --kb-ink:#1e2b14; --kb-gold:#fce58c; --kb-shadow:#0c0e1e;
+  --kb-grid:linear-gradient(90deg,#a3aff011 1px,transparent 1px),linear-gradient(#a3aff011 1px,transparent 1px);
+  --kt-control-border:#7985b7; --kt-selected:#bfc8ff; --kt-selected-ink:#23234b;
+  --kt-selected-border:#d0d5ff; --kt-active:#abd85a; --kt-hover:#3c4370;
+  --kt-good-bg:#273e35; --kt-good:#d6ffb5; --kt-good-border:#77a36c;
+  --kt-ref-bg:#303765; --kt-ref:#e0e5ff; --kt-ref-border:#8c99ec;
+  --kt-warn-bg:#392e25; --kt-warn:#ffe0a2; --kt-warn-border:#b7955f;
+  --kt-bad:#ffc1b5; --kt-plot-grid:#536188; --kt-plot-rule:#b5c3e9;
+  --kt-plot-alt:#e1b5ff; --kt-fan-fill:#9576bc;
+  --kt-card-radius:13px; --kt-control-radius:8px; --kt-card-shadow:0 5px 0 #0c0e1e;
+  --kt-key-shadow:0 3px 0 #101326; --kt-header-shadow:0 3px 0 #0c0e1e;
+  --kt-hero:linear-gradient(135deg,#252948,#343762 72%,#402f62);
+  --kt-cube-top:#ddff9c; --kt-cube-face:#a7e75a; --kt-cube-side:#578d5f;
+  --kt-hud:#242b49; --kt-canvas-filter:none;
+}
+
+/* Shared shell: opaque colors are the fallback when glass is unavailable. */
+html[data-kubo-theme] body:is(.kb-home,.kb-study,.kb-legacy) {
+  color-scheme:inherit;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+html[data-kubo-theme] .kb-shell{box-shadow:var(--kt-header-shadow)}
+html[data-kubo-theme="adult"] .kb-shell{
+  background:#faf9f6;
+}
+@supports (backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px)) {
+  html[data-kubo-theme="adult"] .kb-shell{
+    background:#fbfaf7ee;-webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);
+  }
+}
+html[data-kubo-theme] .kb-shell .kb-local{border-color:var(--kb-border)}
+html[data-kubo-theme] .kb-brand-mark{
+  background:var(--kb-mint);color:var(--kb-ink);box-shadow:var(--kt-key-shadow);
+}
+html[data-kubo-theme="adult"] .kb-brand-mark::after{background:#a9bcff}
+html[data-kubo-theme="child"] .kb-brand-mark::after{background:#bcc5ff}
+html[data-kubo-theme] .kb-shell :is(.kb-local a[aria-current],.kb-tools button.on){
+  background:var(--kt-selected);color:var(--kt-selected-ink);border-color:var(--kt-selected-border);
+}
+html[data-kubo-theme] .kb-shell :is(.kb-primary a,.kb-local a):hover:not([aria-current]),
+html[data-kubo-theme] .kb-shell .kb-tools button:hover:not(.on){
+  background:var(--kt-hover);color:var(--kb-text);
+}
+html[data-kubo-theme] .kb-shell :is(.kb-primary,.kb-local) a{border-radius:var(--kt-control-radius)}
+html[data-kubo-theme="child"] .kb-shell .kb-primary a[aria-current]{box-shadow:var(--kt-key-shadow)}
+.kb-shell .kb-theme-switch{
+  grid-column:1/-1;justify-self:end;min-width:0;max-width:100%;
+  display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;
+  padding:0;margin:0;color:var(--kb-muted);font-size:.875rem;
+}
+.kb-shell .kb-theme-switch [data-theme-option]{
+  display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;
+  padding:.42rem .65rem;border:1px solid var(--kb-border);border-radius:var(--kt-control-radius,9px);
+  background:var(--kb-inset);color:var(--kb-muted);box-shadow:none;
+  font:700 .875rem/1.16 system-ui,sans-serif;text-align:center;white-space:normal;
+}
+.kb-shell .kb-theme-switch [data-theme-option]:hover{border-color:var(--kt-selected-border,var(--kb-mint))}
+.kb-shell .kb-theme-switch [data-theme-option][aria-pressed=true]{
+  background:var(--kt-selected,var(--kb-mint));color:var(--kt-selected-ink,var(--kb-ink));
+  border-color:var(--kt-selected-border,var(--kb-mint));
+}
+html[data-kubo-theme] :is(.kb-home,.kb-study,.kb-legacy) :is(a,button,input,textarea,select,summary):focus-visible{
+  outline:2px solid var(--kb-gold);outline-offset:3px;
+}
+
+/* Theme-responsive surfaces, keeping the math layout itself unchanged. */
+html[data-kubo-theme] :is(.kb-study .panel,.kb-study .shell,.kb-study .voice,.kb-legacy main>section,.kb-home .box){
+  border-radius:var(--kt-card-radius);box-shadow:var(--kt-card-shadow);
+}
+html[data-kubo-theme] .kb-study .coverage-panel[data-range-picker]{border-radius:0;box-shadow:none}
+html[data-kubo-theme] .kb-study main :is(button,.button,select,input:not([type=radio]),textarea){
+  border-radius:var(--kt-control-radius);border-color:var(--kt-control-border);
+}
+html[data-kubo-theme] .kb-study .column-widget .column-widget-square input{
+  border-radius:.28rem;border-color:var(--kt-control-border);background:var(--cw-panel);
+}
+html[data-kubo-theme] .kb-study .column-widget .column-widget-square[data-active=true] input{border-color:var(--cw-accent)}
+html[data-kubo-theme] :is(.kb-study main button,.kb-study main .button,.kb-legacy main button,.kb-home main button){
+  min-height:44px;
+}
+html[data-kubo-theme] :is(.kb-study main .primary,.kb-home #app .start,.kb-home dialog .start,.kb-legacy main .go){
+  background:var(--kb-mint);color:var(--kb-ink);border-color:var(--kb-mint);
+}
+html[data-kubo-theme] :is(.kb-study main .primary,.kb-home #app .start,.kb-home dialog .start,.kb-legacy main .go):active{background:var(--kt-active);color:var(--kb-ink)}
+html[data-kubo-theme] .kb-study main :is(button,.button):not(:disabled):hover{border-color:var(--kt-selected-border)}
+html[data-kubo-theme] .kb-study main :is(button[aria-pressed=true],.button[aria-current]),
+html[data-kubo-theme] .kb-legacy main button[aria-pressed=true]{
+  color:var(--kt-selected-ink);background:var(--kt-selected);border-color:var(--kt-selected-border);
+}
+html[data-kubo-theme] .kb-study .column-op[aria-pressed=true] span{color:inherit}
+html[data-kubo-theme] .kb-study .column-widget-tool[aria-pressed=true]{color:var(--kt-selected-ink);background:var(--kt-selected)}
+html[data-kubo-theme] .kb-study .column-widget{color-scheme:inherit}
+html[data-kubo-theme] .kb-study :is(.page-input-error,.column-error,.feedback[data-kind=bad],.column-widget-feedback[data-tone=error]){color:var(--kt-bad)}
+html[data-kubo-theme] .kb-study input[aria-invalid=true]{border-color:var(--kt-bad)}
+html[data-kubo-theme] .kb-study :is(.feedback[data-kind=good],.column-widget-feedback[data-tone=good],.column-widget-feedback[data-tone=complete]){color:var(--kt-good)}
+html[data-kubo-theme] .kb-study :is(.exercise-status-exact,.closure-badge,.check,.worklist-available){
+  background:var(--kt-good-bg);color:var(--kt-good);border-color:var(--kt-good-border);
+}
+html[data-kubo-theme] .kb-study :is(.exercise-status-reference,.coverage-count-reference,.coverage-page.coverage-reference){
+  background:var(--kt-ref-bg);color:var(--kt-ref);border-color:var(--kt-ref-border);
+}
+html[data-kubo-theme] .kb-study .coverage-page.coverage-ready{background:var(--kt-good-bg);border-color:var(--kt-good-border)}
+html[data-kubo-theme] .kb-study .coverage-ready .coverage-mark{color:var(--kt-good)}
+html[data-kubo-theme] .kb-study .coverage-ref-mark{color:var(--kt-ref)}
+html[data-kubo-theme] .kb-study :is(.reference-panel,.worklist-holds,.column-widget-hint){
+  background:var(--kt-warn-bg);color:var(--kt-warn);border-color:var(--kt-warn-border);
+}
+html[data-kubo-theme] .kb-study :is(.reference-panel h2,.reference-panel .eyebrow,.worklist-holds h3){color:var(--kt-warn)}
+html[data-kubo-theme] .kb-study :is(.parts-bar span,.math-table thead,.number-sequence li){
+  background:var(--kt-selected);color:var(--kt-selected-ink);border-color:var(--kt-selected-border);
+}
+html[data-kubo-theme] .kb-study .grid{
+  background-image:linear-gradient(to right,var(--kt-plot-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--kt-plot-grid) 1px,transparent 1px);
+}
+html[data-kubo-theme] .kb-study .refl-grid{stroke:var(--kt-plot-grid)}
+html[data-kubo-theme] .kb-study .refl-zero{stroke:var(--kt-plot-rule)}
+html[data-kubo-theme] .kb-study .refl-axis{stroke:var(--kt-warn)}
+html[data-kubo-theme] .kb-study :is(.refl-original,.fan-ray,.fan-point,.marked-segment-stroke){stroke:var(--kb-mint)}
+html[data-kubo-theme] .kb-study :is(.refl-dot,.fan-point,.marked-segment-dot){fill:var(--kb-mint)}
+html[data-kubo-theme] .kb-study :is(.refl-reflected,.refl-square,.fan-triangle){stroke:var(--kt-plot-alt)}
+html[data-kubo-theme] .kb-study .reflection-legend li:not(.refl-key-reflected)::before{border-color:var(--kb-mint)}
+html[data-kubo-theme] .kb-study .refl-key-reflected::before{border-color:var(--kt-plot-alt)}
+html[data-kubo-theme] .kb-study .fan-base{stroke:var(--kb-text)}
+html[data-kubo-theme] .kb-study .fan-fill{fill:var(--kt-fan-fill)}
+html[data-kubo-theme] .kb-study .monogram.alt{background:var(--kt-ref-bg);color:var(--kt-ref)}
+html[data-kubo-theme] .kb-study input[type=radio]{accent-color:var(--kb-mint)}
+html[data-kubo-theme] .kb-study .column-widget-row[data-active=true]{background:var(--kt-hover)}
+html[data-kubo-theme] .kb-study .column-widget-square[data-column-active=true]{background:var(--kt-shadow-column,#768ad020)}
+html[data-kubo-theme] .kb-study .column-widget-square[data-active=true]{background:var(--kt-selected)}
+html[data-kubo-theme] .kb-study .column-widget-square.rule-before{border-top-color:var(--kt-plot-rule)}
+html[data-kubo-theme] .kb-study .column-widget-square.right-rule{border-bottom-color:var(--kt-plot-rule)}
+html[data-kubo-theme] .kb-study .column-widget-square.divider-start{border-inline-start-color:var(--kt-plot-rule)}
+html[data-kubo-theme="child"] .kb-study :is(.page-part-group button,.page-stepper button,.page-jump button,.page-range-footer button,
+.column-widget-keypad button,.column-op,.exercise-row){box-shadow:var(--kt-key-shadow)}
+
+/* Real trainer and old index: their previous CSS predates the shared tokens. */
+html[data-kubo-theme] .kb-home :is(.box,.stat,dialog){background:var(--kb-panel);border-color:var(--kb-border);color:var(--kb-text)}
+html[data-kubo-theme] .kb-home :is(.stat,dialog){border-radius:var(--kt-card-radius)}
+html[data-kubo-theme] :is(.kb-home #app,.kb-home dialog,.kb-legacy main) :is(button,input,select,.extras a){
+  background:var(--kb-surface);color:var(--kb-text);border-color:var(--kt-control-border);border-radius:var(--kt-control-radius);
+}
+html[data-kubo-theme] .kb-home :is(#app button,dialog button):not(.link){box-shadow:var(--kt-key-shadow)}
+html[data-kubo-theme] .kb-home #app button.on{
+  background:var(--kt-selected);color:var(--kt-selected-ink);border-color:var(--kt-selected-border);
+  box-shadow:inset 0 0 0 1px var(--kt-selected-border),var(--kt-key-shadow,0 0 transparent);
+}
+html[data-kubo-theme="adult"] .kb-home #app button.on{
+  box-shadow:inset 0 0 0 1px var(--kt-selected-border);
+}
+html[data-kubo-theme] :is(.kb-home,.kb-legacy main) :is(p,small,label,.mission){color:var(--kb-muted)}
+html[data-kubo-theme] .kb-home :is(.good,#timer,output,.link,summary,.hint){color:var(--kb-mint)}
+html[data-kubo-theme] .kb-home :is(.bad,.end,#warn){color:var(--kt-bad)}
+html[data-kubo-theme] .kb-home #app .end{color:var(--kt-bad)}
+html[data-kubo-theme] .kb-home :is(.hint,.link){background:var(--kb-inset)}
+html[data-kubo-theme] :is(.kb-home progress,.kb-home input[type=radio]){accent-color:var(--kb-mint)}
+html[data-kubo-theme] .kb-home .studio{
+  border:1px solid var(--kb-border);border-radius:var(--kt-card-radius) var(--kt-card-radius) 0 0;
+  color:var(--kb-text);background:var(--kt-hero);
+}
+html[data-kubo-theme] .kb-home .studio .info .row{color:var(--kb-mint)}
+html[data-kubo-theme] .kb-home .studio .info i{background:var(--kb-mint)}
+html[data-kubo-theme] .kb-home .track{
+  border:1px solid var(--kb-border);border-top:0;border-radius:0 0 var(--kt-card-radius) var(--kt-card-radius);
+}
+html[data-kubo-theme] .kb-home .track canvas{filter:var(--kt-canvas-filter)}
+/* Compact the quiet landing preview only; the exercise canvas and live mentor keep their original layout. */
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio{min-height:92px;margin-top:0}
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio .feed{
+  width:clamp(75px,26%,185px);aspect-ratio:auto;align-self:stretch;
+}
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio .info{padding:5px 10px}
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio .info .row{height:auto;min-height:12px}
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio .info strong{
+  min-height:0;margin:3px 0;font-size:clamp(.875rem,2vw,1.08rem);
+}
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio + .track{margin-bottom:12px}
+html[data-kubo-theme="adult"] .kb-home #app > .kb-theme-hero + .studio + .track canvas{
+  height:clamp(58px,8vw,72px);object-fit:cover;object-position:center 64%;
+}
+html[data-kubo-theme] .kb-home .hud{background:var(--kt-hud);color:var(--kb-text)}
+html[data-kubo-theme] .kb-home .hud b+b{color:var(--kb-mint)}
+html[data-kubo-theme] .kb-home #app .column-entry{
+  background:var(--kb-inset);color:var(--kb-text);border-color:var(--kt-control-border);border-radius:var(--kt-control-radius);
+}
+html[data-kubo-theme] .kb-home #app .column-entry:is(:hover,:focus-visible){border-color:var(--kt-selected-border)}
+html[data-kubo-theme] .kb-home #app .column-entry span{color:var(--kb-muted)}
+html[data-kubo-theme] .kb-home #app .column-entry b{color:var(--kb-mint)}
+html[data-kubo-theme] .kb-legacy main :is(a,#other){color:var(--kb-mint)}
+html[data-kubo-theme] .kb-legacy main #links a{border-color:var(--kt-control-border)}
+html[data-kubo-theme] .kb-legacy main .go{min-height:44px}
+html[data-kubo-theme] .kb-home #app .matrix button{min-height:0} /* data cells are read-only */
+html[data-kubo-theme="adult"] .kb-home #app .matrix :is(.s1,.s2,.s3){color:#192236}
+html[data-kubo-theme="adult"] .kb-home #app .matrix .s1{background:#f6b8bf}
+html[data-kubo-theme="child"] .kb-home .box :is(h1,h3){font-weight:850}
+
+/* Original CSS-only cubes, if the home introduction includes this decorative hook. */
+.kb-theme-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);align-items:center;
+  min-height:clamp(10.5rem,24vw,14rem);gap:0;margin:0 0 1rem;padding:clamp(1rem,3.8vw,2.4rem);
+  background:var(--kt-hero,var(--kb-panel));border:1px solid var(--kb-border);border-radius:var(--kt-card-radius,14px);
+}
+.kb-theme-child-copy,html[data-kubo-theme="child"] .kb-theme-adult-copy{display:none}
+html[data-kubo-theme="child"] .kb-theme-child-copy{display:block}
+.kb-theme-hero .kb-theme-hero-copy{position:relative;z-index:1;min-width:0}
+.kb-theme-hero h1{font-size:clamp(1.75rem,5.25vw,3.35rem);font-weight:820;line-height:1.04;letter-spacing:-.043em;overflow-wrap:anywhere}
+.kb-theme-hero p{margin:.5rem 0 0;max-width:42ch}
+html[data-kubo-theme] .kb-home .kb-theme-hero .kb-theme-kicker{margin:0 0 .45rem;color:var(--kb-mint);font-size:.77rem;letter-spacing:.11em;font-weight:780;text-transform:uppercase}
+.kb-theme-cubes{position:relative;min-width:0;height:100%;min-height:5rem;pointer-events:none}
+.kb-theme-cubes i{
+  --cube-size:clamp(2rem,7vw,5.5rem);position:absolute;display:block;width:var(--cube-size);height:var(--cube-size);
+  inset:calc(50% - var(--cube-size)/2) auto auto 25%;margin:0;background:var(--kt-cube-face);
+  clip-path:polygon(50% 0,95% 23%,95% 75%,50% 100%,5% 75%,5% 23%);
+}
+.kb-theme-cubes i::before,.kb-theme-cubes i::after{content:"";position:absolute;inset:0}
+.kb-theme-cubes i::before{background:var(--kt-cube-top);clip-path:polygon(50% 0,95% 23%,50% 48%,5% 23%)}
+.kb-theme-cubes i::after{background:var(--kt-cube-side);clip-path:polygon(50% 48%,95% 23%,95% 75%,50% 100%)}
+.kb-theme-cubes i:nth-child(2){inset:10% auto auto 59%;transform:scale(.62)}
+.kb-theme-cubes i:nth-child(3){inset:51% auto auto 62%;transform:scale(.47)}
+html[data-kubo-theme="child"] .kb-theme-cubes i:nth-child(2){
+  --kt-cube-top:#d7deff;--kt-cube-face:#9aa8ff;--kt-cube-side:#6665bf;
+}
+html[data-kubo-theme="child"] .kb-theme-cubes i:nth-child(3){
+  --kt-cube-top:#ffde9a;--kt-cube-face:#f5ae67;--kt-cube-side:#a76c64;
+}
+@media (max-width:560px){
+  html[data-kubo-theme] .kb-study .actions button{font-size:.94rem;padding-inline:.46rem}
+  .kb-shell .kb-theme-switch{justify-self:stretch}
+  .kb-shell .kb-theme-switch [data-theme-option]{padding-inline:.43rem}
+  .kb-theme-hero{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+  .kb-theme-cubes i{inset-inline-start:5%}
+  .kb-theme-cubes i:nth-child(2){inset-inline-start:42%}
+  .kb-theme-cubes i:nth-child(3){inset-inline-start:43%}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-kubo-theme] .kb-theme-switch *,html[data-kubo-theme] .kb-theme-hero *{
+    animation:none!important;transition:none!important;
+  }
+}
+@media (forced-colors:active){
+  .kb-shell .kb-theme-switch [data-theme-option][aria-pressed=true]{outline:1px solid Highlight;outline-offset:-3px}
+  html[data-kubo-theme] :is(.kb-home,.kb-study,.kb-legacy) :is(a,button,input,textarea,select,summary):focus-visible{outline-color:Highlight}
+  html[data-kubo-theme] .kb-study :is(.refl-axis,.refl-original,.refl-reflected,.refl-square,.refl-grid,.fan-ray,.fan-base,.fan-triangle,.marked-segment-stroke){stroke:CanvasText}
+  html[data-kubo-theme] .kb-study :is(.refl-dot,.refl-tick,.fan-point,.marked-segment-dot){fill:CanvasText}
+  html[data-kubo-theme] .kb-study .fan-fill{fill:Canvas}
+}

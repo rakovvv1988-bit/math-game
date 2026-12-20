@@ -1,4 +1,4 @@
-import {applyColumnInput,buildColumnPlan,createColumnState} from '../column-engine.mjs?v=20261220-r32';
+import {applyColumnInput,buildColumnPlan,createColumnState} from '../column-engine.mjs?v=20261220-r33';
 
 const shownOp={'+':'+','-':'−','*':'×','/':':'};
 const digitPattern=/^[0-9]$/;

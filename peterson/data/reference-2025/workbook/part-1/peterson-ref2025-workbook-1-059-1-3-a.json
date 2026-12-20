@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-1-059-1-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-40-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 59,
+  "exercise": "1.3а",
+  "topic": "Отношение количества открыток и марок",
+  "type": "guided_practice",
+  "prompt_summary": "У мальчика a марок, а открыток на 28 больше. Запиши выражение, во сколько раз открыток больше, чем марок. Считай a>0.",
+  "hints": [
+    "На 28 больше означает сначала прибавить.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Открыток a+28",
+      "explanation": "На 28 больше означает сначала прибавить.",
+      "check": null,
+      "visual_state": null,
+      "narration": "На 28 больше означает сначала прибавить.",
+      "subtitles": "На 28 больше означает сначала прибавить.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(a+28):a",
+      "explanation": "Во сколько раз — отношение большего количества к меньшему.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Во сколько раз — отношение большего количества к меньшему.",
+      "subtitles": "Во сколько раз — отношение большего количества к меньшему.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Сначала найди число открыток: a+28.",
+      "Во сколько раз больше: (a+28):a, или равносильная запись, например (a + 28) / a. Условие a>0 сохраняется."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Открыток a+28",
+      "(a+28):a"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "У мальчика 14 марок и на 28 больше открыток. Во сколько раз открыток больше?",
+      "answer": 3
+    },
+    {
+      "prompt": "5 марок и 20 открыток. Во сколько раз открыток больше?",
+      "answer": 4
+    },
+    {
+      "prompt": "У мальчика 14 марок, открыток на 28 больше. Сколько открыток?",
+      "answer": 42
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-40/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "peterson-ref2025-workbook-1-064-2-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-43-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 64,
+  "exercise": "2.3а",
+  "topic": "Перевести условие в выражение",
+  "type": "guided_practice",
+  "prompt_summary": "Ире a лет, папе втрое больше. Запиши, на сколько лет папа старше.",
+  "hints": [
+    "Возраст в три раза больше — это произведение.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Возраст папы 3a",
+      "explanation": "Возраст в три раза больше — это произведение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Возраст в три раза больше — это произведение.",
+      "subtitles": "Возраст в три раза больше — это произведение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Разница 3a−a=2a",
+      "explanation": "Из старшего возраста вычти младший.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из старшего возраста вычти младший.",
+      "subtitles": "Из старшего возраста вычти младший.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "text",
+    "value": "3×a−a",
+    "values": [
+      "3×a−a",
+      "a×3−a",
+      "3*a-a",
+      "2×a",
+      "2a"
+    ]
+  },
+  "input": {
+    "kind": "text"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Возраст папы 3a",
+      "Разница 3a−a=2a"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Ребёнку 9, отец втрое старше. На сколько лет?",
+      "answer": 18
+    },
+    {
+      "prompt": "Ребёнку 12, родитель втрое старше. Сколько лет родителю?",
+      "answer": 36
+    },
+    {
+      "prompt": "Ребёнку 11, родитель втрое старше. Разница?",
+      "answer": 22
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-43/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

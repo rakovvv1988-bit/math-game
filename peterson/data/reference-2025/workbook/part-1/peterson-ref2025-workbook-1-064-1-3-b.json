@@ -1,0 +1,93 @@
+{
+  "id": "peterson-ref2025-workbook-1-064-1-3-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-43-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 64,
+  "exercise": "1.3б",
+  "topic": "Перевести условие в выражение",
+  "type": "guided_practice",
+  "prompt_summary": "Есть m елей и в четыре раза меньше берёз. Запиши, на сколько больше елей.",
+  "hints": [
+    "В четыре раза меньше означает деление на четыре.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Берёз m:4",
+      "explanation": "В четыре раза меньше означает деление на четыре.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В четыре раза меньше означает деление на четыре.",
+      "subtitles": "В четыре раза меньше означает деление на четыре.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "m−m:4",
+      "explanation": "Сравнение «на сколько» требует разности.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сравнение «на сколько» требует разности.",
+      "subtitles": "Сравнение «на сколько» требует разности.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "text",
+    "value": "m−m:4",
+    "values": [
+      "m−m:4",
+      "m−(m:4)",
+      "m-m/4",
+      "m−m÷4",
+      "3×m:4"
+    ]
+  },
+  "input": {
+    "kind": "text"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Берёз m:4",
+      "m−m:4"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "24 ели и в 4 раза меньше берёз. Разница?",
+      "answer": 18
+    },
+    {
+      "prompt": "28 елей и в 4 раза меньше берёз. Сколько берёз?",
+      "answer": 7
+    },
+    {
+      "prompt": "32 ели и в 4 раза меньше берёз. Разница?",
+      "answer": 24
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-43/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
