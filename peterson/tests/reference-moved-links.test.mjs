@@ -5,10 +5,10 @@ import {
   REFERENCE_MODE, LESSON_ONLY_LOCATOR, referenceCards, lessonReferenceCards,
   validReferenceCard, validLessonReferenceCard, legacyReferenceLessonTarget,
   legacyReferenceLessonEntry, referenceJournalKey, lessonReferenceJournalKey, isReferenceId, isLessonReferenceId,
-} from '../peterson/components/reference-mode.mjs';
-import {familyKey} from '../peterson/components/core.mjs';
+} from '../components/reference-mode.mjs';
+import {familyKey} from '../components/core.mjs';
 
-const root = new URL('../peterson/',import.meta.url);
+const root = new URL('../',import.meta.url);
 const json = async path => JSON.parse(await readFile(new URL(path,root),'utf8'));
 const [pageIndex,lessonIndex,app] = await Promise.all([
   json('registry/REFERENCE_INDEX_2025.json'), json('registry/REFERENCE_LESSON_INDEX_2025.json'),
