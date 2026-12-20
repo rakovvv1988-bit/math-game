@@ -1,0 +1,125 @@
+{
+  "id": "peterson-workbook-2-016-1b",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 16, № 1б.",
+  "book": "workbook",
+  "part": 2,
+  "page": 16,
+  "exercise": "1б",
+  "topic": "Деление с остатком",
+  "type": "division_remainder",
+  "prompt_summary": "3 : 10; запиши деление и проверь.",
+  "hints": [
+    "Сравни три и десять. Есть ли хотя бы одна полная группа по десять?",
+    "Если полной группы нет, частное равно нулю.",
+    "Сколько единиц осталось после выделения нуля групп?"
+  ],
+  "steps": [
+    {
+      "action": "3 < 10 → частное 0",
+      "explanation": "Три меньше десяти. Ни одной полной группы по десять не получится; все три единицы остаются.",
+      "narration": "Три меньше десяти. Ни одной полной группы по десять не получится; все три единицы остаются.",
+      "subtitles": "Три меньше десяти. Ни одной полной группы по десять не получится; все три единицы остаются.",
+      "check": null,
+      "visual_state": null,
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 × 10 + 3 = 3",
+      "explanation": "Проверка: верни исходное делимое умножением. Если есть остаток, прибавь его и убедись, что он меньше делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка: верни исходное делимое умножением. Если есть остаток, прибавь его и убедись, что он меньше делителя.",
+      "subtitles": "Проверка: верни исходное делимое умножением. Если есть остаток, прибавь его и убедись, что он меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "quotient": 0,
+    "remainder": 3
+  },
+  "input": {
+    "kind": "quotient_remainder"
+  },
+  "visualization": {
+    "kind": "division",
+    "dividend": 3,
+    "divisor": 10,
+    "quotient": 0,
+    "digits": [
+      {
+        "current": 3,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 3
+      }
+    ],
+    "scale": 1,
+    "finalRemainder": 3
+  },
+  "notebook": {
+    "layout": "division",
+    "dividend": 3,
+    "divisor": 10,
+    "quotient": 0,
+    "digits": [
+      {
+        "current": 3,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 3
+      }
+    ],
+    "lines": [
+      "3 : 10 = 0 (ост. 3)",
+      "Проверка: 0 × 10 + 3 = 3"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "4 : 9",
+      "answer": {
+        "quotient": 0,
+        "remainder": 4
+      }
+    },
+    {
+      "prompt": "3 : 8",
+      "answer": {
+        "quotient": 0,
+        "remainder": 3
+      }
+    },
+    {
+      "prompt": "5 : 11",
+      "answer": {
+        "quotient": 0,
+        "remainder": 5
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

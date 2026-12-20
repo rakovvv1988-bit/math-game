@@ -1,0 +1,105 @@
+{
+  "id": "peterson-workbook-2-017-4a",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 17, № 4а.",
+  "book": "workbook",
+  "part": 2,
+  "page": 17,
+  "exercise": "4а",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "x × 7 = 14 042",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 14 042 : 7 = 2 006",
+      "explanation": "Чтобы найти неизвестный множитель, делим произведение на известный множитель.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти неизвестный множитель, делим произведение на известный множитель.",
+      "subtitles": "Чтобы найти неизвестный множитель, делим произведение на известный множитель.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 006 × 7 = 14 042",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 2006,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x × 7 = 14 042"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x × 7 = 14 042",
+      "x = 14 042 : 7 = 2 006",
+      "Проверка: 2 006 × 7 = 14 042"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x × 6 = 48",
+      "answer": 8
+    },
+    {
+      "prompt": "x × 9 = 180",
+      "answer": 20
+    },
+    {
+      "prompt": "x × 5 = 150",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}
