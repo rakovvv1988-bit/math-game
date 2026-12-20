@@ -4,6 +4,7 @@ const whole=n=>Number.isSafeInteger(n)&&n>=0;
 const positive=n=>whole(n)&&n>0;
 const has=(x,key)=>Object.hasOwn(x,key);
 const diagramKinds=new Set(['division','division_column','long_division']);
+const divisionSign=new Set([':', '÷', '/', 'division']);
 
 function powerOfTenCount(n){
  if(!positive(n))return null;
@@ -36,7 +37,8 @@ function operand(d,aliases){
 export function schoolDivisionFromDiagram(d){
  if(!d||typeof d!=='object'||Array.isArray(d)||
     (has(d,'kind')&&!diagramKinds.has(d.kind))||
-    (has(d,'layout')&&!diagramKinds.has(d.layout)))return null;
+    (has(d,'layout')&&!diagramKinds.has(d.layout))||
+    ['operator','op'].some(k=>has(d,k)&&!divisionSign.has(d[k])))return null;
  const dividend=operand(d,['dividend','numerator','a']),divisor=operand(d,['divisor','denominator','b']);
  if(!positive(dividend)||!positive(divisor))return null;
  const explicitA=has(d,'originalDividend'),explicitB=has(d,'originalDivisor');
