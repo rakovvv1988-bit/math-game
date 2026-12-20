@@ -29,7 +29,7 @@ test('both exact leaves validate independently with complete canonical p018/p022
   const [,note]=exactClosureBadge((tag,attrs,text)=>({tag,attrs,text}),page);
   assert.match(note.text,/страницу учебника и озвучку эта отметка не подтверждает/i);
  }
- for(const page of [14,21,26]){
+ for(const page of [21,26]){
   assert.equal(canVerifyExactPageClosure(selection(page)),false);
   assert.equal(await valid(page),false);
  }

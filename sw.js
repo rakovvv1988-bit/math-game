@@ -1,4 +1,4 @@
-const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261220-r34';
+const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261220-r35';
 const scope=new URL(root),section=new URL('peterson/',root),bookPage=new URL('books.html',root).href;
 const shellPaths=new Set(['peterson/components/kubo-shell.css','peterson/components/kubo-nav.js','peterson/components/kubo-theme.js','peterson/components/kubo-themes.css','peterson/components/kubo-ambient.js','peterson/components/kubo-ambient-ui.js','peterson/components/kubo-ambient-ui.css']);
 const rootAssets=['voice.js','mentor.css','coach.js','numbers.js','learn.js','tutor.js'];

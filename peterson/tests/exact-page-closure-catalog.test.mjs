@@ -7,7 +7,7 @@ import {webcrypto} from 'node:crypto';
 test('certified leaves verify independently through catalog; p26 stays unmarked and lessons preserve their grading',async()=>{
  const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
  const index=await read('registry/engine-index.json'),proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
- const exact=index.books.workbook[2].filter(x=>[9,17,18,19,22,23,24,25].includes(x.page)),star=exact.find(x=>x.page===24&&x.exercise==='1.4*');
+ const exact=index.books.workbook[2].filter(x=>[9,14,17,18,19,22,23,24,25].includes(x.page)),star=exact.find(x=>x.page===24&&x.exercise==='1.4*');
  const paper=exact.find(x=>x.page===23&&x.exercise==='6*'),quotient=exact.find(x=>x.page===23&&x.exercise==='4а');
  const cards=Object.fromEntries(await Promise.all(exact.map(async e=>[e.path,await read(e.path)])));
  class N {
@@ -87,6 +87,12 @@ test('certified leaves verify independently through catalog; p26 stays unmarked 
  assert.match(root.textContent,/страницу учебника и озвучку эта отметка не подтверждает/i);
  const compare22Href=cardLink(exact.find(e=>e.page===22&&e.exercise==='2б'));
  assert.equal(requests.filter(p=>p.startsWith('data/workbook/part-2/')).length,41);
+ page(14).handlers.click();await wait(badge);
+ assert.match(root.textContent,/№ 2 продолжается на стр\. 15/);
+ assert.match(root.textContent,/№ 1\.4\* сверяются самостоятельно/);
+ assert.equal(requests.filter(p=>p.startsWith('data/workbook/part-2/')).length,47);
+ const p14OpenHref=cardLink(exact.find(e=>e.page===14&&e.exercise==='1.4*'));
+ assert.ok(p14OpenHref.includes('peterson-workbook-2-014-1-4-star'));
  page(26).handlers.click();assert.equal(badge(),undefined);
  const startLesson=href=>{root=new N('main');document.body.dataset.view='lesson';globalThis.location=new URL(href,location.href)};
  startLesson(starHref);
@@ -130,6 +136,17 @@ test('certified leaves verify independently through catalog; p26 stays unmarked 
  vennForm.handlers.submit({preventDefault(){}});
  assert.match(root.textContent,/Ответ записан без автоматической оценки/);
  assert.doesNotMatch(root.textContent,/Верно!/);
+
+ startLesson(p14OpenHref);
+ await import('../components/app.mjs?closure-p14-open-fixture');
+ await wait(()=>find(x=>x.tag==='textarea').length);
+ const p14Form=find(x=>x.tag==='form')[0],p14Fields=find(x=>x.tag==='textarea',p14Form);
+ assert.equal(p14Fields.length,1);assert.equal(find(x=>x.tag==='input',p14Form).length,0);
+ p14Fields[0].value='x = 0; решений нет; любое x';p14Form.handlers.submit({preventDefault(){}});
+ assert.match(root.textContent,/Ответ записан без автоматической оценки/);
+ assert.doesNotMatch(root.textContent,/Верно!/);
+ find(x=>x.tag==='button'&&x.textContent==='Показать в тетради')[0].handlers.click();
+ assert.match(root.textContent,/x : 12 = 0 → x = 0[\s\S]*0 : x = 5 → решений нет[\s\S]*x \+ 0 = x → любое x/);
 
  for(const [href,answer,source] of [[compare18Href,'230',/№1 на с\. 21/],[compare22Href,'530',/с\. 25 отдельного учебника/]]){
   startLesson(href);

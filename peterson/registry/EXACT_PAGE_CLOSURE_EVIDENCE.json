@@ -1118,6 +1118,224 @@
         "Only the nine numeric fields are graded. Hypothesis, learner difficulty, personal goal/plan, conclusions, comparisons and handwritten arithmetic are manual. Audio is outside this audit."
       ],
       "reviewBoundary": "An independent second review confirmed the complete leaf and boundaries and reconciled all five cards, nine automatically graded values and fifteen separately identified paper positions."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 14,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "The complete printed task-bearing leaf of the 2026 workbook and its page number were inspected across two overlapping original views of the same leaf. The adjacent leaf was checked for the printed continuation boundary. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "continuesOnNextPage": "2",
+      "groups": [
+        {
+          "display": "1",
+          "subtasks": [
+            "1.1",
+            "1.2",
+            "1.3а",
+            "1.3б",
+            "1.4*"
+          ]
+        },
+        {
+          "display": "2",
+          "subtasks": [
+            "2.1"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "1.1",
+          "cardId": "peterson-workbook-2-014-1-1",
+          "positions": [
+            {
+              "display": "частное в первом примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "частное во втором примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "первое деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "второе деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "1.2",
+          "cardId": "peterson-workbook-2-014-1-2",
+          "positions": [
+            {
+              "display": "частное в первой записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "остаток в первой записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "отдельная проверка первой предложенной записи",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "частное в второй записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "остаток в второй записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "отдельная проверка второй предложенной записи с исправлением",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "частное в третьей записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "остаток в третьей записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "отдельная проверка третьей предложенной записи",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "частное в четвёртой записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "остаток в четвёртой записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "отдельная проверка четвёртой предложенной записи с исправлением",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "1.3а",
+          "cardId": "peterson-workbook-2-014-1-3a",
+          "positions": [
+            {
+              "display": "метры",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "оставшиеся сантиметры",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "сведение длин к сантиметрам и запись вычисления",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "1.3б",
+          "cardId": "peterson-workbook-2-014-1-3b",
+          "positions": [
+            {
+              "display": "тонны",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "оставшиеся килограммы",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "сведение масс к килограммам и запись вычисления",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "1.4*",
+          "cardId": "peterson-workbook-2-014-1-4-star",
+          "positions": [
+            {
+              "display": "допустимые значения для первого равенства",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "проверить второе равенство с учётом ограничения на делитель",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "допустимые значения для третьего равенства",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "2.1",
+          "cardId": "peterson-workbook-2-014-2-1",
+          "positions": [
+            {
+              "display": "частное в первом примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "частное во втором примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "первое деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "второе деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Only sixteen numeric fields are graded. The online checks in exercise 1.2 ask for the quotient and remainder even on the two printed lines that are already valid; the four verdicts remain written work.",
+        "The three equation outcomes in exercise 1.4* are worked independently and represented in one ungraded response. The extra inverse products in exercises 1.1 and 2.1 are supplementary self-checks, not additional printed positions.",
+        "This is printed-content coverage only, not automatic assessment of written working or audio."
+      ],
+      "reviewBoundary": "Review of the overlapping original views confirms a new lesson and first printed exercise on this leaf, all six subtasks before its printed folio, and group 2 continuing with its second subtask on the adjacent leaf. The six exact cards were reconciled with sixteen automatically graded numeric fields and thirteen separately identified written positions."
     }
   ]
 }
