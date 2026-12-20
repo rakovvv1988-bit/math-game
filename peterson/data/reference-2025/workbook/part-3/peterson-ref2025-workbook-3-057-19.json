@@ -1,0 +1,122 @@
+{
+  "id": "peterson-ref2025-workbook-3-057-19",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №19. Расположение с. 57 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 57,
+  "exercise": "19",
+  "topic": "По площади к стороне прямоугольника",
+  "type": "reference_exercise",
+  "prompt_summary": "У прямоугольника площадь 420 м² и ширина 20 м. Найди, на сколько длина больше ширины.",
+  "hints": [
+    "Вспомни, как у прямоугольника связаны площадь, длина и ширина.",
+    "Чтобы найти неизвестный множитель, раздели произведение на известный.",
+    "После нахождения длины сравни стороны вычитанием."
+  ],
+  "steps": [
+    {
+      "action": "420 : 20 = 21 м",
+      "explanation": "Если площадь — длина, умноженная на ширину, то деление площади на ширину даёт длину.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если площадь — длина, умноженная на ширину, то деление площади на ширину даёт длину.",
+      "subtitles": "Если площадь — длина, умноженная на ширину, то деление площади на ширину даёт длину.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "21 − 20 = 1 м",
+      "explanation": "Разница показывает, на сколько метров длина больше ширины.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разница показывает, на сколько метров длина больше ширины.",
+      "subtitles": "Разница показывает, на сколько метров длина больше ширины.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "21 × 20 = 420 м²",
+      "explanation": "Умножение подтверждает, что длина найдена верно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножение подтверждает, что длина найдена верно.",
+      "subtitles": "Умножение подтверждает, что длина найдена верно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 1,
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Величина",
+      "Значение"
+    ],
+    "rows": [
+      [
+        "Площадь",
+        "420 м²"
+      ],
+      [
+        "Ширина",
+        "20 м"
+      ],
+      [
+        "Длина",
+        "? м"
+      ],
+      [
+        "Разница сторон",
+        "? м"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "420 : 20 = 21 м",
+      "21 − 20 = 1 м",
+      "21 × 20 = 420 м²"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Площадь 96 м², ширина 8 м. На сколько длина больше ширины?",
+      "answer": 4
+    },
+    {
+      "prompt": "Площадь 63 м², ширина 7 м. Найди длину в метрах.",
+      "answer": 9
+    },
+    {
+      "prompt": "Длина 16 м, ширина 5 м. Найди площадь в квадратных метрах.",
+      "answer": 80
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-19/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-57",
+  "coverage_anchors": [
+    "19"
+  ]
+}

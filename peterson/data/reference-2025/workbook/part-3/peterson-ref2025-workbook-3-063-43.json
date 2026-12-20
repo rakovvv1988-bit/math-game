@@ -1,0 +1,154 @@
+{
+  "id": "peterson-ref2025-workbook-3-063-43",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №43. Расположение с. 63 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 63,
+  "exercise": "43",
+  "topic": "Пять действий с большими числами",
+  "type": "reference_exercise",
+  "prompt_summary": "Найди значение (324 × 780 − 2004 × 126) × 5060 + 7040. В форме можно сверить все пять действий по порядку.",
+  "hints": [
+    "Начни с двух умножений внутри скобок.",
+    "Из первого произведения вычти второе.",
+    "Умножь результат скобок на 5060 и затем прибавь 7040."
+  ],
+  "steps": [
+    {
+      "action": "1) 324 × 780 = 252 720",
+      "explanation": "Сначала 324 × 78, затем умножаем на 10.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала 324 × 78, затем умножаем на 10.",
+      "subtitles": "Сначала 324 × 78, затем умножаем на 10.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2) 2004 × 126 = 252 504",
+      "explanation": "Разложи 126 на 100, 20 и 6 и сложи три произведения.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разложи 126 на 100, 20 и 6 и сложи три произведения.",
+      "subtitles": "Разложи 126 на 100, 20 и 6 и сложи три произведения.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3) 252 720 − 252 504 = 216",
+      "explanation": "Оба произведения начинаются с 252 тысяч. Остаётся вычесть 504 из 720.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Оба произведения начинаются с 252 тысяч. Остаётся вычесть 504 из 720.",
+      "subtitles": "Оба произведения начинаются с 252 тысяч. Остаётся вычесть 504 из 720.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4) 216 × 5060 = 1 092 960",
+      "explanation": "Удобно отдельно умножить 216 на 5000 и на 60.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Удобно отдельно умножить 216 на 5000 и на 60.",
+      "subtitles": "Удобно отдельно умножить 216 на 5000 и на 60.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5) 1 092 960 + 7040 = 1 100 000",
+      "explanation": "До следующего круглого числа как раз не хватало 7040.",
+      "check": null,
+      "visual_state": null,
+      "narration": "До следующего круглого числа как раз не хватало 7040.",
+      "subtitles": "До следующего круглого числа как раз не хватало 7040.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    252720,
+    252504,
+    216,
+    1092960,
+    1100000
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "два произведения",
+      "разность внутри скобок",
+      "умножение вне скобок",
+      "прибавление 7040"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "1) 324 × 780 = 252 720",
+      "2) 2004 × 126 = 252 504",
+      "3) 252 720 − 252 504 = 216",
+      "4) 216 × 5060 = 1 092 960",
+      "5) 1 092 960 + 7040 = 1 100 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "92 × 70",
+      "answer": 6440
+    },
+    {
+      "prompt": "(1300 − 1050) × 40",
+      "answer": 10000
+    },
+    {
+      "prompt": "(85 × 30 − 2450) × 20 + 80",
+      "answer": 2080
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-43/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-63",
+  "coverage_anchors": [
+    "43.1",
+    "43.2",
+    "43.3",
+    "43.4",
+    "43.5"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "1 · первое произведение",
+      "2 · второе произведение",
+      "3 · разность",
+      "4 · произведение",
+      "5 · итог"
+    ]
+  }
+}

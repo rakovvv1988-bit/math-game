@@ -1,0 +1,136 @@
+{
+  "id": "peterson-ref2025-workbook-3-062-40",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №40. Расположение с. 62 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 62,
+  "exercise": "40",
+  "topic": "Сколько идти оставшийся путь",
+  "type": "reference_exercise",
+  "prompt_summary": "Весь маршрут 36 км. Через 6 часов у туриста ОСТАЛОСЬ 12 км. Сколько часов нужно на этот остаток, если скорость не меняется? Если в твоей тетради написано «прошёл 12 км», смотри второй вариант в разборе.",
+  "hints": [
+    "36 км — весь путь, 12 км в этой формулировке — не пройденный путь, а остаток.",
+    "Найди путь за первые шесть часов, затем найди скорость.",
+    "Подели остаток на ту же скорость."
+  ],
+  "steps": [
+    {
+      "action": "36 − 12 = 24 км",
+      "explanation": "Вот сколько турист уже прошёл; 12 километров ему ещё идти.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вот сколько турист уже прошёл; 12 километров ему ещё идти.",
+      "subtitles": "Вот сколько турист уже прошёл; 12 километров ему ещё идти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "24 : 6 = 4 км/ч",
+      "explanation": "Делим действительно пройденный путь на прошедшее время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Делим действительно пройденный путь на прошедшее время.",
+      "subtitles": "Делим действительно пройденный путь на прошедшее время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12 : 4 = 3 ч",
+      "explanation": "Это ответ для условия, где через 6 часов осталось 12 километров.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это ответ для условия, где через 6 часов осталось 12 километров.",
+      "subtitles": "Это ответ для условия, где через 6 часов осталось 12 километров.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Другой вариант: 12 : 6 = 2 км/ч; (36 − 12) : 2 = 12 ч",
+      "explanation": "Так получилось бы, если за шесть часов турист уже прошёл 12 километров. Это не то же условие.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Так получилось бы, если за шесть часов турист уже прошёл 12 километров. Это не то же условие.",
+      "subtitles": "Так получилось бы, если за шесть часов турист уже прошёл 12 километров. Это не то же условие.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 3,
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Этап",
+      "Путь",
+      "Время"
+    ],
+    "rows": [
+      [
+        "Уже прошёл",
+        "36 − 12 км",
+        "6 ч"
+      ],
+      [
+        "Осталось",
+        "12 км",
+        "? ч"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "36 − 12 = 24 км",
+      "24 : 6 = 4 км/ч",
+      "12 : 4 = 3 ч",
+      "Другой вариант: 12 : 6 = 2 км/ч; (36 − 12) : 2 = 12 ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Весь путь 30 км. Через 4 ч осталось 10 км. Скорость та же. Сколько часов осталось идти?",
+      "answer": 2
+    },
+    {
+      "prompt": "Весь путь 42 км. За 4 ч прошли 24 км. Скорость та же. Сколько часов осталось идти?",
+      "answer": 3
+    },
+    {
+      "prompt": "При скорости 6 км/ч сколько часов нужно на оставшиеся 30 км?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-40/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-62",
+  "coverage_anchors": [
+    "40.table",
+    "40.time"
+  ],
+  "self_check": [
+    "Скан старой печатной страницы и таблица справочника 2025 указывают 12 км как остаток. В нижнем разборе справочника оставшийся и пройденный пути перепутаны, поэтому там получено 12 ч."
+  ],
+  "source_answer_discrepancy": "The selected 2025 panel table and independent 2016 print agree that 12 km remain. The panel calculations switch to 12 km already traveled. Both interpretations are explained; grading follows the printed/table case."
+}

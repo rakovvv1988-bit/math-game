@@ -1,0 +1,216 @@
+{
+  "id": "peterson-ref2025-workbook-2-038-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 22. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 38,
+  "exercise": "4",
+  "topic": "Читаем римские числа",
+  "type": "reference_exercise",
+  "prompt_summary": "В нашей таблице перепиши в римской записи 6, 8, 9, 10, 12, 14, 16, 17, 18, 19, 20, 21. Затем в тетради прочитай свой набор обратно. Исходные пустые клетки на бумаге могут быть расставлены иначе.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "I = 1; V = 5; X = 10",
+      "explanation": "Начни с известных символов. Большая цифра перед меньшей прибавляется к ней.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Начни с известных символов. Большая цифра перед меньшей прибавляется к ней.",
+      "subtitles": "Начни с известных символов. Большая цифра перед меньшей прибавляется к ней.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "VI, VIII, IX, X, XII, XIV",
+      "explanation": "IX читается как десять минус один, XIV — десять плюс четыре.",
+      "check": null,
+      "visual_state": null,
+      "narration": "IX читается как десять минус один, XIV — десять плюс четыре.",
+      "subtitles": "IX читается как десять минус один, XIV — десять плюс четыре.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "XVI, XVII, XVIII, XIX, XX, XXI",
+      "explanation": "В XXI две десятки и единица. XI была бы только одиннадцать.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В XXI две десятки и единица. XI была бы только одиннадцать.",
+      "subtitles": "В XXI две десятки и единица. XI была бы только одиннадцать.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "type": "text",
+      "value": "VI",
+      "values": [
+        "VІ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "VIII",
+      "values": [
+        "VІІІ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "IX",
+      "values": [
+        "ІХ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "X",
+      "values": [
+        "Х"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XII",
+      "values": [
+        "ХІІ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XIV",
+      "values": [
+        "ХІV"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XVI",
+      "values": [
+        "ХVІ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XVII",
+      "values": [
+        "ХVІІ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XVIII",
+      "values": [
+        "ХVІІІ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XIX",
+      "values": [
+        "ХІХ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XX",
+      "values": [
+        "ХХ"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "XXI",
+      "values": [
+        "ХХІ"
+      ]
+    }
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "6",
+      "8",
+      "9",
+      "10",
+      "12",
+      "14",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ]
+  },
+  "visualization": {
+    "kind": "unit_table",
+    "columns": [
+      "Знак",
+      "Число"
+    ],
+    "rows": [
+      [
+        "I",
+        1
+      ],
+      [
+        "V",
+        5
+      ],
+      [
+        "X",
+        10
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "I = 1; V = 5; X = 10",
+      "VI, VIII, IX, X, XII, XIV",
+      "XVI, XVII, XVIII, XIX, XX, XXI"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Арабское число для XV",
+      "answer": 15
+    },
+    {
+      "prompt": "Арабское число для XXII",
+      "answer": 22
+    },
+    {
+      "prompt": "Арабское число для IV",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-22/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

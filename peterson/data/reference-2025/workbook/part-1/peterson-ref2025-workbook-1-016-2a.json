@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-1-016-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-07-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 16,
+  "exercise": "2а",
+  "topic": "Диаграмма двух кругов",
+  "type": "guided_practice",
+  "prompt_summary": "C обозначает только детей старшей группы, D обозначает всех детей детского сада. Начерти два овала и поставь между буквами знак включения.",
+  "hints": [
+    "Он отвечает за весь детский сад.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Наружный овал D",
+      "explanation": "Он отвечает за весь детский сад.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Он отвечает за весь детский сад.",
+      "subtitles": "Он отвечает за весь детский сад.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Внутренний овал C",
+      "explanation": "Старшая группа целиком входит в детский сад, так что C⊂D.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Старшая группа целиком входит в детский сад, так что C⊂D.",
+      "subtitles": "Старшая группа целиком входит в детский сад, так что C⊂D.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "C⊂D.",
+      "Овал C целиком лежит внутри овала D.",
+      "Внутри D за границей C остаётся место для других групп."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Наружный овал D",
+      "Внутренний овал C"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Группа из 9 детей входит в сад из 37 детей. Сколько детей вне группы?",
+      "answer": 28
+    },
+    {
+      "prompt": "Все яблоки являются фруктами?",
+      "answer": {
+        "type": "text",
+        "value": "да",
+        "values": []
+      }
+    },
+    {
+      "prompt": "Все фрукты являются яблоками?",
+      "answer": {
+        "type": "text",
+        "value": "нет",
+        "values": []
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-7/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

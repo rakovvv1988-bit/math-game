@@ -1,0 +1,118 @@
+{
+  "id": "peterson-ref2025-workbook-3-061-35",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №35. Расположение с. 61 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 61,
+  "exercise": "35",
+  "topic": "Расчёт времени выхода",
+  "type": "reference_exercise",
+  "prompt_summary": "Занятие в 17:30. Надо приехать на 15 минут раньше, дорога длится 1 час 20 минут. Укажи время выхода.",
+  "hints": [
+    "Первой отметь точку «занятие начинается».",
+    "Прокрути время назад на 15 минут, чтобы получить время прибытия.",
+    "Отнимай время дороги от прибытия, не от начала занятия."
+  ],
+  "steps": [
+    {
+      "action": "17:30 − 15 мин = 17:15",
+      "explanation": "К этому часу уже надо быть на месте.",
+      "check": null,
+      "visual_state": null,
+      "narration": "К этому часу уже надо быть на месте.",
+      "subtitles": "К этому часу уже надо быть на месте.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "17:15 − 1 ч = 16:15; 16:15 − 20 мин = 15:55",
+      "explanation": "Последние 20 минут пересекают час: после 16:00 идём ещё на 5 минут назад.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Последние 20 минут пересекают час: после 16:00 идём ещё на 5 минут назад.",
+      "subtitles": "Последние 20 минут пересекают час: после 16:00 идём ещё на 5 минут назад.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15:55 + 1 ч 20 мин + 15 мин = 17:30",
+      "explanation": "Обратный счёт проверяет и дорогу, и запас перед занятием.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Обратный счёт проверяет и дорогу, и запас перед занятием.",
+      "subtitles": "Обратный счёт проверяет и дорогу, и запас перед занятием.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    15,
+    55
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "выход",
+      "дорога 1 ч 20 мин",
+      "прибытие",
+      "запас 15 мин",
+      "начало"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "17:30 − 15 мин = 17:15",
+      "17:15 − 1 ч = 16:15; 16:15 − 20 мин = 15:55",
+      "15:55 + 1 ч 20 мин + 15 мин = 17:30"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Занятие в 14:25. Надо прийти на 10 минут раньше. Сколько минут на часах при прибытии?",
+      "answer": 15
+    },
+    {
+      "prompt": "Надо прибыть в 13:15; путь 25 мин. Сколько минут на часах при выходе?",
+      "answer": 50
+    },
+    {
+      "prompt": "Сбор в 18:05; дорога длится 20 мин. Какой час будет на часах при выходе?",
+      "answer": 17
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-35/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-61",
+  "coverage_anchors": [
+    "35.h",
+    "35.m"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Часы",
+      "Минуты"
+    ]
+  }
+}

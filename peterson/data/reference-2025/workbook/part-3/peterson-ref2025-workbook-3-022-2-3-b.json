@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-3-022-2-3-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-11-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 22,
+  "exercise": "2.3б",
+  "topic": "Перенос минут в часы",
+  "type": "guided_practice",
+  "prompt_summary": "Сложи 4 ч 25 мин и 15 ч 40 мин. Введи часы и минуты.",
+  "hints": [
+    "Сначала складываем одноимённые единицы.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4+15=19 ч; 25+40=65 мин",
+      "explanation": "Сначала складываем одноимённые единицы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала складываем одноимённые единицы.",
+      "subtitles": "Сначала складываем одноимённые единицы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "65 мин=1 ч 5 мин",
+      "explanation": "Прибавь полный час к девятнадцати.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прибавь полный час к девятнадцати.",
+      "subtitles": "Прибавь полный час к девятнадцати.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    20,
+    5
+  ],
+  "input": {
+    "labels": [
+      "ч",
+      "мин"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4+15=19 ч; 25+40=65 мин",
+      "65 мин=1 ч 5 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2 ч 40 мин + 3 ч 35 мин. Сколько всего минут?",
+      "answer": 375
+    },
+    {
+      "prompt": "3 ч 30 мин + 1 ч 55 мин. Сколько минут?",
+      "answer": 325
+    },
+    {
+      "prompt": "Два отрезка по 45 минут. Вместе сколько минут?",
+      "answer": 90
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-11/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "peterson-ref2025-workbook-3-061-33",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №33. Расположение с. 61 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 61,
+  "exercise": "33",
+  "topic": "Разница в возрасте",
+  "type": "reference_exercise",
+  "prompt_summary": "Старшему 15 лет 3 месяца 28 дней. Он старше младшей на 6 лет 9 месяцев 16 дней. Найди её возраст в годах, месяцах и днях.",
+  "hints": [
+    "Из возраста старшего вычти разницу.",
+    "Дни можно вычесть сразу; месяцев для вычитания не хватает.",
+    "Разменяй год на 12 месяцев и снова сравни одинаковые единицы."
+  ],
+  "steps": [
+    {
+      "action": "28 − 16 = 12 дней",
+      "explanation": "Здесь не нужно занимать месяц: дней достаточно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Здесь не нужно занимать месяц: дней достаточно.",
+      "subtitles": "Здесь не нужно занимать месяц: дней достаточно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15 лет 3 месяца = 14 лет 15 месяцев",
+      "explanation": "Из 15 лет взяли один год и добавили 12 месяцев к трём.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из 15 лет взяли один год и добавили 12 месяцев к трём.",
+      "subtitles": "Из 15 лет взяли один год и добавили 12 месяцев к трём.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "14 − 6 = 8 лет; 15 − 9 = 6 месяцев",
+      "explanation": "Получается 8 лет 6 месяцев 12 дней.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Получается 8 лет 6 месяцев 12 дней.",
+      "subtitles": "Получается 8 лет 6 месяцев 12 дней.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    8,
+    6,
+    12
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Шаг",
+      "Что сравниваем"
+    ],
+    "rows": [
+      [
+        "1",
+        "Дни с днями"
+      ],
+      [
+        "2",
+        "Годы меняем на месяцы"
+      ],
+      [
+        "3",
+        "Месяцы с месяцами, годы с годами"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "28 − 16 = 12 дней",
+      "15 лет 3 месяца = 14 лет 15 месяцев",
+      "14 − 6 = 8 лет; 15 − 9 = 6 месяцев"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Из 10 лет вычти 3 года. Сколько лет останется?",
+      "answer": 7
+    },
+    {
+      "prompt": "Из 19 дней вычти 7 дней. Сколько дней останется?",
+      "answer": 12
+    },
+    {
+      "prompt": "2 года 5 месяцев: сколько это месяцев?",
+      "answer": 29
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-33/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-61",
+  "coverage_anchors": [
+    "33.y",
+    "33.m",
+    "33.d"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Лет",
+      "Месяцев",
+      "Дней"
+    ]
+  }
+}

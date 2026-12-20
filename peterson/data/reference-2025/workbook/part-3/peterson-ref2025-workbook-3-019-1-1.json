@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-019-1-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-10-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 19,
+  "exercise": "1.1",
+  "topic": "Скорость на новом маршруте",
+  "type": "guided_practice",
+  "prompt_summary": "Всадник проехал 36 км за 3 ч. На следующем отрезке он ехал те же 3 ч, но на 2 км/ч быстрее. Найди новый путь, заполни два ряда s, v, t в тетради.",
+  "hints": [
+    "Из исходного пути найди скорость за один час.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "36:3=12 км/ч",
+      "explanation": "Из исходного пути найди скорость за один час.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из исходного пути найди скорость за один час.",
+      "subtitles": "Из исходного пути найди скорость за один час.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12+2=14 км/ч",
+      "explanation": "Увеличиваем скорость, а не время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Увеличиваем скорость, а не время.",
+      "subtitles": "Увеличиваем скорость, а не время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "14×3=42 км",
+      "explanation": "Новая скорость действует все три часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Новая скорость действует все три часа.",
+      "subtitles": "Новая скорость действует все три часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 42,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "36:3=12 км/ч",
+      "12+2=14 км/ч",
+      "14×3=42 км"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "30 км за 3 ч, затем +2 км/ч на те же 3 ч. Каков новый путь?",
+      "answer": 36
+    },
+    {
+      "prompt": "24 км за 2 ч, затем +3 км/ч на те же 2 ч. Новый путь?",
+      "answer": 30
+    },
+    {
+      "prompt": "48 км за 4 ч, затем +1 км/ч на те же 4 ч. Новый путь?",
+      "answer": 52
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-10/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

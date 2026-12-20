@@ -1,0 +1,134 @@
+{
+  "id": "peterson-ref2025-workbook-3-061-32",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №32. Расположение с. 61 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 61,
+  "exercise": "32",
+  "topic": "Сложение и вычитание времени",
+  "type": "reference_exercise",
+  "prompt_summary": "а) Сложи 24 мин 15 с и 46 мин 56 с. Найди часы, минуты и секунды. б) Вычти 6 ч 24 мин из 12 ч 9 мин. Найди часы и минуты.",
+  "hints": [
+    "Складывай одинаковые единицы отдельно.",
+    "Когда набралось 60 секунд или минут, замени их одной более крупной единицей.",
+    "Если минут для вычитания не хватает, разменяй один час на 60 минут."
+  ],
+  "steps": [
+    {
+      "action": "а) 15 + 56 = 71 с = 1 мин 11 с",
+      "explanation": "Складываем секунды и переносим одну минуту.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Складываем секунды и переносим одну минуту.",
+      "subtitles": "Складываем секунды и переносим одну минуту.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "24 + 46 + 1 = 71 мин → 1 ч 11 мин 11 с",
+      "explanation": "Из 71 минуты выделяем полный час; остаются 11 минут и ранее полученные 11 секунд.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из 71 минуты выделяем полный час; остаются 11 минут и ранее полученные 11 секунд.",
+      "subtitles": "Из 71 минуты выделяем полный час; остаются 11 минут и ранее полученные 11 секунд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 12 ч 9 мин = 11 ч 69 мин; 11 ч 69 мин − 6 ч 24 мин = 5 ч 45 мин",
+      "explanation": "Разменяли один час, затем вычли часы из часов и минуты из минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разменяли один час, затем вычли часы из часов и минуты из минут.",
+      "subtitles": "Разменяли один час, затем вычли часы из часов и минуты из минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1,
+    11,
+    11,
+    5,
+    45
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Меняем",
+      "Получаем"
+    ],
+    "rows": [
+      [
+        "60 секунд",
+        "1 минуту"
+      ],
+      [
+        "60 минут",
+        "1 час"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) 15 + 56 = 71 с = 1 мин 11 с",
+      "24 + 46 + 1 = 71 мин → 1 ч 11 мин 11 с",
+      "б) 12 ч 9 мин = 11 ч 69 мин; 11 ч 69 мин − 6 ч 24 мин = 5 ч 45 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В 3 мин 12 с сколько секунд?",
+      "answer": 192
+    },
+    {
+      "prompt": "90 мин минус 35 мин: ответ в минутах.",
+      "answer": 55
+    },
+    {
+      "prompt": "Сколько секунд останется после отделения целых минут из 135 с?",
+      "answer": 15
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-32/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-61",
+  "coverage_anchors": [
+    "32а.h",
+    "32а.m",
+    "32а.s",
+    "32б.h",
+    "32б.m"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · часы",
+      "а · минуты",
+      "а · секунды",
+      "б · часы",
+      "б · минуты"
+    ]
+  }
+}

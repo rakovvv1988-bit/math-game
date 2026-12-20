@@ -1,0 +1,139 @@
+{
+  "id": "peterson-ref2025-workbook-3-059-26",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №26. Расположение с. 59 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 59,
+  "exercise": "26",
+  "topic": "Деление с остатком и проверка",
+  "type": "reference_exercise",
+  "prompt_summary": "Для 49 : 6, 38 : 7, 56 : 9 и 73 : 8 найди частное и остаток. В тетради запиши правило проверки и проверь каждый пример.",
+  "hints": [
+    "Найди самое большое кратное делителя, которое не больше делимого.",
+    "Вычти это кратное из делимого. Остаток должен быть меньше делителя.",
+    "Для проверки умножь делитель на частное, прибавь остаток и сравни с делимым."
+  ],
+  "steps": [
+    {
+      "action": "Правило: делимое = делитель × частное + остаток",
+      "explanation": "Остаток неотрицательный и меньше делителя. Если он не меньше делителя, частное можно увеличить.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Остаток неотрицательный и меньше делителя. Если он не меньше делителя, частное можно увеличить.",
+      "subtitles": "Остаток неотрицательный и меньше делителя. Если он не меньше делителя, частное можно увеличить.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "а) 49 : 6 = 8, ост. 1; б) 38 : 7 = 5, ост. 3",
+      "explanation": "Проверяем: 6 × 8 + 1 = 49; 7 × 5 + 3 = 38.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверяем: 6 × 8 + 1 = 49; 7 × 5 + 3 = 38.",
+      "subtitles": "Проверяем: 6 × 8 + 1 = 49; 7 × 5 + 3 = 38.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "в) 56 : 9 = 6, ост. 2; г) 73 : 8 = 9, ост. 1",
+      "explanation": "Проверяем: 9 × 6 + 2 = 56; 8 × 9 + 1 = 73.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверяем: 9 × 6 + 2 = 56; 8 × 9 + 1 = 73.",
+      "subtitles": "Проверяем: 9 × 6 + 2 = 56; 8 × 9 + 1 = 73.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    8,
+    1,
+    5,
+    3,
+    6,
+    2,
+    9,
+    1
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "делитель × частное",
+      "+ остаток",
+      "= делимое"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "Правило: делимое = делитель × частное + остаток",
+      "а) 49 : 6 = 8, ост. 1; б) 38 : 7 = 5, ост. 3",
+      "в) 56 : 9 = 6, ост. 2; г) 73 : 8 = 9, ост. 1"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько в остатке у 45 : 7?",
+      "answer": 3
+    },
+    {
+      "prompt": "Какое целое частное у 67 : 8?",
+      "answer": 8
+    },
+    {
+      "prompt": "Делитель 8, частное 6, остаток 3. Найди делимое.",
+      "answer": 51
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-26/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-59",
+  "coverage_anchors": [
+    "26.rule",
+    "26а.q",
+    "26а.r",
+    "26а.check",
+    "26б.q",
+    "26б.r",
+    "26б.check",
+    "26в.q",
+    "26в.r",
+    "26в.check",
+    "26г.q",
+    "26г.r",
+    "26г.check"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · частное",
+      "а · остаток",
+      "б · частное",
+      "б · остаток",
+      "в · частное",
+      "в · остаток",
+      "г · частное",
+      "г · остаток"
+    ]
+  }
+}

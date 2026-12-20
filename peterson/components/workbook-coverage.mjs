@@ -1,5 +1,6 @@
-import {isApproved} from './core.mjs?v=20261220-r16';
-import {referenceCards} from './reference-mode.mjs?v=20261220-r16';
+import {answerShape,fieldsOf} from './archetypes.mjs?v=20261220-r17';
+import {isApproved} from './core.mjs?v=20261220-r17';
+import {referenceCards} from './reference-mode.mjs?v=20261220-r17';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -145,13 +146,20 @@ export function knownWorkbookHolds(manifest,selection,exactEntries=[],referenceE
 }
 
 
+
 const CLOSURE_ISBN='978-5-09-128688-5';
-const closurePart=2,closurePage=24,closurePrefix='peterson-workbook-2-024-';
-const closurePlan=[
- ['1.1','1-1',4,0],['1.2','1-2',2,1],['1.3','1-3',2,0],
- ['1.4*','1-4-star',1,0],['2.1','2-1',4,0],['2.2','2-2',2,1],
-];
-export const canVerifyExactPageClosure=q=>q?.book==='workbook'&&q.part===closurePart&&q.page===closurePage;
+const closurePart=2;
+const closurePlans={
+ 24:{annotation:'continuesOnNextPage',rows:[
+  ['1.1','1-1',4,0],['1.2','1-2',2,1],['1.3','1-3',2,0],
+  ['1.4*','1-4-star',1,0],['2.1','2-1',4,0],['2.2','2-2',2,1],
+ ]},
+ 25:{annotation:'continuedFromPreviousPage',rows:[
+  ['2.3','2-3',2,0],['2.4*','2-4-star',1,0],['3','3',6,0],['4','4',12,0],
+  ['5а','5a',8,0],['5б','5b',10,0],['6*','6-star',3,0],
+ ]},
+};
+export const canVerifyExactPageClosure=q=>q?.book==='workbook'&&q.part===closurePart&&Number.isInteger(q.page)&&Object.hasOwn(closurePlans,q.page);
 const normalizeEducation=value=>{
  if(Array.isArray(value))return value.map(normalizeEducation);
  if(value!==null&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().filter(k=>k!=='audio'&&k!=='timecodes').map(k=>[k,normalizeEducation(value[k])]));
@@ -162,23 +170,42 @@ export async function digestExactPageCard(card,subtle=globalThis.crypto?.subtle)
  const bytes=await subtle.digest('SHA-256',content);
  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 }
-export function exactClosureInputs(proof,selection,entries){
- if(!canVerifyExactPageClosure(selection)||proof?.version!==1||proof.book!=='workbook'||proof.part!==closurePart||proof.page!==closurePage
+function closurePageProof(manifest,page){
+ if(manifest?.version!==1)return null;
+ if(manifest.page===page)return manifest;
+ if(manifest.page!==24||!Array.isArray(manifest.additionalAudits))return null;
+ const matches=manifest.additionalAudits.filter(a=>a?.page===page);
+ return matches.length===1?matches[0]:null;
+}
+export function exactClosureInputs(manifest,selection,entries){
+ if(!canVerifyExactPageClosure(selection))return null;
+ const page=selection.page,plan=closurePlans[page],proof=closurePageProof(manifest,page);
+ if(proof?.version!==1||proof.book!=='workbook'||proof.part!==closurePart||proof.page!==page
   ||proof.year!==2026||proof.isbn!==CLOSURE_ISBN||proof.fullLeafVerified!==true||proof.independentReview!=='passed'
-  ||proof.contentStatus!=='complete_printed_exercise_coverage'||proof.continuesOnNextPage!=='2'
-  ||!Array.isArray(proof.items)||proof.items.length!==closurePlan.length||!Array.isArray(entries)||entries.length!==closurePlan.length)return null;
+  ||proof.contentStatus!=='complete_printed_exercise_coverage'||proof[plan.annotation]!=='2'
+  ||(page===24?proof.continuedFromPreviousPage!=null:proof.continuesOnNextPage!=null)
+  ||!Array.isArray(proof.items)||proof.items.length!==plan.rows.length||!Array.isArray(entries)||entries.length!==plan.rows.length)return null;
  const inputs=[];
- for(const [display,suffix,positions,manual] of closurePlan){
-  const id=closurePrefix+suffix,path='data/workbook/part-2/'+id+'.json';
+ for(const [display,suffix,positions,manual] of plan.rows){
+  const id='peterson-workbook-2-'+('0'+page)+'-'+suffix,path='data/workbook/part-2/'+id+'.json';
   const lines=proof.items.filter(item=>item?.cardId===id);
   const known=entries.filter(item=>item?.id===id);
   const [stamp]=lines,[indexed]=known;
   if(lines.length!==1||known.length!==1||stamp.display!==display||stamp.positions!==positions||stamp.manual!==manual
-   ||typeof stamp.digest!=='string'||!/^[a-f0-9]{64}$/.test(stamp.digest)||indexed.page!==closurePage
+   ||typeof stamp.digest!=='string'||!/^[a-f0-9]{64}$/.test(stamp.digest)||indexed.page!==page
    ||indexed.exercise!==display||indexed.path!==path)return null;
-  inputs.push({id,path,display,digest:stamp.digest});
+  inputs.push({id,path,display,positions,manual,digest:stamp.digest});
  }
  return inputs;
+}
+function closureCardShape(card,row,page){
+ const fields=fieldsOf(answerShape(card.answer,card.input));
+ if(fields.length!==row.positions-row.manual||fields.some(f=>f.manual))return false;
+ if(page===24&&row.display==='1.4*')return card.visualization?.kind==='marked_segment'&&Array.isArray(card.visualization.labels)
+  &&card.visualization.labels.join(',')==='А,Б,В,Г,Д,Е'&&card.answer===15;
+ if(page===25&&row.display==='2.4*')return card.visualization?.kind==='triangle_fan'
+  &&card.visualization.rays===4&&card.visualization.bases===2&&card.answer===12;
+ return true;
 }
 export async function verifyExactPageClosure(proof,selection,entries,load,{subtle=globalThis.crypto?.subtle}={}){
  const expected=exactClosureInputs(proof,selection,entries);
@@ -186,18 +213,19 @@ export async function verifyExactPageClosure(proof,selection,entries,load,{subtl
  try{
   return (await Promise.all(expected.map(async row=>{
    const card=await load(row.path);
-   return isApproved(card)&&card.mode==null&&card.id===row.id&&card.book==='workbook'&&card.part===closurePart&&card.page===closurePage
+   return isApproved(card)&&card.mode==null&&card.id===row.id&&card.book==='workbook'&&card.part===closurePart&&card.page===selection.page
     &&card.exercise===row.display&&card.edition?.year===2026&&card.edition?.isbn===CLOSURE_ISBN
     &&card.verification_status==='independently_verified'&&card.math_review_status==='independently_matched'
-    &&(row.display!=='1.4*'||card.visualization?.kind==='marked_segment'&&Array.isArray(card.visualization.labels)
-      &&card.visualization.labels.join(',')==='А,Б,В,Г,Д,Е'&&card.answer===15)
-    &&await digestExactPageCard(card,subtle)===row.digest;
+    &&closureCardShape(card,row,selection.page)&&await digestExactPageCard(card,subtle)===row.digest;
   }))).every(Boolean);
  }catch{return false;}
 }
-export function exactClosureBadge(E){
- return [E('p',{class:'closure-badge'},'Все задания на этой странице сверены'),
-  E('p',{class:'muted closure-note'},'Рабочая тетрадь 2026 года, часть 2, стр. 24. № 2 продолжается на стр. 25. Письменные проверки сверяются по образцу; озвучка в эту отметку не входит.')];
+export function exactClosureBadge(E,page=24){
+ if(!Number.isInteger(page)||!Object.hasOwn(closurePlans,page))return [];
+ const note=page===25?
+  'Рабочая тетрадь 2026 года, часть 2, стр. 25. Здесь заканчивается № 2, начатый на стр. 24. Озвучка в эту отметку не входит.':
+  'Рабочая тетрадь 2026 года, часть 2, стр. 24. № 2 продолжается на стр. 25. Письменные проверки сверяются по образцу; озвучка в эту отметку не входит.';
+ return [E('p',{class:'closure-badge'},'Все задания на этой странице сверены'),E('p',{class:'muted closure-note'},note)];
 }
 
 export function createWorkbookPageWorklist(E,model,holds=[],statusSlot=null){

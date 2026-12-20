@@ -1,0 +1,102 @@
+{
+  "id": "peterson-ref2025-workbook-3-061-34",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №34. Расположение с. 61 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 61,
+  "exercise": "34",
+  "topic": "Время окончания",
+  "type": "reference_exercise",
+  "prompt_summary": "Концерт стартовал в 19:15. Он шёл 1 час 25 минут. Укажи часы и минуты окончания.",
+  "hints": [
+    "Двигайся по времени вперёд.",
+    "Сначала прибавь один час.",
+    "Потом прибавь ещё 25 минут."
+  ],
+  "steps": [
+    {
+      "action": "19:15 + 1 ч = 20:15",
+      "explanation": "Прибавили полный час, минуты не изменились.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прибавили полный час, минуты не изменились.",
+      "subtitles": "Прибавили полный час, минуты не изменились.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "20:15 + 25 мин = 20:40",
+      "explanation": "В этом шаге минуты ещё не переходят за 60.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В этом шаге минуты ещё не переходят за 60.",
+      "subtitles": "В этом шаге минуты ещё не переходят за 60.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    20,
+    40
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "19:15 · начало",
+      "+ 1 час",
+      "+ 25 минут"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "19:15 + 1 ч = 20:15",
+      "20:15 + 25 мин = 20:40"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Встреча в 15:10 началась и шла 20 минут. Сколько минут на часах в конце?",
+      "answer": 30
+    },
+    {
+      "prompt": "В 12:45 пошёл дождь на 30 минут. Сколько минут на часах в конце?",
+      "answer": 15
+    },
+    {
+      "prompt": "Начало в 9:05, время в пути 2 часа. Какой час будет на часах по прибытии?",
+      "answer": 11
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-34/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-61",
+  "coverage_anchors": [
+    "34.h",
+    "34.m"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Часы",
+      "Минуты"
+    ]
+  }
+}

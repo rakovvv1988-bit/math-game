@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-3-022-2-2-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-11-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 22,
+  "exercise": "2.2б",
+  "topic": "Разность скоростей лодки",
+  "type": "guided_practice",
+  "prompt_summary": "Лодка проходила одинаковые d км за 2 ч по течению и за 3 ч против. Вырази на сколько скорость по течению больше.",
+  "hints": [
+    "Разное время на одном и том же пути даёт две разные скорости.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "d:2 и d:3",
+      "explanation": "Разное время на одном и том же пути даёт две разные скорости.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разное время на одном и том же пути даёт две разные скорости.",
+      "subtitles": "Разное время на одном и том же пути даёт две разные скорости.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "d:2−d:3",
+      "explanation": "Из скорости по течению вычитай скорость против течения.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из скорости по течению вычитай скорость против течения.",
+      "subtitles": "Из скорости по течению вычитай скорость против течения.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "По течению d:2, против d:3.",
+      "Разность d:2−d:3."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "d:2 и d:3",
+      "d:2−d:3"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Путь 36 км за 2 ч и за 3 ч. Разница скоростей?",
+      "answer": 6
+    },
+    {
+      "prompt": "Путь 24 км за 2 ч и за 3 ч. Разница?",
+      "answer": 4
+    },
+    {
+      "prompt": "Путь 60 км за 2 ч и за 3 ч. Разница?",
+      "answer": 10
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-11/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

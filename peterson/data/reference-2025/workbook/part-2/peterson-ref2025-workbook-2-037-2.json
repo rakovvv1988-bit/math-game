@@ -1,0 +1,136 @@
+{
+  "id": "peterson-ref2025-workbook-2-037-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 21. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 37,
+  "exercise": "2",
+  "topic": "Праздники и столбцы календаря",
+  "type": "reference_exercise",
+  "prompt_summary": "Подпиши название праздника у каждой из шести дат и найди дни недели для года, который указан в выбранном тобой календаре: 8 марта, 23 февраля, 1 июня, 9 мая, 12 июня, 12 декабря.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "8 марта; 23 февраля",
+      "explanation": "Международный женский день; День защитника Отечества.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Международный женский день; День защитника Отечества.",
+      "subtitles": "Международный женский день; День защитника Отечества.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 июня; 9 мая",
+      "explanation": "День защиты детей; День Победы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "День защиты детей; День Победы.",
+      "subtitles": "День защиты детей; День Победы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12 июня; 12 декабря",
+      "explanation": "День России; День Конституции России.",
+      "check": null,
+      "visual_state": null,
+      "narration": "День России; День Конституции России.",
+      "subtitles": "День России; День Конституции России.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "День недели сверяй отдельно",
+      "explanation": "У той же календарной даты день недели меняется от года к году. Найди месяц, от числа поднимись к неподвижной подписи столбца.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У той же календарной даты день недели меняется от года к году. Найди месяц, от числа поднимись к неподвижной подписи столбца.",
+      "subtitles": "У той же календарной даты день недели меняется от года к году. Найди месяц, от числа поднимись к неподвижной подписи столбца.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Названия связаны с шестью нужными датами.",
+      "Для всех шести указан один и тот же выбранный календарный год.",
+      "День недели проверен по столбцам этого календаря."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "8 марта; 23 февраля",
+      "1 июня; 9 мая",
+      "12 июня; 12 декабря",
+      "День недели сверяй отдельно"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "8 марта; 23 февраля",
+      "1 июня; 9 мая",
+      "12 июня; 12 декабря",
+      "День недели сверяй отдельно"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какой месяц у 9 мая?",
+      "answer": "май"
+    },
+    {
+      "prompt": "День месяца у Дня России?",
+      "answer": 12
+    },
+    {
+      "prompt": "День месяца у Международного женского дня?",
+      "answer": 8
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-21/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors",
+  "external_sources": [
+    {
+      "label": "Президентская библиотека: календарь памятных и праздничных дат",
+      "url": "https://www.prlib.ru/collections/2062625"
+    },
+    {
+      "label": "Ространснадзор: памятные даты",
+      "url": "https://rostransnadzor.gov.ru/rostransnadzor/podrazdeleniya/mtusfo/deyatelnost-podrazdeleniya/2124"
+    }
+  ]
+}

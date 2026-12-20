@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-3-021-1-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-11-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 21,
+  "exercise": "1.3а",
+  "topic": "Сложение массы",
+  "type": "guided_practice",
+  "prompt_summary": "Сложи 15 т 48 кг и 27 ц 34 кг. Введи результат в тоннах, центнерах и килограммах. В тетради проверь сложение килограммами столбиком.",
+  "hints": [
+    "Крупные единицы можно сложить отдельно.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "27 ц=2 т 7 ц",
+      "explanation": "Крупные единицы можно сложить отдельно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Крупные единицы можно сложить отдельно.",
+      "subtitles": "Крупные единицы можно сложить отдельно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15 т 48 кг+2 т 7 ц 34 кг=17 т 7 ц 82 кг",
+      "explanation": "48 и 34 дают 82, перенос сотни не нужен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "48 и 34 дают 82, перенос сотни не нужен.",
+      "subtitles": "48 и 34 дают 82, перенос сотни не нужен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15048+2734=17782 кг",
+      "explanation": "Второй способ даёт то же значение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Второй способ даёт то же значение.",
+      "subtitles": "Второй способ даёт то же значение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    17,
+    7,
+    82
+  ],
+  "input": {
+    "labels": [
+      "т",
+      "ц",
+      "кг"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "27 ц=2 т 7 ц",
+      "15 т 48 кг+2 т 7 ц 34 кг=17 т 7 ц 82 кг",
+      "15048+2734=17782 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "1 т 100 кг + 3 ц 45 кг. Сколько всего кг?",
+      "answer": 1445
+    },
+    {
+      "prompt": "2 т 40 кг + 7 ц 36 кг. Сколько кг?",
+      "answer": 2736
+    },
+    {
+      "prompt": "6 ц 70 кг + 3 ц 40 кг. Сколько кг?",
+      "answer": 1010
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-11/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
