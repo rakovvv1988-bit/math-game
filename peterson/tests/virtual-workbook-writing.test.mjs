@@ -70,3 +70,35 @@ test('ineligible records and missing or malformed work fall back to ordinary les
  const offScope={...p26,book:'textbook'};
  assert.equal(virtualWritingModel(offScope),null);
 });
+
+test('only explicit bare original labels earn actual calculation stacks, with correct shifted cells',async()=>{
+ const one=await readCard('peterson-ref2025-workbook-2-005-1',true);
+ const three=await readCard('peterson-ref2025-workbook-2-005-3',true);
+ const oneStack=renderVirtualWriting(one,{E,revealed:true});
+ const threeStacks=renderVirtualWriting(three,{E,revealed:true});
+ assert.equal(all(renderVirtualWriting(one,{E}),'vw-writing-stack').length,0);
+ assert.equal(all(oneStack,'vw-writing-stack').length,1);
+ assert.equal(all(threeStacks,'vw-writing-stack').length,3);
+ const kind=(node,name)=>all(node,'vw-writing-stack-row').filter(row=>row.attrs['data-row-kind']===name);
+ assert.deepEqual(kind(oneStack,'result').map(text),['152000']);
+ assert.deepEqual(kind(threeStacks,'result').map(text),['2440000','61488000','22436000']);
+ const shifted=kind(oneStack,'partial')[1].children;
+ assert.equal(text(shifted.at(-1)),''); // Tenth-place partial shifts left.
+ assert.equal(text(shifted.at(-2)),'0');
+ for(const [label,answer,role] of [['978 + 75',1053,'carry'],['1000 − 7',993,'borrow']]){
+  const other={...one,prompt_summary:'Вычисли '+label+' столбиком.',input:{kind:'list',labels:[label]},answer:[answer]};
+  const rendered=renderVirtualWriting(other,{E,revealed:true});
+  assert.deepEqual(kind(rendered,'result').map(text),[String(answer)]);
+  assert.ok(kind(rendered,role).length);
+ }
+ for(const issue of [{input:{kind:'list',labels:['3 800 × 40 = 152 000']}},
+    {input:{kind:'list',labels:['380□ × 40']}},
+    {prompt_summary:'Вычисли: 13 800 × 40. Проверь столбиком.'},
+    {prompt_summary:'Вычисли: 3 800 × 40 + 1. Проверь столбиком.'},
+    {prompt_summary:'Вычисли: 3 800 × 40. Реши не столбиком.'},
+    {prompt_summary:'Вычисли: 3 800 × 40.'},{answer:[152001]}]){
+  const fallback=renderVirtualWriting({...one,...issue},{E,revealed:true});
+  assert.equal(all(fallback,'vw-writing-stack').length,0,JSON.stringify(issue));
+  assert.equal(all(fallback,'vw-writing-line').length>0,true);
+ }
+});
