@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-1-062-1-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-42-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 62,
+  "exercise": "1.2а",
+  "topic": "Разность тонны и центнеров",
+  "type": "guided_practice",
+  "prompt_summary": "Из 8 т вычти 5 ц 45 кг. Ответ дай в тоннах и килограммах.",
+  "hints": [
+    "5 ц содержат 500 кг, добавь 45.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "8000 кг − 545 кг = 7455 кг",
+      "explanation": "5 ц содержат 500 кг, добавь 45.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "8000",
+          "545",
+          "= 7455"
+        ],
+        "operator": "−"
+      },
+      "narration": "5 ц содержат 500 кг, добавь 45.",
+      "subtitles": "5 ц содержат 500 кг, добавь 45.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7455 кг = 7 т 455 кг",
+      "explanation": "Выдели полные тысячи килограммов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Выдели полные тысячи килограммов.",
+      "subtitles": "Выдели полные тысячи килограммов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    7,
+    455
+  ],
+  "input": {
+    "labels": [
+      "Тонны",
+      "Килограммы"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "8000 кг − 545 кг = 7455 кг",
+      "7455 кг = 7 т 455 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько кг в 6 ц?",
+      "answer": 600
+    },
+    {
+      "prompt": "Сколько г в 4 кг 8 г?",
+      "answer": 4008
+    },
+    {
+      "prompt": "Сколько кг в 2 т 3 ц?",
+      "answer": 2300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-42/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

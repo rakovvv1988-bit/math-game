@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-1-059-1-2-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-40-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 59,
+  "exercise": "1.2б",
+  "topic": "Разность двух расстояний",
+  "type": "guided_practice",
+  "prompt_summary": "Из 5 км вычти 2 км 16 м. Ответ введи в километрах и метрах.",
+  "hints": [
+    "В исходной задаче 5 км, это 5000 м.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "5000 м − 2016 м = 2984 м",
+      "explanation": "В исходной задаче 5 км, это 5000 м. В строке решебника передано число 5000, но единица там ошибочно подписана «км».",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "5000",
+          "2016",
+          "= 2984"
+        ],
+        "operator": "−"
+      },
+      "narration": "В исходной задаче 5 км, это 5000 м. В строке решебника передано число 5000, но единица там ошибочно подписана «км».",
+      "subtitles": "В исходной задаче 5 км, это 5000 м. В строке решебника передано число 5000, но единица там ошибочно подписана «км».",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2984 м = 2 км 984 м",
+      "explanation": "Два полных километра, осталось 984 м.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Два полных километра, осталось 984 м.",
+      "subtitles": "Два полных километра, осталось 984 м.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    2,
+    984
+  ],
+  "input": {
+    "labels": [
+      "Километры",
+      "Метры"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "5000 м − 2016 м = 2984 м",
+      "2984 м = 2 км 984 м"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько сантиметров в 8 дм?",
+      "answer": 80
+    },
+    {
+      "prompt": "Два километра в метрах?",
+      "answer": 2000
+    },
+    {
+      "prompt": "Сколько миллиметров в 4 см 7 мм?",
+      "answer": 47
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-40/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

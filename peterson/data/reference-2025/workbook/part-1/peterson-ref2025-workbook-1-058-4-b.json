@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-1-058-4-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-39-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 58,
+  "exercise": "4б",
+  "topic": "Вычитание длин",
+  "type": "guided_practice",
+  "prompt_summary": "Из 4 км 32 м вычти 2 км 318 м. Дай результат в км и м.",
+  "hints": [
+    "Приведи обе величины к метрам и вычти.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4032 м − 2318 м = 1714 м",
+      "explanation": "Приведи обе величины к метрам и вычти.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "4032",
+          "2318",
+          "= 1714"
+        ],
+        "operator": "−"
+      },
+      "narration": "Приведи обе величины к метрам и вычти.",
+      "subtitles": "Приведи обе величины к метрам и вычти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1714 м = 1 км 714 м",
+      "explanation": "Отдельно выдели одну полную тысячу метров.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отдельно выдели одну полную тысячу метров.",
+      "subtitles": "Отдельно выдели одну полную тысячу метров.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1,
+    714
+  ],
+  "input": {
+    "labels": [
+      "Километры",
+      "Метры"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4032 м − 2318 м = 1714 м",
+      "1714 м = 1 км 714 м"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько сантиметров в 8 дм?",
+      "answer": 80
+    },
+    {
+      "prompt": "Два километра в метрах?",
+      "answer": 2000
+    },
+    {
+      "prompt": "Сколько миллиметров в 4 см 7 мм?",
+      "answer": 47
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-39/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

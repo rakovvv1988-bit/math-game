@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-1-063-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-42-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 63,
+  "exercise": "3",
+  "topic": "При периметре привести единицы длины",
+  "type": "guided_practice",
+  "prompt_summary": "Ширина прямоугольника 90 см, площадь 180 дм². Найди периметр в дециметрах.",
+  "hints": [
+    "Площадь измерена в квадратных дециметрах.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "90 см = 9 дм",
+      "explanation": "Площадь измерена в квадратных дециметрах. Ширину тоже запиши в дециметрах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Площадь измерена в квадратных дециметрах. Ширину тоже запиши в дециметрах.",
+      "subtitles": "Площадь измерена в квадратных дециметрах. Ширину тоже запиши в дециметрах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "180:9=20 дм",
+      "explanation": "Длина получается из площади и ширины.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Длина получается из площади и ширины.",
+      "subtitles": "Длина получается из площади и ширины.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(20+9)×2 = 58 дм",
+      "explanation": "Периметр — две длины плюс две ширины.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Периметр — две длины плюс две ширины.",
+      "subtitles": "Периметр — две длины плюс две ширины.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 58,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "90 см = 9 дм",
+      "180:9=20 дм",
+      "(20+9)×2 = 58 дм"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Ширина 40 см, длина 9 дм. Периметр в дм?",
+      "answer": 26
+    },
+    {
+      "prompt": "Площадь 48 дм², ширина 6 дм. Длина в дм?",
+      "answer": 8
+    },
+    {
+      "prompt": "Найди периметр прямоугольника 6 дм на 8 дм.",
+      "answer": 28
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-42/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,188 @@
+{
+  "id": "peterson-ref2025-workbook-1-062-2-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-42-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 62,
+  "exercise": "2.1",
+  "topic": "Разрядный счёт в единицах массы",
+  "type": "guided_practice",
+  "prompt_summary": "Заполни значения по порядку: 1 кг в г; 2 кг 45 г в г; 1 т в ц; 58062 г в кг и г; 3 т 2 ц в кг; 41000 кг в т; 6 ц 9 кг в кг; 1 т 34 кг в кг. Если в строке две или три мерки, используй сначала все полные крупные единицы, затем меньшие.",
+  "hints": [
+    "Килограмм — тысяча граммов.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "1 кг в г: 1000",
+      "explanation": "Килограмм — тысяча граммов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Килограмм — тысяча граммов.",
+      "subtitles": "Килограмм — тысяча граммов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 кг 45 г в г: 2045",
+      "explanation": "2000+45 г.",
+      "check": null,
+      "visual_state": null,
+      "narration": "2000+45 г.",
+      "subtitles": "2000+45 г.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 т в ц: 10",
+      "explanation": "Тонна — 1000 кг, центнер — 100 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Тонна — 1000 кг, центнер — 100 кг.",
+      "subtitles": "Тонна — 1000 кг, центнер — 100 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "58062 г в кг и г: 58, 62",
+      "explanation": "58000+62 грамма.",
+      "check": null,
+      "visual_state": null,
+      "narration": "58000+62 грамма.",
+      "subtitles": "58000+62 грамма.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 т 2 ц в кг: 3200",
+      "explanation": "3000+200 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "3000+200 кг.",
+      "subtitles": "3000+200 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "41000 кг в т: 41",
+      "explanation": "Делим на 1000.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Делим на 1000.",
+      "subtitles": "Делим на 1000.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6 ц 9 кг в кг: 609",
+      "explanation": "600+9 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "600+9 кг.",
+      "subtitles": "600+9 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 т 34 кг в кг: 1034",
+      "explanation": "1000+34 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "1000+34 кг.",
+      "subtitles": "1000+34 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1000,
+    2045,
+    10,
+    58,
+    62,
+    3200,
+    41,
+    609,
+    1034
+  ],
+  "input": {
+    "labels": [
+      "1 кг в г",
+      "2 кг 45 г в г",
+      "1 т в ц",
+      "58062 г в кг и г · 1",
+      "58062 г в кг и г · 2",
+      "3 т 2 ц в кг",
+      "41000 кг в т",
+      "6 ц 9 кг в кг",
+      "1 т 34 кг в кг"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "1 кг в г: 1000",
+      "2 кг 45 г в г: 2045",
+      "1 т в ц: 10",
+      "58062 г в кг и г: 58, 62",
+      "3 т 2 ц в кг: 3200",
+      "41000 кг в т: 41",
+      "6 ц 9 кг в кг: 609",
+      "1 т 34 кг в кг: 1034"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько кг в 6 ц?",
+      "answer": 600
+    },
+    {
+      "prompt": "Сколько г в 4 кг 8 г?",
+      "answer": 4008
+    },
+    {
+      "prompt": "Сколько кг в 2 т 3 ц?",
+      "answer": 2300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-42/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

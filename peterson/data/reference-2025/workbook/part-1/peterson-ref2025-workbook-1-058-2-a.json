@@ -1,0 +1,92 @@
+{
+  "id": "peterson-ref2025-workbook-1-058-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-39-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 58,
+  "exercise": "2а",
+  "topic": "Километры, метры и дециметры",
+  "type": "guided_practice",
+  "prompt_summary": "Разложи 150920 см на полные километры, затем метры, затем дециметры. В тетради запиши, какие единицы используешь и как проверишь.",
+  "hints": [
+    "Километр содержит 100 000 см, остаётся 50 920.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "150920 см = 100000 см + 50920 см",
+      "explanation": "Километр содержит 100 000 см, остаётся 50 920.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Километр содержит 100 000 см, остаётся 50 920.",
+      "subtitles": "Километр содержит 100 000 см, остаётся 50 920.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "50920 см = 509 м + 2 дм",
+      "explanation": "В остатке 509 полных метров, последние 20 см — это 2 дм.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В остатке 509 полных метров, последние 20 см — это 2 дм.",
+      "subtitles": "В остатке 509 полных метров, последние 20 см — это 2 дм.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1,
+    509,
+    2
+  ],
+  "input": {
+    "labels": [
+      "Км",
+      "М",
+      "Дм"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "150920 см = 100000 см + 50920 см",
+      "50920 см = 509 м + 2 дм"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько сантиметров в 8 дм?",
+      "answer": 80
+    },
+    {
+      "prompt": "Два километра в метрах?",
+      "answer": 2000
+    },
+    {
+      "prompt": "Сколько миллиметров в 4 см 7 мм?",
+      "answer": 47
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-39/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

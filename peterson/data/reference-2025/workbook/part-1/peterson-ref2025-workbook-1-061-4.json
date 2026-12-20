@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-061-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-41-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 61,
+  "exercise": "4",
+  "topic": "Сравнение масс двух кусков сыра",
+  "type": "guided_practice",
+  "prompt_summary": "Один кусок сыра весит 1 кг 200 г, другой 700 г. На сколько граммов первый тяжелее?",
+  "hints": [
+    "Приведи обе массы к граммам.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "1 кг 200 г = 1200 г",
+      "explanation": "Приведи обе массы к граммам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Приведи обе массы к граммам.",
+      "subtitles": "Приведи обе массы к граммам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1200−700=500 г",
+      "explanation": "Вычти меньшую массу из большей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти меньшую массу из большей.",
+      "subtitles": "Вычти меньшую массу из большей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 500,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "1 кг 200 г = 1200 г",
+      "1200−700=500 г"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько кг в 6 ц?",
+      "answer": 600
+    },
+    {
+      "prompt": "Сколько г в 4 кг 8 г?",
+      "answer": 4008
+    },
+    {
+      "prompt": "Сколько кг в 2 т 3 ц?",
+      "answer": 2300
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-41/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -2698,6 +2698,198 @@
           "topic": "Наименьшее число из всех цифр",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-6-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-1-a",
+          "page": 58,
+          "exercise": "1а",
+          "topic": "Три записи числа 348",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-1-b",
+          "page": 58,
+          "exercise": "1б",
+          "topic": "Три записи длины 348 см",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-2-a",
+          "page": 58,
+          "exercise": "2а",
+          "topic": "Километры, метры и дециметры",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-3",
+          "page": 58,
+          "exercise": "3",
+          "topic": "Перевод трёх величин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-4-a",
+          "page": 58,
+          "exercise": "4а",
+          "topic": "Сложение длин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-4-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-4-b",
+          "page": 58,
+          "exercise": "4б",
+          "topic": "Вычитание длин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-4-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-058-5-star",
+          "page": 58,
+          "exercise": "5*",
+          "topic": "Минимум после вычёркивания цифры",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-058-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-1-1",
+          "page": 59,
+          "exercise": "1.1",
+          "topic": "Восемь переводов длины",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-1-2-a",
+          "page": 59,
+          "exercise": "1.2а",
+          "topic": "Сложение длин в разных мерках",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-1-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-1-2-b",
+          "page": 59,
+          "exercise": "1.2б",
+          "topic": "Разность двух расстояний",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-1-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-1-4-star",
+          "page": 59,
+          "exercise": "1.4*",
+          "topic": "Две чередующиеся последовательности",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-059-2-1",
+          "page": 59,
+          "exercise": "2.1",
+          "topic": "Перевод метра, километра и смешанных длин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-059-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-060-3",
+          "page": 60,
+          "exercise": "3",
+          "topic": "Два уравнения на обратное действие",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-060-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-060-4-star",
+          "page": 60,
+          "exercise": "4*",
+          "topic": "Конечные нули у произведения десятков",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-060-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-061-1",
+          "page": 61,
+          "exercise": "1",
+          "topic": "Перевод длин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-061-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-061-4",
+          "page": 61,
+          "exercise": "4",
+          "topic": "Сравнение масс двух кусков сыра",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-061-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-061-5",
+          "page": 61,
+          "exercise": "5",
+          "topic": "Сложение массы арбузов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-061-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-061-6-star",
+          "page": 61,
+          "exercise": "6*",
+          "topic": "Максимум после удаления цифры",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-061-6-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-1-1",
+          "page": 62,
+          "exercise": "1.1",
+          "topic": "Восемь переводов массы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-1-2-a",
+          "page": 62,
+          "exercise": "1.2а",
+          "topic": "Разность тонны и центнеров",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-1-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-1-4-star",
+          "page": 62,
+          "exercise": "1.4*",
+          "topic": "Удвоение с нулями между числами",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-062-2-1",
+          "page": 62,
+          "exercise": "2.1",
+          "topic": "Разрядный счёт в единицах массы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-062-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-063-3",
+          "page": 63,
+          "exercise": "3",
+          "topic": "При периметре привести единицы длины",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-063-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-063-4-star",
+          "page": 63,
+          "exercise": "4*",
+          "topic": "Отмерить семь литров двумя сосудами",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-063-4-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
