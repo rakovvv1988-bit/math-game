@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "books": {
+    "workbook": {
+      "1": [
+        {
+          "id": "peterson-ref2025-workbook-1-005-6-b-variants",
+          "page": 5,
+          "exercise": "6б",
+          "topic": "Два варианта уравнения: 385 или 358",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-6-b-variants.json",
+          "reference_status": "independently_verified"
+        }
+      ],
+      "2": [
+        {
+          "id": "peterson-ref2025-workbook-2-047-2-2",
+          "page": 47,
+          "exercise": "2.2",
+          "topic": "Сравниваем длительности в одинаковых единицах",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-047-2-2.json",
+          "reference_status": "independently_verified"
+        }
+      ],
+      "3": [
+        {
+          "id": "peterson-ref2025-workbook-3-003-1-b-variants",
+          "page": 3,
+          "exercise": "1б",
+          "topic": "Два варианта: найти скорость или расстояние",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-003-1-b-variants.json",
+          "reference_status": "independently_verified"
+        }
+      ]
+    }
+  }
+}
