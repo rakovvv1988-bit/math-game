@@ -40,3 +40,13 @@
 .worklist-holds h3{margin:.15rem 0;font-size:1rem}
 .worklist-holds p{margin:.2rem 0 .4rem}.worklist-holds ul{margin:.3rem 0;padding-left:1.2rem}
 .worklist-holds li{margin:.18rem 0}.worklist-holds li strong{margin-right:.45rem;white-space:nowrap}
+
+.closure-badge{display:inline-block;font-weight:800;margin:.35rem 0;padding:.28rem .6rem;border:1px solid #639c82;border-radius:.6rem;background:#e5f6ea;color:#155240}
+.closure-note{margin:.15rem 0 .45rem}
+
+.marked-segment{margin:.65rem 0;padding:.6rem;border:1px solid var(--line);border-radius:.7rem;max-width:100%;min-width:0}
+.marked-segment figcaption{font-weight:750}.marked-segment p{margin:.2rem 0}
+.marked-segment-svg{display:block;width:100%;max-width:30rem;height:auto;margin:.2rem auto}
+.marked-segment-stroke{stroke:#116850;stroke-width:2;vector-effect:non-scaling-stroke}
+.marked-segment-dot{fill:#116850}.marked-segment-label{fill:var(--text);font:700 14px system-ui,sans-serif}
+@media (forced-colors:active){.marked-segment-stroke{stroke:CanvasText}.marked-segment-dot,.marked-segment-label{fill:CanvasText}}
