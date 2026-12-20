@@ -1,0 +1,137 @@
+{
+  "id": "peterson-ref2025-workbook-3-056-16",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №16. Расположение с. 56 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 56,
+  "exercise": "16",
+  "topic": "Сравниваем расход и остаток",
+  "type": "reference_exercise",
+  "prompt_summary": "На кухне было 300 кг еды. За первый час ушло 42 кг, за второй втрое больше, а за третий на 34 кг меньше, чем за второй. Найди остаток и разницу между израсходованным и оставшимся.",
+  "hints": [
+    "Сравни первые два часа: «втрое» требует умножения.",
+    "Третий час сравнивай со вторым, не с первым.",
+    "От всего запаса вычти общий расход. Затем сравни расход с остатком вычитанием."
+  ],
+  "steps": [
+    {
+      "action": "42 × 3 = 126 кг",
+      "explanation": "Во второй час ушло три порции по 42 кг.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Во второй час ушло три порции по 42 кг.",
+      "subtitles": "Во второй час ушло три порции по 42 кг.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "126 − 34 = 92 кг",
+      "explanation": "Третий час отсчитываем от второго.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Третий час отсчитываем от второго.",
+      "subtitles": "Третий час отсчитываем от второго.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "42 + 126 + 92 = 260 кг",
+      "explanation": "Теперь известен расход за три часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Теперь известен расход за три часа.",
+      "subtitles": "Теперь известен расход за три часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "300 − 260 = 40 кг; 260 − 40 = 220 кг",
+      "explanation": "Первое число — остаток. Второе — на сколько расход больше остатка.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Первое число — остаток. Второе — на сколько расход больше остатка.",
+      "subtitles": "Первое число — остаток. Второе — на сколько расход больше остатка.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    40,
+    220
+  ],
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "1-й час",
+      "2-й час",
+      "3-й час",
+      "остаток"
+    ],
+    "values": [
+      42,
+      126,
+      92,
+      40
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "42 × 3 = 126 кг",
+      "126 − 34 = 92 кг",
+      "42 + 126 + 92 = 260 кг",
+      "300 − 260 = 40 кг; 260 − 40 = 220 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Из 200 кг за три часа ушло 25, 50 и 40 кг. Сколько осталось?",
+      "answer": 85
+    },
+    {
+      "prompt": "Запас 160 кг, израсходовано 110 кг. На сколько расход больше остатка?",
+      "answer": 60
+    },
+    {
+      "prompt": "Запас 280 кг. Ушло 30 кг, затем втрое больше, затем на 20 кг меньше второго расхода. Сколько осталось?",
+      "answer": 90
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-16/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-56",
+  "coverage_anchors": [
+    "16.remainder",
+    "16.difference"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Осталось, кг",
+      "Расход больше на … кг"
+    ]
+  }
+}

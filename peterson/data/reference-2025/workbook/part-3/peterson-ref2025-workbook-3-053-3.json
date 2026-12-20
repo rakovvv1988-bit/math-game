@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-3-053-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №3. Расположение с. 53 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 53,
+  "exercise": "3",
+  "topic": "Равные множества",
+  "type": "reference_exercise",
+  "prompt_summary": "Равны ли множества в каждой паре? а) {3, n, треугольник, 4} и {n, треугольник, 3, 4}. б) {k, 2, синий круг, 9} и {9, жёлтый круг, k, 2}. Запиши «да» или «нет».",
+  "hints": [
+    "Смотри на состав, а не на порядок.",
+    "Сопоставь каждый элемент из первого списка с таким же из второго.",
+    "Два круга разного цвета считаются разными элементами в этом примере."
+  ],
+  "steps": [
+    {
+      "action": "а) Да",
+      "explanation": "Оба списка содержат одну и ту же четвёрку элементов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Оба списка содержат одну и ту же четвёрку элементов.",
+      "subtitles": "Оба списка содержат одну и ту же четвёрку элементов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) Нет",
+      "explanation": "Синий круг нельзя заменить жёлтым без изменения состава множества.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Синий круг нельзя заменить жёлтым без изменения состава множества.",
+      "subtitles": "Синий круг нельзя заменить жёлтым без изменения состава множества.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    "да",
+    "нет"
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Сравнение",
+      "Что важнее"
+    ],
+    "rows": [
+      [
+        "Перестановка",
+        "Состав тот же"
+      ],
+      [
+        "Замена элемента",
+        "Состав изменился"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) Да",
+      "б) Нет"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Равны ли {1, 6, 4} и {4, 1, 6}? Да или нет.",
+      "answer": "да"
+    },
+    {
+      "prompt": "Равны ли {треугольник, 5} и {квадрат, 5}? Да или нет.",
+      "answer": "нет"
+    },
+    {
+      "prompt": "Равны ли {7, 0} и {0, 7}? Да или нет.",
+      "answer": "да"
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-3/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-53",
+  "coverage_anchors": [
+    "3а",
+    "3б"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а",
+      "б"
+    ]
+  }
+}

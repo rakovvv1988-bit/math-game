@@ -35,5 +35,6 @@ eq(diagramData({kind:'sequence',terms:[2,4,8,'?']}).items,['2','4','8','?']);
 eq(diagramData({kind:'number_line',points:['0','2','10']}).points.map(v=>v.pos),[0,0.2,1]);
 eq(diagramData({kind:'column_digits',operator:'+',
 masks:['4□','□7','64']}).masks,['4□','□7','64']);
-eq(diagramData({kind:'triangle_fan',rays:5,bases:2}),null);
+eq(diagramData({kind:'triangle_fan',rays:0,bases:2}),null);
+eq(diagramData({kind:'triangle_fan',rays:4,bases:2}).total,12);
 console.log(n+' проверок форм и схем; дополнительно 7350 целочисленных делений');

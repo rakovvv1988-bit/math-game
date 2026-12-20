@@ -1,0 +1,131 @@
+{
+  "id": "peterson-ref2025-workbook-3-055-12",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №12. Расположение с. 55 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 55,
+  "exercise": "12",
+  "topic": "Сравнение многозначных чисел",
+  "type": "reference_exercise",
+  "prompt_summary": "Поставь знак: а) 23 240 … 2898; б) 45 690 … 45 920; в) 6 897 566 … 6 879 788; г) 333 333 333 … 55 555 555.",
+  "hints": [
+    "Сначала сравни число цифр.",
+    "Если цифр поровну, читай слева направо.",
+    "На первой отличающейся цифре уже можно остановиться."
+  ],
+  "steps": [
+    {
+      "action": "а) 23 240 > 2898; г) 333 333 333 > 55 555 555",
+      "explanation": "В левых числах больше цифр; для сравнения остальные цифры не нужны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В левых числах больше цифр; для сравнения остальные цифры не нужны.",
+      "subtitles": "В левых числах больше цифр; для сравнения остальные цифры не нужны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 45 690 < 45 920",
+      "explanation": "Тысяч поровну, но 6 сотен меньше 9 сотен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Тысяч поровну, но 6 сотен меньше 9 сотен.",
+      "subtitles": "Тысяч поровну, но 6 сотен меньше 9 сотен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "в) 6 897 566 > 6 879 788",
+      "explanation": "Миллионы и сотни тысяч равны. Десятков тысяч 9 против 7.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Миллионы и сотни тысяч равны. Десятков тысяч 9 против 7.",
+      "subtitles": "Миллионы и сотни тысяч равны. Десятков тысяч 9 против 7.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    ">",
+    "<",
+    ">",
+    ">"
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Порядок",
+      "Что сравнить"
+    ],
+    "rows": [
+      [
+        "1",
+        "Длины записей"
+      ],
+      [
+        "2",
+        "Цифры слева направо"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) 23 240 > 2898; г) 333 333 333 > 55 555 555",
+      "б) 45 690 < 45 920",
+      "в) 6 897 566 > 6 879 788"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сравни: 100 001 … 99 999. Введи знак.",
+      "answer": ">"
+    },
+    {
+      "prompt": "Сравни: 478 200 … 487 200. Введи знак.",
+      "answer": "<"
+    },
+    {
+      "prompt": "Сравни: 700 000 … 700000. Введи знак.",
+      "answer": "="
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-12/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-55",
+  "coverage_anchors": [
+    "12а",
+    "12б",
+    "12в",
+    "12г"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а",
+      "б",
+      "в",
+      "г"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "peterson-ref2025-workbook-3-054-8c",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №8. Расположение с. 54 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 54,
+  "exercise": "8в",
+  "topic": "Буквенное выражение для одной доли",
+  "type": "reference_exercise",
+  "prompt_summary": "Два пакета содержат k и n сладостей. Всё разделили поровну на 4 тарелки. Запиши выражение для количества на одной тарелке.",
+  "hints": [
+    "До деления найди, сколько всего сладостей.",
+    "Всего — сумма двух величин.",
+    "Раздели всю сумму на четыре, а не только второе слагаемое."
+  ],
+  "steps": [
+    {
+      "action": "k + n",
+      "explanation": "Объединяем содержимое обоих пакетов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Объединяем содержимое обоих пакетов.",
+      "subtitles": "Объединяем содержимое обоих пакетов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(k + n) : 4",
+      "explanation": "Берём одну из четырёх равных долей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Берём одну из четырёх равных долей.",
+      "subtitles": "Берём одну из четырёх равных долей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Подходит (k + n) : 4, дробь (k + n)/4 или эквивалентное выражение."
+    ]
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Шаг",
+      "Величина"
+    ],
+    "rows": [
+      [
+        "1",
+        "Объединить два пакета"
+      ],
+      [
+        "2",
+        "Разделить поровну на 4"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "k + n",
+      "(k + n) : 4"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В пакетах 9 и 11 сладостей, поровну на 4 тарелки. Сколько на одной?",
+      "answer": 5
+    },
+    {
+      "prompt": "В пакетах 6 и 18 сладостей, поровну на 4 тарелки. Сколько на одной?",
+      "answer": 6
+    },
+    {
+      "prompt": "В пакетах 19 и 13 сладостей, поровну на 4 тарелки. Сколько на одной?",
+      "answer": 8
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-8/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-54",
+  "coverage_anchors": [
+    "8в"
+  ]
+}

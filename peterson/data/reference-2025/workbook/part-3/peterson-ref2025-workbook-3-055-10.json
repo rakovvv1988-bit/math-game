@@ -1,0 +1,136 @@
+{
+  "id": "peterson-ref2025-workbook-3-055-10",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №10. Расположение с. 55 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 55,
+  "exercise": "10",
+  "topic": "Сотни тысяч",
+  "type": "reference_exercise",
+  "prompt_summary": "Среди 345 789, 870 770, 789 231, 70 002, 7 890 675, 7 712 307 выбери два числа с цифрой 7 в разряде сотен тысяч. В тетради обведи эту цифру.",
+  "hints": [
+    "Отсчитывай разряды от правого края.",
+    "Сотни тысяч — шестая цифра справа.",
+    "У пятизначного числа этого разряда нет; у семизначного не бери первую цифру слева."
+  ],
+  "steps": [
+    {
+      "action": "789 231 подходит",
+      "explanation": "В шестизначном числе нужная цифра стоит первой.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В шестизначном числе нужная цифра стоит первой.",
+      "subtitles": "В шестизначном числе нужная цифра стоит первой.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 712 307 подходит",
+      "explanation": "Первую 7 не берём: она обозначает миллионы. Обведи вторую 7.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Первую 7 не берём: она обозначает миллионы. Обведи вторую 7.",
+      "subtitles": "Первую 7 не берём: она обозначает миллионы. Обведи вторую 7.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "70 002 не подходит",
+      "explanation": "Цифра 7 здесь обозначает десятки тысяч. Остальные три числа начинают класс тысяч с 3, 8 и 8.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Цифра 7 здесь обозначает десятки тысяч. Остальные три числа начинают класс тысяч с 3, 8 и 8.",
+      "subtitles": "Цифра 7 здесь обозначает десятки тысяч. Остальные три числа начинают класс тысяч с 3, 8 и 8.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    789231,
+    7712307
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Справа №",
+      "Разряд"
+    ],
+    "rows": [
+      [
+        "4",
+        "тысячи"
+      ],
+      [
+        "5",
+        "десятки тысяч"
+      ],
+      [
+        "6",
+        "сотни тысяч"
+      ],
+      [
+        "7",
+        "миллионы"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "789 231 подходит",
+      "7 712 307 подходит",
+      "70 002 не подходит"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какая цифра в разряде сотен тысяч у 692 014?",
+      "answer": 6
+    },
+    {
+      "prompt": "Какая цифра в разряде сотен тысяч у 5 170 002?",
+      "answer": 1
+    },
+    {
+      "prompt": "Какой разряд у 8 в 8 123 567: сотни тысяч или миллионы?",
+      "answer": "миллионы"
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-10/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-55",
+  "coverage_anchors": [
+    "10.select",
+    "10.circle"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Первое по порядку списка",
+      "Второе по порядку списка"
+    ]
+  },
+  "self_check": [
+    "Сверь обведение в тетради: первая цифра числа 789 231 и вторая цифра числа 7 712 307."
+  ]
+}

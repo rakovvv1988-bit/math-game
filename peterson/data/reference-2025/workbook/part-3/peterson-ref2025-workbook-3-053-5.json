@@ -1,0 +1,109 @@
+{
+  "id": "peterson-ref2025-workbook-3-053-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №5. Расположение с. 53 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 53,
+  "exercise": "5",
+  "topic": "Множество внутри множества",
+  "type": "reference_exercise",
+  "prompt_summary": "Сравни M = {f, 4, c, треугольник, 7} и N = {4, c, 7}. Построй схему вложения и запиши отношение с символом ⊂.",
+  "hints": [
+    "Проверь, каждый ли элемент N встречается в M.",
+    "Найди элементы M, которых нет в N.",
+    "На схеме вложи меньший по составу контур в больший; общие элементы не дублируй."
+  ],
+  "steps": [
+    {
+      "action": "N ⊂ M",
+      "explanation": "Числа 4 и 7 и буква c принадлежат обоим множествам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Числа 4 и 7 и буква c принадлежат обоим множествам.",
+      "subtitles": "Числа 4 и 7 и буква c принадлежат обоим множествам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Внутри N: 4, c, 7; в M вне N: f, треугольник",
+      "explanation": "Так расположи пять подписей на двух контурах. Все элементы N окажутся и внутри M.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Так расположи пять подписей на двух контурах. Все элементы N окажутся и внутри M.",
+      "subtitles": "Так расположи пять подписей на двух контурах. Все элементы N окажутся и внутри M.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Внешний контур M, внутренний N.",
+      "Внутри N стоят 4, c, 7. В M за контуром N стоят f и треугольник.",
+      "Знак вложения направлен как N ⊂ M."
+    ]
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "На схеме",
+      "Куда поставить"
+    ],
+    "rows": [
+      [
+        "Общий элемент",
+        "Внутренний контур"
+      ],
+      [
+        "Только внешний",
+        "Между контурами"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "N ⊂ M",
+      "Внутри N: 4, c, 7; в M вне N: f, треугольник"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "P = {2, 4, 6}, Q = {2, 4}. Q ⊂ P? Да или нет.",
+      "answer": "да"
+    },
+    {
+      "prompt": "R = {3, 7}, S = {7, 8}. R ⊂ S? Да или нет.",
+      "answer": "нет"
+    },
+    {
+      "prompt": "T = {3, 4, 5}, V = {3, 5}. Сколько элементов T вне V?",
+      "answer": 1
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-5/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-53",
+  "coverage_anchors": [
+    "5.diagram",
+    "5.elements",
+    "5.subset"
+  ]
+}

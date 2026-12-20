@@ -21,6 +21,7 @@ const projection=[
  [2,45,'4',/исходного рисунка фигур/u,[['4','visual_unverified']],'reference-2025'],
  [2,47,'2.2',/знаки противоположны/u,[['2.2','variant_conflict']],'reference-2025'],
  [2,62,'5',/способ деления года/u,[['5','insufficient_condition']],'reference-2025'],
+ [3,54,'8б',/старый вариант и выбранный решебник/u,[['8б','variant_conflict']],'reference-2025'],
 ];
 export function projectWorkbookHolds(ledger){
  if(ledger?.version!==1||ledger.book!=='workbook'||ledger.targetEdition!==2026)throw Error('Unsupported workbook ledger');
