@@ -2844,6 +2844,30 @@
           "topic": "Скобки меняют порядок",
           "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-064-6.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-004-9",
+          "page": 4,
+          "exercise": "9",
+          "topic": "Одна единица для каждого столбца",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-004-9.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-031-1",
+          "page": 31,
+          "exercise": "1",
+          "topic": "Как узнать зеркальную пару",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-031-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-045-4-star",
+          "page": 45,
+          "exercise": "4*",
+          "topic": "Какая фигура не рисуется одним штрихом?",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-045-4-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "3": [

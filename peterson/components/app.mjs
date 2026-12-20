@@ -1,5 +1,6 @@
 import {createDeviceReader} from './device-reader.mjs?v=20261220-r20';
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r20';
+import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r20';
 import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r20';
 import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r20';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r20';
@@ -178,6 +179,12 @@ async function lesson(){
   return E('form',{onsubmit:e=>{e.preventDefault();const values=controls.map(c=>c.value.trim());if(values.some(x=>x===''))return;onCheck(gradeFields(shape,values),values.join(' · '));}},E('div',{class:'answer-fields'},labels),E('button',{class:'primary'},fields.some(f=>f.manual)?'Записать мой ответ':'Проверить'),feedback);
  }
  function clockPanel(raw,answers){return reference&&c.visualization?.kind==='clock_dials'?renderClockDials(raw,document,answers):null;}
+ function referenceGeometryPanel(raw){
+  if(!reference||!raw||raw!==c.visualization||raw.show_in_solve!==true)return null;
+  if(raw.kind==='unit_table'&&c.id==='peterson-ref2025-workbook-2-004-9')return lessonDiagram(raw,0,E);
+  if(raw.kind==='reference_axis_choices'&&c.id==='peterson-ref2025-workbook-2-031-1'||raw.kind==='reference_path_choices'&&c.id==='peterson-ref2025-workbook-2-045-4-star')return renderReferenceGeometry(raw,document);
+  return null;
+ }
  function render(){
   modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(modes[i][0]===showPanel)));
   status.textContent=a.status+(a.viewed?' · смотрел разбор':'')+(a.hints?' · подсказки: '+a.hints:'');
@@ -186,7 +193,7 @@ async function lesson(){
    const form=gradedForm(c.answer,c.input,(valid,reply)=>{a=updateAttempt(a,{type:'answer',correct:valid,reply});recorded();status.textContent=a.status+(a.viewed?' · смотрел разбор':'');showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Пока не совпало. Проверь вычисления или попроси подсказку.':'Ответ записан без автоматической оценки. Сверь его по критериям.');},f);
    const sc=c.self_check==null?[]:Array.isArray(c.self_check)?c.self_check:[c.self_check];
    const criteria=[...criteriaOf(c.answer),...sc.map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim()).slice(0,12)];
-   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),demo?diagram(true):reference&&c.visualization?.kind==='clock_dials'&&c.visualization.show_in_solve===true?clockPanel(c.visualization,false):['marked_segment','triangle_fan'].includes(c.visualization?.kind)?lessonDiagram(c.visualization,0,E):null,form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
+   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),demo?diagram(true):reference&&c.visualization?.kind==='clock_dials'&&c.visualization.show_in_solve===true?clockPanel(c.visualization,false):referenceGeometryPanel(c.visualization)??(['marked_segment','triangle_fan'].includes(c.visualization?.kind)?lessonDiagram(c.visualization,0,E):null),form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
   }else if(showPanel==='hint'){
    const btn=B(a.hints?'Следующая подсказка':'Показать первую подсказку',()=>{a=updateAttempt(a,{type:'hint'});recorded();render()},{disabled:a.hints>=3?'':null});
    mount(stage,h('Дай подсказку'),P(a.hints+' из 3','muted'),a.hints?P(c.hints[a.hints-1]):P('Подсказки идут по порядку. Итоговый ответ здесь не показываем.'),btn);
@@ -194,11 +201,11 @@ async function lesson(){
    const steps=c.steps??[],s=steps[step]??'';
    describeAudio();
    const visual=s.visual_state&&typeof s.visual_state==='object'&&s.visual_state.kind?s.visual_state:c.visualization;
-   mount(stage,h('Объясни решение'),P('Шаг '+(step+1)+' из '+steps.length+' · '+mentor.textContent,'muted'),demo?diagram(true,step===1):clockPanel(visual,true)??lessonDiagram(visual,step+1,E),E('strong',{class:'operation'},operation(s)),P(explanation(s),'step'),
+   mount(stage,h('Объясни решение'),P('Шаг '+(step+1)+' из '+steps.length+' · '+mentor.textContent,'muted'),demo?diagram(true,step===1):clockPanel(visual,true)??referenceGeometryPanel(visual)??lessonDiagram(visual,step+1,E),E('strong',{class:'operation'},operation(s)),P(explanation(s),'step'),
     E('div',{class:'row'},B('Назад',()=>{stop();step--;render()},{disabled:step===0?'':null}),B('Вперёд',()=>{stop();step++;render()},{disabled:step>=steps.length-1?'':null}),B(narrationSource()?'Слушать запись / повторить':'Прочитать системным голосом',play,{disabled:muted||!narrationSource()&&!reader.available?'':null}),B('Остановить',()=>{stop();describeAudio()},{disabled:muted||!narrationSource()&&!reader.available?'':null})),sayText);
   }else if(showPanel==='notebook'){
    const nr=c.notebook??{},not=typeof nr==='string'?nr:[nr.summary,...(nr.lines??[]).map(x=>typeof x==='string'?x:x?.text??''),...(c.steps??[]).map((s,i)=>(i+1)+') '+operation(s)+'\n'+explanation(s)),nr.answer].filter(Boolean).join('\n\n');
-   mount(stage,h('Запись в тетради'),E('pre',{class:'grid'},not),demo?null:clockPanel(c.visualization,true)??lessonDiagram(c.visualization,Number.MAX_SAFE_INTEGER,E));
+   mount(stage,h('Запись в тетради'),E('pre',{class:'grid'},not),demo?null:clockPanel(c.visualization,true)??referenceGeometryPanel(c.visualization)??lessonDiagram(c.visualization,Number.MAX_SAFE_INTEGER,E));
   }else{
    const pp=c.practice??[],q=pp[practiceIndex],f=E('p',{role:'status',class:'feedback'});
    const practiceForm=q?gradedForm(q.answer,q.input,(valid)=>{a=updateAttempt(a,{type:'practice',index:practiceIndex,correct:valid});recorded();status.textContent=a.status;showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Попробуй ещё раз.':'Проверь свой ответ по критериям; автоматической оценки нет.');},f):null;
