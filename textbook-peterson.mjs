@@ -1,4 +1,4 @@
-import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22h';
+import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22i';
 // Bibliographic page bounds, not a claim that the corresponding content is available.
 export const editions = Object.freeze({2022:Object.freeze([112,96,80]),2024:Object.freeze([112,96,80])});
 const pick=(p,key,re,fallback)=>{const a=p.getAll(key);return a.length===1&&re.test(a[0])?Number(a[0]):fallback;};
