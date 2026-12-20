@@ -21,7 +21,15 @@
       "action": "21×6=126",
       "explanation": "Сначала множитель из разряда единиц.",
       "check": null,
-      "visual_state": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "21",
+          "56",
+          "126"
+        ]
+      },
       "narration": "Сначала множитель из разряда единиц.",
       "subtitles": "Сначала множитель из разряда единиц.",
       "audio": {
@@ -34,7 +42,16 @@
       "action": "21×50=1050",
       "explanation": "При умножении на десятки правая позиция пустая или в ней стоит ноль.",
       "check": null,
-      "visual_state": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "21",
+          "56",
+          "126",
+          "1050"
+        ]
+      },
       "narration": "При умножении на десятки правая позиция пустая или в ней стоит ноль.",
       "subtitles": "При умножении на десятки правая позиция пустая или в ней стоит ноль.",
       "audio": {
@@ -47,7 +64,17 @@
       "action": "126+1050=1176",
       "explanation": "В обоих способах записи сумма одна.",
       "check": null,
-      "visual_state": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "21",
+          "56",
+          "126",
+          "1050",
+          "= 1176"
+        ]
+      },
       "narration": "В обоих способах записи сумма одна.",
       "subtitles": "В обоих способах записи сумма одна.",
       "audio": {
@@ -68,19 +95,10 @@
   "input": {
     "kind": "open"
   },
-  "visualization": {
-    "kind": "column_digits",
-    "operator": "×",
-    "masks": [
-      "21",
-      "56"
-    ]
-  },
+  "visualization": null,
   "notebook": {
     "lines": [
-      "21×6=126",
-      "21×50=1050",
-      "126+1050=1176"
+      "      21\n    × 56\n     126\n    1050\n  = 1176"
     ]
   },
   "practice": [
