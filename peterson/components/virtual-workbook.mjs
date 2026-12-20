@@ -196,11 +196,11 @@ async function render(){
     E('h2',{id:label,class:cards.length===1?'vw-sr-only':null},'Задание ',S('vp-number',g+(String(cards[0].exercise).endsWith('*')?'*':''))),
     E('div',{class:'vp-columns'+(cards.length===1?' vw-single':'')},cards.map(c=>item(c,part,page,reference,writingSlots))));
   }));
- const toggle=writingSlots?.length?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id},'Показать запись в клетках'):null;
+ const toggle=writingSlots?.length?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id},'Показать запись решения'):null;
  toggle?.addEventListener('click',()=>{
   const show=toggle.getAttribute('aria-pressed')!=='true';
   for(const {card,slot} of writingSlots)slot.replaceChildren(renderVirtualWriting(card,{E,revealed:show}));
-  toggle.textContent=show?'Скрыть запись в клетках':'Показать запись в клетках';
+  toggle.textContent=show?'Скрыть запись решения':'Показать запись решения';
   toggle.setAttribute('aria-pressed',String(show));
  });
  main.replaceChildren(sheetNav(),

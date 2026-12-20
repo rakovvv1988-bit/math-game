@@ -1,0 +1,40 @@
+/* Exercise geometry only: catalog, instructions and page margins are plain. */
+html[data-paper-grid] .kb-virtual .vp-sheet,.kb-virtual .vp-sheet{
+  background-image:none;
+  padding-inline-start:clamp(.85rem,4vw,2.25rem);
+}
+.kb-virtual .vp-sheet::before{display:none}
+.kb-virtual :is(.vp-scratch,.vw-scratch){background-image:none}
+.kb-virtual .vp-quotient{border-inline-start-color:currentColor}
+.kb-virtual-workbook .vw-writing{
+  --vw-sample-cell:clamp(16px,5.25vw,var(--paper-pitch,19px));
+  --vw-sample-line:var(--paper-graph-rule,var(--vp-rule));
+}
+.kb-virtual-workbook .vw-writing-stack-scroll{padding:.12rem .08rem .4rem}
+.kb-virtual-workbook .vw-writing-stack{table-layout:fixed;margin-inline-start:0!important}
+.kb-virtual-workbook .vw-writing-stack caption{white-space:normal;text-align:start;padding-block:.1rem .35rem}
+.kb-virtual-workbook .vw-writing-stack :is(.vw-writing-stack-digit,.vw-writing-stack-sign){
+  box-sizing:border-box;padding:0;
+  inline-size:var(--vw-sample-cell);block-size:var(--vw-sample-cell);
+  min-inline-size:var(--vw-sample-cell);max-inline-size:var(--vw-sample-cell);
+  border:1px solid var(--vw-sample-line);text-align:center;line-height:1;
+}
+.kb-virtual-workbook .vw-writing-stack-rule>td{border-block-start:2px solid currentColor}
+.kb-virtual-workbook .vw-writing .division-paper{
+  --division-cell:var(--vw-sample-cell);
+  padding:0;
+  border:1px solid var(--vw-sample-line);
+  background-image:linear-gradient(to right,var(--vw-sample-line) 1px,transparent 1px),linear-gradient(to bottom,var(--vw-sample-line) 1px,transparent 1px);
+  background-size:var(--division-cell) var(--division-cell);
+  background-origin:border-box;
+}
+.kb-virtual-workbook .vw-writing .division-left{padding:0}
+.kb-virtual-workbook .vw-writing .division-line{height:var(--division-cell);min-height:0;align-items:center}
+.kb-virtual-workbook .vw-writing .division-rule-row{height:0;overflow:visible;align-items:start}
+.kb-virtual-workbook .vw-writing .division-rule{position:relative;z-index:1}
+.kb-virtual-workbook .vw-writing :is(.division-divisor,.division-quotient){
+  box-sizing:border-box;min-height:var(--division-cell);line-height:var(--division-cell);
+  padding-inline-start:max(0px,calc((var(--division-cell) - 1ch) / 2 - 2px));
+  padding-inline-end:0;letter-spacing:max(0px,calc(var(--division-cell) - 1ch));
+}
+.kb-virtual-workbook .vw-writing .division-divisor{line-height:calc(var(--division-cell) - 2px)}
