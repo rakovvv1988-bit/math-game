@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-036-5-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-22-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 36,
+  "exercise": "5б",
+  "topic": "Сначала объединение, потом пересечение",
+  "type": "guided_practice",
+  "prompt_summary": "На рисунке №5б в своей тетради отметь область (A ∪ C) ∩ B. Поясни ход работы.",
+  "hints": [
+    "Общий отбор включает всё из A и C, в том числе общую часть.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "A ∪ C",
+      "explanation": "Общий отбор включает всё из A и C, в том числе общую часть.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Общий отбор включает всё из A и C, в том числе общую часть.",
+      "subtitles": "Общий отбор включает всё из A и C, в том числе общую часть.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(A ∪ C) ∩ B",
+      "explanation": "Оставь только ту часть отбора, которая находится внутри B.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Оставь только ту часть отбора, которая находится внутри B.",
+      "subtitles": "Оставь только ту часть отбора, которая находится внутри B.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Отмечены части B, которые лежат хотя бы в одном из A и C.",
+      "Ни одна точка вне B не закрашена.",
+      "Участки только B, лежащие вне A и C, оставлены белыми."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "A ∪ C",
+      "(A ∪ C) ∩ B"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Точка лежит в A и B, но не в C. Закрасить? 0 — нет, 1 — да.",
+      "answer": 1
+    },
+    {
+      "prompt": "Точка лежит только в B. Закрасить? 0 — нет, 1 — да.",
+      "answer": 0
+    },
+    {
+      "prompt": "Точка лежит в A и C, но вне B. Закрасить? 0 — нет, 1 — да.",
+      "answer": 0
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-22/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

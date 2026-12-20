@@ -1,0 +1,122 @@
+{
+  "id": "peterson-ref2025-workbook-3-046-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-25-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 46,
+  "exercise": "1.4*",
+  "topic": "Разности растут на единицу",
+  "type": "guided_practice",
+  "prompt_summary": "Найди самое простое правило для 5, 6, 8, 11, 15 и запиши ещё четыре числа.",
+  "hints": [
+    "От каждого числа к следующему шаг на единицу больше.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "+1, +2, +3, +4",
+      "explanation": "От каждого числа к следующему шаг на единицу больше.",
+      "check": null,
+      "visual_state": null,
+      "narration": "От каждого числа к следующему шаг на единицу больше.",
+      "subtitles": "От каждого числа к следующему шаг на единицу больше.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "+5, +6, +7, +8",
+      "explanation": "Продолжи увеличивать размер шага и прибавляй его к последнему числу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Продолжи увеличивать размер шага и прибавляй его к последнему числу.",
+      "subtitles": "Продолжи увеличивать размер шага и прибавляй его к последнему числу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "20, 26, 33, 41",
+      "explanation": "Проверь, что разности новых соседних пар равны 5, 6, 7 и 8.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверь, что разности новых соседних пар равны 5, 6, 7 и 8.",
+      "subtitles": "Проверь, что разности новых соседних пар равны 5, 6, 7 и 8.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    20,
+    26,
+    33,
+    41
+  ],
+  "input": {
+    "labels": [
+      "Первое",
+      "Второе",
+      "Третье",
+      "Четвёртое"
+    ],
+    "kind": "list"
+  },
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      5,
+      6,
+      8,
+      11,
+      15,
+      20,
+      26,
+      33,
+      41
+    ],
+    "reveal_at_step": 3
+  },
+  "notebook": {
+    "lines": [
+      "+1, +2, +3, +4",
+      "+5, +6, +7, +8",
+      "20, 26, 33, 41"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Продолжи 3, 4, 6, 9; напиши следующее число.",
+      "answer": 13
+    },
+    {
+      "prompt": "Продолжи 2, 4, 7, 11; напиши следующее число.",
+      "answer": 16
+    },
+    {
+      "prompt": "Продолжи 10, 12, 15, 19, 24; напиши следующее число.",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-25/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
