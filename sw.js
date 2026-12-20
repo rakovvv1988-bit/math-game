@@ -1,3 +1,13 @@
-const root=new URL('./',self.location.href).href
-self.oninstall=e=>e.waitUntil(caches.open('cube-math-1').then(c=>c.add(root)))
-self.onfetch=e=>{if(e.request.mode==='navigate'&&e.request.url.startsWith(root))e.respondWith(fetch(e.request).then(async r=>{if(r.ok)await (await caches.open('cube-math-1')).put(root,r.clone());return r}).catch(()=>caches.match(root)))}
+const root=new URL('./',self.location.href).href,version='cube-math-studio2'
+const files=[root,root+'voice.js',root+'studio.css']
+self.oninstall=e=>e.waitUntil((async()=>{let c=await caches.open(version);await c.addAll(files.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})())
+self.onactivate=e=>e.waitUntil(self.clients.claim())
+self.onfetch=e=>{
+ let req=e.request
+ if(!req.url.startsWith(root))return
+ let url=req.mode==='navigate'?root:req.url
+ if(!files.includes(url))return
+ e.respondWith((async()=>{let cache=await caches.open(version)
+ try{let res=await fetch(req);if(!res.ok)throw Error();await cache.put(url,res.clone());return res}
+ catch{return await cache.match(url)||Response.error()}})())
+}
