@@ -131,10 +131,72 @@ function markedSegmentSvg(labels,doc){
   ]),
  ]);
 }
+
+export function triangleFanData(raw){
+ const {rays,bases}=raw??{};
+ if(!Number.isInteger(rays)||rays<2||rays>6||!Number.isInteger(bases)||bases<1||bases>3)return null;
+ const pairs=[];
+ for(let a=1;a<rays;a++)for(let b=a+1;b<=rays;b++)pairs.push([a,b]);
+ return {kind:'triangle_fan',rays,bases,pairs,perBase:pairs.length,total:pairs.length*bases};
+}
+function triangleFanSvg(d,base,pair,doc){
+ const apex={x:170,y:16}, bottom=176,left=24,right=316;
+ const ray=i=>left+(right-left)*(i-1)/(d.rays-1);
+ const fraction=i=>d.bases===1?1:.56+.44*i/(d.bases-1);
+ const point=(rayIndex,baseIndex)=>{
+  const t=fraction(baseIndex);
+  return {x:apex.x+(ray(rayIndex)-apex.x)*t,y:apex.y+(bottom-apex.y)*t};
+ };
+ const svg=(tag,attrs,children=[])=>{
+  const n=doc.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+  for(const c of children)n.append(c);
+  return n;
+ };
+ const line=(p,q,cls)=>svg('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,class:cls});
+ const rays=Array.from({length:d.rays},(_,i)=>i+1);
+ const isActive=base!==null&&pair!==null;
+ const triangle=isActive?[apex,...pair.map(i=>point(i,base))]:[];
+ const join=triangle.map(p=>p.x+','+p.y).join(' ');
+ return svg('svg',{viewBox:'0 0 340 201',class:'fan-plot','aria-hidden':'true',focusable:'false'},[
+  ...(isActive?[svg('polygon',{points:join,class:'fan-fill'})]:[]),
+  ...rays.map(i=>line(apex,point(i,d.bases-1),'fan-ray')),
+  ...Array.from({length:d.bases},(_,i)=>line(point(1,i),point(d.rays,i),'fan-base')),
+  ...(isActive?[svg('polygon',{points:join,class:'fan-triangle'})]:[]),
+  svg('circle',{cx:apex.x,cy:apex.y,r:3.4,class:'fan-point'}),
+  ...rays.map(i=>svg('text',{x:ray(i),y:196,'text-anchor':'middle',class:'fan-label'},[String(i)])),
+ ]);
+}
+function triangleFanLesson(d,shown,make,doc){
+ const names=d.bases===1?['Перекладина']:d.bases===2?['Верхняя перекладина','Нижняя перекладина']:['Верхняя перекладина','Средняя перекладина','Нижняя перекладина'];
+ const geometry='Из одной вершины выходят лучи '+Array.from({length:d.rays},(_,i)=>i+1).join(', ')+'. Каждая перекладина пересекает все лучи.';
+ const picture=(base,pair)=>doc?.createElementNS?triangleFanSvg(d,base,pair,doc):null;
+ if(!Number.isSafeInteger(shown)||shown<1)return make('figure',{class:'triangle-fan'},make('figcaption',{},'Схема к задаче'),picture(null,null),make('p',{class:'muted'},geometry));
+ const hasBoth=shown>=2, available=hasBoth?d.bases:1;
+ let base=shown===2?Math.min(1,d.bases-1):0, pairIndex=0;
+ const display=make('div',{}),message=make('p',{class:'fan-selection','aria-live':'polite'});
+ const tabBase=names.slice(0,available).map((name,i)=>make('button',{type:'button',class:'button fan-choice','aria-pressed':String(i===base),onclick:()=>{base=i;refresh()}},name));
+ const tabPair=d.pairs.map(([a,b],i)=>make('button',{type:'button',class:'button fan-choice','aria-label':'Лучи '+a+' и '+b,'aria-pressed':String(i===pairIndex),onclick:()=>{pairIndex=i;refresh()}},a+'–'+b));
+ function refresh(){
+  const [a,b]=d.pairs[pairIndex],visual=picture(base,[a,b]);
+  display.replaceChildren(...(visual?[visual]:[]));
+  tabBase.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===base)));
+  tabPair.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pairIndex)));
+  message.textContent=names[base]+': лучи '+a+' и '+b+' образуют стороны выделенного треугольника. Вариант '+(pairIndex+1)+' из '+d.perBase+'.';
+ }
+ refresh();
+ const summary=shown>=3?make('p',{class:'fan-total'},d.bases===1?'Всего треугольников: '+d.total:'Всего треугольников: '+Array(d.bases).fill(d.perBase).join(' + ')+' = '+d.total):null;
+ return make('figure',{class:'triangle-fan'},
+  make('figcaption',{},'Треугольники с общей вершиной'),make('p',{class:'muted'},geometry),display,
+  make('div',{class:'row fan-actions',role:'group','aria-label':'Выбор основания'},tabBase),
+  make('div',{class:'row fan-actions',role:'group','aria-label':'Выбор двух лучей'},tabPair),message,summary);
+}
+
 function diagramData(raw){
  if(!raw||typeof raw!=='object')return null;
  if(raw.kind==='line_reflection')return reflectionData(raw);
  if(raw.kind==='marked_segment')return markedSegmentData(raw);
+ if(raw.kind==='triangle_fan')return triangleFanData(raw);
  if(['division','division_column','long_division','division_sequence'].includes(raw.kind)){
   let one=numericDivision(raw);if(one)return {kind:'division',items:[one]};
   let sub=(Array.isArray(raw.problems)?raw.problems:raw.examples??[]);if(!Array.isArray(sub))return null;
@@ -186,6 +248,7 @@ function diagramData(raw){
 export {diagramData};
 export function lessonDiagram(raw,shown,make,doc=globalThis.document){
  const d=diagramData(raw);if(!d)return null;
+ if(d.kind==='triangle_fan')return triangleFanLesson(d,shown,make,doc);
  if(d.kind==='marked_segment')return make('figure',{class:'marked-segment'},make('figcaption',{},'Отрезок с отмеченными точками'),doc?.createElementNS?markedSegmentSvg(d.labels,doc):null,make('p',{class:'muted'},'Отметки слева направо: '+d.labels.join(', ')+'.'));
 
  if(d.kind==='line_reflection'){
