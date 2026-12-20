@@ -49,7 +49,7 @@ test('approved lesson-only records have a page-free catalog and journal while em
  assert.doesNotMatch(root.textContent,/По номеру урока \(страница не подтверждена\)/);assert.equal(location.searchParams.get('view'),null);
  ready=true;await mount('index','index.html?book=workbook&part=3&page=5');
  assert.equal(query('a','Открыть список по урокам'),undefined);
- query('button','2025').handlers.click();
+ query('button','Для сверки').handlers.click();
  assert.equal(location.searchParams.get('year'),'2025');
  const jump=query('a','Открыть список по урокам');
  assert.equal(jump?.attrs.href,'index.html?view=reference-lessons&part=3');

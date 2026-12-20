@@ -1,8 +1,10 @@
-const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261220-r45';
-const scope=new URL(root),section=new URL('peterson/',root),bookPage=new URL('books.html',root).href,schoolPage=new URL('school.html',root).href;
+const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261221-p1';
+const scope=new URL(root),section=new URL('peterson/',root),bookPage=new URL('books.html',root).href,schoolPage=new URL('school.html',root).href,trainerPage=new URL('trainer.html',root).href,materialsPage=new URL('materials.html',root).href;
 const shellPaths=new Set(['peterson/components/kubo-shell.css','peterson/components/kubo-nav.js','peterson/components/kubo-theme.js','peterson/components/kubo-themes.css','peterson/components/kubo-ambient.js','peterson/components/kubo-ambient-ui.js','peterson/components/kubo-ambient-ui.css','peterson/components/school.css','peterson/components/school.mjs']);
 const rootAssets=['voice.js','mentor.css','coach.js','numbers.js','learn.js','tutor.js'];
-const files=[root,bookPage,schoolPage,...rootAssets.map(p=>new URL(p,root).href),...[...shellPaths].map(p=>new URL(p+'?v='+shellVersion,root).href)];
+const portalAssets=['portal.css','portal-entry.mjs','portal-materials.mjs','peterson/components/portal-session.mjs'].map(p=>new URL(p+'?v=20261221-p1',root).href);
+portalAssets.push(new URL('assets/portal-study-hero.webp',root).href);
+const files=[root,bookPage,schoolPage,trainerPage,materialsPage,...portalAssets,...rootAssets.map(p=>new URL(p,root).href),...[...shellPaths].map(p=>new URL(p+'?v='+shellVersion,root).href)];
 const rootAssetURLs=new Set(rootAssets.map(p=>new URL(p,root).href));
 self.oninstall=e=>e.waitUntil((async()=>{const cache=await caches.open(version);await cache.addAll(files.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})());
 self.onactivate=e=>e.waitUntil(self.clients.claim());
@@ -10,7 +12,7 @@ self.onfetch=e=>{
  const req=e.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
  const relative=u.pathname.slice(scope.pathname.length);
- const shell=shellPaths.has(relative);
+ const shell=shellPaths.has(relative)||portalAssets.includes(req.url);
  // The inner service worker owns every other academic asset and route.
  if((u.pathname===section.pathname.slice(0,-1)||u.pathname.startsWith(section.pathname))&&!shell)return;
  let key;
@@ -18,6 +20,8 @@ self.onfetch=e=>{
  else if(req.mode==='navigate'&&(relative===''||relative==='index.html'))key=root;
  else if(req.mode==='navigate'&&relative==='books.html')key=bookPage;
  else if(req.mode==='navigate'&&relative==='school.html')key=schoolPage;
+ else if(req.mode==='navigate'&&relative==='trainer.html')key=trainerPage;
+ else if(req.mode==='navigate'&&relative==='materials.html')key=materialsPage;
  else if(rootAssetURLs.has(req.url))key=req.url;
  if(!key)return;
  e.respondWith((async()=>{

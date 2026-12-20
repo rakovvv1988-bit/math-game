@@ -98,14 +98,14 @@ test('custom input validates safely, leaves the current example on error, and ac
   assert.deepEqual(inputs(c),['/',560,8]);
 });
 
-test('visible trainer shortcut and standalone retain the three shared primary sections', async () => {
-  const home = await readFile(new URL('../../index.html',import.meta.url),'utf8');
+test('visible trainer shortcut and standalone retain five shared primary sections', async () => {
+  const home = await readFile(new URL('../../trainer.html',import.meta.url),'utf8');
   const page = await readFile(new URL('../columns.html',import.meta.url),'utf8');
   assert.match(home,/class="column-entry" href="peterson\/columns\.html" onclick="return followStudy\(event,this\)"/);
   assert.ok(home.indexOf('class="column-entry"') < home.indexOf('modePicker()+sec'));
-  assert.equal([...home.matchAll(/data-section="/g)].length,3);
-  assert.equal([...page.matchAll(/data-section="/g)].length,3);
-  assert.match(page, /data-section="trainer" href="\.\.\/" aria-current="location"/);
+  assert.equal([...home.matchAll(/data-portal-section="/g)].length,5);
+  assert.equal([...page.matchAll(/data-portal-section="/g)].length,5);
+  assert.match(page, /data-portal-section="trainer" href="\.\.\/trainer\.html" aria-current="location"/);
   assert.match(page, /components\/column-practice-widget\.css\?v=/);
   assert.match(page, /type="module" src="components\/column-trainer\.mjs\?v=/);
 });

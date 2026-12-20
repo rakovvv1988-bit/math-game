@@ -6,8 +6,8 @@
  const view=document.body.dataset.view;
  const choose=book=>{
   if(book!=='textbook'&&book!=='workbook')return;
-  for(const a of primary.querySelectorAll('a[data-section]')){
-   if(a.dataset.section===book)a.setAttribute('aria-current',view==='index'?'page':'location');
+  for(const a of primary.querySelectorAll('a[data-section],a[data-portal-section]')){
+   if((a.dataset.section??a.dataset.portalSection)===book)a.setAttribute('aria-current',view==='index'?'page':'location');
    else a.removeAttribute('aria-current');
   }
   for(const link of document.querySelectorAll('a[data-study-local]')){

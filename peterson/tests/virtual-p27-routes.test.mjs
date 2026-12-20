@@ -73,21 +73,21 @@ const day=(year,book='workbook',part=2,page=27)=>'index.html?'+new URLSearchPara
 const lesson=(id)=>'lesson.html?'+new URLSearchParams({mode:'reference-2025',id});
 const marker='&from=virtual-p27';
 
-test('workbook catalog exposes only the narrow virtual p27 route and keeps 2026 separate',async()=>{
+test('workbook catalog preserves the additional p27 fallback without replacing the combined canonical sheet',async()=>{
  const b=browser();const virtual=()=>b.links().find(x=>x.attrs.href==='page27.html');
  try{
   assert.equal(six.length,6);
   await b.mount('index',day(2025));
-  assert.equal(virtual().textContent,'Открыть виртуальную страницу');
+  assert.equal(virtual().textContent,'Дополнительный лист занятия');
   for(const row of six)assert.ok(b.links().some(x=>x.attrs.href===lesson(row.id)),row.id);
   assert.equal(b.links().some(x=>x.attrs.href?.includes(marker)),false);
   await b.mount('index',day(2026));
   assert.equal(virtual(),undefined);
-  assert.ok(b.links().some(x=>x.attrs.href==='virtual-workbook.html?part=2&page=27'&&/2026/.test(x.textContent)));
+  assert.ok(b.links().some(x=>x.attrs.href==='virtual-workbook.html?part=2&page=27'&&x.textContent.includes('2025/26')));
   const noExact=structuredClone(exactIndex);
   noExact.books.workbook[2]=noExact.books.workbook[2].filter(x=>x.page!==27);
   await b.mount('index',day(2026),{exact:noExact});
-  assert.match(virtual().textContent,/справочно 2025/);
+  assert.match(virtual().textContent,/Дополнительный лист занятия/);
   assert.equal(b.links().some(x=>x.attrs.href?.includes('lesson.html?mode=reference-2025')),false);
   for(const path of [day(2025,'textbook'),day(2025,'workbook',1),day(2025,'workbook',3),day(2025,'workbook',2,26),day(2025,'workbook',2,28)]){
    await b.mount('index',path);

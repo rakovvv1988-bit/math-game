@@ -6,25 +6,21 @@
   <meta name="description" content="Свой маршрут: демо школьной карты для 3 класса с действующими занятиями и разборами Петерсон.">
   <title>Свой маршрут · школьное демо</title>
   <script>try{if(localStorage.getItem('kuboschet:theme')==='child')document.documentElement.setAttribute('data-kubo-theme','child')}catch{}</script>
-  <link rel="stylesheet" href="peterson/components/ui.css?v=20261220-r45">
-  <link rel="stylesheet" data-kubo-style href="peterson/components/kubo-shell.css?v=20261220-r45">
-  <link rel="stylesheet" href="peterson/components/kubo-ambient-ui.css?v=20261220-r45">
-  <link rel="stylesheet" data-kubo-theme-style href="peterson/components/kubo-themes.css?v=20261220-r45">
-  <link rel="stylesheet" href="peterson/components/school.css?v=20261220-r45">
-  <script defer src="peterson/components/kubo-theme.js?v=20261220-r45"></script>
-  <script defer src="peterson/components/kubo-ambient.js?v=20261220-r45"></script>
-  <script defer src="peterson/components/kubo-ambient-ui.js?v=20261220-r45"></script>
-</head>
-<body class="kb-study kb-school">
+  <link rel="stylesheet" href="peterson/components/ui.css?v=20261221-p1">
+  <link rel="stylesheet" data-kubo-style href="peterson/components/kubo-shell.css?v=20261221-p1">
+  <link rel="stylesheet" href="peterson/components/kubo-ambient-ui.css?v=20261221-p1">
+  <link rel="stylesheet" data-kubo-theme-style href="peterson/components/kubo-themes.css?v=20261221-p1">
+  <link rel="stylesheet" href="peterson/components/school.css?v=20261221-p1">
+  <script defer src="peterson/components/kubo-theme.js?v=20261221-p1"></script>
+  <script defer src="peterson/components/kubo-ambient.js?v=20261221-p1"></script>
+  <script defer src="peterson/components/kubo-ambient-ui.js?v=20261221-p1"></script>
+<link rel="stylesheet" href="portal.css?v=20261221-p1"></head>
+<body class="portal-inner kb-study kb-school">
   <a class="kb-skip" href="#school-main">К содержанию</a>
   <header class="kb-shell">
     <div class="kb-shell-inner">
       <a class="kb-brand" href="school.html"><span class="kb-brand-mark" aria-hidden="true">◇</span><span>Свой маршрут</span></a>
-      <nav class="kb-primary" aria-label="Разделы учебного портала">
-        <a href="school.html" aria-current="page">Школа</a>
-        <a href="./">Тренажёр</a>
-        <a href="peterson/index.html?book=workbook">Петерсон</a>
-      </nav>
+      <nav class="kb-primary portal-global-bar" aria-label="Разделы учебного портала"><a data-portal-section="home" href="./">Главная</a><a data-portal-section="trainer" href="trainer.html">Тренажёр</a><a data-portal-section="textbook" href="materials.html?book=textbook">Учебники</a><a data-portal-section="workbook" href="materials.html?book=workbook">Рабочие тетради</a><a data-portal-section="school" href="school.html" aria-current="location">Кабинет</a></nav>
       <div class="kb-theme-switch" role="group" aria-label="Оформление">
         <button type="button" data-theme-option="child" aria-pressed="false">Тёмная</button>
         <button type="button" data-theme-option="adult" aria-pressed="true">Светлая</button>
@@ -61,7 +57,7 @@
           <button type="submit" class="primary school-enter">Начать маршрут <span aria-hidden="true">→</span></button>
           <p id="school-login-status" class="school-live" role="status" aria-live="polite" tabindex="-1"></p>
         </form>
-        <p id="school-privacy-note" class="school-privacy">Это открытое демо, а не защищённый аккаунт. Имя и код никуда не отправляются. Результаты школьного демо остаются в текущей вкладке до обновления.</p>
+        <p id="school-privacy-note" class="school-privacy">Это открытое демо, а не защищённый аккаунт. В этом браузере запоминается только ник. Код не сохраняется и не отправляется. Результаты школьного демо остаются в текущей вкладке до обновления.</p>
         <noscript><p class="school-privacy">Для пробного входа нужен JavaScript. <a href="peterson/index.html?book=workbook">Открыть задачи Петерсон</a> можно без входа.</p></noscript>
       </div>
     </section>
@@ -91,11 +87,10 @@
             <h3 id="school-math-title">Математика</h3>
             <p class="muted">Тренажёр и разборы Петерсон. Выбери, что сегодня потренировать.</p>
             <div class="school-route-links">
-              <a class="button primary" href="./">Тренажёр расчётов <span aria-hidden="true">→</span></a>
+              <a class="button primary" href="trainer.html">Тренажёр расчётов <span aria-hidden="true">→</span></a>
               <a class="button" href="peterson/columns.html">В столбик</a>
               <a class="button" href="peterson/index.html?book=textbook">Учебник Петерсон</a>
-              <a class="button" href="peterson/index.html?book=workbook&amp;year=2026">Тетради · издание 2026</a>
-              <a class="button" href="peterson/index.html?book=workbook&amp;year=2025">Тетради · справочно 2025</a>
+              <a class="button" href="peterson/virtual-workbook.html">Виртуальные тетради · 2025/26</a>
             </div>
           </article>
           <article class="panel school-route school-route-russian" aria-labelledby="school-russian-title">
@@ -140,7 +135,7 @@
             <p class="muted">Общего отчёта за семестр в демо пока нет. Открой существующий журнал математики, чтобы посмотреть сохранённые на этом устройстве попытки.</p>
             <div class="school-route-links">
               <a class="button primary" href="peterson/progress.html?book=workbook">Журнал Петерсон <span aria-hidden="true">→</span></a>
-              <a class="button" href="./">Тренажёр → кнопка «Журнал»</a>
+              <a class="button" href="trainer.html">Тренажёр → кнопка «Журнал»</a>
             </div>
           </article>
         </div>
@@ -153,6 +148,6 @@
     </section>
     <footer class="school-footer"><span>Школьный атлас / Свой маршрут</span><span>Открытое школьное демо · 3 класс</span></footer>
   </main>
-  <script type="module" src="peterson/components/school.mjs?v=20261220-r45"></script>
+  <script type="module" src="peterson/components/school.mjs?v=20261221-p1"></script>
 </body>
 </html>

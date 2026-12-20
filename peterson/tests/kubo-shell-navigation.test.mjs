@@ -6,13 +6,13 @@ import {readFileSync} from 'node:fs';
 const read=name=>readFileSync(new URL('../../'+name,import.meta.url),'utf8');
 const root='https://example.test/math-game/';
 const section=new URL('peterson/',root).href;
-const names=['index.html','books.html','peterson/index.html','peterson/lesson.html','peterson/progress.html','peterson/voices.html'];
+const names=['trainer.html','peterson/index.html','peterson/lesson.html','peterson/progress.html','peterson/columns.html'];
 const courseStyle=read('peterson/components/kubo-shell.css');
 function mockWorkers(){
  const stores=new Map();let online=true,positions=[];
  const response=url=>{
   const path=new URL(url).pathname;
-  const body=path==='/math-game/'||path==='/math-game/index.html'?'TRAINER':
+  const body=path==='/math-game/'||path==='/math-game/index.html'?'PORTAL':path==='/math-game/trainer.html'?'TRAINER':
    path==='/math-game/books.html'?'BOOKS':
    path.includes('kubo-shell.css')?'SHELL CSS':path.includes('kubo-nav.js')?'SHELL NAV':
    path.startsWith('/math-game/peterson/')?'PETERSON '+path.split('/').at(-1):'OTHER';
@@ -46,29 +46,30 @@ function mockWorkers(){
  }
  return {root:worker('sw.js',root),child:worker('peterson/sw.js',section),setOnline:state=>{online=state;},seen:()=>positions};
 }
-const token=/kubo-shell\.css\?v=([\w-]+)/.exec(read('index.html'))[1];
-test('original trainer and all academic templates share three visible navigation links',()=>{
+const token=/kubo-shell\.css\?v=([\w-]+)/.exec(read('trainer.html'))[1];
+test('original trainer and all current academic templates share five portal links',()=>{
  for(const page of names){
   const html=read(page);
-  assert.match(html,/class="kb-primary" aria-label="Разделы Кубосчёта"/);
-  assert.match(html,/data-section="trainer"[^>]+(?:\.\/|\.\.\/)"/);
-  assert.match(html,/data-section="textbook" href="(?:peterson\/)?index\.html\?book=textbook"/);
-  assert.match(html,/data-section="workbook" href="(?:peterson\/)?index\.html\?book=workbook"/);
+  assert.match(html,/class="kb-primary portal-global-bar" aria-label="Разделы учебного портала"/);
+  assert.match(html,/data-portal-section="trainer" href="(?:\.\.\/)?trainer\.html"/);
+  assert.match(html,/data-portal-section="textbook" href="(?:\.\.\/)?materials\.html\?book=textbook"/);
+  assert.match(html,/data-portal-section="workbook" href="(?:\.\.\/)?materials\.html\?book=workbook"/);
   assert.match(html,/class="kb-skip" href="#app"/);
   assert.match(html,/id="app" tabindex="-1"/);
   assert.ok(html.includes('kubo-shell.css?v='+token));
  }
- assert.match(read('index.html'),/id="journal" onclick="historyView\(\)"/);
- assert.match(read('index.html'),/id="sound" onclick="sound\(\)"/);
- assert.match(read('index.html'),/<canvas width=/);
+ assert.match(read('trainer.html'),/id="journal" onclick="historyView\(\)"/);
+ assert.match(read('trainer.html'),/id="sound" onclick="sound\(\)"/);
+ assert.match(read('trainer.html'),/<canvas width=/);
  assert.match(courseStyle,/min-height:44px/);
 });
 test('cold cache serves different trainer and books documents and both assets',async()=>{
  const w=mockWorkers();
  await w.root.install();await w.child.install();w.setOnline(false);
  assert.equal(await w.root.get('books.html?author=peterson&page=25'),'BOOKS');
- assert.equal(await w.root.get(root),'TRAINER');
- assert.equal(await w.root.get('index.html?x=1'),'TRAINER');
+ assert.equal(await w.root.get(root),'PORTAL');
+ assert.equal(await w.root.get('trainer.html'),'TRAINER');
+ assert.equal(await w.root.get('index.html?x=1'),'PORTAL');
  assert.equal(await w.root.get('peterson/index.html?book=workbook'),null);
  assert.equal(await w.child.get('peterson/voices.html'),'PETERSON voices.html');
  assert.equal(await w.child.get(root),null);
@@ -80,16 +81,17 @@ test('cold cache serves different trainer and books documents and both assets',a
 test('online books visit cannot replace the offline arithmetic game, or get replaced by it',async()=>{
  const w=mockWorkers();await w.root.install();
  assert.equal(await w.root.get('books.html?type=workbook'),'BOOKS');
- assert.equal(await w.root.get('index.html'),'TRAINER');
+ assert.equal(await w.root.get('index.html'),'PORTAL');
  assert.equal(await w.root.get('unrelated.html'),null);
  w.setOnline(false);
- assert.equal(await w.root.get(root),'TRAINER');
- assert.equal(await w.root.get('index.html?from=study'),'TRAINER');
+ assert.equal(await w.root.get(root),'PORTAL');
+ assert.equal(await w.root.get('trainer.html'),'TRAINER');
+ assert.equal(await w.root.get('index.html?from=study'),'PORTAL');
  assert.equal(await w.root.get('books.html?part=3'),'BOOKS');
 });
 
 test('a late close callback cannot clear the destination of a re-opened dialog',()=>{
- const js=read('index.html').split('let nextStudyPage=null')[1].split('function numberParts')[0];
+ const js=read('trainer.html').split('let nextStudyPage=null')[1].split('function numberParts')[0];
  let closeCallback;
  const dialog={open:true,showModal(){this.open=true;},addEventListener(name,fn){assert.equal(name,'close');closeCallback=fn;}};
  const context=vm.createContext({document:{getElementById:()=>dialog},$:()=>dialog,silence(){},run:{},introducing:false});
@@ -108,8 +110,8 @@ test('unlisted voice and legacy pages are not linked by any public screen or run
  const app=read('peterson/components/app.mjs');
  assert.doesNotMatch(app,/\b(?:books|voices)\.html\b/i);
  assert.match(app,/A\('index\.html','К выбору заданий','button'\)/);
- assert.match(app,/Открыть источник сверки \(ГДЗ\)/);
+ assert.doesNotMatch(app,/ГДЗ/i);
  assert.match(read('books.html'),/name="robots" content="noindex"/);
  assert.match(read('peterson/voices.html'),/name="robots" content="noindex(?:,|")/);
- assert.match(read('index.html'),/btn\('Карта 10 × 10','progressMap\(\)'\)/);
+ assert.match(read('trainer.html'),/btn\('Карта 10 × 10','progressMap\(\)'\)/);
 });

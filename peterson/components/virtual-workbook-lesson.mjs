@@ -1,11 +1,11 @@
-import {lessonReferenceCards,lessonReferenceCardUrl,validLessonReferenceCard} from './reference-mode.mjs?v=20261220-r45';
+import {lessonReferenceCards,lessonReferenceCardUrl,validLessonReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 
 const partThree=3;
 const overviewUrl='virtual-workbook.html?shelf=3&lesson=all';
 const pageShelf='virtual-workbook.html?shelf=3';
 const byLesson=lesson=>'virtual-workbook.html?shelf=3&lesson='+lesson;
 const course='Петерсон · 3 класс · Рабочая тетрадь, часть 3';
-const notice='Печатная страница не подтверждена. Сверь номер урока, задания и условие со своей тетрадью. Это справочный материал 2025 года, не издание 2026.';
+const notice='Печатная страница не подтверждена. Сверь номер урока, задания и условие со своей тетрадью. Это материал для сверки, не отметка о полноте печатного издания.';
 const normalizeLesson=value=>{
  if(value===undefined||value===null||value==='all')return null;
  const n=typeof value==='number'?value:typeof value==='string'&&/^[1-9]\d?$/u.test(value)?Number(value):0;
@@ -17,7 +17,7 @@ export async function renderLessonSheets({E,manifest,part,lesson,load,renderWrit
  if(typeof E!=='function')return [];
  const link=(href,text,cls)=>E('a',{href,class:cls},text);
  const p=(text,cls)=>E('p',{class:cls},text);
- const badge=()=>E('span',{class:'vp-stamp vw-status','data-state':'reference'},'Справочно 2025');
+ const badge=()=>E('span',{class:'vp-stamp vw-status','data-state':'reference'},'Подборка 2025/26');
  const title=(text,sub)=>E('header',{class:'vp-sheet-head'},
   E('div',{},p(course,'vp-kicker'),E('h1',{id:'vp-title'},text),p(sub,'vp-subtitle')),badge());
  const sheet=(head,...children)=>E('article',{class:'vp-sheet','aria-labelledby':'vp-title'},head,...children);
@@ -26,7 +26,7 @@ export async function renderLessonSheets({E,manifest,part,lesson,load,renderWrit
  const returnPages=()=>link(pageShelf,'← К страницам части 3');
  const returnLessons=()=>link(overviewUrl,'← Ко всем урокам без номера страницы');
  const noSheet=(text,chosen)=>[nav('Выбор виртуальной тетради',returnPages(),returnLessons()),
-  sheet(title(chosen?'Урок '+chosen+' · Справочно 2025':'Справочные уроки · 2025','Печатная страница не подтверждена'),
+  sheet(title(chosen?'Урок '+chosen+' · Подборка 2025/26':'Уроки · 2025/26','Печатная страница не подтверждена'),
    intro(),p(text,'vw-unavailable'))];
 
  const requested=normalizeLesson(lesson);
@@ -37,7 +37,7 @@ export async function renderLessonSheets({E,manifest,part,lesson,load,renderWrit
  if(requested===null){
   const lessons=[...new Set(rows.map(entry=>entry.lesson))];
   return [nav('Выбор виртуальной тетради',returnPages()),
-   sheet(title('Справочные уроки · 2025','Без подтверждённой привязки к печатным страницам'),intro(p('Выбери урок, чтобы открыть его задания.')),
+   sheet(title('Уроки · 2025/26','Без подтверждённой привязки к печатным страницам'),intro(p('Выбери урок, чтобы открыть его задания.')),
     E('section',{class:'vp-exercise vw-overview','aria-labelledby':'vw-unpaged-heading'},
      E('h2',{id:'vw-unpaged-heading'},'Уроки части 3'),
      E('ul',{class:'vw-overview-list'},lessons.map(n=>E('li',{class:'vw-overview-entry'},
@@ -84,7 +84,7 @@ export async function renderLessonSheets({E,manifest,part,lesson,load,renderWrit
  });
 
  return [nav('Выбор виртуальной тетради',returnLessons(),returnPages()),
-  sheet(title('Урок '+requested+' · Справочно 2025','Печатная страница не подтверждена'),
+  sheet(title('Урок '+requested+' · Подборка 2025/26','Печатная страница не подтверждена'),
    intro(p('Нажми на задание, чтобы открыть отдельный разбор.')),toggle,contents,
    validated.length<rows.length?p('Некоторые задания не открылись и не показаны.','vw-mode-note'):null)];
 }

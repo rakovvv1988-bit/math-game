@@ -3,13 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
-const files=['index.html','books.html','peterson/index.html','peterson/lesson.html','peterson/progress.html','peterson/voices.html','peterson/columns.html'];
+const files=['trainer.html','books.html','peterson/index.html','peterson/lesson.html','peterson/progress.html','peterson/voices.html','peterson/columns.html'];
 const read=path=>readFile(new URL('../../'+path,import.meta.url),'utf8');
 
 test('seven shared shells bootstrap before paint and load the theme CSS last',async()=>{
  for(const file of files){
   const html=await read(file),body=html.search(/<body\b/i),head=html.slice(0,body);
-  const cssTail=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/gi)].at(-1)?.[0];
+  const cssTail=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/gi)].map(x=>x[0]).filter(x=>!x.includes('portal.css')).at(-1);
   const r=/kubo-shell\.css\?v=([^"]+)/.exec(head)?.[1];
   const prefix=file.includes('/')?'components/':'peterson/components/';
   assert.ok(r,file);
@@ -22,12 +22,12 @@ test('seven shared shells bootstrap before paint and load the theme CSS last',as
   assert.ok(shell.includes('class="kb-theme-switch" role="group" aria-label="Оформление"'),file);
   assert.match(shell,/<button type="button" data-theme-option="child" aria-pressed="false">Тёмная<\/button>/);
   assert.match(shell,/<button type="button" data-theme-option="adult" aria-pressed="true">Светлая<\/button>/);
-  assert.equal((shell.match(/data-section=/g)??[]).length,3,file);
+  assert.equal(shell.includes('portal-global-bar')?(shell.match(/data-portal-section=/g)??[]).length:(shell.match(/data-section=/g)??[]).length,shell.includes('portal-global-bar')?5:3,file);
  }
 });
 
 const source=await read('peterson/components/kubo-theme.js');
-const firstHead=await read('index.html');
+const firstHead=await read('trainer.html');
 const boot=[...firstHead.slice(0,firstHead.search(/<body\b/i)).matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('kuboschet:theme'));
 function harness({saved,denyGet=false,denyWrite=false}={}){
  const key='kuboschet:theme',attributes=new Map([['data-kubo-theme','adult']]),store=new Map([['other:key','do-not-touch']]);

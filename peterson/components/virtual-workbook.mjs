@@ -1,15 +1,15 @@
-import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r45';
-import {virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,numberedWorkbookUrl,VIRTUAL_ROLLOUT_LIMIT,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261220-r45';
-import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261220-r45';
+import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261221-p1';
+import {virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,numberedWorkbookUrl,VIRTUAL_ROLLOUT_LIMIT,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';
+import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261221-p1';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r45';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261221-p1';
 
-import {REFERENCE_MODE,REFERENCE_NOTICE,referenceCards,validReferenceCard,sourceUrl} from './reference-mode.mjs?v=20261220-r45';
-import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261220-r45';
-import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261220-r45';
-import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261220-r45';
+import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
+import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261221-p1';
+import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261221-p1';
+import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
 
-const release='20261220-r45';
+const release='20261221-p1';
 const main=document.getElementById('virtual-page-main');
 const E=(tag,attrs={},...children)=>{
  const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));
@@ -89,65 +89,61 @@ function item(card,part,page,reference=false,writingSlots=null){
 const groupNumber=display=>display.replace(/[а-я*]+$/u,'');
 const fullHint={14:'Задание 2 продолжается на стр. 15.',24:'Задание 2 продолжается на стр. 25.',25:'Здесь заканчивается задание 2, начатое на стр. 24.'};
 const refSelection=(manifest,part,page)=>referenceCards(manifest,{book:'workbook',part,page});
-const years=['2025','2026'];
-const yearLabels={'2025':'Справочно · 2025','2026':'Режим · 2026'};
+const combinedLabel='Подборка 2025/26';
 const yearRows=(index,refs,part,page,year)=>year==='2025'?refSelection(refs,part,page):virtualWorkbookRows(index,part,page);
 const yearManifest=(index,refs,year)=>year==='2025'?refs:index;
+function bestYear(index,refs,part,page){
+ if(virtualWorkbookRows(index,part,page).length)return '2026';
+ return refSelection(refs,part,page).length?'2025':'2026';
+}
+const combinedUrl=(part,page)=>numberedWorkbookUrl(part,page,'2026');
 function overview(index,refs,state){
- const {shelf,range,year}=state, limit=VIRTUAL_ROLLOUT_LIMIT[shelf];
- const tabs=year?[year]:years;
+ const {shelf,range}=state, limit=VIRTUAL_ROLLOUT_LIMIT[shelf];
  const lastRange=Math.ceil(limit/16), current=Math.min(range,lastRange);
  const start=(current-1)*16+1,end=Math.min(current*16,limit);
  const allNumbers=Array.from({length:limit},(_,i)=>i+1);
- const shown=allNumbers.slice(start-1,end);
- const materialCount=where=>allNumbers.filter(page=>yearRows(index,refs,shelf,page,where).length>0).length;
- main.replaceChildren(A(catalog(shelf,start,year??'2026'),'← Обычный каталог','vp-back'),sheet(
-  title(heading,'Виртуальная тетрадь','Открывается каждый номер, с 1-го по '+limit+'-й','Часть '+shelf),
+ const info=page=>{
+  const year=bestYear(index,refs,shelf,page);
+  return {page,year,count:yearRows(index,refs,shelf,page,year).length};
+ };
+ const all=allNumbers.map(info),shown=all.slice(start-1,end);
+ main.replaceChildren(A('../materials.html?book=workbook','← Ко всем рабочим тетрадям','vp-back'),sheet(
+  title(heading,'Виртуальная тетрадь','Подборка 2025/26 · один лист для каждого номера','Часть '+shelf),
   E('div',{class:'vw-overview'},
-   P('Выбери номер и год. Листы без добавленных заданий тоже можно открыть. Материалы 2025 года приведены справочно.','vw-overview-note'),
-   E('nav',{class:'vw-overview-filter','aria-label':'Часть тетради'},...[1,2,3].map(p=>E('a',{href:overviewHref(p,1,year),'aria-current':p===shelf?'page':null},'Часть '+p))),
-   E('nav',{class:'vw-overview-filter vw-year-filter','aria-label':'Год тетради'},...[null,...years].map(y=>E('a',{
-    href:overviewHref(shelf,current,y),'aria-current':(y??null)===(year??null)?'page':null},y??'Оба года'))),
-   E('p',{class:'vw-overview-count'},tabs.map(y=>y+': '+(yearManifest(index,refs,y)?materialCount(y)+' из '+limit+' с заданиями':'список заданий не загрузился')).join(' · ')),
+   P('Выбери страницу. Если есть сверенный вариант, он откроется первым. Все номера открываются, даже если на листе пока нет заданий.','vw-overview-note'),
+   E('nav',{class:'vw-overview-filter','aria-label':'Часть тетради'},...[1,2,3].map(p=>E('a',{href:overviewHref(p,1),'aria-current':p===shelf?'page':null},'Часть '+p))),
+   E('p',{class:'vw-overview-count'},'Листы с заданиями: '+all.filter(x=>x.count).length+' из '+limit+'.'),
    E('nav',{class:'vw-overview-ranges','aria-label':'Диапазон страниц'},Array.from({length:lastRange},(_,i)=>E('a',{
-    href:overviewHref(shelf,i+1,year),'aria-current':i+1===current?'page':null},(i*16+1)+'–'+Math.min((i+1)*16,limit)))),
-   E('ul',{class:'vw-overview-list vw-every-page-list'},shown.map(page=>E('li',{class:'vw-overview-entry'},
-    E('strong',{class:'vw-page-number'},'Страница '+page),
-    E('div',{class:'vw-page-year-links'},tabs.map(y=>{
-     const count=yearRows(index,refs,shelf,page,y).length, state=count?(y==='2025'?'reference':'exact-partial'):'unavailable';
-     const hint=count?'Заданий: '+count:yearManifest(index,refs,y)?'Пока без заданий':'Список недоступен';
-     return E('a',{href:numberedWorkbookUrl(shelf,page,y),class:'vw-page-year-link','data-state':state,
-      'aria-label':'Страница '+page+', '+y+' — '+hint},E('strong',{},y),S('vw-page-year-hint',hint));
-    }))))),
-   nav('Другие диапазоны',current>1?A(overviewHref(shelf,current-1,year),'← Предыдущие страницы'):null,
-    current<lastRange?A(overviewHref(shelf,current+1,year),'Следующие страницы →'):null),
+    href:overviewHref(shelf,i+1),'aria-current':i+1===current?'page':null},(i*16+1)+'–'+Math.min((i+1)*16,limit)))),
+   E('ul',{class:'vw-overview-list vw-every-page-list'},shown.map(({page,year,count})=>E('li',{class:'vw-overview-entry'},
+    E('a',{href:combinedUrl(shelf,page),class:'vw-page-year-link vw-combined-page-link','data-state':count?(year==='2026'?'exact-partial':'reference'):'unavailable'},
+     E('strong',{class:'vw-page-number'},'Страница '+page),
+     S('vw-page-year-hint',count?'Заданий: '+count:'Пока без заданий'),
+     E('span',{'aria-hidden':'true'},'→'))))),
+   nav('Другие диапазоны',current>1?A(overviewHref(shelf,current-1),'← Предыдущие страницы'):null,
+    current<lastRange?A(overviewHref(shelf,current+1),'Следующие страницы →'):null),
    shelf===3?A(unpagedVirtualUrl(),'Виртуальные листы по урокам без номера страницы','vp-back'):null)));
-}
-function sheetYearNav(part,page,year){
- return E('nav',{class:'vw-overview-filter vw-sheet-years','aria-label':'Та же страница в другом году'},
-  years.map(y=>E('a',{href:numberedWorkbookUrl(part,page,y),'aria-current':year===y?'page':null},yearLabels[y])));
 }
 function blankSheet(part,page,year,reason){
  const reference=year==='2025';
  const known=reason==='empty';
  const titleText=known?'Задания пока не добавлены':'Задания сейчас недоступны';
- const detail=known?(reference?'Для этого номера пока нет справочных заданий 2025 года.':
-  'Для этого номера пока нет заданий, сверенных с тетрадью 2026 года.'):
+ const detail=known?(reference?'Для этого номера пока нет заданий в этом варианте.':
+  'Для этого номера пока нет сверенных заданий.'):
   'Не удалось прочитать список или сверить данные. Попробуй обновить страницу.';
- return sheet(title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,'Виртуальный лист',yearLabels[year]),
-  sheetYearNav(part,page,year),E('section',{class:'vw-blank-paper','aria-labelledby':'vw-blank-title'},
+ return sheet(title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,'Виртуальный лист',combinedLabel),
+  E('section',{class:'vw-blank-paper','aria-labelledby':'vw-blank-title'},
    E('h2',{id:'vw-blank-title'},titleText),P(detail,'vp-disclosure'),
    known?P('Это не значит, что печатная страница пустая.','vp-disclosure'):null,
    reference&&part===3?A(unpagedVirtualUrl(),'Посмотреть справочные листы по урокам без номера страницы','vp-back'):null),
-  E('footer',{class:'vp-sheet-foot'},E('span',{class:'vw-note'},yearLabels[year]),
+  E('footer',{class:'vp-sheet-foot'},E('span',{class:'vw-note'},combinedLabel),
    E('span',{class:'vp-folio','aria-label':'Страница '+page},page)));
 }
 async function render(){
  const state=parseVirtualWorkbook(new URLSearchParams(location.search));
  if(!state)return failure('Выбери номер страницы и часть в указателе виртуальной тетради.');
  if(state.lessonView){
-  document.title=state.lesson==null?'Листы по урокам · Часть 3 · Справочно 2025':'Урок '+state.lesson+' · Часть 3 · Справочно 2025';
-  document.getElementById('vw-header-workbook').setAttribute('href',catalog(3,1,'2025'));
+  document.title=state.lesson==null?'Листы по урокам · Часть 3 · 2025/26':'Урок '+state.lesson+' · Часть 3 · 2025/26';
   const manifest=await json('registry/REFERENCE_LESSON_INDEX_2025.json').catch(()=>null);
   const elements=await renderLessonSheets({E,manifest,part:3,lesson:state.lesson,load:json,renderWriting:renderVirtualWriting});
   if(!Array.isArray(elements)||!elements.length)return failure('Справочные карточки этого урока пока не открылись.');
@@ -156,17 +152,19 @@ async function render(){
  }
  const [index,refs]=await Promise.all([json('registry/engine-index.json').catch(()=>null),json('registry/REFERENCE_INDEX_2025.json').catch(()=>null)]);
  if(state.overview)return overview(index,refs,state);
- const {part,page,reference=false}=state, year=reference?'2025':'2026';
- const sheetIndex=()=>indexLink('Все виртуальные страницы',part,page,year);
- const yearsNav=()=>sheetYearNav(part,page,year);
- const sheetNav=()=>nav('Выбор раздела',A(catalog(part,page,year),'← К обычному списку этой страницы'),sheetIndex());
+ const {part,page}=state;
+ const explicitYear=new URLSearchParams(location.search).get('year');
+ const year=explicitYear??bestYear(index,refs,part,page), reference=year==='2025';
+ const sheetIndex=()=>indexLink('Все виртуальные страницы',part,page);
+
+ const sheetNav=()=>nav('Выбор раздела',A('../materials.html?book=workbook','← Ко всем рабочим тетрадям'),sheetIndex());
  const adjacent=(target,previous)=>{
-  const href=numberedWorkbookUrl(part,target,year);
+  const base=numberedWorkbookUrl(part,target,explicitYear??'2026');
+  const href=base&&explicitYear==='2026'?base+'&year=2026':base;
   return href?A(href,previous?'← Страница '+target:'Страница '+target+' →'):null;
  };
  const neighbors=()=>nav('Соседние виртуальные страницы',adjacent(page-1,true),sheetIndex(),adjacent(page+1,false));
- document.getElementById('vw-header-workbook').setAttribute('href',catalog(part,page,year));
- document.title=iso(part,page)+' · Виртуальная тетрадь · '+year;
+ document.title=iso(part,page)+' · Виртуальная тетрадь · 2025/26';
  const rows=yearRows(index,refs,part,page,year);
  const blank=reason=>main.replaceChildren(sheetNav(),blankSheet(part,page,year,reason),neighbors());
  if(!rows.length)return blank(yearManifest(index,refs,year)?'empty':'retry');
@@ -176,13 +174,13 @@ async function render(){
  const selection={book:'workbook',part,page};
  const full=!reference&&accepted.length===rows.length&&canVerifyExactPageClosure(selection)&&await json('registry/EXACT_PAGE_CLOSURE_PUBLIC.json')
   .then(proof=>verifyExactPageClosure(proof,selection,rows,p=>byPath.get(p))).catch(()=>false);
- const caption=reference?'Справочный лист · Номер для ориентира':pageTitles[part+'/'+page]??'Работаем в тетради';
+ const caption=reference?'Сверь условие со своим экземпляром':pageTitles[part+'/'+page]??'Работаем в тетради';
  const allCards=accepted.map(r=>byPath.get(r.path));
- const sourceLink=reference?sourceUrl(allCards[0].source_url):null;
+
  if(!reference&&part===2&&page===27&&accepted.length===rows.length&&paper27Ready(allCards)){
   main.replaceChildren(sheetNav(),sheet(
-   title('Петерсон · 3 класс · Тетрадь, часть 2','Страница 27','Урок 14 · Решение задач','2026 · Сверено по фото'),
-   yearsNav(),renderPaper27(E,allCards),E('footer',{class:'vp-sheet-foot'},
+   title('Петерсон · 3 класс · Тетрадь, часть 2','Страница 27','Урок 14 · Решение задач',combinedLabel),
+   renderPaper27(E,allCards),E('footer',{class:'vp-sheet-foot'},
    E('span',{class:'vw-note'},'Авторская рисованная версия. Фотография не опубликована.'),
    E('span',{class:'vp-folio','aria-label':'Страница 27'},'27'))),
    neighbors());
@@ -206,17 +204,16 @@ async function render(){
   toggle.setAttribute('aria-pressed',String(show));
  });
  main.replaceChildren(sheetNav(),
-  sheet(E('div',{class:'vw-illustrated-head'},title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,caption,reference?'Справочно · 2025':'2026 · '+(full?'все задания сверены':'частичный лист')),workbookMarginArt(allCards)),
-  yearsNav(),
+  sheet(E('div',{class:'vw-illustrated-head'},title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,caption,combinedLabel),workbookMarginArt(allCards)),
   E('div',{class:'vp-intro'},P('Нажми прямо на задание, чтобы решить его.'),
-   P(reference?REFERENCE_NOTICE:full?'Авторская рисованная версия, не скан. Все задания этого печатного листа сверены.':
+   P(reference?'Номер и условие сверь со своим экземпляром.':full?'Авторская рисованная версия, не скан. Все задания этого печатного листа сверены.':
    'Авторская рисованная версия, не скан. Здесь только сверенные задания: полнота печатной страницы пока не подтверждена.','vp-disclosure'),
    !reference&&part===1?P('Условия сверены с изданием 2026; независимая перепроверка решений ещё не завершена.','vp-disclosure'):null,
    !reference&&part===2&&fullHint[page]?P(fullHint[page],'vp-disclosure'):null,toggle),
   contents,
   accepted.length<rows.length?P('Часть заданий не удалось открыть.','vw-mode-note'):null,
   !full&&!reference?E('div',{class:'vw-unavailable'},P('Остальные задания на этот лист не добавлены.','vw-note')):null,
-  E('footer',{class:'vp-sheet-foot'},sourceLink?A(sourceLink,'Справочный источник · ГДЗ 2025'):E('span',{class:'vw-note'},'Рабочая тетрадь · Издание 2026'),
+  E('footer',{class:'vp-sheet-foot'},E('span',{class:'vw-note'},'Рабочая тетрадь · 2025/26'),
   E('span',{class:'vp-folio','aria-label':'Страница '+page},page))),
   neighbors());
 }

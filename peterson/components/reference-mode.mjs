@@ -1,11 +1,11 @@
-import {familyKey} from './core.mjs?v=20261220-r45';
+import {familyKey} from './core.mjs?v=20261221-p1';
 export const REFERENCE_MODE='reference-2025';
-export const REFERENCE_LABEL='По решебнику 2025 · сверь с тетрадью';
-export const REFERENCE_NOTICE='Номер, страницу и условие сверь со своей тетрадью. Соответствие конкретному изданию 2026 года не подтверждено.';
+export const REFERENCE_LABEL='Подборка 2025/26 · сверь условие';
+export const REFERENCE_NOTICE='Номер, страницу и условие сверь со своей тетрадью.';
 export const LESSON_ONLY_LOCATOR='lesson-only';
 export const LESSON_ONLY_VIEW='reference-lessons';
 export const LESSON_ONLY_LABEL='По номеру урока (страница не подтверждена)';
-export const LESSON_ONLY_NOTICE='Печатная страница не подтверждена. Сверь номер урока, задания и условие со своей тетрадью. Это справочный разбор 2025 года, не отметка о покрытии издания 2026 года.';
+export const LESSON_ONLY_NOTICE='Печатная страница не подтверждена. Сверь номер урока, задания и условие со своей тетрадью. Это материал для сверки, не отметка о полноте печатного издания.';
 export const isReferenceId=id=>typeof id==='string'&&/^peterson-ref2025-workbook-[123]-[a-z0-9-]+$/.test(id);
 function partPath(id,part){return 'data/reference-2025/workbook/part-'+part+'/'+id+'.json'}
 export function sourceUrl(raw){

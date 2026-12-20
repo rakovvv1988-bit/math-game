@@ -53,12 +53,12 @@ test('catalog grid discovers reference-only pages across all parts with the orig
  assert.equal(link(both.id),undefined);
  assert.match(root.textContent,/Карточки 2026: 1/);
  assert.match(root.textContent,/Полнота страницы не сверена/);
- const year=y=>find(x=>x.tag==='button'&&x.textContent===`${y}`)[0];
+ const year=y=>find(x=>x.tag==='button'&&x.textContent===(y===2025?'Для сверки':'Сверенные'))[0];
  year(2025).handlers.click();
  assert.equal(link(id),undefined);assert.equal(location.searchParams.get('page'),'6');
  assert.equal(link(both.id)?.attrs.href,'lesson.html?mode=reference-2025&id='+both.id);
  page(7).handlers.click();
- assert.match(root.textContent,/Открыть издание 2026/);
+ assert.match(root.textContent,/Открыть виртуальн/);
  for(let i=0;i<refs.length;i++){
   const part=select('Часть');part.value=String(i+1);part.handlers.change();
   const entry=refs[i],tile=page(entry.page);assert.match(tile.textContent,/Р/);assert.doesNotMatch(tile.textContent,/✓/);

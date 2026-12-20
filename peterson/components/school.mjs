@@ -1,3 +1,4 @@
+import {readPortalSession,savePortalDemo,clearPortalDemo,normalizePortalDemoName} from './portal-session.mjs?v=20261221-p1';
 // Static school demo. This is not authentication: the public code just opens a sample.
 const DEMO_PASSWORD = '12345';
 export const SCHOOL_QUESTIONS = Object.freeze([
@@ -6,12 +7,8 @@ export const SCHOOL_QUESTIONS = Object.freeze([
   Object.freeze({ prompt:'Выбери букву, чтобы получилось слово «щ_ка».', options:Object.freeze(['ю','у']), correct:1, word:'щука', rule:'В сочетаниях ЧУ и ЩУ пишем У.' }),
 ]);
 
-export function validSchoolName(value) {
-  return typeof value === 'string' && Array.from(value).length <= 40 &&
-    /^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._'’\-]*$/u.test(value);
-}
-
-export function mountSchoolDemo(doc) {
+export const validSchoolName=value=>typeof value==='string'&&normalizePortalDemoName(value)===value;
+export function mountSchoolDemo(doc,storage) {
   const id = name => doc.getElementById(name);
   const login = id('school-login'), form = id('school-login-form'), name = id('school-name'),
     password = id('school-password'), status = id('school-login-status'),
@@ -155,6 +152,10 @@ export function mountSchoolDemo(doc) {
       focus(password);
       return;
     }
+    savePortalDemo(storage,nickname);
+    enterDemo(nickname,true);
+  });
+  function enterDemo(nickname,moveFocus=false) {
     entered = true;
     name.value = '';
     person.textContent = 'Демо: ' + nickname;
@@ -163,11 +164,12 @@ export function mountSchoolDemo(doc) {
     updateStats();
     drawPractice();
     setRole('student');
-    focus(person);
-  });
+    if(moveFocus)focus(person);
+  }
   roleButtons.forEach(control => control.addEventListener('click',() => setRole(control.dataset.schoolRole,true)));
   logout.addEventListener('click', () => {
     if (!entered) return;
+    if(readPortalSession(storage)&&!clearPortalDemo(storage))return;
     entered = false;
     renderToken++;
     position = 0;
@@ -187,6 +189,16 @@ export function mountSchoolDemo(doc) {
     focus(name);
   });
   updateStats();
+  const previous=readPortalSession(storage);
+  if(previous)enterDemo(previous.name);
+  doc.defaultView?.addEventListener('pageshow',()=>{
+    const active=readPortalSession(storage);
+    if(active&&!entered)enterDemo(active.name);
+    else if(!active&&entered&&previous)logout.click();
+  });
 }
 
-if (typeof document !== 'undefined') mountSchoolDemo(document);
+if (typeof document !== 'undefined') {
+ let storage;try{storage=globalThis.localStorage}catch{}
+ mountSchoolDemo(document,storage);
+}
