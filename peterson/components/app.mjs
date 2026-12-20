@@ -26,6 +26,16 @@ const pagePreviews=()=>json('registry/PAGE_PREVIEWS.json').catch(()=>({pages:{}}
 const cardURL=id=>'lesson.html?'+new URLSearchParams({id});
 const route=(view,s)=>view+'.html?'+new URLSearchParams(s);
 const catalogSelection=s=>({...normalizeSelection(s),year:String(s?.year)==='2025'?'2025':'2026'});
+const VIRTUAL_P27='page27.html';
+const VIRTUAL_P27_FROM='virtual-p27';
+const VIRTUAL_P27_CARDS=new Set(['1-1a','1-1b','1-2','1-3a','1-3b','1-4-star'].map(exercise=>'peterson-ref2025-workbook-2-027-'+exercise));
+function fromVirtualP27(p,card){
+ return p.getAll('mode').length===1&&p.get('mode')===REFERENCE_MODE&&
+  p.getAll('id').length===1&&p.get('id')===card.id&&
+  p.getAll('from').length===1&&p.get('from')===VIRTUAL_P27_FROM&&
+  !['locator','book','part','page','lesson'].some(key=>p.has(key))&&
+  card.mode===REFERENCE_MODE&&card.book==='workbook'&&card.part===2&&card.page===27&&VIRTUAL_P27_CARDS.has(card.id);
+}
 const validPath=p=>typeof p==='string'&&/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(p)&&!p.includes('..');
 function select(label,values,selected){
  const s=E('select',{name:label},values.map(([v,t])=>E('option',{value:v},t)));s.value=String(selected);return [E('label',{},label,s),s];
@@ -158,8 +168,14 @@ async function catalog(){
  outTitle.textContent=BOOKS[q.book]+', часть '+q.part+' · страница '+q.page;
  const yearJump=B(refYear?'Открыть издание 2026':'Открыть справочный режим 2025',()=>chooseYear(otherYear),{class:'button catalog-year-jump'});
  const empty=refYear?(q.book==='textbook'?'Для учебника нет проверенных справочных карточек 2025.':'На этой странице пока нет справочных карточек 2025.'):'На этой странице пока нет проверенных карточек издания 2026.';
+ const virtualReady=q.book==='workbook'&&q.part===2&&q.page===27&&
+  [...VIRTUAL_P27_CARDS].every(id=>extra.some(row=>row.id===id));
+ const virtualLink=virtualReady&&(refYear||!filtered.length)?E('div',{class:'catalog-year-empty'},
+  P('Авторская схема страницы 27 по справочным разборам 2025. Это не скан и не подтверждённая страница издания 2026.','muted'),
+  A(VIRTUAL_P27,refYear?'Открыть виртуальную страницу':'Открыть виртуальную страницу · справочно 2025',refYear?'button primary':'button')):null;
  mount(outBody,
   refYear?P(REFERENCE_NOTICE,'muted'):null,
+  virtualLink,
   q.page>limit?P('Этот номер пришёл из старой ссылки. В указателе этой части есть страницы 1–'+limit+'.','muted'):
   rows.length?E('ul',{class:'exercise-list','aria-label':refYear?'Справочные задания по ГДЗ 2025':'Проверенные задания издания 2026'},rows.map(x=>exactRow(x,refYear))):
   E('div',{class:'catalog-year-empty'},P(empty,'muted'),yearJump),
@@ -244,7 +260,8 @@ async function lesson(){
   const now=performance.now();a=updateAttempt(a,{type:'time',ms:document.hidden?0:Math.min(now-last,30000)});last=now;
   let ok=saveAttempt(localStorage,key,a);saved.textContent=ok?'Записано на этом устройстве':'Запись на этом устройстве не удалась';
  };
- const saved=P('Сохраняется на этом устройстве','muted'), top=E('div',{class:'row topbar'},A(lessonOnly?lessonReferenceCatalogUrl(c.part,c.lesson):route('index',s),'← К выбору','button'),saved);
+ const fromVirtual=fromVirtualP27(params,c);
+ const saved=P('Сохраняется на этом устройстве','muted'), top=E('div',{class:'row topbar'},A(fromVirtual?VIRTUAL_P27:lessonOnly?lessonReferenceCatalogUrl(c.part,c.lesson):route('index',s),fromVirtual?'← К виртуальной странице':'← К выбору','button'),saved);
  const status=E('p',{'aria-live':'polite',class:'muted'},a.status),mentor=E('strong',{},mentorNames[voice]),stage=E('section',{class:'panel','aria-label':'Текущий шаг'}),actions=E('div',{class:'actions','aria-label':'Режим работы'});
  const reader=createDeviceReader(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance);
  const sayText=E('p',{class:'muted','aria-live':'polite'});
