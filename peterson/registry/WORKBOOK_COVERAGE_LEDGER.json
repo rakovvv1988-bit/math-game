@@ -7234,5 +7234,12 @@
     "practiceChecks": 60,
     "printEditionVerified": false,
     "sourceProvenance": "Legacy exercise-to-page locator and separately selected GDZ advanced 2025 variant; no exact 2026 claim."
-  }
+  },
+  "derivedIndexCounts": {
+    "pageSlots": 192,
+    "exactCards": 90,
+    "referenceCards": 95,
+    "candidateCards": 0
+  },
+  "snapshotLabel": "reference-approval"
 }
