@@ -1,0 +1,125 @@
+{
+  "id": "peterson-ref2025-workbook-2-051-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 32. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 51,
+  "exercise": "2",
+  "topic": "Подходящие значения",
+  "type": "reference_exercise",
+  "prompt_summary": "Рассматривай целые неотрицательные числа. Укажи подходящие значения для k < 5, x + 0 = x, y : 2 = 51 и 9 − m > 6.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "k: 0, 1, 2, 3, 4",
+      "explanation": "Все числа от нуля до четырёх меньше пяти.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Все числа от нуля до четырёх меньше пяти.",
+      "subtitles": "Все числа от нуля до четырёх меньше пяти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x: любое из рассматриваемых чисел",
+      "explanation": "Добавить ноль — не изменить число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Добавить ноль — не изменить число.",
+      "subtitles": "Добавить ноль — не изменить число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "y = 51 × 2 = 102",
+      "explanation": "Умножь частное на делитель и проверь делением.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь частное на делитель и проверь делением.",
+      "subtitles": "Умножь частное на делитель и проверь делением.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "9 − m > 6: m = 0, 1, 2",
+      "explanation": "При m = 3 получится 6, но нам нужно больше шести. Большие m уже не подойдут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "При m = 3 получится 6, но нам нужно больше шести. Большие m уже не подойдут.",
+      "subtitles": "При m = 3 получится 6, но нам нужно больше шести. Большие m уже не подойдут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "а) k от 0 до 4, б) любое допустимое x.",
+      "в) y = 102, г) m от 0 до 2."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "k: 0, 1, 2, 3, 4",
+      "x: любое из рассматриваемых чисел",
+      "y = 51 × 2 = 102",
+      "9 − m > 6: m = 0, 1, 2"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "k: 0, 1, 2, 3, 4",
+      "x: любое из рассматриваемых чисел",
+      "y = 51 × 2 = 102",
+      "9 − m > 6: m = 0, 1, 2"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Если y:3=7, чему равно y?",
+      "answer": 21
+    },
+    {
+      "prompt": "Какое наибольшее целое неотрицательное k удовлетворяет k<10?",
+      "answer": 9
+    },
+    {
+      "prompt": "9−m>6 при m=3?",
+      "answer": "нет"
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-32/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

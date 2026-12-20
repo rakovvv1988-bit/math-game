@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-2-046-1-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 28. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 46,
+  "exercise": "1.1",
+  "topic": "Составные единицы времени",
+  "type": "reference_exercise",
+  "prompt_summary": "Сведи две сложные меры времени к одной единице в каждом примере.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "(2 × 24 + 5) × 60 + 45 = 3 225 мин",
+      "explanation": "Сутки преврати в часы, часы в минуты, затем прибавь остаток минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сутки преврати в часы, часы в минуты, затем прибавь остаток минут.",
+      "subtitles": "Сутки преврати в часы, часы в минуты, затем прибавь остаток минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 × 3 600 + 36 × 60 + 24 = 27 384 с",
+      "explanation": "В каждом часе 3600 секунд, в минуте — 60.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждом часе 3600 секунд, в минуте — 60.",
+      "subtitles": "В каждом часе 3600 секунд, в минуте — 60.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    3225,
+    27384
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Минут в первом",
+      "Секунд во втором"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "(2 × 24 + 5) × 60 + 45 = 3 225 мин",
+      "7 × 3 600 + 36 × 60 + 24 = 27 384 с"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "(2 × 24 + 5) × 60 + 45 = 3 225 мин",
+      "7 × 3 600 + 36 × 60 + 24 = 27 384 с"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2 сут. 2 ч. Сколько минут?",
+      "answer": 3000
+    },
+    {
+      "prompt": "7 мин 16 с. Сколько секунд?",
+      "answer": 436
+    },
+    {
+      "prompt": "2 ч 2 мин 5 с. Сколько секунд?",
+      "answer": 7325
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-28/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

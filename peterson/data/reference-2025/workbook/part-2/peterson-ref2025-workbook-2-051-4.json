@@ -1,0 +1,130 @@
+{
+  "id": "peterson-ref2025-workbook-2-051-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 32. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 51,
+  "exercise": "4",
+  "topic": "Подстановка в четыре выражения",
+  "type": "reference_exercise",
+  "prompt_summary": "Вычисли выражения после подстановки: 58 486 + 974 569; 23 216 342 − 15 981; 26 040 × 900; 303 600 : 6.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "58 486 + 974 569 = 1 033 055",
+      "explanation": "Учитывай перенос в соседний разряд.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Учитывай перенос в соседний разряд.",
+      "subtitles": "Учитывай перенос в соседний разряд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "23 216 342 − 15 981 = 23 200 361",
+      "explanation": "Записывай единицы под единицами, десятки под десятками.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Записывай единицы под единицами, десятки под десятками.",
+      "subtitles": "Записывай единицы под единицами, десятки под десятками.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "26 040 × 900 = 23 436 000",
+      "explanation": "Умножь на девять и на сто.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь на девять и на сто.",
+      "subtitles": "Умножь на девять и на сто.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "303 600 : 6 = 50 600",
+      "explanation": "После сноса цифры запиши в частном ноль, если делитель больше текущего числа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После сноса цифры запиши в частном ноль, если делитель больше текущего числа.",
+      "subtitles": "После сноса цифры запиши в частном ноль, если делитель больше текущего числа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1033055,
+    23200361,
+    23436000,
+    50600
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а",
+      "б",
+      "в",
+      "г"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "58 486 + 974 569 = 1 033 055",
+      "23 216 342 − 15 981 = 23 200 361",
+      "26 040 × 900 = 23 436 000",
+      "303 600 : 6 = 50 600"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "58 486 + 974 569 = 1 033 055",
+      "23 216 342 − 15 981 = 23 200 361",
+      "26 040 × 900 = 23 436 000",
+      "303 600 : 6 = 50 600"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "510 + 614",
+      "answer": 1124
+    },
+    {
+      "prompt": "30 090 − 990",
+      "answer": 29100
+    },
+    {
+      "prompt": "16 000 : 4",
+      "answer": 4000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-32/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

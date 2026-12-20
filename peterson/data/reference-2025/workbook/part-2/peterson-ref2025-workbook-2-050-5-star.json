@@ -1,0 +1,119 @@
+{
+  "id": "peterson-ref2025-workbook-2-050-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 31. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 50,
+  "exercise": "5*",
+  "topic": "Возраст трёх поколений",
+  "type": "reference_exercise",
+  "prompt_summary": "Вместе троим 115 лет; отцу с дедом 102 года; отцу с сыном 53 года. Найди возраста и три разницы.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "115 − 102 = 13",
+      "explanation": "В сумме 102 нет сына, поэтому разница даёт его возраст.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В сумме 102 нет сына, поэтому разница даёт его возраст.",
+      "subtitles": "В сумме 102 нет сына, поэтому разница даёт его возраст.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "115 − 53 = 62; 53 − 13 = 40",
+      "explanation": "В сумме 53 нет деда; из этой же суммы вычти сына, чтобы получить отца.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В сумме 53 нет деда; из этой же суммы вычти сына, чтобы получить отца.",
+      "subtitles": "В сумме 53 нет деда; из этой же суммы вычти сына, чтобы получить отца.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "62 − 40 = 22; 40 − 13 = 27; 62 − 13 = 49",
+      "explanation": "Сравни возрасты попарно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сравни возрасты попарно.",
+      "subtitles": "Сравни возрасты попарно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    13,
+    62,
+    40,
+    22,
+    27,
+    49
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Сын",
+      "Дед",
+      "Отец",
+      "Дед старше отца",
+      "Отец старше сына",
+      "Сын младше деда"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "115 − 102 = 13",
+      "115 − 53 = 62; 53 − 13 = 40",
+      "62 − 40 = 22; 40 − 13 = 27; 62 − 13 = 49"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "115 − 102 = 13",
+      "115 − 53 = 62; 53 − 13 = 40",
+      "62 − 40 = 22; 40 − 13 = 27; 62 − 13 = 49"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Троим 100, двум старшим 87. Сколько младшему?",
+      "answer": 13
+    },
+    {
+      "prompt": "Возраст 64 и 39. На сколько лет старше первый?",
+      "answer": 25
+    },
+    {
+      "prompt": "Двоим вместе 57 лет. Одному 43. Сколько второму?",
+      "answer": 14
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-31/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "peterson-ref2025-workbook-2-048-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 29. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 48,
+  "exercise": "1",
+  "topic": "Значения переменной",
+  "type": "reference_exercise",
+  "prompt_summary": "Перечисли положительные делители 12 и натуральные числа меньше 5. В этой задаче натуральными считаем 1, 2, 3 и так далее.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "12 = 1 × 12 = 2 × 6 = 3 × 4",
+      "explanation": "Из каждой пары выпиши оба множителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из каждой пары выпиши оба множителя.",
+      "subtitles": "Из каждой пары выпиши оба множителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1, 2, 3, 4",
+      "explanation": "Пять не подходит: нужно строго меньше. Ноль не включаем в указанный ряд натуральных чисел.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Пять не подходит: нужно строго меньше. Ноль не включаем в указанный ряд натуральных чисел.",
+      "subtitles": "Пять не подходит: нужно строго меньше. Ноль не включаем в указанный ряд натуральных чисел.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Делители: 1, 2, 3, 4, 6, 12.",
+      "Натуральные числа меньше пяти: 1, 2, 3, 4."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "12 = 1 × 12 = 2 × 6 = 3 × 4",
+      "1, 2, 3, 4"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "12 = 1 × 12 = 2 × 6 = 3 × 4",
+      "1, 2, 3, 4"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Делится ли 18 на 6 без остатка?",
+      "answer": "да"
+    },
+    {
+      "prompt": "Назови наибольший положительный делитель 15, меньший 15.",
+      "answer": 5
+    },
+    {
+      "prompt": "Натуральное число непосредственно перед 8?",
+      "answer": 7
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-29/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
