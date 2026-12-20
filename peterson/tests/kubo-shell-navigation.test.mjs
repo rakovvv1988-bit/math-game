@@ -100,3 +100,16 @@ test('a late close callback cannot clear the destination of a re-opened dialog',
  dialog.open=false;closeCallback();
  assert.equal(vm.runInContext('nextStudyPage',context),null);
 });
+test('unlisted voice and legacy pages are not linked by any public screen or runtime fallback',()=>{
+ const htmlPages=[...names,'school.html','peterson/columns.html','peterson/studies/legacy-rectangle-count.html'];
+ for(const page of htmlPages){
+  assert.doesNotMatch(read(page),/<a\b[^>]*\bhref\s*=\s*["']?[^"'<>\s]*\b(?:books|voices)\.html\b/i,page);
+ }
+ const app=read('peterson/components/app.mjs');
+ assert.doesNotMatch(app,/\b(?:books|voices)\.html\b/i);
+ assert.match(app,/A\('index\.html','К выбору заданий','button'\)/);
+ assert.match(app,/Открыть источник сверки \(ГДЗ\)/);
+ assert.match(read('books.html'),/name="robots" content="noindex"/);
+ assert.match(read('peterson/voices.html'),/name="robots" content="noindex(?:,|")/);
+ assert.match(read('index.html'),/btn\('Карта 10 × 10','progressMap\(\)'\)/);
+});
