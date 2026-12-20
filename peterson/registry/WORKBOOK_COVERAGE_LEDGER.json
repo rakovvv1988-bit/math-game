@@ -3845,7 +3845,7 @@
         "17": {
           "exactStatus": "has_verified_cards",
           "referenceStatus": "no_reference_cards",
-          "pageClosure": "not_certified",
+          "pageClosure": "certified_content_at_snapshot",
           "legacyExerciseLocators": [
             {
               "display": "4",
@@ -3902,12 +3902,7 @@
               "cardId": "peterson-workbook-2-017-6-star"
             }
           ],
-          "holds": [
-            {
-              "scope": "completeness",
-              "reason": "Exact cards exist, but total printed exercise and subpart inventory not yet certified."
-            }
-          ],
+          "holds": [],
           "subtaskInventoryStatus": "unverified_total"
         },
         "18": {
@@ -4221,7 +4216,7 @@
         "23": {
           "exactStatus": "has_verified_cards",
           "referenceStatus": "no_reference_cards",
-          "pageClosure": "not_certified",
+          "pageClosure": "certified_content_at_snapshot",
           "legacyExerciseLocators": [
             {
               "display": "4",
@@ -4272,12 +4267,7 @@
               "cardId": "peterson-workbook-2-023-6-star"
             }
           ],
-          "holds": [
-            {
-              "scope": "completeness",
-              "reason": "Exact cards exist, but total printed exercise and subpart inventory not yet certified."
-            }
-          ],
+          "holds": [],
           "subtaskInventoryStatus": "unverified_total"
         },
         "24": {
@@ -10712,7 +10702,7 @@
     "referenceCards": 536,
     "candidateCards": 0
   },
-  "snapshotLabel": "r19",
+  "snapshotLabel": "r20",
   "independentQaChecks": [
     {
       "draftCommit": "2b48f43ab3657c4faf5e7cec4b55b899921c2456",

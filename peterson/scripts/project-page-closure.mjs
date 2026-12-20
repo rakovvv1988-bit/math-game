@@ -7,6 +7,8 @@ import {digestExactPageCard,exactClosureInputs,verifyExactPageClosure} from '../
 const allowedCoverage=new Set(['automatic','automatic_with_worked_layout','automatic_with_original_schematic','manual_worked']);
 const shortStamp='0'.repeat(64);
 const exactLeaves={
+ 17:{groups:[['4','4а','4б','4в','4г'],['5','5'],['6*','6*']]},
+ 23:{groups:[['4','4а','4б'],['5','5а','5б'],['6*','6*']]},
  24:{annotation:'continuesOnNextPage',groups:[['1','1.1','1.2','1.3','1.4*'],['2','2.1','2.2']]},
  25:{annotation:'continuedFromPreviousPage',groups:[['2','2.3','2.4*'],['3','3'],['4','4'],['5','5а','5б'],['6*','6*']]},
 };
@@ -16,7 +18,8 @@ async function projectLeaf(evidence,registry,load,page,subtle){
  const candidates=evidence.audits.filter(x=>x?.book===q.book&&x.part===q.part&&x.page===page);
  if(candidates.length!==1)throw Error('No unique p'+page+' exact audit');
  const [leaf]=candidates;
- if(leaf.fullLeafVerified!==true||leaf.independentReview!=='passed'||leaf[annotation]!=='2')throw Error('No independent full-leaf approval on p'+page);
+ if(leaf.fullLeafVerified!==true||leaf.independentReview!=='passed'
+  ||!['continuesOnNextPage','continuedFromPreviousPage'].every(key=>key===annotation?leaf[key]==='2':!Object.hasOwn(leaf,key)))throw Error('No independent full-leaf approval or annotation mismatch on p'+page);
  if(!Array.isArray(leaf.groups)||JSON.stringify(leaf.groups.map(x=>[x?.display,...(x?.subtasks??[])]))!==JSON.stringify(groups))throw Error('Printed group membership changed on p'+page);
  if(!Array.isArray(leaf.subtasks))throw Error('No printed subtasks on p'+page);
  const items=leaf.subtasks.map(x=>{
@@ -24,7 +27,7 @@ async function projectLeaf(evidence,registry,load,page,subtle){
   if(!Array.isArray(positions)||positions.length===0||positions.some(pos=>!Number.isInteger(pos?.units)||pos.units<1||pos.units>12||!allowedCoverage.has(pos.coverage)))throw Error('Invalid printed position evidence on p'+page);
   return {display:x.display,cardId:x.cardId,positions:positions.reduce((n,pos)=>n+pos.units,0),manual:positions.reduce((n,pos)=>n+(pos.coverage==='manual_worked'?pos.units:0),0),digest:shortStamp};
  });
- const proof={version:1,...q,year:2026,isbn:leaf.isbn,fullLeafVerified:true,independentReview:'passed',contentStatus:leaf.contentStatus,[annotation]:'2',items};
+ const proof={version:1,...q,year:2026,isbn:leaf.isbn,fullLeafVerified:true,independentReview:'passed',contentStatus:leaf.contentStatus,...(annotation?{[annotation]:'2'}:{}),items};
  const entries=registry?.books?.workbook?.[q.part]?.filter?.(x=>x?.page===page);
  const ready=exactClosureInputs(proof,q,entries);
  if(!ready)throw Error('Exact index no longer matches proof on p'+page);
@@ -37,8 +40,9 @@ export async function projectExactPageClosure(evidence,registry,load,{subtle=web
  if(evidence?.version!==1||evidence.kind!=='exact-edition-page-content-audits'||evidence.edition?.year!==2026||!Array.isArray(evidence.audits))throw Error('Unsupported exact closure audit');
  const first=await projectLeaf(evidence,registry,load,24,subtle);
  const next=await projectLeaf(evidence,registry,load,25,subtle);
- // Preserve the original p24 root as input for the old p24-only reader; p25 is a separately validated record.
- return {...first,additionalAudits:[next]};
+ // Preserve the original p24 record and the first additional audit (p25).
+ const more=await Promise.all([17,23].map(page=>projectLeaf(evidence,registry,load,page,subtle)));
+ return {...first,additionalAudits:[next,...more]};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const src=new URL('../registry/EXACT_PAGE_CLOSURE_EVIDENCE.json',import.meta.url);

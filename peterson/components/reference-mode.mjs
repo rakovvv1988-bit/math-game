@@ -1,4 +1,4 @@
-import {familyKey} from './core.mjs?v=20261220-r19';
+import {familyKey} from './core.mjs?v=20261220-r20';
 export const REFERENCE_MODE='reference-2025';
 export const REFERENCE_LABEL='По решебнику 2025 · сверь с тетрадью';
 export const REFERENCE_NOTICE='Номер, страницу и условие сверь со своей тетрадью. Соответствие конкретному изданию 2026 года не подтверждено.';

@@ -14,10 +14,11 @@ const evidence=await read('registry/EXACT_PAGE_CLOSURE_EVIDENCE.json');
 const registry=await read('registry/engine-index.json');
 const entries=registry.books.workbook[2].filter(x=>x.page===24), star=entries.find(x=>x.exercise==='1.4*');
 const entries25=registry.books.workbook[2].filter(x=>x.page===25),q25={...q,page:25};
-const cards=new Map(await Promise.all([...entries,...entries25].map(async e=>[e.path,await read(e.path)])));
+const entriesFor=page=>registry.books.workbook[2].filter(x=>x.page===page);
+const cards=new Map(await Promise.all([17,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
 const load=path=>structuredClone(cards.get(path));
 
-test('independent source proof reproduces exactly from six current approved cards and printed positions',async()=>{
+test('all examined exact source proofs reproduce; p24 remains a six-card independent audit',async()=>{
  assert.deepEqual(await projectExactPageClosure(evidence,registry,load),proof);
  assert.ok(await verifyExactPageClosure(proof,q,entries,load,signer));
  assert.equal(proof.items.length,6);assert.equal(proof.items.reduce((n,x)=>n+x.manual,0),2);
@@ -25,7 +26,7 @@ test('independent source proof reproduces exactly from six current approved card
 });
 test('wrong page, textbook, unknown/missing proof, pending confirmation and untrusted editions fail closed before fetching cards',async()=>{
  let calls=0;const tryLoad=()=>{calls++;return {}};
- for(const where of [{...q,page:1},{...q,page:23},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
+ for(const where of [{...q,page:1},{...q,page:22},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
   assert.equal(canVerifyExactPageClosure(where),false);assert.equal(await verifyExactPageClosure(proof,where,entries,tryLoad,signer),false);
  }
  for(const p of [null,{...proof,isbn:'978-5-09-128687-8'},{...proof,independentReview:'pending'},{...proof,fullLeafVerified:false},{...proof,contentStatus:'partial'},{...proof,continuesOnNextPage:'1'},{...proof,items:proof.items.slice(1)},{...proof,items:[...proof.items.slice(1),proof.items[1]]}]){
@@ -92,5 +93,53 @@ test('p25 closure notice explains the continuation and no badge is produced for 
  const E=(tag,attrs,text)=>({tag,attrs,text});
  const [head,note]=exactClosureBadge(E,25);
  assert.equal(head.text,'Все задания на этой странице сверены');assert.match(note.text,/Здесь заканчивается № 2, начатый на стр\. 24/);
- for(const p of [1,2,23,26,34])assert.deepEqual(exactClosureBadge(E,p),[]);
+ for(const p of [1,2,22,26,34])assert.deepEqual(exactClosureBadge(E,p),[]);
+});
+
+test('p17 and p23 each require independently verified exact cards; neither claims exercise continuation',async()=>{
+ for(const [page,count,positions,manual] of [[17,6,9,0],[23,5,12,8]]){
+  const selection={...q,page},cardsForPage=entriesFor(page),leaf=proof.additionalAudits.find(a=>a.page===page);
+  assert.equal(leaf.items.length,count);
+  assert.equal(leaf.items.reduce((n,x)=>n+x.positions,0),positions);
+  assert.equal(leaf.items.reduce((n,x)=>n+x.manual,0),manual);
+  assert.equal(leaf.continuedFromPreviousPage,undefined);
+  assert.equal(leaf.continuesOnNextPage,undefined);
+  assert.ok(await verifyExactPageClosure(proof,selection,cardsForPage,load,signer));
+  assert.equal(await verifyExactPageClosure(proof,selection,cardsForPage.slice(1),load,signer),false);
+  for(const key of ['continuedFromPreviousPage','continuesOnNextPage']){
+   const falseContinuation={...proof,additionalAudits:proof.additionalAudits.map(x=>x===leaf?{...leaf,[key]:'2'}:x)};
+   assert.equal(await verifyExactPageClosure(falseContinuation,selection,cardsForPage,load,signer),false);
+   const falseEvidence={...evidence,audits:evidence.audits.map(x=>x.page===page?{...x,[key]:'2'}:x)};
+   await assert.rejects(projectExactPageClosure(falseEvidence,registry,load),/annotation mismatch/);
+  }
+  const E=(tag,attrs,text)=>({tag,attrs,text}),[head,note]=exactClosureBadge(E,page);
+  assert.equal(head.text,'Все задания на этой странице сверены');
+  assert.match(note.text,new RegExp('стр\. '+page));
+  assert.doesNotMatch(note.text,/продолжается|заканчивается|стр\. 2[45]/);
+  assert.match(note.text,/Озвучка в эту отметку не входит/);
+ }
+});
+
+test('p23 proof fails closed after every manual position is lost, including with a recomputed stamp',async()=>{
+ const selection={...q,page:23},leaf=proof.additionalAudits.find(a=>a.page===23),exact=entriesFor(23);
+ const model=[
+  ['4а',x=>{x.notebook.digits.pop()}],['4а',x=>{x.notebook.lines.pop()}],
+  ['4б',x=>{x.notebook.digits.pop()}],['4б',x=>{x.notebook.lines.pop()}],
+  ['5а',x=>{x.notebook.lines.shift()}],['5б',x=>{x.notebook.lines.shift()}],
+  ['6*',x=>{x.answer.criteria=x.answer.criteria.map(v=>v.replace('Самый лёгкий назван первым, ',''))}],
+  ['6*',x=>{x.answer.criteria=x.answer.criteria.map(v=>v.replace('самый тяжёлый последним.',''))}],
+ ];
+ for(const [display,erase] of model){
+  const row=exact.find(x=>x.exercise===display),card=load(row.path);
+  erase(card);
+  const loadWithGap=path=>path===row.path?card:load(path);
+  const digest=await digestExactPageCard(card,webcrypto.subtle);
+  assert.equal(await verifyExactPageClosure(proof,selection,exact,loadWithGap,signer),false,display);
+  const rewritten={...leaf,items:leaf.items.map(x=>x.cardId===row.id?{...x,digest}:x)};
+  const republished={...proof,additionalAudits:proof.additionalAudits.map(x=>x===leaf?rewritten:x)};
+  assert.equal(await verifyExactPageClosure(republished,selection,exact,loadWithGap,signer),false,display);
+ }
+ const row=exact.find(x=>x.exercise==='6*'),card=load(row.path);
+ card.answer.criteria[2]+=' Даже если изменился только вспомогательный критерий, нужен повторный аудит.';
+ assert.equal(await verifyExactPageClosure(proof,selection,exact,path=>path===row.path?card:load(path),signer),false);
 });

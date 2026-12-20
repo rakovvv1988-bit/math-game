@@ -1,6 +1,6 @@
-import {answerShape,fieldsOf} from './archetypes.mjs?v=20261220-r19';
-import {isApproved} from './core.mjs?v=20261220-r19';
-import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r19';
+import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r20';
+import {isApproved} from './core.mjs?v=20261220-r20';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r20';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -159,6 +159,16 @@ export function knownWorkbookHolds(manifest,selection,exactEntries=[],referenceE
 const CLOSURE_ISBN='978-5-09-128688-5';
 const closurePart=2;
 const closurePlans={
+ 17:{rows:[
+  ['4а','4a',1,0],['4б','4b',1,0],['4в','4c',1,0],['4г','4d',1,0],['5','5',1,0],['6*','6-star',4,0],
+ ]},
+ 23:{rows:[
+  ['4а','4a',3,2,['division-angle','original-multiplication']],
+  ['4б','4b',3,2,['division-angle','original-multiplication']],
+  ['5а','5a',2,1,['construct-add-sub-equation']],
+  ['5б','5b',2,1,['construct-add-sub-equation']],
+  ['6*','6-star',2,2,['lightest-animal','heaviest-animal']],
+ ]},
  24:{annotation:'continuesOnNextPage',rows:[
   ['1.1','1-1',4,0],['1.2','1-2',2,1],['1.3','1-3',2,0],
   ['1.4*','1-4-star',1,0],['2.1','2-1',4,0],['2.2','2-2',2,1],
@@ -191,11 +201,11 @@ export function exactClosureInputs(manifest,selection,entries){
  const page=selection.page,plan=closurePlans[page],proof=closurePageProof(manifest,page);
  if(proof?.version!==1||proof.book!=='workbook'||proof.part!==closurePart||proof.page!==page
   ||proof.year!==2026||proof.isbn!==CLOSURE_ISBN||proof.fullLeafVerified!==true||proof.independentReview!=='passed'
-  ||proof.contentStatus!=='complete_printed_exercise_coverage'||proof[plan.annotation]!=='2'
-  ||(page===24?proof.continuedFromPreviousPage!=null:proof.continuesOnNextPage!=null)
+  ||proof.contentStatus!=='complete_printed_exercise_coverage'
+  ||!['continuesOnNextPage','continuedFromPreviousPage'].every(key=>key===plan.annotation?proof[key]==='2':!Object.hasOwn(proof,key))
   ||!Array.isArray(proof.items)||proof.items.length!==plan.rows.length||!Array.isArray(entries)||entries.length!==plan.rows.length)return null;
  const inputs=[];
- for(const [display,suffix,positions,manual] of plan.rows){
+ for(const [display,suffix,positions,manual,manualChecks] of plan.rows){
   const id='peterson-workbook-2-'+('0'+page)+'-'+suffix,path='data/workbook/part-2/'+id+'.json';
   const lines=proof.items.filter(item=>item?.cardId===id);
   const known=entries.filter(item=>item?.id===id);
@@ -203,13 +213,80 @@ export function exactClosureInputs(manifest,selection,entries){
   if(lines.length!==1||known.length!==1||stamp.display!==display||stamp.positions!==positions||stamp.manual!==manual
    ||typeof stamp.digest!=='string'||!/^[a-f0-9]{64}$/.test(stamp.digest)||indexed.page!==page
    ||indexed.exercise!==display||indexed.path!==path)return null;
-  inputs.push({id,path,display,positions,manual,digest:stamp.digest});
+  inputs.push({id,path,display,positions,manual,digest:stamp.digest,...(manualChecks===undefined?{}:{manualChecks})});
  }
  return inputs;
 }
+const workedText=value=>typeof value==='string'?value.toLowerCase().replace(/ё/g,'е').replace(/\s+/gu,''):'';
+const paperLines=card=>Array.isArray(card.notebook?.lines)?card.notebook.lines.map(v=>workedText(typeof v==='string'?v:v?.text)):[];
+const workedSteps=card=>Array.isArray(card.steps)?card.steps.map(x=>workedText(typeof x==='string'?x:x?.operation??x?.math??x?.action)):[];
+function workedAngle(card){
+ const v=card.visualization,n=card.notebook;
+ if(v?.kind!=='division'||n?.layout!=='division'||v.dividend!==n.dividend||v.divisor!==n.divisor)return false;
+ const d=divisionArchetype(v.dividend,v.divisor);
+ const complete=rows=>Array.isArray(rows)&&rows.length===d.rows.length&&d.rows.every((r,i)=>{
+  const x=rows[i];
+  return x?.current===r.partial&&x.digit===r.digit&&x.subtract===r.product&&x.remainder===r.remainder;
+ });
+ return d.quotient===card.answer&&v.quotient===d.quotient&&n.quotient===d.quotient&&d.remainder===0
+  &&complete(v.digits)&&complete(n.digits);
+}
+function workedOriginalProduct(card){
+ const {kind,dividend,divisor,scale}=card.visualization??{};
+ if(kind!=='division'||![dividend,divisor,scale,card.answer].every(x=>Number.isSafeInteger(x)&&x>0))return false;
+ const lhs=dividend*scale,rhs=divisor*scale;
+ if(!Number.isSafeInteger(lhs)||!Number.isSafeInteger(rhs)||card.answer*rhs!==lhs)return false;
+ const product=card.answer+'×'+rhs+'='+lhs;
+ return paperLines(card).includes('проверка:'+product)&&workedSteps(card).includes(product);
+}
+function workedConstructedEquation(card){
+ const v=card.visualization,problem=workedText(v?.problems?.[0]);
+ const equation=problem.match(/^x([+−])(\d+)=(\d+)$/u);
+ if(v?.kind!=='equations'||!equation||!Number.isSafeInteger(card.answer))return false;
+ const [_,op,a,b]=equation;
+ return Number.isSafeInteger(+a)&&Number.isSafeInteger(+b)&&card.answer+(op==='+'?+a:-a)===+b
+  &&paperLines(card).includes(problem)&&workedSteps(card).includes(problem);
+}
+function workedEndpoint(card,heaviest){
+ const raw=card.visualization?.terms;
+ if(card.visualization?.kind!=='sequence'||!Array.isArray(raw)||raw.length!==4)return false;
+ const terms=Array.from(raw,workedText);
+ if(terms.some(x=>!/^[а-я]+$/u.test(x))||new Set(terms).size!==terms.length)return false;
+ const name=terms[heaviest?terms.length-1:0],role=heaviest?'самыйтяжелый':'самыйлегкий',place=heaviest?'последним':'первым';
+ const hasCriterion=criteriaOf(card.answer).map(workedText).some(x=>x.includes(role+'назван'+place)||x.includes(role+place));
+ const notebook=paperLines(card);
+ return hasCriterion&&notebook.includes(terms.join('<'))&&workedSteps(card).includes(terms.join('<'))
+  &&notebook.some(line=>line.startsWith('ответ:')&&line.slice('ответ:'.length).split(/[,.!?;]/u).includes(name+role));
+}
+const manualCoverageChecks=Object.freeze({
+ 'division-angle':workedAngle,
+ 'original-multiplication':workedOriginalProduct,
+ 'construct-add-sub-equation':workedConstructedEquation,
+ 'lightest-animal':card=>workedEndpoint(card,false),
+ 'heaviest-animal':card=>workedEndpoint(card,true),
+});
+// A paper position is not a digital field. The new named checks are opt-in per
+// reviewed row; the two original p24 examples keep their established proof.
+export function matchesExactClosureAnswerShape(card,row,{legacyWorked=false}={}){
+ const {positions,manual,manualChecks}=row??{};
+ if(!Number.isSafeInteger(positions)||positions<1||!Number.isSafeInteger(manual)||manual<0||manual>positions)return false;
+ try{
+  const fields=fieldsOf(answerShape(card.answer,card.input)),open=fields.filter(f=>f.manual).length;
+  if(fields.length-open!==positions-manual)return false;
+  if(manualChecks===undefined)return open===0&&(manual===0||legacyWorked===true);
+  if(!Array.isArray(manualChecks)||manualChecks.length!==manual)return false;
+  const checks=Array.from(manualChecks);
+  if(new Set(checks).size!==manual||checks.some(key=>typeof key!=='string'||!Object.hasOwn(manualCoverageChecks,key)))return false;
+  const light=checks.includes('lightest-animal'),heavy=checks.includes('heaviest-animal');
+  if(light||heavy){
+   if(!light||!heavy||manual!==2||positions!==2||open!==1||card.answer?.type!=='open'||card.input?.kind!=='open')return false;
+  }else if(open!==0)return false;
+  return checks.every(key=>manualCoverageChecks[key](card));
+ }catch{return false;}
+}
 function closureCardShape(card,row,page){
- const fields=fieldsOf(answerShape(card.answer,card.input));
- if(fields.length!==row.positions-row.manual||fields.some(f=>f.manual))return false;
+ const legacyWorked=page===24&&(row.display==='1.2'||row.display==='2.2');
+ if(!matchesExactClosureAnswerShape(card,row,{legacyWorked}))return false;
  if(page===24&&row.display==='1.4*')return card.visualization?.kind==='marked_segment'&&Array.isArray(card.visualization.labels)
   &&card.visualization.labels.join(',')==='А,Б,В,Г,Д,Е'&&card.answer===15;
  if(page===25&&row.display==='2.4*')return card.visualization?.kind==='triangle_fan'
@@ -231,9 +308,13 @@ export async function verifyExactPageClosure(proof,selection,entries,load,{subtl
 }
 export function exactClosureBadge(E,page=24){
  if(!Number.isInteger(page)||!Object.hasOwn(closurePlans,page))return [];
- const note=page===25?
-  'Рабочая тетрадь 2026 года, часть 2, стр. 25. Здесь заканчивается № 2, начатый на стр. 24. Озвучка в эту отметку не входит.':
-  'Рабочая тетрадь 2026 года, часть 2, стр. 24. № 2 продолжается на стр. 25. Письменные проверки сверяются по образцу; озвучка в эту отметку не входит.';
+ const notes={
+  17:'Рабочая тетрадь 2026 года, часть 2, стр. 17. Озвучка в эту отметку не входит.',
+  23:'Рабочая тетрадь 2026 года, часть 2, стр. 23. Письменные решения и ответ на № 6* сверяются по образцу, без автоматической оценки. Озвучка в эту отметку не входит.',
+  24:'Рабочая тетрадь 2026 года, часть 2, стр. 24. № 2 продолжается на стр. 25. Письменные проверки сверяются по образцу; озвучка в эту отметку не входит.',
+  25:'Рабочая тетрадь 2026 года, часть 2, стр. 25. Здесь заканчивается № 2, начатый на стр. 24. Озвучка в эту отметку не входит.',
+ };
+ const note=notes[page];
  return [E('p',{class:'closure-badge'},'Все задания на этой странице сверены'),E('p',{class:'muted closure-note'},note)];
 }
 
