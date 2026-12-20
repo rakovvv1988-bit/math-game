@@ -1,0 +1,163 @@
+{
+  "id": "peterson-ref2025-workbook-3-034-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-18-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 34,
+  "exercise": "5",
+  "topic": "Умножение, скобки и деление уголком",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 420×(230570−512×450):7. Запиши порядок действий. В тетради изобрази умножения столбиком и деление уголком.",
+  "hints": [
+    "В скобках сначала умножение.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "512×450=230400",
+      "explanation": "В скобках сначала умножение.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "512",
+          "450",
+          "0",
+          "25600",
+          "204800",
+          "= 230400"
+        ]
+      },
+      "narration": "В скобках сначала умножение.",
+      "subtitles": "В скобках сначала умножение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "230570−230400=170",
+      "explanation": "Получаем небольшой остаток внутри скобок.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "−",
+        "masks": [
+          "230570",
+          "230400",
+          "= 170"
+        ]
+      },
+      "narration": "Получаем небольшой остаток внутри скобок.",
+      "subtitles": "Получаем небольшой остаток внутри скобок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "420×170=71400",
+      "explanation": "Умножаем после вычисления скобок.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "420",
+          "170",
+          "0",
+          "29400",
+          "42000",
+          "= 71400"
+        ]
+      },
+      "narration": "Умножаем после вычисления скобок.",
+      "subtitles": "Умножаем после вычисления скобок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7:7=1; 1<7; 14:7=2",
+      "explanation": "Начинаем с первой цифры, после неё меньшая делителя единица даёт ноль в частном. Приписываем следующую цифру 4 к её остатку: 14:7=2. Затем опускаем ещё два нуля по одному.",
+      "check": null,
+      "visual_state": {
+        "kind": "long_division",
+        "dividend": 71400,
+        "divisor": 7
+      },
+      "narration": "Начинаем с первой цифры, после неё меньшая делителя единица даёт ноль в частном. Приписываем следующую цифру 4 к её остатку: 14:7=2. Затем опускаем ещё два нуля по одному.",
+      "subtitles": "Начинаем с первой цифры, после неё меньшая делителя единица даёт ноль в частном. Приписываем следующую цифру 4 к её остатку: 14:7=2. Затем опускаем ещё два нуля по одному.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "71400:7=10200",
+      "explanation": "Деление завершено, проверка 10200×7=71400.",
+      "check": null,
+      "visual_state": {
+        "kind": "long_division",
+        "dividend": 71400,
+        "divisor": 7
+      },
+      "narration": "Деление завершено, проверка 10200×7=71400.",
+      "subtitles": "Деление завершено, проверка 10200×7=71400.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 10200,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "512×450=230400",
+      "230570−230400=170",
+      "420×170=71400",
+      "7:7=1; 1<7; 14:7=2",
+      "71400:7=10200"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "48×(90−7×12):6=?",
+      "answer": 48
+    },
+    {
+      "prompt": "60×(900−25×32):5=?",
+      "answer": 1200
+    },
+    {
+      "prompt": "70×(1200−23×50):7=?",
+      "answer": 500
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-18/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

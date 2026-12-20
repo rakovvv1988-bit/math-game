@@ -1,0 +1,177 @@
+{
+  "id": "peterson-ref2025-workbook-3-035-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-19-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 35,
+  "exercise": "3",
+  "topic": "Программа действий и два столбика",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 156×401−925×(238−30):8 и запиши порядок действий.",
+  "hints": [
+    "Скобки сначала.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "238−30=208",
+      "explanation": "Скобки сначала.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Скобки сначала.",
+      "subtitles": "Скобки сначала.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "156×401=62556",
+      "explanation": "Слева умножаем с сохранением разряда сотен.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "156",
+          "401",
+          "156",
+          "0",
+          "62400",
+          "= 62556"
+        ]
+      },
+      "narration": "Слева умножаем с сохранением разряда сотен.",
+      "subtitles": "Слева умножаем с сохранением разряда сотен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "925×208=192400",
+      "explanation": "Справа умножаем на вычисленную разность.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "925",
+          "208",
+          "7400",
+          "0",
+          "185000",
+          "= 192400"
+        ]
+      },
+      "narration": "Справа умножаем на вычисленную разность.",
+      "subtitles": "Справа умножаем на вычисленную разность.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "192400:8",
+      "explanation": "Делим правое произведение уголком.",
+      "check": null,
+      "visual_state": {
+        "kind": "long_division",
+        "dividend": 192400,
+        "divisor": 8
+      },
+      "narration": "Делим правое произведение уголком.",
+      "subtitles": "Делим правое произведение уголком.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "192400:8=24050",
+      "explanation": "Проверка умножением: 24050×8=192400.",
+      "check": null,
+      "visual_state": {
+        "kind": "long_division",
+        "dividend": 192400,
+        "divisor": 8
+      },
+      "narration": "Проверка умножением: 24050×8=192400.",
+      "subtitles": "Проверка умножением: 24050×8=192400.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "62556−24050=38506",
+      "explanation": "Вычитание выполняем в последнюю очередь.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "−",
+        "masks": [
+          "62556",
+          "24050",
+          "= 38506"
+        ]
+      },
+      "narration": "Вычитание выполняем в последнюю очередь.",
+      "subtitles": "Вычитание выполняем в последнюю очередь.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 38506,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "238−30=208",
+      "156×401=62556",
+      "925×208=192400",
+      "192400:8",
+      "192400:8=24050",
+      "62556−24050=38506"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "28×201−45×(36−20):8=?",
+      "answer": 5538
+    },
+    {
+      "prompt": "42×101−30×(50−26):6=?",
+      "answer": 4122
+    },
+    {
+      "prompt": "62×201−25×(78−30):8=?",
+      "answer": 12312
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-19/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
