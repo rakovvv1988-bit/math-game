@@ -1,8 +1,8 @@
 /* This worker is intentionally scoped to peterson/; never touch legacy caches/storage. */
-const RELEASE='20261220-r7', NAME='kuboschet-peterson-v7';
+const RELEASE='20261220-r8', NAME='kuboschet-peterson-v8';
 const base=self.registration.scope,baseURL=new URL(base),missingOK=new Set(['registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json']);
 const pages=['index.html','lesson.html','progress.html'];
-const versioned=['components/app.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json',...missingOK];
+const versioned=['components/app.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/workbook-coverage.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json',...missingOK];
 const versionedPath=path=>{const u=new URL(path,base);u.searchParams.set('v',RELEASE);return u.href};
 const fresh=u=>new Request(u,{cache:'reload'});
 self.addEventListener('install',event=>event.waitUntil((async()=>{
