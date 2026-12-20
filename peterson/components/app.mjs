@@ -33,7 +33,8 @@ async function catalog(){
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
  const n=E('input',{type:'number',min:1,max:999,step:1,required:'',value:s.page,name:'page'});
- const shot=E('div'),secondary=E('div'),worklistSlot=E('div');let currentPhoto,photoKey,closureVerification,viewVersion=0;
+ const shot=E('div'),secondary=E('div'),worklistSlot=E('div');let currentPhoto,photoKey,closureManifest,viewVersion=0;
+ const checkedLeaves=new Map();
  const out=E('div',{id:'peterson-selected-exercises','aria-live':'polite'}), box=E('form',{class:'selectors'},l,l2,E('label',{},'Страница',n),E('button',{class:'primary'},'Показать'));
  const pageGrid=createWorkbookGrid({E,manifest:data,referenceManifest:referenceData,onPage:page=>{n.value=page;update()}});
  function update(){
@@ -52,8 +53,9 @@ async function catalog(){
  const closureStatus=canCheck?E('div',{'aria-live':'polite'}, E('p',{class:'worklist-status'},'Разборы есть. Полнота страницы не сверена.')):null;
  mount(worklistSlot,createWorkbookPageWorklist(E,overview,knownWorkbookHolds(holds,q,filtered,extra),closureStatus));
  if(closureStatus){
-  closureVerification??=json('registry/EXACT_PAGE_CLOSURE_PUBLIC.json').then(proof=>verifyExactPageClosure(proof,q,filtered,json)).catch(()=>false);
-  closureVerification.then(passed=>{if(passed&&viewVersion===thisView)closureStatus.replaceChildren(...exactClosureBadge(E))});
+  closureManifest??=json('registry/EXACT_PAGE_CLOSURE_PUBLIC.json').catch(()=>null);
+  if(!checkedLeaves.has(q.page))checkedLeaves.set(q.page,closureManifest.then(proof=>verifyExactPageClosure(proof,q,filtered,json)).catch(()=>false));
+  checkedLeaves.get(q.page).then(passed=>{if(passed&&viewVersion===thisView)closureStatus.replaceChildren(...exactClosureBadge(E,q.page))});
  }
  secondary.replaceChildren();if(extra.length)secondary.append(E('section',{class:'panel reference-panel','aria-label':REFERENCE_LABEL},P('Отдельный режим','eyebrow'),h(REFERENCE_LABEL),P(REFERENCE_NOTICE,'muted'),E('ul',{class:'list'},extra.map(x=>E('li',{},A(referenceCardUrl(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:'')))))));
  }
