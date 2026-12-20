@@ -1,0 +1,128 @@
+{
+  "id": "peterson-ref2025-workbook-3-024-2b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-13-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 24,
+  "exercise": "2б",
+  "topic": "Таблица стоимости и формула",
+  "type": "guided_practice",
+  "prompt_summary": "Ручка стоит 15 ₽. Заполни стоимость для 1, 2, 3 и 4 ручек. В тетради обобщи до n ручек и выведи формулу для цены a ₽.",
+  "hints": [
+    "Стоимость каждый раз увеличивается на 15 ₽.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "15, 30, 45, 60",
+      "explanation": "Стоимость каждый раз увеличивается на 15 ₽.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Стоимость каждый раз увеличивается на 15 ₽.",
+      "subtitles": "Стоимость каждый раз увеличивается на 15 ₽.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "C=15n; C=an",
+      "explanation": "Для n ручек умножь 15 на n. Если цена другая, вместо 15 подставь a.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для n ручек умножь 15 на n. Если цена другая, вместо 15 подставь a.",
+      "subtitles": "Для n ручек умножь 15 на n. Если цена другая, вместо 15 подставь a.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    15,
+    30,
+    45,
+    60
+  ],
+  "input": {
+    "labels": [
+      "1 ручка",
+      "2 ручки",
+      "3 ручки",
+      "4 ручки"
+    ],
+    "kind": "list"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Ручек",
+      "Цена одной",
+      "Всего"
+    ],
+    "rows": [
+      [
+        "1",
+        "15",
+        "?"
+      ],
+      [
+        "2",
+        "15",
+        "?"
+      ],
+      [
+        "3",
+        "15",
+        "?"
+      ],
+      [
+        "4",
+        "15",
+        "?"
+      ],
+      [
+        "n",
+        "a",
+        "?"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "15, 30, 45, 60",
+      "C=15n; C=an"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько стоят 5 ручек по 15 ₽?",
+      "answer": 75
+    },
+    {
+      "prompt": "Сколько стоят 8 ручек по 15 ₽?",
+      "answer": 120
+    },
+    {
+      "prompt": "Сколько стоят 6 ручек по 19 ₽?",
+      "answer": 114
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-13/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

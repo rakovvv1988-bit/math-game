@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-3-024-3b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-13-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 24,
+  "exercise": "3б",
+  "topic": "Три неизвестных в таблице стоимости",
+  "type": "guided_practice",
+  "prompt_summary": "Найди: сколько литров за 640 ₽ при цене 80 ₽/л; сколько стоят 8 кг по 25 ₽; цена одной из четырёх одинаковых вещей общей стоимостью 56 ₽.",
+  "hints": [
+    "Получаем количество литров, деля сумму на цену литра.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "640:80=8 л",
+      "explanation": "Получаем количество литров, деля сумму на цену литра.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Получаем количество литров, деля сумму на цену литра.",
+      "subtitles": "Получаем количество литров, деля сумму на цену литра.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "25×8=200 ₽",
+      "explanation": "Умножаем цену килограмма на массу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножаем цену килограмма на массу.",
+      "subtitles": "Умножаем цену килограмма на массу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "56:4=14 ₽/шт.",
+      "explanation": "Делим сумму на количество вещей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Делим сумму на количество вещей.",
+      "subtitles": "Делим сумму на количество вещей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    8,
+    200,
+    14
+  ],
+  "input": {
+    "labels": [
+      "л",
+      "₽",
+      "₽/шт."
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "640:80=8 л",
+      "25×8=200 ₽",
+      "56:4=14 ₽/шт."
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "480 ₽ при 80 ₽ за литр. Сколько литров?",
+      "answer": 6
+    },
+    {
+      "prompt": "7 кг по 25 ₽. Вся стоимость?",
+      "answer": 175
+    },
+    {
+      "prompt": "75 ₽ за 5 вещей. Цена одной?",
+      "answer": 15
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-13/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
