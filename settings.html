@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Персонализация · Кубосчёт</title>
 <script>try{if(localStorage.getItem('kuboschet:theme')==='child')document.documentElement.dataset.kuboTheme='child'}catch{}</script>
 <script src="portal-skin.js?v=20261221-skin1"></script><script defer src="peterson/components/kubo-theme.js?v=20261221-p1"></script>
-<link rel="stylesheet" href="portal.css?v=20261221-skin1"></head>
+<script src="portal-paper.js?v=20261221-paper1"></script><link rel="stylesheet" href="portal.css?v=20261221-paper1"></head>
 <body class="portal-landing"><a class="portal-skip" href="#settings-main">К содержанию</a><div class="portal-shell">
 <header class="portal-header"><a class="portal-brand" href="./"><span class="portal-mark" aria-hidden="true">±</span>Кубосчёт</a><nav class="portal-nav" aria-label="Навигация"><a href="./">Главная</a><a href="school.html">Кабинет</a><a href="settings.html" aria-current="page">Настройки</a></nav></header>
 <main id="settings-main" tabindex="-1">
@@ -17,6 +17,16 @@
 <button class="portal-button" type="button" data-kubo-skin-choice="" aria-pressed="true">Вернуть стандартное оформление</button>
 </div>
 <p role="status" aria-live="polite" data-skin-status></p>
+</section>
+<section class="portal-section paper-settings" id="notebook" aria-labelledby="paper-title">
+<h2 id="paper-title">Вид тетради</h2>
+<p>Можно взять клеточки и почерк из оформления или настроить их отдельно. Задания, примеры и проверка ответов не меняются.</p>
+<div class="paper-controls" data-paper-settings>
+<label for="paper-grid">Клеточки <select id="paper-grid" data-paper-setting="grid"><option value="">По оформлению</option><option value="squared">Классическая сетка</option><option value="large">Крупные клетки</option><option value="soft">Мягкие клетки</option></select></label>
+<label for="paper-ink">Написание <select id="paper-ink" data-paper-setting="ink"><option value="">По оформлению</option><option value="print">Печатный текст</option><option value="pen">Синяя ручка</option></select></label>
+</div>
+<figure class="paper-preview"><figcaption>Предпросмотр</figcaption><div class="paper-preview-row" aria-label="Пример записи: 126 плюс 34"><span> </span><span>1</span><span>2</span><span>6</span><span>+</span><span> </span><span>3</span><span>4</span><span> </span><span> </span><span class="paper-preview-active"> </span><span> </span></div></figure>
+<p data-paper-effective class="portal-meta"></p><p data-paper-status role="status" aria-live="polite"></p>
 </section>
 <section class="portal-section" aria-labelledby="theme-title"><h2 id="theme-title">Светлая или тёмная</h2><p>Этот выбор не меняет скин. Обе настройки сохраняются в текущем браузере.</p>
 <div class="portal-actions kb-theme-switch" role="group" aria-label="Яркость интерфейса">
