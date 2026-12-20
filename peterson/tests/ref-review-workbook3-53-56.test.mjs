@@ -35,10 +35,11 @@ for(const [idx,[p,slug,exercise,key]] of expected.entries()){
   if(key){
    assert.equal(fields.length,key.length);assert.equal(gradeFields(shape,key.map(String)),true);
    const wrong=key.map(String);wrong[0]='nope';assert.equal(gradeFields(shape,wrong),false);
+   if(p===53&&exercise==='4')assert.equal(gradeFields(shape,['да','нет','+','принадлежит','-','не принадлежит']),true);
   }else{
    assert.equal(fields.length,1);assert.equal(fields[0].manual,true);assert.equal(gradeFields(shape,['ответ']),null);assert.ok(card.answer.criteria.length);
   }
-  assert.equal(card.practice.length,3);assert.deepEqual(card.practice.map(x=>x.answer),practiceKeys[idx]);
+  assert.equal(card.practice.length,3);assert.deepEqual(card.practice.map(x=>x.answer?.type==='text'?x.answer.value:x.answer),practiceKeys[idx]);
   for(const [j,entry] of card.practice.entries())assert.equal(evaluateReply(String(practiceKeys[idx][j]),entry.answer),true);
  });
 }
