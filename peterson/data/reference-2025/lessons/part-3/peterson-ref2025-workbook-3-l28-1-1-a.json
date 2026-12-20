@@ -1,0 +1,98 @@
+{
+  "id": "peterson-ref2025-workbook-3-l28-1-1-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 28, с независимой сверкой значений по старому решебнику. Печатный номер выбранного варианта не подтверждён: показываем только по номеру урока.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "1.1а",
+  "topic": "Считать шкалу: бегемот",
+  "type": "guided_practice",
+  "prompt_summary": "На учебной диаграмме продолжительности жизни каждый блок означает 10 лет. Бегемот: █████. Какое число лет показано?",
+  "hints": [
+    "Это данные из диаграммы задачи, а не утверждение о любом конкретном животном.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "5 блоков по 10 лет",
+      "explanation": "Это данные из диаграммы задачи, а не утверждение о любом конкретном животном.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это данные из диаграммы задачи, а не утверждение о любом конкретном животном.",
+      "subtitles": "Это данные из диаграммы задачи, а не утверждение о любом конкретном животном.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5×10=50 лет",
+      "explanation": "Считай все блоки от начала полоски.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Считай все блоки от начала полоски.",
+      "subtitles": "Считай все блоки от начала полоски.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 50,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Группа",
+      "Лет"
+    ],
+    "rows": [
+      [
+        "Бегемот",
+        50
+      ]
+    ],
+    "reveal_at_step": 2
+  },
+  "notebook": {
+    "lines": [
+      "5 блоков по 10 лет",
+      "5×10=50 лет"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Шесть блоков по 10 лет, сколько всего лет показано?",
+      "answer": 60
+    },
+    {
+      "prompt": "Четыре блока по 10 лет, сколько всего?",
+      "answer": 40
+    },
+    {
+      "prompt": "Два блока по 5 лет, сколько всего?",
+      "answer": 10
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-28/",
+  "source_label": "Справочно · версия 2025; только урок, без номера печатной страницы.",
+  "page_provenance": "no_page_claim",
+  "lesson": 28,
+  "locator_mode": "lesson-only"
+}

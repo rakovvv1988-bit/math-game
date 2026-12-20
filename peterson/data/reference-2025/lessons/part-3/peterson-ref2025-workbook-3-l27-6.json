@@ -1,0 +1,99 @@
+{
+  "id": "peterson-ref2025-workbook-3-l27-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 27. Справочная карточка только по уроку: печатная страница не подтверждена. Издание 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "6",
+  "topic": "Сколько неверных ответов",
+  "type": "guided_practice",
+  "prompt_summary": "Участник викторины начинает с 10 баллов и даёт 10 ответов. Правильный ответ добавляет 1 балл, неверный отнимает 1. Итог 14 баллов. Сколько неверных ответов он дал?",
+  "hints": [
+    "Начальные 10 баллов плюс ещё 10 за задания.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "При десяти правильных было бы 20",
+      "explanation": "Начальные 10 баллов плюс ещё 10 за задания.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Начальные 10 баллов плюс ещё 10 за задания.",
+      "subtitles": "Начальные 10 баллов плюс ещё 10 за задания.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Каждая ошибка уменьшает этот максимум на 2",
+      "explanation": "За один вопрос вместо +1 получается −1, разница 2.",
+      "check": null,
+      "visual_state": null,
+      "narration": "За один вопрос вместо +1 получается −1, разница 2.",
+      "subtitles": "За один вопрос вместо +1 получается −1, разница 2.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(20−14):2 = 3 ошибки",
+      "explanation": "В самом деле, 7 верных и 3 неверных дают 10+7−3=14.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В самом деле, 7 верных и 3 неверных дают 10+7−3=14.",
+      "subtitles": "В самом деле, 7 верных и 3 неверных дают 10+7−3=14.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 3,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "При десяти правильных было бы 20",
+      "Каждая ошибка уменьшает этот максимум на 2",
+      "(20−14):2 = 3 ошибки"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Та же викторина, итог 16. Сколько ошибок?",
+      "answer": 2
+    },
+    {
+      "prompt": "Та же викторина, итог 18. Сколько ошибок?",
+      "answer": 1
+    },
+    {
+      "prompt": "Та же викторина, 4 ошибки. Сколько итоговых баллов?",
+      "answer": 12
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-27/",
+  "source_label": "Справочно · версия 2025; только урок, без номера печатной страницы.",
+  "page_provenance": "no_page_claim",
+  "lesson": 27,
+  "locator_mode": "lesson-only"
+}
