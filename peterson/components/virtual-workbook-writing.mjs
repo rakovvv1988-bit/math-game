@@ -1,5 +1,6 @@
 import {isApproved} from './core.mjs?v=20261220-r40';
 import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261220-r40';
+import {buildColumnPlan} from '../column-engine.mjs?v=20261220-r40';
 
 const MAX_LINES=18, MAX_LINE=320, MAX_EXAMPLES=12;
 const DIVISION_KINDS=new Set(['division','division_column','long_division','division_sequence']);
@@ -66,10 +67,56 @@ function writingAngles(card){
  return null;
 }
 
+const writtenOperator={'+':'+','−':'-','-':'-','×':'*','·':'*','*':'*'};
+const operandPattern='(?:0|[1-9]\\d{0,7}|[1-9]\\d{0,2}(?:[ \\u00a0\\u202f]\\d{3}){1,2})';
+const pairPattern=new RegExp('^('+operandPattern+')\\s*([+−×·*\\-])\\s*('+operandPattern+')$','u');
+const normalizePair=raw=>raw.replace(/(?<=\d)[ \u00a0\u202f](?=\d)/gu,'')
+ .replace(/\s*([+−×·*\-])\s*/gu,(_,op)=>writtenOperator[op]);
+function writingStacks(card){
+ const prompt=card.prompt_summary;
+ if(typeof prompt!=='string'||prompt.length>1200||unsafe.test(prompt)||
+  !/(?:^|[^\p{L}])столбиком(?:$|[^\p{L}])/iu.test(prompt)||
+  /(?:не|без)\s+(?:\p{L}+\s+){0,3}столбиком/iu.test(prompt))return [];
+ const labels=card.input?.labels;
+ if(!['list','number'].includes(card.input?.kind)||!Array.isArray(labels)||!labels.length||labels.length>MAX_EXAMPLES)return [];
+ const answers=Array.isArray(card.answer)?card.answer:[card.answer];
+ if(answers.length!==labels.length)return [];
+ const promptPairs=normalizePair(prompt).match(/(?<![\d+*\-.,])\d+[+*\-]\d+(?![\d+*\-])(?![.,]\d)/gu)??[];
+ const plans=[];
+ for(const [i,label] of labels.entries()){
+  const m=typeof label==='string'&&label.length<=60?pairPattern.exec(label.trim()):null;
+  if(!m||!promptPairs.includes(normalizePair(label.trim()))||!Number.isSafeInteger(answers[i]))return [];
+  const [a,b]=[m[1],m[3]].map(x=>Number(x.replace(/[ \u00a0\u202f]/gu,''))),op=writtenOperator[m[2]];
+  try{
+   const plan=buildColumnPlan(op,a,b);
+   if(plan?.result?.value!==answers[i])return [];
+   plans.push(plan);
+  }catch{return [];}
+ }
+ return plans;
+}
+const stackSymbol={'+':'+','-':'−','*':'×'};
+function renderStack(plan,E){
+ const digits=new Map();
+ for(const cell of [...plan.givens,...plan.steps.flatMap(step=>step.cells)])digits.set(cell.row+':'+cell.col,cell.digit);
+ const [a,b]=plan.operands, operator=stackSymbol[plan.operator];
+ const rows=plan.rows.map(row=>{
+  const cells=Array.from({length:plan.columns},(_,col)=>digits.get(row.id+':'+col)??'');
+  return E('tr',{class:'vw-writing-stack-row'+(row.ruleBefore?' vw-writing-stack-rule':''),
+   'data-row-kind':row.role,style:row.ruleBefore?'border-block-start:1px solid currentColor':null,
+   'aria-label':row.label+': '+cells.join('')},
+   E('td',{class:'vw-writing-stack-sign','aria-hidden':'true'},row.sign??''),
+   cells.map(value=>E('td',{class:'vw-writing-stack-digit',style:'min-width:1em;text-align:center'},value)));
+ });
+ return E('div',{class:'vw-writing-stack-scroll division-scroll'},E('table',{class:'vw-writing-stack',style:'border-collapse:collapse;font-variant-numeric:tabular-nums;margin-inline:auto'},
+  E('caption',{},['Сложение','Вычитание','Умножение'][['+','-','*'].indexOf(plan.operator)]+' столбиком: '+a+' '+operator+' '+b),
+  E('tbody',{},rows)));
+}
+
 export function virtualWritingModel(card){
  if(!cardScope(card))return null;
- const lines=writingLines(card), angle=writingAngles(card);
- return lines.length||angle?{lines,angle}:null;
+ const lines=writingLines(card), angle=writingAngles(card), stacks=angle?[]:writingStacks(card);
+ return lines.length||angle||stacks.length?{lines,angle,stacks}:null;
 }
 
 export function renderVirtualWriting(card,{revealed=false,E}={}){
@@ -82,8 +129,9 @@ export function renderVirtualWriting(card,{revealed=false,E}={}){
    E('span',{},''),E('span',{},''),E('span',{},'')));
  }
  const angle=model.angle?lessonDiagram(model.angle,Number.MAX_SAFE_INTEGER,E):null;
- if(!angle&&!model.lines.length)return null;
+ if(!angle&&!model.lines.length&&!model.stacks.length)return null;
  return E('div',wrapper,
   angle?E('div',{class:'vw-writing-angles'},angle):null,
+  model.stacks.length?E('div',{class:'vw-writing-stacks'},model.stacks.map(plan=>renderStack(plan,E))):null,
   model.lines.length?E('ol',{class:'vw-writing-lines'},model.lines.map(line=>E('li',{class:'vw-writing-line'},line))):null);
 }
