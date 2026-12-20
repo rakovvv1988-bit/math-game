@@ -276,3 +276,13 @@ export function lessonDiagram(raw,shown,make,doc=globalThis.document){
  return make('figure',{class:'column-diagram'},make('figcaption',{},'Деление уголком'),make('div',{class:'division-head'},make('span',{},item.dividend),make('strong',{},item.divisor),make('b',{},visibleQuotient)),
  make('ol',{},visible.map(st=>make('li',{},st.partial+' − '+st.product+' = '+st.remainder+(st.nextDigit!==null?' · Следующая цифра: '+st.nextDigit:'')))),n>=item.rows.length?make('p',{},'Частное: '+item.quotient+' · Остаток: '+item.remainder):null);
 }
+
+export function starterDiagram(raw,make,doc=globalThis.document){
+ if(['marked_segment','triangle_fan'].includes(raw?.kind))return lessonDiagram(raw,0,make,doc);
+ if(raw?.kind==='line_reflection'&&raw.show_in_solve===true&&Number.isSafeInteger(raw.reveal_at_step)&&raw.reveal_at_step>=2){
+  // Reflection step zero renders the given figure and its axis, without the reflected points or their bounds.
+  return lessonDiagram(raw,0,make,doc);
+ }
+ // General tables and other diagrams may already encode the checked answer.
+ return null;
+}
