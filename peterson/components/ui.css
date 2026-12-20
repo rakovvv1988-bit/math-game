@@ -91,6 +91,9 @@
 .page-jump label{min-width:0;font-size:.86rem}
 .page-jump input[type=number]{width:100%;min-height:44px;font-size:1rem}
 .page-jump button{min-height:44px;white-space:normal}
+.page-input-error{grid-column:1/-1;margin:0;color:#a52c21;font-weight:650;font-size:.88rem}
+.page-input-error:empty{display:none}
+.kb-study .page-input-error{color:#ffb6a6}
 .page-picker .coverage-panel[data-range-picker]{margin:.6rem 0 0;padding:0;background:transparent;border:0;box-shadow:none}
 .page-picker .coverage-panel[data-range-picker]>summary{
  display:list-item;width:max-content;max-width:100%;min-height:44px;padding:.65rem .52rem;

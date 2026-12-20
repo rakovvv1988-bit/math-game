@@ -4,7 +4,7 @@ import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=202612
 import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r28';
 import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r28';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r28';
-import {createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r28';
+import {WORKBOOK_PAGES,createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r28';
 import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey} from './reference-mode.mjs?v=20261220-r28';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
@@ -63,60 +63,78 @@ async function catalog(){
  // the visible book navigation is the shared header, and the part buttons are the visible control.
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
- const n=E('input',{id:'peterson-page-number',type:'number',inputmode:'numeric',enterkeyhint:'go',min:1,max:999,step:1,required:'',value:s.page,name:'page'});
+ const n=E('input',{id:'peterson-page-number',type:'number',inputmode:'numeric',enterkeyhint:'go',min:1,step:1,required:'',value:s.page,name:'page','aria-describedby':'peterson-page-error'});
+ const pageError=E('p',{id:'peterson-page-error',class:'page-input-error',role:'alert'});
  const shot=E('div'),secondary=E('div'),worklistSlot=E('div'),lessonSlot=E('div');let currentPhoto,photoKey,closureManifest,viewVersion=0,chosen=s;
  const checkedLeaves=new Map();
  const outTitle=E('h2',{id:'peterson-selected-heading',tabindex:'-1'}),outBody=E('div');
  const out=E('section',{id:'peterson-selected-exercises',class:'panel page-results',role:'region','aria-labelledby':'peterson-selected-heading'},outTitle,outBody);
- const partButtons=[1,2,3].map(part=>B('Часть '+part,()=>update({...chosen,part},{closeBrowser:true}),{'aria-pressed':String(part===s.part)}));
+ const partButtons=[1,2,3].map(part=>B('Часть '+part,()=>switchSelection({...chosen,part}),{'aria-pressed':String(part===s.part)}));
  const previous=B('← Назад',()=>move(-1),{'aria-label':'Назад: предыдущая страница'}),next=B('Вперёд →',()=>move(1),{'aria-label':'Вперёд: следующая страница'});
  const position=E('p',{class:'page-position','aria-live':'polite'});
  const exactRow=(x,ref=false)=>E('li',{},E('a',{class:'exercise-row',href:ref?referenceCardUrl(x.id):cardURL(x.id)},
   E('span',{class:'exercise-number'},'№ '+x.exercise),E('span',{class:'exercise-title'},x.topic||'Разобрать задание'),
   E('span',{class:'exercise-status '+(ref?'exercise-status-reference':'exercise-status-exact')},ref?'Справочно · 2025':'Проверено · 2026')));
  const pageGrid=createWorkbookGrid({E,manifest:data,referenceManifest:referenceData,compact:true,onPage:page=>update({...chosen,page},{showResult:true,closeBrowser:true})});
+ // Bounds of the bundled textbook locator, also used when the locator JSON is offline.
+ const txFallback={1:112,2:96,3:80};
  const txLimits=Object.fromEntries([1,2,3].map(part=>{
   const labels=tx?.parts?.find(z=>+z.part===part)?.page_labels??{};
   const indexPages=(data.books?.textbook?.[part]??[]).map(x=>Number(x?.page)).filter(Number.isInteger);
-  return [part,Math.max(0,...Object.keys(labels).map(Number).filter(Number.isInteger),...indexPages)];
+  return [part,Math.max(0,...Object.keys(labels).map(Number).filter(Number.isInteger),...indexPages)||txFallback[part]];
  }));
  const textbookGrid=createWorkbookGrid({E,manifest:data,compact:true,book:'textbook',pageLimits:txLimits,onPage:page=>update({...chosen,page},{showResult:true,closeBrowser:true})});
- const box=E('form',{class:'page-picker'},
+ const box=E('form',{class:'page-picker',novalidate:''},
   E('div',{hidden:''},l,l2),
   E('div',{class:'page-part-group',role:'group','aria-label':'Часть пособия'},partButtons),
   E('div',{class:'page-controls'},
    E('div',{class:'page-stepper',role:'group','aria-label':'Листать страницы'},previous,position,next),
-   E('div',{class:'page-jump'},E('label',{for:'peterson-page-number'},'Номер страницы',n),E('button',{class:'primary',type:'submit'},'Открыть'))),
+   E('div',{class:'page-jump'},E('label',{for:'peterson-page-number'},'Номер страницы',n),E('button',{class:'primary',type:'submit'},'Открыть'),pageError)),
   pageGrid.panel,textbookGrid.panel);
- function stepLimit(q){
-  const indexed=q.book==='workbook'?64:txLimits[q.part]||999;
-  return q.page>indexed?Math.min(999,q.page):indexed;
+ const pageLimit=q=>q.book==='workbook'?WORKBOOK_PAGES:txLimits[q.part];
+ const previousPage=q=>Math.min(pageLimit(q),q.page-1);
+ function setPageError(message=''){
+  n.setCustomValidity?.(message);
+  if(message)n.setAttribute('aria-invalid','true');else n.removeAttribute('aria-invalid');
+  pageError.textContent=message;
+ }
+ function switchSelection(selection){
+  const q=normalizeSelection(selection);
+  update({...q,page:Math.min(q.page,pageLimit(q))},{closeBrowser:true});
  }
  function move(delta){
-  const page=chosen.page+delta;
-  if(page>=1&&page<=stepLimit(chosen))update({...chosen,page},{closeBrowser:true});
+  const page=delta<0?previousPage(chosen):chosen.page+1;
+  if(page>=1&&page<=pageLimit(chosen))update({...chosen,page},{closeBrowser:true});
  }
- function update(selection=chosen,{showResult=false,closeBrowser=false}={}){
+ function update(selection=chosen,{showResult=false,closeBrowser=false,preserveAddress=false}={}){
  const q=normalizeSelection(selection);chosen=q;
  const thisView=++viewVersion;
- history.replaceState(null,'',route('index',q));n.value=String(q.page);b.value=q.book;p.value=String(q.part);
+ if(!preserveAddress)history.replaceState(null,'',route('index',q));
+ const limit=pageLimit(q);
+ n.setAttribute('max',String(limit));n.value=String(q.page);b.value=q.book;p.value=String(q.part);setPageError();
  partButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i+1===q.part)));
  position.textContent='Стр. '+q.page;
- const atEnd=q.page>=stepLimit(q);
+ const atEnd=q.page>=limit;
  previous.setAttribute('aria-disabled',String(q.page===1));next.setAttribute('aria-disabled',String(atEnd));
- previous.setAttribute('aria-label',q.page===1?'Назад: предыдущей страницы нет':'Назад: страница '+(q.page-1));
+ previous.setAttribute('aria-label',q.page===1?'Назад: предыдущей страницы нет':'Назад: страница '+previousPage(q));
  next.setAttribute('aria-label',atEnd?'Вперёд: следующей страницы в указателе нет':'Вперёд: страница '+(q.page+1));
  pageGrid.update(q.book,q.part,q.page);textbookGrid.update(q.book,q.part,q.page);
  if(closeBrowser){pageGrid.close();textbookGrid.close();}
  const list=data.books?.[q.book]?.[q.part]??[];
  const filtered=Array.isArray(list)?list.filter(x=>x.page===q.page&&validPath(x.path)&&/^peterson-[a-z0-9-]+$/.test(x.id??'')&&!isReferenceId(x.id)):[];
- const scope=photoScope(localStorage),nextKey=scopedPhotoKey(q,scope);if(nextKey!==photoKey){currentPhoto?.dispose();currentPhoto=createPagePhotoPanel(q,{previews,scope,publishedPage:filtered.length>0});shot.replaceChildren(currentPhoto.panel);photoKey=nextKey}
+ if(q.page>limit){
+  currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();
+ }else{
+  const scope=photoScope(localStorage),nextKey=scopedPhotoKey(q,scope);
+  if(nextKey!==photoKey){currentPhoto?.dispose();currentPhoto=createPagePhotoPanel(q,{previews,scope,publishedPage:filtered.length>0});shot.replaceChildren(currentPhoto.panel);photoKey=nextKey}
+ }
  const locator=(q.book==='textbook'?tx:wb)?.parts?.find(z=>+z.part===q.part)?.page_labels?.[q.page];
  const labels=Array.isArray(locator)?locator.map(k=>k[0]).filter(v=>typeof v==='string'||typeof v==='number').join(' · '):'';
  const extra=referenceCards(referenceData,q);
  outTitle.textContent=BOOKS[q.book]+', часть '+q.part+' · страница '+q.page;
  const oldIndex=A('../books.html?'+new URLSearchParams({author:'peterson',type:q.book,part:q.part,page:q.page}),'Найти номер в прежнем указателе','button');
  mount(outBody,
+  q.page>limit?P('Этот номер пришёл из старой ссылки. В указателе этой части есть страницы 1–'+limit+'.','muted'):
   filtered.length?E('ul',{class:'exercise-list','aria-label':'Проверенные задания издания 2026'},filtered.map(x=>exactRow(x))):
   P(extra.length?'Для издания 2026 подтверждённых разборов на этой странице пока нет. Ниже есть справочные карточки.':'Проверенных разборов для этой страницы пока нет.','muted'),
   q.book==='textbook'&&labels?P('Номера в прежнем указателе, без сверки с изданием: '+labels,'muted'):null,
@@ -137,20 +155,24 @@ async function catalog(){
  }
  const readPage=()=>{
   const number=String(n.value).trim(),page=Number(number);
-  return /^\d{1,3}$/.test(number)&&page>=1&&page<=999?page:null;
+  return /^\d{1,3}$/.test(number)&&page>=1&&page<=pageLimit(chosen)?page:null;
  };
  box.addEventListener('submit',e=>{
   e.preventDefault();const page=readPage();
-  n.setCustomValidity?.(page===null?'Введи целый номер страницы от 1 до 999.':'');
-  if(page===null||!n.checkValidity()){n.reportValidity?.();return;}
+  setPageError();
+  if(page===null||!n.checkValidity()){
+   setPageError('Введи целый номер страницы от 1 до '+pageLimit(chosen)+'.');
+   return;
+  }
   update({...chosen,page},{showResult:true,closeBrowser:true});
  });
- n.addEventListener('input',()=>n.setCustomValidity?.(''));
- b.addEventListener('change',()=>update({...chosen,book:b.value},{closeBrowser:true}));
- p.addEventListener('change',()=>update({...chosen,part:p.value},{closeBrowser:true}));
+ n.addEventListener('input',()=>setPageError());
+ b.addEventListener('change',()=>switchSelection({...chosen,book:b.value}));
+ p.addEventListener('change',()=>switchSelection({...chosen,part:p.value}));
  main.append(E('section',{class:'panel page-picker-panel','aria-label':'Выбор части и страницы'},box),out,secondary,lessonSlot,worklistSlot,shot);
- watchPhotoProfile({storage:localStorage,onChange:()=>{currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();update()}});
- update();
+ watchPhotoProfile({storage:localStorage,onChange:()=>{currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();update(chosen,{preserveAddress:true})}});
+ // A missing lesson-only manifest still falls back to the ordinary canonical catalog.
+ update(s,{preserveAddress:params.get('view')!==LESSON_ONLY_VIEW});
 }
 async function loadCard(id,mode,locator){
  if(mode===REFERENCE_MODE&&locator===LESSON_ONLY_LOCATOR){

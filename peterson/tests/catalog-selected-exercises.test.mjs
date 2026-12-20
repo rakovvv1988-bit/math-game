@@ -17,6 +17,7 @@ test('explicit workbook navigation lands on exact p26 exercises, with old demo l
   append(...c){this.children.push(...c)} replaceChildren(...c){this.children=c} setAttribute(k,v){this.attrs[k]=v;if(k==='value')this.value=v}
   addEventListener(k,f){this.handlers[k]=f} removeAttribute(k){delete this.attrs[k]} hasAttribute(k){return Object.hasOwn(this.attrs,k)}
   checkValidity(){return this.valid!==false}
+  setCustomValidity(message){this.validationMessage=message}
   focus(options){actions.push({kind:'focus',node:this,options});}
   scrollIntoView(options){actions.push({kind:'scroll',node:this,options});}
   set textContent(x){this.children=[String(x)]}
@@ -53,7 +54,19 @@ test('explicit workbook navigation lands on exact p26 exercises, with old demo l
  pageInput.value='27';pageInput.handlers.input();assert.equal(actions.length,0);
  assert.equal(pageInput.handlers.change,undefined);
  assert.equal(location.searchParams.get('page'),'26');
- const form=find(x=>x.tag==='form')[0];
+ const form=find(x=>x.tag==='form')[0],error=byId('peterson-page-error');
+ assert.equal(pageInput.attrs.max,'64');
+ assert.equal(form.attrs.novalidate,'');
+ for(const bad of ['0','65','2.5','']){
+  pageInput.value=bad;pageInput.handlers.input();
+  form.handlers.submit({preventDefault(){}});
+  assert.equal(error.textContent,'Введи целый номер страницы от 1 до 64.');
+  assert.equal(pageInput.attrs['aria-invalid'],'true');
+  assert.equal(location.searchParams.get('page'),'26');
+  assert.equal(title.textContent,'Рабочая тетрадь, часть 2 · страница 26');
+  assert.equal(actions.length,0);
+ }
+ pageInput.value='27';pageInput.handlers.input();assert.equal(error.textContent,'');
  pageInput.valid=false;form.handlers.submit({preventDefault(){}});assert.equal(actions.length,0);
  pageInput.valid=true;form.handlers.submit({preventDefault(){}});
  assert.deepEqual(actions.map(a=>[a.kind,a.node===title]),[['focus',true],['scroll',true]]);
@@ -81,4 +94,24 @@ test('explicit workbook navigation lands on exact p26 exercises, with old demo l
  taskForm.handlers.submit({preventDefault(){}});assert.match(root.textContent,/Верно!/);
  await mount('lesson','lesson.html?id=demo-pencils');await wait(()=>find(x=>x.tag==='form').length);
  assert.match(root.textContent,/Авторский пример/);assert.match(root.textContent,/Образец интерфейса/);
+ actions.length=0;
+ const old='index.html?visit=old&book=workbook&part=2&page=314#memo';
+ await mount('index',old);await wait(()=>byId('peterson-page-number'));
+ assert.equal(location.pathname+location.search+location.hash,'/math-game/peterson/'+old);
+ assert.equal(byId('peterson-page-number').attrs.max,'64');
+ assert.match(root.textContent,/номер пришёл из старой ссылки/);
+ assert.equal(actions.length,0);
+ const oldPrev=find(x=>x.tag==='button'&&x.attrs['aria-label']==='Назад: страница 64')[0];
+ oldPrev.handlers.click();assert.equal(location.searchParams.get('page'),'64');
+ await mount('index','index.html?book=workbook&part=2&page=26');await wait(()=>byId('peterson-page-number'));
+ const workbookInput=byId('peterson-page-number');
+ workbookInput.value='64';find(x=>x.tag==='form')[0].handlers.submit({preventDefault(){}});
+ assert.equal(location.searchParams.get('page'),'64');
+ await mount('index','index.html?book=textbook&part=1&page=80');await wait(()=>byId('peterson-page-number'));
+ const textbookInput=byId('peterson-page-number');assert.equal(textbookInput.attrs.max,'112');
+ textbookInput.value='112';find(x=>x.tag==='form')[0].handlers.submit({preventDefault(){}});
+ assert.equal(location.searchParams.get('page'),'112');
+ textbookInput.value='113';find(x=>x.tag==='form')[0].handlers.submit({preventDefault(){}});
+ assert.equal(location.searchParams.get('page'),'112');
+ assert.match(byId('peterson-page-error').textContent,/от 1 до 112/);
 });
