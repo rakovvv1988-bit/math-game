@@ -4319,7 +4319,12 @@
             "peterson-ref2025-workbook-2-029-4",
             "peterson-ref2025-workbook-2-029-6-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-029-1",
+            "peterson-ref2025-workbook-2-029-2",
+            "peterson-ref2025-workbook-2-029-3",
+            "peterson-ref2025-workbook-2-029-5"
+          ],
           "knownSubtasks": [
             {
               "display": "4",
@@ -4330,39 +4335,42 @@
               "display": "6*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-029-6-star"
-            }
-          ],
-          "holds": [
+            },
             {
               "display": "1",
-              "scope": "reference-2025",
-              "reason": "Задание на поворот: отдельное решение ещё не проверено.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-15/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-029-1"
             },
             {
               "display": "2",
-              "scope": "reference-2025",
-              "reason": "Задание на поворот: отдельное решение ещё не проверено.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-15/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-029-2"
             },
             {
               "display": "3",
-              "scope": "reference-2025",
-              "reason": "Тема и детали конкретного чертежа не подтверждены как задание 2025.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-15/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-029-3"
             },
             {
               "display": "5",
-              "scope": "reference-2025",
-              "reason": "Отдельное решение по этому номеру ещё не проверено.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-15/"
-            },
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-029-5"
+            }
+          ],
+          "holds": [
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "All added material is reference 2025 only. Number 5 explicitly contrasts the 3520 m transcription with 3250 m in one solution sheet.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "30": {
           "exactStatus": "no_exact_cards",
@@ -4391,7 +4399,11 @@
             "peterson-ref2025-workbook-2-030-1",
             "peterson-ref2025-workbook-2-030-3"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-030-2a",
+            "peterson-ref2025-workbook-2-030-2b",
+            "peterson-ref2025-workbook-2-030-2v"
+          ],
           "knownSubtasks": [
             {
               "display": "1",
@@ -4402,15 +4414,24 @@
               "display": "3",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-030-3"
+            },
+            {
+              "display": "2а",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-030-2a"
+            },
+            {
+              "display": "2б",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-030-2b"
+            },
+            {
+              "display": "2в",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-030-2v"
             }
           ],
           "holds": [
-            {
-              "display": "2",
-              "scope": "reference-2025",
-              "reason": "Нужны однозначные фигуры/линии именно из задания, а не только схема в ответах.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-16/"
-            },
             {
               "display": "4",
               "scope": "reference-2025",
@@ -4422,7 +4443,14 @@
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Three original schematic reflections show what the labelled 2025 answer panels depict. Number 4 still lacks reliable source grids.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "31": {
           "exactStatus": "no_exact_cards",
@@ -4450,12 +4478,31 @@
           "referenceCardIds": [
             "peterson-ref2025-workbook-2-031-3"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-031-2a",
+            "peterson-ref2025-workbook-2-031-2b",
+            "peterson-ref2025-workbook-2-031-4-star"
+          ],
           "knownSubtasks": [
             {
               "display": "3",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-031-3"
+            },
+            {
+              "display": "2а",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-031-2a"
+            },
+            {
+              "display": "2б",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-031-2b"
+            },
+            {
+              "display": "4*",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-031-4-star"
             }
           ],
           "holds": [
@@ -4466,23 +4513,18 @@
               "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-17/"
             },
             {
-              "display": "2",
-              "scope": "reference-2025",
-              "reason": "Точное задание и работа со схемой не верифицированы.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-17/"
-            },
-            {
-              "display": "4",
-              "scope": "reference-2025",
-              "reason": "По доступной формулировке 5 монет, но 80 и 89 всего; уникальность общего числа без уточнения не следует.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-17/"
-            },
-            {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Number 2 figures have independent visual reconstructions. Number 4 is open: five coins, more than one total; 80 is a minimum only. Number 1 still lacks all original options.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "32": {
           "exactStatus": "no_exact_cards",
@@ -4511,7 +4553,12 @@
             "peterson-ref2025-workbook-2-032-1",
             "peterson-ref2025-workbook-2-032-3"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-032-2a",
+            "peterson-ref2025-workbook-2-032-2b",
+            "peterson-ref2025-workbook-2-032-2v",
+            "peterson-ref2025-workbook-2-032-4-star"
+          ],
           "knownSubtasks": [
             {
               "display": "1",
@@ -4522,27 +4569,42 @@
               "display": "3",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-032-3"
+            },
+            {
+              "display": "2а",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-032-2a"
+            },
+            {
+              "display": "2б",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-032-2b"
+            },
+            {
+              "display": "2в",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-032-2v"
+            },
+            {
+              "display": "4*",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-032-4-star"
             }
           ],
           "holds": [
-            {
-              "display": "2",
-              "scope": "reference-2025",
-              "reason": "Точное рисование/порядок не верифицированы.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-18/"
-            },
-            {
-              "display": "4",
-              "scope": "reference-2025",
-              "reason": "Отдельное решение по этому номеру ещё не проверено.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-18/"
-            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "The three drawings are described independently; palindromes are separated from glyph geometry under a stated typeface convention.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "33": {
           "exactStatus": "no_exact_cards",
@@ -4692,7 +4754,10 @@
             "peterson-ref2025-workbook-2-035-1-3",
             "peterson-ref2025-workbook-2-035-1-4-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-035-1-1a",
+            "peterson-ref2025-workbook-2-035-1-1b"
+          ],
           "knownSubtasks": [
             {
               "display": "1.2",
@@ -4708,21 +4773,32 @@
               "display": "1.4*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-035-1-4-star"
+            },
+            {
+              "display": "1.1а",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-035-1-1a"
+            },
+            {
+              "display": "1.1б",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-035-1-1b"
             }
           ],
           "holds": [
-            {
-              "display": "1.1",
-              "scope": "reference-2025",
-              "reason": "Не установлен полный набор конкретных графических подпунктов.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-20/"
-            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Number 1.1b keeps the two source dividends separate; its fields refer only to the operand shown in the card.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "36": {
           "exactStatus": "no_exact_cards",
@@ -4817,7 +4893,12 @@
             "peterson-ref2025-workbook-2-037-5",
             "peterson-ref2025-workbook-2-037-6-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-037-1",
+            "peterson-ref2025-workbook-2-037-2",
+            "peterson-ref2025-workbook-2-037-3",
+            "peterson-ref2025-workbook-2-037-4"
+          ],
           "knownSubtasks": [
             {
               "display": "5",
@@ -4828,39 +4909,42 @@
               "display": "6*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-037-6-star"
-            }
-          ],
-          "holds": [
+            },
             {
               "display": "1",
-              "scope": "reference-2025",
-              "reason": "Конкретная задача/рисунок не доведены до рецензируемой карточки.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-21/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-037-1"
             },
             {
               "display": "2",
-              "scope": "reference-2025",
-              "reason": "Конкретная задача/рисунок не доведены до рецензируемой карточки.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-21/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-037-2"
             },
             {
               "display": "3",
-              "scope": "reference-2025",
-              "reason": "Конкретная задача/рисунок не доведены до рецензируемой карточки.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-21/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-037-3"
             },
             {
               "display": "4",
-              "scope": "reference-2025",
-              "reason": "Конкретная задача/рисунок не доведены до рецензируемой карточки.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-21/"
-            },
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-037-4"
+            }
+          ],
+          "holds": [
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "The dates are read from a chosen calendar for that lesson, not replaced with the current year.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "38": {
           "exactStatus": "no_exact_cards",
@@ -4897,7 +4981,12 @@
             "peterson-ref2025-workbook-2-038-1",
             "peterson-ref2025-workbook-2-038-2"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-038-3",
+            "peterson-ref2025-workbook-2-038-4",
+            "peterson-ref2025-workbook-2-038-5",
+            "peterson-ref2025-workbook-2-038-6-star"
+          ],
           "knownSubtasks": [
             {
               "display": "1",
@@ -4908,39 +4997,42 @@
               "display": "2",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-038-2"
-            }
-          ],
-          "holds": [
+            },
             {
               "display": "3",
-              "scope": "reference-2025",
-              "reason": "Нет отдельно проверенного решения; источник времени/истории нужно уточнить.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-22/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-038-3"
             },
             {
               "display": "4",
-              "scope": "reference-2025",
-              "reason": "Нет отдельно проверенного решения; источник времени/истории нужно уточнить.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-22/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-038-4"
             },
             {
               "display": "5",
-              "scope": "reference-2025",
-              "reason": "Нет отдельно проверенного решения; источник времени/истории нужно уточнить.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-22/"
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-038-5"
             },
             {
-              "display": "6",
-              "scope": "reference-2025",
-              "reason": "Нет отдельно проверенного решения; источник времени/истории нужно уточнить.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-22/"
-            },
+              "display": "6*",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-038-6-star"
+            }
+          ],
+          "holds": [
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Elapsed-day example states day-zero and leap/formal branches explicitly. Historical examples are supported and not the only possible selections.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "39": {
           "exactStatus": "no_exact_cards",
@@ -5006,17 +5098,17 @@
           ],
           "holds": [
             {
-              "display": "2.4*",
-              "scope": "reference-2025",
-              "reason": "Подпункт пока без независимо проверенной карточки; печатный локатор перехода на 40 не установлен.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-23/"
-            },
-            {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Lesson 23’s secondary source shows group 2 ending at 2.3 before group 3. Removed unsupported provisional 2.4*; printed 2026 scope remains unconfirmed."
+            }
+          ]
         },
         "40": {
           "exactStatus": "no_exact_cards",
@@ -5051,7 +5143,9 @@
             "peterson-ref2025-workbook-2-040-6",
             "peterson-ref2025-workbook-2-040-7-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-040-3"
+          ],
           "knownSubtasks": [
             {
               "display": "4",
@@ -5072,21 +5166,27 @@
               "display": "7*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-040-7-star"
+            },
+            {
+              "display": "3",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-040-3"
             }
           ],
           "holds": [
-            {
-              "display": "3",
-              "scope": "reference-2025",
-              "reason": "Печатное условие зависит от самостоятельного ответа/порядка; отдельная карточка не проверена.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-23/"
-            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Age is calculated in the given year 2013, not today.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "41": {
           "exactStatus": "no_exact_cards",
@@ -5121,7 +5221,9 @@
             "peterson-ref2025-workbook-2-041-4",
             "peterson-ref2025-workbook-2-041-5-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-041-1"
+          ],
           "knownSubtasks": [
             {
               "display": "2",
@@ -5142,21 +5244,27 @@
               "display": "5*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-041-5-star"
+            },
+            {
+              "display": "1",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-041-1"
             }
           ],
           "holds": [
-            {
-              "display": "1",
-              "scope": "reference-2025",
-              "reason": "Графические часы из печатного задания нужно сверить; готовые ответы не показывают все исходные варианты.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-24/"
-            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Manual categorisation and text notes; does not claim to reproduce the textbook’s own table.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "42": {
           "exactStatus": "no_exact_cards",
@@ -5554,7 +5662,9 @@
             "peterson-ref2025-workbook-2-047-3",
             "peterson-ref2025-workbook-2-047-5-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-047-4"
+          ],
           "knownSubtasks": [
             {
               "display": "2.2",
@@ -5588,21 +5698,27 @@
                 "900",
                 "990"
               ]
+            },
+            {
+              "display": "4",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-047-4"
             }
           ],
           "holds": [
-            {
-              "display": "4",
-              "scope": "reference-2025",
-              "reason": "Точная историческая/календарная привязка без исходной страницы не установлена.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-28/"
-            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Number 4 verifies the date and leaves the learner-authored research extension manual; number 2.2 stays in its already separate conditional reference format.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "48": {
           "exactStatus": "no_exact_cards",
@@ -5643,7 +5759,9 @@
             "peterson-ref2025-workbook-2-048-4b",
             "peterson-ref2025-workbook-2-048-6-star"
           ],
-          "candidateCardIds": [],
+          "candidateCardIds": [
+            "peterson-ref2025-workbook-2-048-5"
+          ],
           "knownSubtasks": [
             {
               "display": "1",
@@ -5682,21 +5800,27 @@
               "display": "6*",
               "status": "approved_reference_2025",
               "cardId": "peterson-ref2025-workbook-2-048-6-star"
+            },
+            {
+              "display": "5",
+              "status": "candidate_2025",
+              "cardId": "peterson-ref2025-workbook-2-048-5"
             }
           ],
           "holds": [
-            {
-              "display": "5",
-              "scope": "reference-2025",
-              "reason": "Не указано, являются ли часы вылета и прилёта местными; Москва и Пермь дают разные расчёты.",
-              "sourceRef": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-29/"
-            },
             {
               "scope": "exact-2026",
               "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
             }
           ],
-          "subtaskInventoryStatus": "partially_identified_with_holds"
+          "subtaskInventoryStatus": "partially_identified_with_holds",
+          "referenceReviewNotes": [
+            {
+              "scope": "reference-2025",
+              "note": "Number 5 keeps a shared timetable separate from an explicitly hypothetical local time adjustment.",
+              "candidateCommit": "5ce70a749a9626e9e77eb1634850255701a8898f"
+            }
+          ]
         },
         "49": {
           "exactStatus": "no_exact_cards",
