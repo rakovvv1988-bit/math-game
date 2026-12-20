@@ -22,3 +22,7 @@
 .reflection-legend .refl-key-reflected::before{border-top:3px dashed #713d91}
 .reflection-diagram summary{cursor:pointer;min-height:44px;display:list-item;padding:.6rem .15rem}
 @media (forced-colors:active){.refl-axis,.refl-original,.refl-reflected,.refl-square,.refl-grid{stroke:CanvasText}.refl-axis{stroke-width:3.5}.refl-background{fill:Canvas}.refl-dot,.refl-tick{fill:CanvasText}}
+
+.coverage-count-reference,.coverage-page.coverage-reference{background:#edf1ff;border-color:#8194cf}
+.coverage-ref-mark{color:#334e98;font-weight:800}
+@media (forced-colors:active){.coverage-ref-mark{color:CanvasText}.coverage-page.coverage-reference{border-style:dashed}}
