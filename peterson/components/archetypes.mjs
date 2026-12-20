@@ -40,24 +40,47 @@ function numericDivision(o){
 }
 function diagramData(raw){
  if(!raw||typeof raw!=='object')return null;
- if(['division','division_column','long_division'].includes(raw.kind)){
+ if(['division','division_column','long_division','division_sequence'].includes(raw.kind)){
   let one=numericDivision(raw);if(one)return {kind:'division',items:[one]};
   let sub=(Array.isArray(raw.problems)?raw.problems:raw.examples??[]);if(!Array.isArray(sub))return null;
   let items=sub.slice(0,12).map(o=>Array.isArray(o)?numericDivision({a:o[0],b:o[1]}):numericDivision(o)).filter(Boolean);
   return items.length?{kind:'division',items}:null;
  }
- if(raw.kind==='equations'){
-  let problems=(Array.isArray(raw.problems)?raw.problems:[]).slice(0,12).map(x=>typeof x==='string'?x:x?.equation??x?.expression??x?.action).filter(x=>typeof x==='string').map(x=>bounded(x));
+ if(['equations','remainders'].includes(raw.kind)){
+  let problems=(Array.isArray(raw.problems)?raw.problems:[]).slice(0,12).map(x=>Array.isArray(x)&&x.length>=2&&m(x[0],99999999)&&m(x[1],99999)&&x[1]>0?x[0]+' : '+x[1]:typeof x==='string'?x:x?.equation??x?.expression??x?.action).filter(x=>typeof x==='string').map(x=>bounded(x));
   return problems.length?{kind:'equations',problems}:null;
  }
+ if(raw.kind==='sequence'||raw.kind==='number_line'){
+  const source=raw.points??raw.terms??raw.values;
+  const items=Array.isArray(source)?source.slice(0,30).filter(x=>typeof x==='string'||Number.isFinite(x)).map(x=>bounded(x,40)):[];
+  let numeric=raw.kind==='number_line'&&items.length>1&&items.every(x=>/^-?\d+(?:[.,]\d+)?$/.test(x))?items.map(x=>+x.replace(',','.')):null;
+  if(numeric&&numeric.every(x=>Number.isFinite(x))&&new Set(numeric).size>1){
+   const lo=Math.min(...numeric),hi=Math.max(...numeric);
+   return {kind:'number_line',points:items.map((label,i)=>({label,pos:(numeric[i]-lo)/(hi-lo)}))};
+  }
+  return items.length?{kind:'sequence',items}:null;
+ }
+ if(raw.kind==='column_digits'){
+  const masks=Array.isArray(raw.masks)?raw.masks.slice(0,24).filter(x=>typeof x==='string'&&x.trim()).map(x=>bounded(x,40)):[];
+  const operator=['+','-','−','×','*',':','÷'].includes(raw.operator)?raw.operator:'';
+  return masks.length>1?{kind:'column_digits',masks,operator}:null;
+ }
  if(['bar_model','bars'].includes(raw.kind)){
-  let source=raw.segments??raw.parts??raw.bars;
-  if(!Array.isArray(source))return null;
-  let segments=source.slice(0,12).map(x=>typeof x==='number'?{value:x,label:String(x)}:{value:x?.value??x?.amount,label:bounded(x?.label??x?.name??x?.value??'?')}).filter(s=>Number.isFinite(s.value)&&s.value>0&&s.value<=1e9);
+  let source=raw.segments??raw.parts??raw.bars??raw.values;
+  if(!Array.isArray(source)){
+   const labels=Array.isArray(raw.labels)?raw.labels.filter(x=>typeof x==='string').slice(0,12).map(x=>bounded(x,70)):[];
+   if(!labels.length)return null;
+   // If the card gives a comparison but not individual lengths, do not draw fictitious proportions.
+   const offsets=(Array.isArray(raw.offsets)?raw.offsets:[]).slice(0,labels.length).map(x=>Number.isFinite(x)?x:null);
+   return {kind:'bar_summary',labels,offsets,total:Number.isFinite(raw.total)?raw.total:null,difference:Number.isFinite(raw.difference)?raw.difference:null};
+  }
+  let segments=source.slice(0,12).map((x,i)=>typeof x==='number'?{value:x,label:bounded(raw.labels?.[i]??x)}:{value:x?.value??x?.amount,label:bounded(x?.label??x?.name??x?.value??'?')}).filter(s=>Number.isFinite(s.value)&&s.value>0&&s.value<=1e9);
   return segments.length?{kind:'bars',segments,total:segments.reduce((v,s)=>v+s.value,0)}:null;
  }
  if(['unit_table','table'].includes(raw.kind)){
-  const cols=raw.columns??raw.headers,rs=raw.rows??raw.entries;
+  const rs=raw.rows??raw.entries??raw.conversions;
+  const supplied=raw.columns??raw.headers;
+  const cols=raw.conversions&&(!Array.isArray(supplied)||supplied.length!==2)?['Величина','Результат']:supplied;
   if(!Array.isArray(cols)||!Array.isArray(rs))return null;
   const headers=cols.slice(0,12).map(x=>bounded(typeof x==='object'?x?.label??x?.title:x));
   const rows=rs.slice(0,24).filter(Array.isArray).map(row=>headers.map((_,i)=>bounded(typeof row[i]==='object'?row[i]?.label??row[i]?.value:row[i])));
@@ -69,6 +92,10 @@ export {diagramData};
 export function lessonDiagram(raw,shown,make){
  const d=diagramData(raw);if(!d)return null;
  if(d.kind==='equations')return make('ul',{class:'list'},d.problems.slice(0,Math.max(1,shown)).map(a=>make('li',{},a)));
+ if(d.kind==='sequence')return make('ol',{class:'number-sequence','aria-label':'Последовательность'},d.items.map(v=>make('li',{},v)));
+ if(d.kind==='number_line')return make('figure',{class:'math-line'},make('figcaption',{},'Числовой луч'),make('ol',{},d.points.map(x=>make('li',{style:'--point:'+(100*x.pos)+'%'},make('span',{},x.label)))));
+ if(d.kind==='column_digits')return make('figure',{class:'column-diagram'},make('figcaption',{},'Запись столбиком'),make('div',{class:'place-number'},d.masks.map((x,i)=>make('code',{},(i===1&&d.operator?d.operator+' ':'')+x))));
+ if(d.kind==='bar_summary')return make('figure',{class:'parts-diagram'},make('figcaption',{},'Схема сравнения'),make('ul',{},d.labels.map((x,i)=>make('li',{},x,d.offsets[i]!=null?' · смещение '+d.offsets[i]:''))),d.total!==null?make('p',{},'Всего: '+d.total):null,d.difference!==null?make('p',{},'Разница: '+d.difference):null);
  if(d.kind==='bars')return make('figure',{class:'parts-diagram'},make('figcaption',{},'Схема частей'),make('div',{class:'parts-bar'},d.segments.map(part=>make('span',{style:'--part:'+part.value/d.total},part.label))));
  if(d.kind==='table')return make('table',{class:'math-table'},make('caption',{},'Таблица величин'),make('thead',{},make('tr',{},d.headers.map(s=>make('th',{scope:'col'},s)))),make('tbody',{},d.rows.map(row=>make('tr',{},row.map(s=>make('td',{},s))))));
  const n=Math.max(1,shown),problemIndex=Number.isInteger(raw?.problem_index)?Math.max(0,Math.min(d.items.length-1,raw.problem_index)):0,item=d.items[problemIndex],visible=item.rows.slice(0,n),visibleQuotient=visible.map(r=>r.digit).join('');
