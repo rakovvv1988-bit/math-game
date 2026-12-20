@@ -1,0 +1,110 @@
+{
+  "id": "peterson-ref2025-workbook-1-006-9-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "Продолжение № 9 по ГДЗ.ру, «Решебник 2025 (углублённый уровень)». Привязка для поиска: № 9 начинается на печатной странице 6; продолжение не видно в издательском фрагменте.",
+  "book": "workbook",
+  "part": 1,
+  "page": 6,
+  "exercise": "9.2",
+  "topic": "Сравнение в несколько действий",
+  "type": "word_problem",
+  "prompt_summary": "Продолжение № 9. Первых пирогов 24, грибных втрое меньше, ягодных на 10 больше грибных. Сколько пирогов всего?",
+  "hints": [
+    "24 — количество только одного вида.",
+    "Троекратное уменьшение означает деление.",
+    "После подсчёта каждого вида сложи все три количества."
+  ],
+  "steps": [
+    {
+      "action": "24 : 3 = 8",
+      "explanation": "В первом виде три одинаковые доли, а грибные составляют одну.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В первом виде три одинаковые доли, а грибные составляют одну.",
+      "subtitles": "В первом виде три одинаковые доли, а грибные составляют одну.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 + 10 = 18",
+      "explanation": "Прибавка дана к числу грибных, а не к двадцати четырём.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прибавка дана к числу грибных, а не к двадцати четырём.",
+      "subtitles": "Прибавка дана к числу грибных, а не к двадцати четырём.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "24 + 8 + 18 = 50",
+      "explanation": "Сумма трёх найденных порций даёт общее количество.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сумма трёх найденных порций даёт общее количество.",
+      "subtitles": "Сумма трёх найденных порций даёт общее количество.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 50,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "первый вид",
+      "грибные",
+      "ягодные"
+    ],
+    "values": [
+      24,
+      8,
+      18
+    ],
+    "total": 50
+  },
+  "notebook": {
+    "lines": [
+      "24 : 3 = 8",
+      "8 + 10 = 18",
+      "24 + 8 + 18 = 50"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Порции: 30, втрое меньше 30 и на 5 больше второй. Общий итог?",
+      "answer": 55
+    },
+    {
+      "prompt": "Порции: 36, втрое меньше 36 и на 4 больше второй. Общий итог?",
+      "answer": 64
+    },
+    {
+      "prompt": "Порции: 21, втрое меньше 21 и на 6 больше второй. Общий итог?",
+      "answer": 41
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_author_prepared",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "pending_independent_review",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-2-prt-9/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "parent_exercise_starts_here_continuation_page_unverified"
+}
