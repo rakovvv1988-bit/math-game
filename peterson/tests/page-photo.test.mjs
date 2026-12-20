@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import {pagePhotoKey,pageEdition,imageHeader,inspectPagePhoto,photoRepository,stripPhoto,approvedPagePreview,createPagePhotoPanel,photoScope} from '../components/page-photo.mjs';
+import {pagePhotoKey,pageEdition,imageHeader,inspectPagePhoto,photoRepository,stripPhoto,approvedPagePreview,createPagePhotoPanel,photoScope,scopedPhotoKey,watchPhotoProfile,officialPublisherFragment} from '../components/page-photo.mjs';
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};const fails=async(f,e)=>{await assert.rejects(f,e);n++};
 const pinned={book:'workbook',part:2,page:24},key=pagePhotoKey(pinned),th=pagePhotoKey({...pinned,part:3});
 eq(key,'workbook:2026-isbn-9785091286885:2:24');eq(th,'workbook:edition-unverified:3:24');eq(pagePhotoKey({...pinned,book:'textbook'}),'textbook:edition-unverified:2:24');eq(pageEdition('workbook',2).label.includes('978-5-09-128688-5'),true);eq(pageEdition('textbook',2).key,'edition-unverified');
 eq(photoScope({getItem:()=> '52e4e6d4-8b10-4f3a-a992-fc57398103a7.an-ignored-secret'}),'52e4e6d4-8b10-4f3a-a992-fc57398103a7');
-eq(photoScope({getItem:()=> 'not-a-family.sensitive'}),'browser');
+eq(photoScope({getItem:()=> 'not-a-family.sensitive'}),'standalone');
 assert.throws(()=>pagePhotoKey({...pinned,page:0}));n++;
 const png=Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,24,0,0,0,40]);
 const jpg=Uint8Array.from([255,216,255,192,0,8,8,0,40,0,24,1]);
@@ -54,4 +54,22 @@ const buttons=nodes().filter(x=>x.attrs['aria-haspopup']==='dialog'),thumb=butto
 thumb.click();eq(d.open,true);
 d.handlers.keydown({key:'Escape',preventDefault(){}});eq(d.open,false);eq(thumb.focused,true);
 await named('Удалить фото').click();eq(thumb.hidden,true);eq((await r.get(key)).blob,null);p.dispose();
+
+const A='52e4e6d4-8b10-4f3a-a992-fc57398103a7',B='a1b11a01-d74d-4260-9c2c-d5d9498a213a';
+const ak=scopedPhotoKey(pinned,A),bk=scopedPhotoKey(pinned,B),sk=scopedPhotoKey(pinned,'standalone');
+eq(new Set([key,ak,bk,sk]).size,4);assert.throws(()=>scopedPhotoKey(pinned,'browser'),/profile/);n++;
+await r.set(key,a);eq((await r.get(sk)).blob,null); // Legacy unscoped key never aliases standby.
+await r.set(ak,a);eq((await r.get(bk)).blob,null);eq((await r.get(sk)).blob,null);
+await r.set(sk,b);eq((await r.get(ak)).blob,a);eq((await r.get(bk)).blob,null);
+const statuses=[],winHandlers={},docHandlers={};let pairing=A+'.'+'12'.repeat(32);
+const paired={getItem:()=>pairing},evWin={addEventListener:(k,fn)=>winHandlers[k]=fn},evDoc={hidden:false,addEventListener:(k,fn)=>docHandlers[k]=fn};
+watchPhotoProfile({storage:paired,window:evWin,document:evDoc,onChange:k=>statuses.push(k)});
+pairing=B+'.'+'34'.repeat(32);winHandlers.storage({key:'cubeFamily'});winHandlers.pageshow();
+pairing=null;docHandlers.visibilitychange();eq(statuses,[B,'standalone']);
+const official=officialPublisherFragment({book:'workbook',part:1,page:6},true);
+eq(official?.url.startsWith('https://prosv.ru/product/'),true);
+eq(official?.note.includes('978-5-09-128687-8'),true);
+eq(officialPublisherFragment({book:'workbook',part:1,page:6},false),null);
+eq(officialPublisherFragment({book:'workbook',part:1,page:7},true),null);
+eq(officialPublisherFragment({book:'textbook',part:1,page:6},true),null);
 console.log(n+' проверок фото страницы прошли');
