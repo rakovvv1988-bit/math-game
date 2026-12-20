@@ -1,0 +1,107 @@
+{
+  "id": "peterson-ref2025-workbook-3-053-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №1. Расположение с. 53 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 53,
+  "exercise": "1",
+  "topic": "Продолжение числовых рядов",
+  "type": "reference_exercise",
+  "prompt_summary": "Два ряда: а) 0, 1, 4, 9, 16, 25; б) 2, 6, 12, 20, 30, 42. Заполни два следующих места в каждом ряду.",
+  "hints": [
+    "Сравни соседние числа: на сколько они увеличиваются?",
+    "Посмотри, как ведут себя сами прибавления.",
+    "В каждом ряду прибавления растут на два. Продолжи ряд прибавлений."
+  ],
+  "steps": [
+    {
+      "action": "а) 25 + 11 = 36; 36 + 13 = 49",
+      "explanation": "В первом ряду разности 1, 3, 5, 7 и 9. Дальше идут 11 и 13.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В первом ряду разности 1, 3, 5, 7 и 9. Дальше идут 11 и 13.",
+      "subtitles": "В первом ряду разности 1, 3, 5, 7 и 9. Дальше идут 11 и 13.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 42 + 14 = 56; 56 + 16 = 72",
+      "explanation": "Во втором ряду разности 4, 6, 8, 10 и 12. Дальше идут 14 и 16.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Во втором ряду разности 4, 6, 8, 10 и 12. Дальше идут 14 и 16.",
+      "subtitles": "Во втором ряду разности 4, 6, 8, 10 и 12. Дальше идут 14 и 16.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    36,
+    49,
+    56,
+    72
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "а: +1, +3, +5, +7, +9",
+      "б: +4, +6, +8, +10, +12"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) 25 + 11 = 36; 36 + 13 = 49",
+      "б) 42 + 14 = 56; 56 + 16 = 72"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Следующее: 1, 4, 9, 16, …",
+      "answer": 25
+    },
+    {
+      "prompt": "Следующее: 3, 8, 15, 24, … (прибавления растут на 2)",
+      "answer": 35
+    },
+    {
+      "prompt": "Следующее: 0, 4, 10, 18, … (прибавления растут на 2)",
+      "answer": 28
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-1/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-53",
+  "coverage_anchors": [
+    "1а.1",
+    "1а.2",
+    "1б.1",
+    "1б.2"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · 1-е число",
+      "а · 2-е число",
+      "б · 1-е число",
+      "б · 2-е число"
+    ]
+  }
+}

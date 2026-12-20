@@ -1,0 +1,115 @@
+{
+  "id": "peterson-ref2025-workbook-3-053-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №6. Расположение с. 53 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 53,
+  "exercise": "6",
+  "topic": "Пересечение и объединение",
+  "type": "reference_exercise",
+  "prompt_summary": "A = {5, жёлтый квадрат, d, y, 9}, B = {b, жёлтый квадрат, y, 6}. Запиши A ∩ B и A ∪ B. Размести элементы на пересекающихся контурах; общую часть заштрихуй, объединение обведи одной внешней границей.",
+  "hints": [
+    "Пересечение отвечает на вопрос «Что входит в оба множества?».",
+    "Объединение отвечает на вопрос «Что входит хотя бы в одно?».",
+    "Если элемент есть и в A, и в B, на схеме и в объединении пиши его один раз."
+  ],
+  "steps": [
+    {
+      "action": "A ∩ B = {жёлтый квадрат; y}",
+      "explanation": "Эти две подписи ставь в общую область и заштрихуй её.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Эти две подписи ставь в общую область и заштрихуй её.",
+      "subtitles": "Эти две подписи ставь в общую область и заштрихуй её.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "A ∪ B = {5; жёлтый квадрат; d; y; 9; b; 6}",
+      "explanation": "В часть только A ставь 5, d, 9, в часть только B — b, 6. Обведи одной внешней границей всё, что попало хотя бы в один контур.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В часть только A ставь 5, d, 9, в часть только B — b, 6. Обведи одной внешней границей всё, что попало хотя бы в один контур.",
+      "subtitles": "В часть только A ставь 5, d, 9, в часть только B — b, 6. Обведи одной внешней границей всё, что попало хотя бы в один контур.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Пересечение содержит только жёлтый квадрат и y; общая область заштрихована.",
+      "Объединение содержит семь разных элементов: 5, квадрат, d, y, 9, b, 6.",
+      "Только A: 5, d, 9; только B: b, 6. Объединение обведено одной внешней границей."
+    ]
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Область",
+      "Когда туда ставить элемент"
+    ],
+    "rows": [
+      [
+        "Только A",
+        "В A есть, в B нет"
+      ],
+      [
+        "Общая",
+        "Есть в обоих"
+      ],
+      [
+        "Только B",
+        "В B есть, в A нет"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "A ∩ B = {жёлтый квадрат; y}",
+      "A ∪ B = {5; жёлтый квадрат; d; y; 9; b; 6}"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "A = {1, 2, 3}, B = {2, 4}. Какое число в пересечении?",
+      "answer": 2
+    },
+    {
+      "prompt": "A = {1, 2, 3}, B = {2, 4}. Сколько элементов в объединении?",
+      "answer": 4
+    },
+    {
+      "prompt": "C = {3, 5, 9}, D = {5, 8}, сколько элементов только в C?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-6/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-53",
+  "coverage_anchors": [
+    "6.intersection",
+    "6.union",
+    "6.diagram",
+    "6.shade",
+    "6.outline"
+  ]
+}

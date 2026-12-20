@@ -1,0 +1,199 @@
+{
+  "id": "peterson-ref2025-workbook-3-053-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №4. Расположение с. 53 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 53,
+  "exercise": "4",
+  "topic": "Принадлежность множеству",
+  "type": "reference_exercise",
+  "prompt_summary": "Внутри C на схеме находятся n, 5 и звезда; вне C рядом отмечены 8, квадрат и d. Поставь ∈ или ∉ для отмеченных элементов. На телефоне вместо ∈ можно ввести «да» или +, вместо ∉ — «нет» или −.",
+  "hints": [
+    "∈ читается «принадлежит».",
+    "∉ читается «не принадлежит».",
+    "Бери каждый объект по очереди и смотри, с какой стороны границы он стоит."
+  ],
+  "steps": [
+    {
+      "action": "n ∈ C; 8 ∉ C; звезда ∈ C",
+      "explanation": "У n и звезды точки внутри C, у 8 — снаружи.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У n и звезды точки внутри C, у 8 — снаружи.",
+      "subtitles": "У n и звезды точки внутри C, у 8 — снаружи.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5 ∈ C; квадрат ∉ C; d ∉ C",
+      "explanation": "Точка 5 находится внутри, а квадрат и d за границей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Точка 5 находится внутри, а квадрат и d за границей.",
+      "subtitles": "Точка 5 находится внутри, а квадрат и d за границей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "type": "text",
+      "value": "∈",
+      "values": [
+        "да",
+        "+",
+        "принадлежит"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "∉",
+      "values": [
+        "нет",
+        "-",
+        "−",
+        "не принадлежит"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "∈",
+      "values": [
+        "да",
+        "+",
+        "принадлежит"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "∈",
+      "values": [
+        "да",
+        "+",
+        "принадлежит"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "∉",
+      "values": [
+        "нет",
+        "-",
+        "−",
+        "не принадлежит"
+      ]
+    },
+    {
+      "type": "text",
+      "value": "∉",
+      "values": [
+        "нет",
+        "-",
+        "−",
+        "не принадлежит"
+      ]
+    }
+  ],
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Место точки",
+      "Как читается"
+    ],
+    "rows": [
+      [
+        "Внутри",
+        "принадлежит"
+      ],
+      [
+        "Снаружи",
+        "не принадлежит"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "n ∈ C; 8 ∉ C; звезда ∈ C",
+      "5 ∈ C; квадрат ∉ C; d ∉ C"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "X = {1, 4, 6}. Запиши знак между 4 и X. Можно ответить «да» или «нет».",
+      "answer": {
+        "type": "text",
+        "value": "∈",
+        "values": [
+          "да",
+          "+",
+          "принадлежит"
+        ]
+      }
+    },
+    {
+      "prompt": "Y = {2, 8}. Запиши знак между 7 и Y. Можно ответить «да» или «нет».",
+      "answer": {
+        "type": "text",
+        "value": "∉",
+        "values": [
+          "нет",
+          "-",
+          "−",
+          "не принадлежит"
+        ]
+      }
+    },
+    {
+      "prompt": "Z = {круг, квадрат}. Знак между «квадрат» и Z? Можно ответить «да» или «нет».",
+      "answer": {
+        "type": "text",
+        "value": "∈",
+        "values": [
+          "да",
+          "+",
+          "принадлежит"
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-4/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-53",
+  "coverage_anchors": [
+    "4.n",
+    "4.8",
+    "4.star",
+    "4.5",
+    "4.square",
+    "4.d"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "n … C",
+      "8 … C",
+      "звезда … C",
+      "5 … C",
+      "квадрат … C",
+      "d … C"
+    ]
+  }
+}

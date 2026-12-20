@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-3-055-11",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №11. Расположение с. 55 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 55,
+  "exercise": "11",
+  "topic": "Соседние целые числа",
+  "type": "reference_exercise",
+  "prompt_summary": "Найди число прямо перед и сразу после каждого из двух чисел: а) 7500; б) 340 569.",
+  "hints": [
+    "Соседи находятся на один шаг влево и вправо.",
+    "Слева уменьшаем на 1, справа увеличиваем на 1.",
+    "Помни о переходе через нули и через 9."
+  ],
+  "steps": [
+    {
+      "action": "7499, 7500, 7501",
+      "explanation": "Если от 7500 отнять единицу, перейдём к предыдущей сотне.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если от 7500 отнять единицу, перейдём к предыдущей сотне.",
+      "subtitles": "Если от 7500 отнять единицу, перейдём к предыдущей сотне.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "340 568, 340 569, 340 570",
+      "explanation": "После 9 единиц приходит новый десяток, поэтому справа получается 340 570.",
+      "check": null,
+      "visual_state": null,
+      "narration": "После 9 единиц приходит новый десяток, поэтому справа получается 340 570.",
+      "subtitles": "После 9 единиц приходит новый десяток, поэтому справа получается 340 570.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    7499,
+    7501,
+    340568,
+    340570
+  ],
+  "visualization": {
+    "kind": "sequence",
+    "values": [
+      "−1",
+      "исходное число",
+      "+1"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "7499, 7500, 7501",
+      "340 568, 340 569, 340 570"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какое число перед 9000?",
+      "answer": 8999
+    },
+    {
+      "prompt": "Какое число после 19 999?",
+      "answer": 20000
+    },
+    {
+      "prompt": "Какое число перед 53 200?",
+      "answer": 53199
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-11/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-55",
+  "coverage_anchors": [
+    "11а.before",
+    "11а.after",
+    "11б.before",
+    "11б.after"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · перед",
+      "а · после",
+      "б · перед",
+      "б · после"
+    ]
+  }
+}

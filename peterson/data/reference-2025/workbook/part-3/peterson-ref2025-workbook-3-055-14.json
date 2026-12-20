@@ -1,0 +1,125 @@
+{
+  "id": "peterson-ref2025-workbook-3-055-14",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», часть 3, повторение №14. Расположение с. 55 подтверждено только старым ориентиром (УГДЗ, «Тетрадь 2016»). Совпадение с изданием 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 3,
+  "page": 55,
+  "exercise": "14",
+  "topic": "Уравнения на неизвестный компонент",
+  "type": "reference_exercise",
+  "prompt_summary": "Запиши и реши три уравнения: а) добавь к 2918 недостающее до 10 100; б) убери из 5 005 005 столько, чтобы остались 77 777; в) найди исходное число, из которого убрали 999 999 и получили 2 020 202.",
+  "hints": [
+    "Обозначь неизвестное число буквой x.",
+    "Определи роль x: его прибавили, его вычли или из него вычли.",
+    "Когда найдёшь x, подставь его на место буквы."
+  ],
+  "steps": [
+    {
+      "action": "а) 2918 + x = 10 100; x = 7182",
+      "explanation": "Неизвестное слагаемое: из суммы вычти известное слагаемое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестное слагаемое: из суммы вычти известное слагаемое.",
+      "subtitles": "Неизвестное слагаемое: из суммы вычти известное слагаемое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "б) 5 005 005 − x = 77 777; x = 4 927 228",
+      "explanation": "Вычитаемое равно уменьшаемому минус разность.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычитаемое равно уменьшаемому минус разность.",
+      "subtitles": "Вычитаемое равно уменьшаемому минус разность.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "в) x − 999 999 = 2 020 202; x = 3 020 201",
+      "explanation": "Неизвестное уменьшаемое равно сумме разности и вычитаемого.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестное уменьшаемое равно сумме разности и вычитаемого.",
+      "subtitles": "Неизвестное уменьшаемое равно сумме разности и вычитаемого.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    7182,
+    4927228,
+    3020201
+  ],
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "Известное слагаемое + x = сумма",
+      "Известное уменьшаемое − x = разность",
+      "x − известное вычитаемое = разность"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "а) 2918 + x = 10 100; x = 7182",
+      "б) 5 005 005 − x = 77 777; x = 4 927 228",
+      "в) x − 999 999 = 2 020 202; x = 3 020 201"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди x: 406 + x = 1004.",
+      "answer": 598
+    },
+    {
+      "prompt": "Найди x: 16 000 − x = 3250.",
+      "answer": 12750
+    },
+    {
+      "prompt": "Найди x: x − 3999 = 8001.",
+      "answer": 12000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-2-prt-14/",
+  "source_label": "Справочно · версия 2025; печатная версия 2026 не подтверждена",
+  "page_provenance": "secondary_exercise_page_locator",
+  "page_source_url": "https://ugdz.ru/reshebniki/3-klass/matematika/peterson-rabochay-tetrad-uchus-uchitsya/chst-3-55",
+  "coverage_anchors": [
+    "14а.equation",
+    "14а.answer",
+    "14б.equation",
+    "14б.answer",
+    "14в.equation",
+    "14в.answer"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · x",
+      "б · x",
+      "в · x"
+    ]
+  },
+  "self_check": [
+    "Поля проверяют значения x. Отдельно в тетради проверь, что неизвестное стоит на нужном месте и уравнение верно после подстановки."
+  ]
+}
