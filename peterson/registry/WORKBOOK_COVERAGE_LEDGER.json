@@ -6288,7 +6288,7 @@
           "subtaskInventoryStatus": "partially_identified_with_holds"
         },
         "27": {
-          "exactStatus": "no_exact_cards",
+          "exactStatus": "has_verified_cards",
           "referenceStatus": "has_approved_references",
           "pageClosure": "not_certified",
           "legacyExerciseLocators": [
@@ -6297,7 +6297,14 @@
               "locator": "2-14-1"
             }
           ],
-          "exactCardIds": [],
+          "exactCardIds": [
+            "peterson-workbook-2-027-1-1a",
+            "peterson-workbook-2-027-1-1b",
+            "peterson-workbook-2-027-1-2",
+            "peterson-workbook-2-027-1-3a",
+            "peterson-workbook-2-027-1-3b",
+            "peterson-workbook-2-027-1-4-star"
+          ],
           "referenceCardIds": [
             "peterson-ref2025-workbook-2-027-1-1a",
             "peterson-ref2025-workbook-2-027-1-1b",
@@ -6308,6 +6315,36 @@
           ],
           "candidateCardIds": [],
           "knownSubtasks": [
+            {
+              "display": "1а",
+              "status": "verified_2026",
+              "cardId": "peterson-workbook-2-027-1-1a"
+            },
+            {
+              "display": "1б",
+              "status": "verified_2026",
+              "cardId": "peterson-workbook-2-027-1-1b"
+            },
+            {
+              "display": "2",
+              "status": "verified_2026",
+              "cardId": "peterson-workbook-2-027-1-2"
+            },
+            {
+              "display": "3а",
+              "status": "verified_2026",
+              "cardId": "peterson-workbook-2-027-1-3a"
+            },
+            {
+              "display": "3б",
+              "status": "verified_2026",
+              "cardId": "peterson-workbook-2-027-1-3b"
+            },
+            {
+              "display": "4*",
+              "status": "verified_2026",
+              "cardId": "peterson-workbook-2-027-1-4-star"
+            },
             {
               "display": "1.1а",
               "status": "approved_reference_2025",
@@ -6341,8 +6378,8 @@
           ],
           "holds": [
             {
-              "scope": "exact-2026",
-              "reason": "No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient."
+              "scope": "completeness",
+              "reason": "Exact cards exist, but total printed exercise and subpart inventory not yet certified."
             }
           ],
           "subtaskInventoryStatus": "unverified_total"
@@ -13134,11 +13171,11 @@
   },
   "derivedIndexCounts": {
     "pageSlots": 192,
-    "exactCards": 90,
+    "exactCards": 96,
     "referenceCards": 883,
     "candidateCards": 0
   },
-  "snapshotLabel": "r35",
+  "snapshotLabel": "r40",
   "independentQaChecks": [
     {
       "draftCommit": "2b48f43ab3657c4faf5e7cec4b55b899921c2456",

@@ -1,0 +1,129 @@
+/* Author-drawn writable zones for the observed 2026 leaf. No scan or private source is served. */
+export const PAPER27={
+ '1-1a':{label:'1а',art:[5403000,60]},
+ '1-1b':{label:'1б',art:[1704500,500]},
+ '1-2':{label:'2'},
+ '1-3a':{label:'3а'},
+ '1-3b':{label:'3б'},
+ '1-4-star':{label:'4*'},
+};
+const prefix='peterson-workbook-2-027-';
+const nfmt=new Intl.NumberFormat('ru-RU');
+const n=x=>nfmt.format(x);
+export function paper27Ready(cards){
+ const ids=cards.map(c=>c.id);
+ return cards.length===Object.keys(PAPER27).length&&Object.entries(PAPER27).every(([key,v])=>
+  ids.filter(x=>x===prefix+key).length===1&&cards.some(c=>c.id===prefix+key&&c.exercise===v.label));
+}
+// Five/seven printed grid lines suffice if subtraction by zero is not repeated on paper.
+// Every zero remains in the quotient and in the accessible worked trace.
+export function longDivisionPaper(dividend,divisor){
+ if(!Number.isSafeInteger(dividend)||!Number.isSafeInteger(divisor)||dividend<1||divisor<1)throw new RangeError('whole positive operands required');
+ const digits=String(dividend);
+ let carry=0, quotient='', started=false;
+ const steps=[];
+ for(let i=0;i<digits.length;i++){
+  const chunk=10*carry+Number(digits[i]);
+  const digit=Math.floor(chunk/divisor), product=digit*divisor;
+  carry=chunk-product;
+  if(digit||started||i===digits.length-1){
+   started=true;quotient+=digit;steps.push({end:i,chunk,digit,product,remainder:carry});
+  }
+ }
+ const rows=[{text:digits,end:digits.length-1,start:0,row:0}];
+ let row=1;
+ for(const [index,s] of steps.filter(s=>s.digit!==0).entries()){
+  if(index>0)rows.push({text:String(s.chunk),end:s.end,start:s.end+1-String(s.chunk).length,row:row++});
+  rows.push({text:String(s.product),end:s.end,start:s.end+1-String(s.product).length,row:row++,subtract:true});
+ }
+ rows.push({text:String(carry),end:digits.length-1,start:digits.length-String(carry).length,row});
+ return {rows,steps,quotient,remainder:carry};
+}
+const notes={
+ bus:['150 : 40 = 3 (ост. 30)','3 + 1 = 4 (авт.)','Ответ: 4 автобуса.'],
+ roe:['120 + 30 = 150 (кг) — масса 3 косуль.','150 : 3 = 50 (кг).','Ответ: 50 кг.'],
+};
+
+export function renderPaper27(E,cards){
+ const S=(cls,...content)=>E('span',{class:cls},content);
+ const byId=new Map(cards.map(c=>[c.id,c]));
+ const lesson=(key,caption,hint)=>E('a',{class:'p27-task-link',href:'lesson.html?'+new URLSearchParams({mode:'2026',id:byId.get(prefix+key).id,from:'virtual-workbook'}),
+   'aria-label':'Задание '+PAPER27[key].label+'. '+hint},caption);
+ const subtitle=(idx,text)=>E('h2',{id:'p27-task-'+idx},S('p27-num',idx),text);
+ const area=(idx,...body)=>E('section',{class:'p27-zone','aria-labelledby':'p27-task-'+idx},body);
+ const solution=(text,cls)=>E('span',{class:'p27-ink '+cls,'data-p27-answer':'',hidden:''},text);
+ const grid=(id,lines,rows=3)=>E('div',{class:'p27-grid p27-written','data-p27-grid':id,'data-rows':rows},lines.map((l,i)=>
+  E('span',{class:'p27-row p27-ink','data-p27-answer':'',hidden:'','data-line':i+1},l)));
+ const answerLine=(key,expr,result)=>E('div',{class:'p27-expression'},lesson(key,expr,expr),
+  E('span',{class:'p27-answer-space'},solution(result,'p27-inline')));
+ const angle=(a,b,key)=>{
+  const d=longDivisionPaper(a,b);
+  const expanded=d.steps.map(s=>s.chunk+':'+b+' — цифра '+s.digit+
+   (s.digit?' в частном; '+s.chunk+' − '+s.product+' = '+s.remainder: ' в частном')).join('. ');
+  const rowCells=(r,i)=>Array.from(r.text,(char,j)=>E('span',{
+   class:'p27-dotdigit'+(r.subtract?' p27-under':'')+(i===0?' p27-angle-top':''),
+   style:'grid-column:'+(r.start+j+2)+';grid-row:'+(r.row+1),
+   'data-p27-answer':i>0?'':null,hidden:i>0?'':null,'aria-hidden':'true'
+  },char));
+  return E('div',{class:'p27-angle','data-p27-angle':key,role:'group','aria-label':n(a)+' разделить на '+b},
+   d.rows.map(rowCells),d.rows.filter(r=>r.subtract).map(r=>E('span',{
+    class:'p27-dotdigit p27-minus',style:'grid-column:'+(r.start+1)+';grid-row:'+(r.row+1),
+    'data-p27-answer':'',hidden:'','aria-hidden':'true'},'−')),
+   E('span',{class:'p27-angle-rule','aria-hidden':'true'}),
+   Array.from(String(b),(digit,j)=>E('span',{class:'p27-angle-digit p27-angle-top',style:'grid-row:1;grid-column:'+(9+j),'aria-hidden':'true'},digit)),
+   Array.from(d.quotient,(digit,j)=>E('span',{class:'p27-angle-digit p27-angle-quotient','data-p27-answer':'',hidden:'','aria-hidden':'true',style:'grid-row:2;grid-column:'+(9+j)},digit)),
+   E('span',{class:'vw-sr-only','data-p27-answer':'',hidden:''},'Частное '+d.quotient+'. '+expanded+'. Остаток '+d.remainder+'.'));
+ };
+ const operation=(key,a,b,sign,result,unit='')=>{
+  const numbers=[String(a),String(b),String(result)], count=Math.max(...numbers.map(t=>t.length))+1;
+  const spoken=sign==='×'?'умножить на':sign==='+'?'плюс':'минус';
+  return E('div',{class:'p27-op',style:'--op-columns:'+count,'data-p27-operation':key,role:'group',
+   'aria-label':'Поле письменных вычислений'},
+   numbers.flatMap((t,r)=>Array.from(t,(digit,j)=>E('span',{
+    class:'p27-dotdigit'+(r===1?' p27-under':''),
+    style:'grid-row:'+(r+1)+';grid-column:'+(count-t.length+j+1),
+    'data-p27-answer':'',hidden:'','aria-hidden':'true'
+   },digit))),
+   E('span',{class:'p27-dotdigit p27-op-sign','data-p27-answer':'',hidden:'','aria-hidden':'true'},sign),
+   E('span',{class:'p27-op-rule','data-p27-answer':'',hidden:'','aria-hidden':'true'}),
+   E('span',{class:'vw-sr-only','data-p27-answer':'',hidden:''},n(a)+' '+spoken+' '+n(b)+' равно '+n(result)+(unit?' '+unit:'')));
+ };
+ const operations=(key,...ops)=>E('div',{class:'p27-op-grid '+(key==='verify'?'p27-verify-grid':''),'data-p27-grid':key,'data-rows':3},ops);
+ const directions=E('div',{class:'p27-intro'},
+   E('p',{},'Нажми на номер или условие, чтобы решить задание отдельно.'),
+   E('button',{type:'button',class:'p27-toggle primary','aria-pressed':'false','aria-controls':'p27-written-page'},'Показать запись в клетках'));
+ const letter=E('div',{class:'p27-paper','id':'p27-written-page'},
+  area('1',
+   subtitle('1','Раздели уголком и сделай проверку'),
+   answerLine('1-1a','а) 5 403 000 : 60 =','90 050'),
+   answerLine('1-1b','б) 1 704 500 : 500 =','3 409'),
+   E('div',{class:'p27-angle-grid','data-p27-grid':'division','data-rows':7},angle(...PAPER27['1-1a'].art,'a'),angle(...PAPER27['1-1b'].art,'b')),
+   E('p',{class:'p27-check-title'},'Проверка'),
+   operations('verify',operation('check-a',90050,60,'×',5403000),operation('check-b',3409,500,'×',1704500))),
+  area('2',
+   subtitle('2','Задача про экскурсию'),
+   E('div',{class:'p27-story'},lesson('1-2','В автобусе 40 мест. На экскурсию едут 150 человек. Сколько автобусов надо заказать?','задача про автобус'),
+    E('img',{src:'assets/virtual/p27-bus.webp',alt:'',width:'540',height:'244',decoding:'async'})),
+   grid('buses',notes.bus)),
+  area('3',
+   subtitle('3','Выполни действия'),
+   answerLine('1-3a','а) 6 дм 2 см 5 мм + 3 дм 45 мм =','9 дм 7 см'),
+   answerLine('1-3b','б) 14 км 52 м − 7 км 957 м =','6 км 95 м'),
+   operations('length',operation('measure-a',625,345,'+',970,'мм'),operation('measure-b',14052,7957,'−',6095,'м'))),
+  area('4*',
+   subtitle('4*','Задача про массу'),
+   E('div',{class:'p27-story p27-last'},lesson('1-4-star','Четыре пони тяжелее четырёх косуль на 120 кг, но легче семи косуль на 30 кг. Звери одного вида весят одинаково. Сколько весит одна косуля?','задача про массу косули'),
+    E('span',{class:'vp-mass','aria-hidden':'true'},
+     S('vp-mass-row',S('vp-mass-bar vp-mass-a'),'4 косули'),
+     S('vp-mass-row',S('vp-mass-bar vp-mass-b'),'4 пони'),
+     S('vp-mass-row',S('vp-mass-bar vp-mass-c'),'7 косуль'))),
+   grid('deer',notes.roe)));
+ const button=directions.querySelector('button');
+ button.addEventListener('click',()=>{
+  const show=button.getAttribute('aria-pressed')!=='true';
+  for(const entry of letter.querySelectorAll('[data-p27-answer]'))entry.hidden=!show;
+  button.textContent=show?'Скрыть запись в клетках':'Показать запись в клетках';
+  button.setAttribute('aria-pressed',String(show));letter.toggleAttribute('data-p27-revealed',show);
+ });
+ return [directions,letter];
+}

@@ -1,8 +1,10 @@
-import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r39';
-import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl} from './virtual-workbook-data.mjs?v=20261220-r39';
-import {pageTitles,exerciseArt,tasksOnPaper} from './virtual-workbook-art.mjs?v=20261220-r39';
+import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-coverage.mjs?v=20261220-r40';
+import {virtualWorkbookLeaves,virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,virtualWorkbookUrl} from './virtual-workbook-data.mjs?v=20261220-r40';
+import {pageTitles,exerciseArt,tasksOnPaper} from './virtual-workbook-art.mjs?v=20261220-r40';
 
-const release='20261220-r39';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261220-r40';
+
+const release='20261220-r40';
 const main=document.getElementById('virtual-page-main');
 const E=(tag,attrs={},...children)=>{
  const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));
@@ -107,6 +109,16 @@ async function render(){
  for(const row of accepted){const n=groupNumber(row.exercise);if(!groups.has(n))groups.set(n,[]);groups.get(n).push(byPath.get(row.path));}
  document.getElementById('vw-header-workbook').setAttribute('href',catalog(part,page));
  document.title=iso(part,page)+' · Виртуальная тетрадь · 2026';
+ const allCards=accepted.map(r=>byPath.get(r.path));
+ if(part===2&&page===27&&accepted.length===rows.length&&paper27Ready(allCards)){
+  main.replaceChildren(nav('Выбор режима',A(catalog(part,page),'← К обычному списку этой страницы'),indexLink()),sheet(
+   title('Петерсон · 3 класс · Тетрадь, часть 2','Страница 27','Урок 14 · Решение задач','2026 · Сверено по фото'),
+   renderPaper27(E,allCards),E('footer',{class:'vp-sheet-foot'},
+   E('span',{class:'vw-note'},'Авторская рисованная версия. Фотография не опубликована.'),
+   E('span',{class:'vp-folio','aria-label':'Страница 27'},'27'))),
+   nav('Соседние виртуальные страницы',handoff(prev,'prev'),indexLink(),handoff(next,'next')));
+  return;
+ }
  main.replaceChildren(nav('Выбор режима',A(catalog(part,page),'← К обычному списку этой страницы'),indexLink()),sheet(
   title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,caption,'2026 · '+(full?'все задания сверены':'частичный лист')),
   E('div',{class:'vp-intro'},P('Нажми прямо на задание, чтобы решить его.'),

@@ -639,6 +639,48 @@
           "exercise": "4*",
           "topic": "Закономерность ряда",
           "path": "data/workbook/part-2/peterson-workbook-2-026-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-027-1-1a",
+          "page": 27,
+          "exercise": "1а",
+          "topic": "Деление уголком с проверкой",
+          "path": "data/workbook/part-2/peterson-workbook-2-027-1-1a.json"
+        },
+        {
+          "id": "peterson-workbook-2-027-1-1b",
+          "page": 27,
+          "exercise": "1б",
+          "topic": "Деление уголком с проверкой",
+          "path": "data/workbook/part-2/peterson-workbook-2-027-1-1b.json"
+        },
+        {
+          "id": "peterson-workbook-2-027-1-2",
+          "page": 27,
+          "exercise": "2",
+          "topic": "Сколько автобусов нужно заказать",
+          "path": "data/workbook/part-2/peterson-workbook-2-027-1-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-027-1-3a",
+          "page": 27,
+          "exercise": "3а",
+          "topic": "Сложение длин в разных единицах",
+          "path": "data/workbook/part-2/peterson-workbook-2-027-1-3a.json"
+        },
+        {
+          "id": "peterson-workbook-2-027-1-3b",
+          "page": 27,
+          "exercise": "3б",
+          "topic": "Вычитание километров и метров",
+          "path": "data/workbook/part-2/peterson-workbook-2-027-1-3b.json"
+        },
+        {
+          "id": "peterson-workbook-2-027-1-4-star",
+          "page": 27,
+          "exercise": "4*",
+          "topic": "Масса одной косули по разнице",
+          "path": "data/workbook/part-2/peterson-workbook-2-027-1-4-star.json"
         }
       ],
       "3": []

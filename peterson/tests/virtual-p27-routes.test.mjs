@@ -82,6 +82,11 @@ test('workbook catalog exposes only the narrow virtual p27 route and keeps 2026 
   for(const row of six)assert.ok(b.links().some(x=>x.attrs.href===lesson(row.id)),row.id);
   assert.equal(b.links().some(x=>x.attrs.href?.includes(marker)),false);
   await b.mount('index',day(2026));
+  assert.equal(virtual(),undefined);
+  assert.ok(b.links().some(x=>x.attrs.href==='virtual-workbook.html?part=2&page=27'&&/2026/.test(x.textContent)));
+  const noExact=structuredClone(exactIndex);
+  noExact.books.workbook[2]=noExact.books.workbook[2].filter(x=>x.page!==27);
+  await b.mount('index',day(2026),{exact:noExact});
   assert.match(virtual().textContent,/справочно 2025/);
   assert.equal(b.links().some(x=>x.attrs.href?.includes('lesson.html?mode=reference-2025')),false);
   for(const path of [day(2025,'textbook'),day(2025,'workbook',1),day(2025,'workbook',3),day(2025,'workbook',2,26),day(2025,'workbook',2,28)]){
