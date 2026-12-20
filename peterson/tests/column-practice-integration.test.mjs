@@ -120,6 +120,7 @@ test('p26 practice uses grid, only its validated completion records success, and
  assert.match(root.textContent,/автоматической оценки нет/);
 
  broken=true;activeCard=sourceCard;await enter();await until(()=>find(x=>x.tag==='form').length);
- assert.equal(find(x=>x.tag==='input').length,2);
+ const fallback=find(x=>x.tag==='form')[0];
+ assert.equal(find(x=>x.tag==='input',fallback).length,2);
  assert.doesNotMatch(root.textContent,/Считать в столбик/);
 });
