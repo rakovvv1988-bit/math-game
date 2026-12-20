@@ -19,13 +19,16 @@ return {handlers,self,calls,opts,cache,globals,failWrites(){failedWrites=true}};
 async function event(handler,url,mode='navigate',method='GET'){let answer;handler({request:{url,mode,method},respondWith:p=>answer=p});return answer?await answer:null}
 for(const name of ['index','lesson','progress']){const body=await read(name+'.html');eq(body.includes('app.mjs?v=20261220-r12'),true);eq(body.includes('ui.css?v=20261220-r12'),true)}
 const app=await read('components/app.mjs');for(const name of ['core','archetypes','page-photo','workbook-coverage','reference-mode'])eq(app.includes(name+'.mjs?v=20261220-r12'),true);
-eq(app.includes('sw.js?v=20261220-r12'),true);eq(app.includes("cache:'no-cache'"),true);
+eq(app.includes('sw.js?v=20261220-r12'),true);eq(app.includes('WORKBOOK_COVERAGE_LEDGER.json'),false);eq(app.includes("cache:'no-cache'"),true);
 for(const name of ['archetypes','page-photo'])eq((await read('components/'+name+'.mjs')).includes("core.mjs?v=20261220-r12"),true);
 const w=sw();let installation;w.handlers.install({waitUntil:x=>installation=x});await installation;eq(byName.has('kuboschet-peterson-v12'),true);
 const page=await event(w.handlers.fetch,base+'?part=1&page=6');eq(await page.text(),'fresh '+base+'?part=1&page=6');eq(w.calls.at(-1)[1],'no-cache');
 const manifest=base+'registry/engine-index.json?v=20261220-r12';eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);eq(w.calls.at(-1)[1],'no-cache');
 const blob=base+'data/workbook/part-1/sample.json?v=20261220-r12';eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
-w.opts.offline=true;eq(await (await event(w.handlers.fetch,base+'?part=3&page=30')).text(),'fresh '+base+'?part=1&page=6');
+w.opts.offline=true;
+const holds=base+'registry/WORKBOOK_EXPLICIT_HOLDS.json?v=20261220-r12';eq(await (await event(w.handlers.fetch,holds,'cors')).text(),'prefetched '+holds);
+eq(await event(w.handlers.fetch,base+'registry/WORKBOOK_COVERAGE_LEDGER.json?v=20261220-r12','cors'),null);
+eq(await (await event(w.handlers.fetch,base+'?part=3&page=30')).text(),'fresh '+base+'?part=1&page=6');
 eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);
 eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
 const previous=w.cache('kuboschet-peterson-v5');await previous.put(base+'data/workbook/part-2/old.json',new Response('old own'));
