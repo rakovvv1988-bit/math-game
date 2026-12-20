@@ -3,6 +3,7 @@ import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,fami
 import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r29';
 import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r29';
 import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r29';
+import {columnPracticeFor,acceptsColumnCompletion} from './column-practice-adapter.mjs?v=20261220-r29';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r29';
 import {WORKBOOK_PAGES,createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r29';
 import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey,legacyReferenceLessonTarget,legacyReferenceLessonEntry} from './reference-mode.mjs?v=20261220-r29';
@@ -271,7 +272,10 @@ async function lesson(){
   if(raw.kind==='reference_axis_choices'&&c.id==='peterson-ref2025-workbook-2-031-1'||raw.kind==='reference_path_choices'&&c.id==='peterson-ref2025-workbook-2-045-4-star')return renderReferenceGeometry(raw,document);
   return null;
  }
+ let columnPractice=null,renderVersion=0;
  function render(){
+  const frame=++renderVersion;
+  columnPractice?.destroy();columnPractice=null;
   modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(modes[i][0]===showPanel)));
   status.textContent=a.status+(a.viewed?' · смотрел разбор':'')+(a.hints?' · подсказки: '+a.hints:'');
   if(showPanel==='solve'){
@@ -295,9 +299,29 @@ async function lesson(){
    const divFirst=!demo&&isDivisionDiagram(c.visualization);
    mount(stage,h('Запись в тетради'),divFirst?figure:null,E('pre',{class:'grid'},not),divFirst?null:figure);
   }else{
-   const pp=c.practice??[],q=pp[practiceIndex],f=E('p',{role:'status',class:'feedback'});
-   const practiceForm=q?gradedForm(q.answer,q.input,(valid)=>{a=updateAttempt(a,{type:'practice',index:practiceIndex,correct:valid});recorded();status.textContent=a.status;showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Попробуй ещё раз.':'Проверь свой ответ по критериям; автоматической оценки нет.');},f):null;
-   mount(stage,h('Закрепить тему'),P('Авторская тренировка, не задание из пособия.','muted'),q?E('div',{},P((practiceIndex+1)+' из '+pp.length),P(q.prompt_summary??q.prompt??'Прочитай условие.'),practiceForm,E('div',{class:'row'},B('Предыдущая',()=>{practiceIndex--;render()},{disabled:practiceIndex===0?'':null}),B('Следующая',()=>{practiceIndex++;render()},{disabled:practiceIndex>=pp.length-1?'':null}))):P('Тренировка ещё не готова.'));
+   const pp=c.practice??[],index=practiceIndex,q=pp[index],f=E('p',{role:'status',class:'feedback'});
+   const active=()=>showPanel==='practice'&&renderVersion===frame&&practiceIndex===index;
+   const check=valid=>{
+    if(!active())return;
+    a=updateAttempt(a,{type:'practice',index,correct:valid});recorded();status.textContent=a.status;
+    showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Попробуй ещё раз.':'Проверь свой ответ по критериям; автоматической оценки нет.');
+   };
+   const eligible=columnPracticeFor(q);
+   const practiceSlot=E('div');
+   if(q&&!eligible)mount(practiceSlot,gradedForm(q.answer,q.input,check,f));
+   mount(stage,h('Закрепить тему'),P('Авторская тренировка, не задание из пособия.','muted'),q?E('div',{},P((index+1)+' из '+pp.length),P(q.prompt_summary??q.prompt??'Прочитай условие.'),practiceSlot,E('div',{class:'row'},B('Предыдущая',()=>{if(!active()||index===0)return;practiceIndex=index-1;render()},{disabled:index===0?'':null}),B('Следующая',()=>{if(!active()||index>=pp.length-1)return;practiceIndex=index+1;render()},{disabled:index>=pp.length-1?'':null}))):P('Тренировка ещё не готова.'));
+   if(eligible){
+    const target=E('div',{'aria-busy':'true'});let completed=false;
+    mount(practiceSlot,E('h3',{},'Считать в столбик'),target,f);
+    import('./column-practice-widget.mjs?v=20261220-r29').then(({mountColumnPractice})=>{
+     if(!active())return;
+     columnPractice=mountColumnPractice(target,{a:eligible.a,b:eligible.b,op:eligible.op,onComplete:result=>{
+      if(!active()||completed||!acceptsColumnCompletion(eligible,result))return;
+      completed=true;check(true);
+     }});
+     target.removeAttribute('aria-busy');
+    }).catch(()=>{if(active())mount(practiceSlot,gradedForm(q.answer,q.input,check,f));});
+   }
 
   }
  }
