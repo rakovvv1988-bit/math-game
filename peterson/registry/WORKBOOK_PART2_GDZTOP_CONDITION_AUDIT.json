@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "kind": "workbook-cross-edition-condition-audit",
+  "book": "workbook",
+  "part": 2,
+  "exactEdition": {
+    "year": 2026,
+    "isbn": "978-5-09-128688-5"
+  },
+  "comparisonSource": {
+    "publisherLabel": "2020–2026",
+    "hostname": "gdz.top",
+    "isbnInCatalog": "978-5-09-112448-4"
+  },
+  "scope": {
+    "matching": "Проверка условий и специально перечисленных элементов фигур, не идентификация тиража.",
+    "rights": "Только факты сверки и ссылки на страницы упражнений. Нет сканов, прямых ссылок на изображения, длинных цитат или личных материалов.",
+    "excludes": "Не подтверждает все страницы/задания, остальные тома, отдельный учебник, качество ответов сайта или допуск карточек в режиме 2026.",
+    "numbering": "Заголовки сайта могут опускать звёздочку и брать страницу начала составного упражнения. Сверка физической страницы и самого условия ведётся раздельно."
+  },
+  "reviewedPrintedPages": [
+    3,
+    9,
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "conditionMappings": 85,
+  "groups": [
+    {
+      "page": 3,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-01-1",
+      "subtasks": [
+        "1"
+      ],
+      "status": "matched-text-figure-not-reviewed",
+      "note": "Обе формулы суммарной площади совпадают. Графический макет и оформление отдельно не сравнивались.",
+      "cardIds": [
+        "peterson-workbook-2-003-1"
+      ]
+    },
+    {
+      "page": 3,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-01-2",
+      "subtasks": [
+        "2а",
+        "2б"
+      ],
+      "status": "matched-conditions",
+      "note": "576 × 9 и ссылка на с. 3 отдельного учебника. Сам учебник этой сверкой не проверен.",
+      "cardIds": [
+        "peterson-workbook-2-003-2a",
+        "peterson-workbook-2-003-2b"
+      ]
+    },
+    {
+      "page": 3,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-01-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-003-3"
+      ]
+    },
+    {
+      "page": 3,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-01-4",
+      "subtasks": [
+        "4"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-003-4"
+      ]
+    },
+    {
+      "page": 3,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-01-5",
+      "subtasks": [
+        "5"
+      ],
+      "status": "matched-conditions",
+      "note": "Сопоставлены все шесть пар чисел.",
+      "cardIds": [
+        "peterson-workbook-2-003-5"
+      ]
+    },
+    {
+      "page": 9,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-04-4",
+      "subtasks": [
+        "4"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-009-4"
+      ]
+    },
+    {
+      "page": 9,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-04-5",
+      "subtasks": [
+        "5"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-009-5"
+      ]
+    },
+    {
+      "page": 9,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-04-6",
+      "subtasks": [
+        "6*"
+      ],
+      "status": "matched-image-source-ocr-conflict",
+      "note": "Сами три закраски совпадают: B∩C, A∩B∩C, B∪(A∩C). У OCR а/в стоят выражения с разностью множеств, а у автопояснения а ошибочно A∩C. Звезда есть на изображении, но не в заголовке сайта.",
+      "cardIds": [
+        "peterson-workbook-2-009-6-star"
+      ]
+    },
+    {
+      "page": 11,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-05-2",
+      "subtasks": [
+        "2.2",
+        "2.3",
+        "2.4*"
+      ],
+      "status": "matched-conditions-page-continuation",
+      "note": "Заголовок страницы источника указывает с. 10 для всего №2; проверенные подпункты находятся на с. 11 оригинала.",
+      "cardIds": [
+        "peterson-workbook-2-011-2-2",
+        "peterson-workbook-2-011-2-3",
+        "peterson-workbook-2-011-2-4-star"
+      ]
+    },
+    {
+      "page": 11,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-05-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-011-3"
+      ]
+    },
+    {
+      "page": 11,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-05-4",
+      "subtasks": [
+        "4*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-011-4-star"
+      ]
+    },
+    {
+      "page": 14,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-1",
+      "subtasks": [
+        "1.1",
+        "1.2",
+        "1.3а",
+        "1.3б",
+        "1.4*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-014-1-1",
+        "peterson-workbook-2-014-1-2",
+        "peterson-workbook-2-014-1-3a",
+        "peterson-workbook-2-014-1-3b",
+        "peterson-workbook-2-014-1-4-star"
+      ]
+    },
+    {
+      "page": 14,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-2",
+      "subtasks": [
+        "2.1"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-014-2-1"
+      ]
+    },
+    {
+      "page": 15,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-2",
+      "subtasks": [
+        "2.2",
+        "2.3б",
+        "2.4*"
+      ],
+      "status": "matched-conditions-page-continuation",
+      "note": "Заголовок ставит №2 на с. 14; в оригинале эти подпункты продолжаются на с. 15.",
+      "cardIds": [
+        "peterson-workbook-2-015-2-2",
+        "peterson-workbook-2-015-2-3b",
+        "peterson-workbook-2-015-2-4-star"
+      ]
+    },
+    {
+      "page": 15,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-2",
+      "subtasks": [
+        "2.3а"
+      ],
+      "status": "shared-print-typo",
+      "note": "В обоих печатных условиях «9 м 708 м»; сайт подписывает весь №2 как с. 14, физически подпункт на с. 15. Исправление «9 км 708 м» согласовано отдельно, не приписывается издателю.",
+      "cardIds": [
+        "peterson-workbook-2-015-2-3a"
+      ]
+    },
+    {
+      "page": 15,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-015-3"
+      ]
+    },
+    {
+      "page": 15,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-4",
+      "subtasks": [
+        "4"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-015-4"
+      ]
+    },
+    {
+      "page": 15,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-07-5",
+      "subtasks": [
+        "5*"
+      ],
+      "status": "matched-conditions-solution-convention",
+      "note": "В условии нет явной нижней границы. Вторая версия решения GDZ.TOP берёт 1…100; поле самопроверки показывает, как включение нуля меняет знак. Не расхождение условий.",
+      "cardIds": [
+        "peterson-workbook-2-015-5-star"
+      ]
+    },
+    {
+      "page": 16,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-08-1",
+      "subtasks": [
+        "1а",
+        "1б"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-016-1a",
+        "peterson-workbook-2-016-1b"
+      ]
+    },
+    {
+      "page": 16,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-08-2",
+      "subtasks": [
+        "2а",
+        "2б"
+      ],
+      "status": "matched-condition-and-key-figure",
+      "note": "312 : 3; 3 сотни, 1 десяток и 2 единицы видны на изображении; модель/сумма/уголок и разрядный способ присутствуют. Ссылка на учебник, с. 19, сама внешняя страница не проверена.",
+      "cardIds": [
+        "peterson-workbook-2-016-2a",
+        "peterson-workbook-2-016-2b"
+      ]
+    },
+    {
+      "page": 16,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-08-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-016-3"
+      ]
+    },
+    {
+      "page": 17,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-08-4",
+      "subtasks": [
+        "4а",
+        "4б",
+        "4в",
+        "4г"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-017-4a",
+        "peterson-workbook-2-017-4b",
+        "peterson-workbook-2-017-4c",
+        "peterson-workbook-2-017-4d"
+      ]
+    },
+    {
+      "page": 17,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-08-5",
+      "subtasks": [
+        "5"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-017-5"
+      ]
+    },
+    {
+      "page": 17,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-08-6",
+      "subtasks": [
+        "6*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-017-6-star"
+      ]
+    },
+    {
+      "page": 18,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-09-1",
+      "subtasks": [
+        "1а",
+        "1б"
+      ],
+      "status": "matched-condition-and-key-figure",
+      "note": "460 : 2; 4 сотни и 6 десятков на изображении. Все четыре подхода первого подпункта и поразрядное деление второго совпадают.",
+      "cardIds": [
+        "peterson-workbook-2-018-1a",
+        "peterson-workbook-2-018-1b"
+      ]
+    },
+    {
+      "page": 18,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-09-2",
+      "subtasks": [
+        "2"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-018-2"
+      ]
+    },
+    {
+      "page": 19,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-09-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-019-3"
+      ]
+    },
+    {
+      "page": 19,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-09-4",
+      "subtasks": [
+        "4а",
+        "4б",
+        "4в",
+        "4г"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-019-4a",
+        "peterson-workbook-2-019-4b",
+        "peterson-workbook-2-019-4c",
+        "peterson-workbook-2-019-4d"
+      ]
+    },
+    {
+      "page": 19,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-09-5",
+      "subtasks": [
+        "5*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-019-5-star"
+      ]
+    },
+    {
+      "page": 20,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-10-1",
+      "subtasks": [
+        "1.1"
+      ],
+      "status": "matched-image-source-ocr-conflict",
+      "note": "Скрин содержит 5624 : 8, 4140 : 6, 10250 : 5; текстовое распознавание склеивает разделители в уголках.",
+      "cardIds": [
+        "peterson-workbook-2-020-1-1"
+      ]
+    },
+    {
+      "page": 20,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-10-1",
+      "subtasks": [
+        "1.2",
+        "1.3",
+        "1.4*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-020-1-2",
+        "peterson-workbook-2-020-1-3",
+        "peterson-workbook-2-020-1-4-star"
+      ]
+    },
+    {
+      "page": 20,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-10-2",
+      "subtasks": [
+        "2.1"
+      ],
+      "status": "matched-image-source-ocr-conflict",
+      "note": "Скрин содержит 6328 : 7, 4680 : 9, 12360 : 4; текстовое распознавание склеивает делимые с делителями.",
+      "cardIds": [
+        "peterson-workbook-2-020-2-1"
+      ]
+    },
+    {
+      "page": 21,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-10-2",
+      "subtasks": [
+        "2.2",
+        "2.3",
+        "2.4*"
+      ],
+      "status": "matched-conditions-page-continuation",
+      "note": "Заголовок ставит весь №2 на с. 20; эти подпункты физически на с. 21.",
+      "cardIds": [
+        "peterson-workbook-2-021-2-2",
+        "peterson-workbook-2-021-2-3",
+        "peterson-workbook-2-021-2-4-star"
+      ]
+    },
+    {
+      "page": 21,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-10-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-021-3"
+      ]
+    },
+    {
+      "page": 21,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-10-4",
+      "subtasks": [
+        "4*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-021-4-star"
+      ]
+    },
+    {
+      "page": 22,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-11-1",
+      "subtasks": [
+        "1"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-022-1"
+      ]
+    },
+    {
+      "page": 22,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-11-2",
+      "subtasks": [
+        "2а",
+        "2б"
+      ],
+      "status": "matched-conditions",
+      "note": "371000 : 700 и ссылка на с. 25 отдельного учебника; сам учебник не проверялся.",
+      "cardIds": [
+        "peterson-workbook-2-022-2a",
+        "peterson-workbook-2-022-2b"
+      ]
+    },
+    {
+      "page": 22,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-11-3",
+      "subtasks": [
+        "3а",
+        "3б"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-022-3a",
+        "peterson-workbook-2-022-3b"
+      ]
+    },
+    {
+      "page": 23,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-11-4",
+      "subtasks": [
+        "4а",
+        "4б"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-023-4a",
+        "peterson-workbook-2-023-4b"
+      ]
+    },
+    {
+      "page": 23,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-11-5",
+      "subtasks": [
+        "5а",
+        "5б"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-023-5a",
+        "peterson-workbook-2-023-5b"
+      ]
+    },
+    {
+      "page": 23,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-11-6",
+      "subtasks": [
+        "6*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-023-6-star"
+      ]
+    },
+    {
+      "page": 24,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-1",
+      "subtasks": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-024-1-1",
+        "peterson-workbook-2-024-1-2",
+        "peterson-workbook-2-024-1-3"
+      ]
+    },
+    {
+      "page": 24,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-1",
+      "subtasks": [
+        "1.4*"
+      ],
+      "status": "matched-condition-and-key-figure",
+      "note": "Шесть отметок на одном отрезке, включая концы; независимый подсчёт 15.",
+      "cardIds": [
+        "peterson-workbook-2-024-1-4-star"
+      ]
+    },
+    {
+      "page": 24,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-2",
+      "subtasks": [
+        "2.1",
+        "2.2"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-024-2-1",
+        "peterson-workbook-2-024-2-2"
+      ]
+    },
+    {
+      "page": 25,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-2",
+      "subtasks": [
+        "2.3"
+      ],
+      "status": "matched-conditions-page-continuation",
+      "note": "У источника внутренняя группа №2 находится под заголовком с. 24; этот подпункт на продолжении с. 25.",
+      "cardIds": [
+        "peterson-workbook-2-025-2-3"
+      ]
+    },
+    {
+      "page": 25,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-2",
+      "subtasks": [
+        "2.4*"
+      ],
+      "status": "matched-condition-and-key-figure",
+      "note": "На втором скрине №2: четыре луча из общей вершины и две полные перекладины. Подпункт на с. 25, несмотря на заголовок с. 24; независимый подсчёт 12.",
+      "cardIds": [
+        "peterson-workbook-2-025-2-4-star"
+      ]
+    },
+    {
+      "page": 25,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-025-3"
+      ]
+    },
+    {
+      "page": 25,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-4",
+      "subtasks": [
+        "4"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-025-4"
+      ]
+    },
+    {
+      "page": 25,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-5",
+      "subtasks": [
+        "5а",
+        "5б"
+      ],
+      "status": "matched-conditions",
+      "note": "Маски письменного сложения/вычитания совпадают по пропущенным цифрам в каждом ряду.",
+      "cardIds": [
+        "peterson-workbook-2-025-5a",
+        "peterson-workbook-2-025-5b"
+      ]
+    },
+    {
+      "page": 25,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-12-6",
+      "subtasks": [
+        "6*"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-025-6-star"
+      ]
+    },
+    {
+      "page": 26,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-13-1",
+      "subtasks": [
+        "1"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-026-1"
+      ]
+    },
+    {
+      "page": 26,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-13-2",
+      "subtasks": [
+        "2а",
+        "2б"
+      ],
+      "status": "matched-conditions",
+      "note": "58000 : 700 и три уменьшаемых масштаба для остатка совпадают; ссылка на учебник, с. 31, не проверяет учебник.",
+      "cardIds": [
+        "peterson-workbook-2-026-2a",
+        "peterson-workbook-2-026-2b"
+      ]
+    },
+    {
+      "page": 26,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-13-3",
+      "subtasks": [
+        "3"
+      ],
+      "status": "matched-conditions",
+      "cardIds": [
+        "peterson-workbook-2-026-3"
+      ]
+    },
+    {
+      "page": 26,
+      "sourceUrl": "https://gdz.top/3-klass/matematika/peterson-rabochaja-tetrad/2-13-4",
+      "subtasks": [
+        "4*"
+      ],
+      "status": "matched-conditions",
+      "note": "Совпадает весь ряд 2, 5, 7, 12, 19, 31 и требуемые три новых члена. Это не доказывает полноту нижнего края фото оригинала.",
+      "cardIds": [
+        "peterson-workbook-2-026-4-star"
+      ]
+    }
+  ]
+}
