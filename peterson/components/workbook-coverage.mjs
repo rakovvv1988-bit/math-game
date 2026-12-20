@@ -212,6 +212,14 @@ export function knownWorkbookHolds(manifest,selection,exactEntries=[],referenceE
 const CLOSURE_ISBN='978-5-09-128688-5';
 const closurePart=2;
 const closurePlans={
+ 14:{annotation:'continuesOnNextPage',rows:[
+  ['1.1','1-1',4,2,['angle-first','angle-second']],
+  ['1.2','1-2',12,4,['p14-qr-first','p14-qr-second','p14-qr-third','p14-qr-fourth']],
+  ['1.3а','1-3a',3,1,['p14-length-work']],
+  ['1.3б','1-3b',3,1,['p14-mass-work']],
+  ['1.4*','1-4-star',3,3,['p14-zero-dividend','p14-zero-divisor','p14-zero-addend']],
+  ['2.1','2-1',4,2,['angle-first','angle-second']],
+ ]},
  9:{rows:[
   ['4','4',2,0],
   ['5','5',6,4,['comparison-a-left','comparison-a-right','comparison-b-left','comparison-b-right']],
@@ -357,6 +365,8 @@ function workedVennOutcome(card,index){
 }
 // Bind each worked angle and check to its own operand pair and visible step sequence.
 const checkedDivisions={
+ 'peterson-workbook-2-014-1-1':[[518,7],[31584,6]],
+ 'peterson-workbook-2-014-2-1':[[756,9],[19824,8]],
  'peterson-workbook-2-018-2':[[480,3],[24500,7]],
  'peterson-workbook-2-019-3':[[711180,9],[1952000,5]],
 };
@@ -374,6 +384,7 @@ function workedSequenceDivision(card,index,product){
  if(!Object.hasOwn(checkedDivisions,card.id))return false;
  const pairs=checkedDivisions[card.id];
  if(!exactDivisionPairs(card.visualization,pairs)||!Array.isArray(card.steps))return false;
+ if(card.page===14&&!hasPrompt(card,'уголком',...pairs.map(([a,b])=>a+':'+b)))return false;
  if(card.id==='peterson-workbook-2-018-2'&&!(product?hasChecks(card,'двеотдельныепроверкиумножением'):hasChecks(card,'обаделенияуголком')))return false;
  const [a,b]=pairs[index],division=divisionArchetype(a,b),q=division.quotient;
  if(division.remainder!==0||card.answer?.[index]!==q)return false;
@@ -415,7 +426,72 @@ function paperShortenedEquality(card){
  return a===b*card.answer&&hasChecks(card,'запишиупрощенноеделение','обачислауменьшеныв100раз')
   &&hasPrompt(card,initial+'=□:□=□')&&hasSteps(card,initial+'→'+reduced)&&hasPaper(card,initial+'='+reduced+'='+card.answer);
 }
+
+const p14Qr=[
+ [29,9,3,2,true],[37,4,8,5,false],
+ [6,7,0,6,true],[58,14,4,3,false],
+];
+function p14RemainderVerdict(card,i){
+ const [a,b,oldQ,oldR,wasRight]=p14Qr[i],q=Math.floor(a/b),r=a%b;
+ const body=String(a)+':'+b;
+ const oldPair=oldQ+'(ост.'+oldR+')',provedPair=q+'(ост.'+r+')';
+ const v=card.visualization,answer=card.answer?.[i],step=card.steps?.[i];
+ if(v?.kind!=='equations'||v.problems?.length!==4||workedText(v.problems[i])!==body+'→'+oldPair
+  ||card.input?.kind!=='quotient_remainder_list'||workedText(card.input.labels?.[i])!==body
+  ||answer?.quotient!==q||answer?.remainder!==r
+  ||!hasPrompt(card,body+'='+oldPair,'перепишиневерныеправильно','введиправильноечастноеиостаток')
+  ||!hasChecks(card,'пометькаждуюисходнуюстроку','остатокменьшеделителя','цифровыеполяпроверяюттольковосстановленныечисла')
+  ||showStep(step)!==a+'='+b+'×'+q+'+'+r||!paperLines(card).includes(body+'='+provedPair))return false;
+ const prefix='вердиктыпоисходнымзаписям:';
+ const verdictLines=paperLines(card).filter(s=>s.startsWith(prefix));
+ if(verdictLines.length!==1)return false;
+ const verdicts=verdictLines[0].slice(prefix.length).replace(/\.$/u,'').split('/');
+ if(verdicts.length!==4||verdicts[i]!== (wasRight?'верно':'надоисправить'))return false;
+ const why=workedText(step?.explanation),printed=a===b*oldQ+oldR&&oldR<b;
+ if(printed!==wasRight)return false;
+ if(wasRight)return why.includes('получилось'+a+'иостаток'+oldR)&&why.includes('записьверна');
+ if(oldR>=b)return why.includes('делимоевернулось')&&why.includes('остатокслишкомбольшой');
+ return why.includes('получилось'+(b*oldQ+oldR)+'иостаток'+oldR)&&why.includes('проверканевернуладелимое');
+}
+const p14UnitWork=[
+ {problem:'24дм6см+3м8см−300мм',when:'длину',unit:'сантиметрах',prompt:'итогвведивметрахиоставшихсясантиметрах',
+  lines:['24дм6см=246см;3м8см=308см;300мм=30см','246+308−30=524см','524см=5м24см'],answer:[5,24]},
+ {problem:'31т20кг−7т204кг+864000г',when:'массу',unit:'килограммах',prompt:'итогвведивтоннахиоставшихсякилограммах',
+  lines:['31т20кг=31020кг;7т204кг=7204кг;864000г=864кг','31020−7204+864=24680кг','24680кг=24т680кг'],answer:[24,680]},
+];
+function p14CommonUnits(card,i){
+ const {problem,when,unit,prompt,lines,answer}=p14UnitWork[i],v=card.visualization;
+ return v?.kind==='equations'&&v.problems?.length===1&&workedText(v.problems[0])===problem
+  &&hasPrompt(card,problem,'выразикаждую'+when+'в'+unit,prompt)
+  &&card.input?.kind==='list'&&Array.isArray(card.answer)&&card.answer.length===answer.length&&answer.every((n,j)=>card.answer[j]===n)
+  &&lines.every(line=>paperLines(card).includes(line)&&workedSteps(card).includes(line));
+}
+const p14ZeroEquations=[
+ ['x:12=0','x:12=0→x=0',['нулевоечастное','нулевоеделимое']],
+ ['0:x=5','0:x=5→решенийнет',['приненулевомиксеполучилсябыноль,анепять','принулевомикседелениеневозможно']],
+ ['x+0=x','x+0=x→любоеx',['добавитьноль','неменятьчисло']],
+];
+function p14ZeroEquation(card,i){
+ const [given,outcome,explain]=p14ZeroEquations[i],v=card.visualization,step=card.steps?.[i];
+ const checks=criteriaOf(card.answer).map(workedText);
+ return v?.kind==='equations'&&v.problems?.length===3&&workedText(v.problems[i])===given
+  &&hasPrompt(card,given,'длякаждогоотдельно','гдеипочемуxнеможетбытьнулем')
+  &&checks.some(x=>x.includes('длякаждогоизтрехравенств')&&x.includes('допустимыезначения'))
+  &&checks.some(x=>x.includes('запретделениянаноль'))
+  &&showStep(step)===outcome&&paperLines(card)[i]===outcome
+  &&explain.every(bit=>workedText(step?.explanation).includes(bit));
+}
+
 const manualCoverageChecks=Object.freeze({
+ 'p14-qr-first':card=>p14RemainderVerdict(card,0),
+ 'p14-qr-second':card=>p14RemainderVerdict(card,1),
+ 'p14-qr-third':card=>p14RemainderVerdict(card,2),
+ 'p14-qr-fourth':card=>p14RemainderVerdict(card,3),
+ 'p14-length-work':card=>p14CommonUnits(card,0),
+ 'p14-mass-work':card=>p14CommonUnits(card,1),
+ 'p14-zero-dividend':card=>p14ZeroEquation(card,0),
+ 'p14-zero-divisor':card=>p14ZeroEquation(card,1),
+ 'p14-zero-addend':card=>p14ZeroEquation(card,2),
  'division-angle':workedAngle,
  'original-multiplication':workedOriginalProduct,
  'construct-add-sub-equation':workedConstructedEquation,
@@ -454,7 +530,7 @@ const manualCoverageChecks=Object.freeze({
  'scaled-angle':card=>card.visualization?.scale===100&&hasChecks(card,'сокращеннаяпарарешенауголком')&&workedAngle(card),
  'checked-inverse-product':card=>hasChecks(card,'приобратнойпроверкеиспользованисходныйделитель')&&workedOriginalProduct(card),
 });
-const openOutcomeGroups=[['lightest-animal','heaviest-animal'],['venn-a','venn-b','venn-c']];
+const openOutcomeGroups=[['lightest-animal','heaviest-animal'],['venn-a','venn-b','venn-c'],['p14-zero-dividend','p14-zero-divisor','p14-zero-addend']];
 // A paper position is not a digital field. The new named checks are opt-in per
 // reviewed row; the two original p24 examples keep their established proof.
 export function matchesExactClosureAnswerShape(card,row,{legacyWorked=false}={}){
@@ -500,6 +576,7 @@ export async function verifyExactPageClosure(proof,selection,entries,load,{subtl
 export function exactClosureBadge(E,page=24){
  if(!Number.isInteger(page)||!Object.hasOwn(closurePlans,page))return [];
  const notes={
+  14:'Рабочая тетрадь 2026 года, часть 2, стр. 14. № 2 продолжается на стр. 15. Уголки, письменные проверки и № 1.4* сверяются самостоятельно; озвучка в эту отметку не входит.',
   9:'Рабочая тетрадь 2026 года, часть 2, стр. 9. Вычисления и ответы о закрашенных множествах сверяются по образцу. Исходные рисунки № 6* смотри в своей тетради. Озвучка в эту отметку не входит.',
   19:'Рабочая тетрадь 2026 года, часть 2, стр. 19. В разборе показаны оба деления уголком и обе проверки умножением. Записи в тетради не оцениваются автоматически. Озвучка в эту отметку не входит.',
   17:'Рабочая тетрадь 2026 года, часть 2, стр. 17. Озвучка в эту отметку не входит.',
