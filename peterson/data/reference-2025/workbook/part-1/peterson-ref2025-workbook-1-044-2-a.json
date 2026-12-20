@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-1-044-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-28-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 44,
+  "exercise": "2а",
+  "topic": "Размен разрядных единиц",
+  "type": "guided_practice",
+  "prompt_summary": "Представь 302 054 в сотнях тысяч, десятках и единицах. Запиши, где возникает затруднение, цель и шаги проверки.",
+  "hints": [
+    "Выдели нужный старший разряд, остаток составит 2054.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "302054 = 300000 + 2054",
+      "explanation": "Выдели нужный старший разряд, остаток составит 2054.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Выдели нужный старший разряд, остаток составит 2054.",
+      "subtitles": "Выдели нужный старший разряд, остаток составит 2054.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2054 = 205 × 10 + 4",
+      "explanation": "В оставшейся части 205 полных десятков и четыре единицы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В оставшейся части 205 полных десятков и четыре единицы.",
+      "subtitles": "В оставшейся части 205 полных десятков и четыре единицы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "3 сотни тысяч, 205 десятков, 4 единицы; сумма 300000+2050+4=302054.",
+      "План, например: отделить полные сотни тысяч, затем полные десятки из остатка, проверить остаток единиц."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "302054 = 300000 + 2054",
+      "2054 = 205 × 10 + 4"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Разложи 5062: сколько в нём полных сотен?",
+      "answer": 50
+    },
+    {
+      "prompt": "Сколько единиц остаётся, если из 5698 убрать 5 полных тысяч?",
+      "answer": 698
+    },
+    {
+      "prompt": "Сколько в 2890 полных десятков?",
+      "answer": 289
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-28/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
