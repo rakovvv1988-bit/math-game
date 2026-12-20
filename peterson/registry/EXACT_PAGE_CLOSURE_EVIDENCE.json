@@ -290,6 +290,250 @@
       "independentReview": "passed",
       "continuedFromPreviousPage": "2",
       "reviewBoundary": "A second reviewer independently reopened the entire original leaf, reconciled all seven exact cards and 42 graded outputs, and tested all 12 selectable triangles in the reconstructed schematic."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Original 2026 leaf reviewed edge-to-edge including printed page label; reconciled against independently reviewed exact-edition explanations. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "page": 17,
+      "lesson": 8,
+      "groups": [
+        {
+          "display": "4",
+          "subtasks": [
+            "4а",
+            "4б",
+            "4в",
+            "4г"
+          ]
+        },
+        {
+          "display": "5",
+          "subtasks": [
+            "5"
+          ]
+        },
+        {
+          "display": "6*",
+          "subtasks": [
+            "6*"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "4а",
+          "cardId": "peterson-workbook-2-017-4a",
+          "positions": [
+            {
+              "display": "значение x",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Уравнение дано в карточке; обратная подстановка показана дополнительно."
+        },
+        {
+          "display": "4б",
+          "cardId": "peterson-workbook-2-017-4b",
+          "positions": [
+            {
+              "display": "значение x",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Уравнение дано в карточке; обратная подстановка показана дополнительно."
+        },
+        {
+          "display": "4в",
+          "cardId": "peterson-workbook-2-017-4c",
+          "positions": [
+            {
+              "display": "значение x",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Уравнение дано в карточке; обратная подстановка показана дополнительно."
+        },
+        {
+          "display": "4г",
+          "cardId": "peterson-workbook-2-017-4d",
+          "positions": [
+            {
+              "display": "значение x",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Уравнение дано в карточке; обратная подстановка показана дополнительно."
+        },
+        {
+          "display": "5",
+          "cardId": "peterson-workbook-2-017-5",
+          "positions": [
+            {
+              "display": "большее число",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Модель суммы и разности объясняет выравнивание частей."
+        },
+        {
+          "display": "6*",
+          "cardId": "peterson-workbook-2-017-6-star",
+          "positions": [
+            {
+              "display": "возраст каждого ребёнка",
+              "units": 4,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Сравнения берутся из рабочей тетради; модель пары и общих участников объясняет четыре возраста."
+        }
+      ],
+      "limitations": [
+        "The age-comparison card is a companion to the printed prompt; the workbook conditions are not reproduced.",
+        "Audio and assessment of handwritten checks are outside this audit."
+      ],
+      "reviewBoundary": "A second reviewer independently reopened the complete original leaf and reconciled six card mappings and nine graded outputs; printed equation solving is covered, while substitution is an additional explanation."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Original 2026 leaf reviewed edge-to-edge including printed page label; reconciled against independently reviewed exact-edition explanations. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "page": 23,
+      "lesson": 11,
+      "groups": [
+        {
+          "display": "4",
+          "subtasks": [
+            "4а",
+            "4б"
+          ]
+        },
+        {
+          "display": "5",
+          "subtasks": [
+            "5а",
+            "5б"
+          ]
+        },
+        {
+          "display": "6*",
+          "subtasks": [
+            "6*"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "4а",
+          "cardId": "peterson-workbook-2-023-4a",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "проверка умножением",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ],
+          "teachingNote": "Печатные делимое и делитель совпадают; в разборе есть исходный уголок и обратная проверка."
+        },
+        {
+          "display": "4б",
+          "cardId": "peterson-workbook-2-023-4b",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "проверка умножением",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ],
+          "teachingNote": "Печатные делимое и делитель совпадают; в разборе есть исходный уголок и обратная проверка."
+        },
+        {
+          "display": "5а",
+          "cardId": "peterson-workbook-2-023-5a",
+          "positions": [
+            {
+              "display": "составить уравнение",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "значение неизвестного",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Форму уравнения ученик сверяет в разборе; автоматически проверяется только число."
+        },
+        {
+          "display": "5б",
+          "cardId": "peterson-workbook-2-023-5b",
+          "positions": [
+            {
+              "display": "составить уравнение",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "значение неизвестного",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Форму уравнения ученик сверяет в разборе; автоматически проверяется только число."
+        },
+        {
+          "display": "6*",
+          "cardId": "peterson-workbook-2-023-6-star",
+          "positions": [
+            {
+              "display": "самый лёгкий и самый тяжёлый зверь",
+              "units": 2,
+              "coverage": "manual_worked"
+            }
+          ],
+          "teachingNote": "Оба края проверяются по цепочке возрастания масс; это открытая самопроверка."
+        }
+      ],
+      "limitations": [
+        "The animal-comparison card relies on the printed comparisons and does not reproduce them as a prompt.",
+        "Only four numeric values are automatically graded. Two paper angles, two multiplication checks, two equation constructions and one open response with two endpoints are covered by worked explanations, not autonomous assessment.",
+        "Audio is outside this audit."
+      ],
+      "reviewBoundary": "A second reviewer independently reopened the complete original leaf, reconciled five card mappings, checked all numeric outputs, both worked angles and multiplication checks, both equation constructions and both open endpoints."
     }
   ]
 }
