@@ -1,19 +1,44 @@
-/* This worker is intentionally scoped to peterson/; never touch legacy caches. */
-const NAME='kuboschet-peterson-v5';
-const base=self.registration.scope;
-const modules=['index.html','lesson.html','progress.html','components/app.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json','registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json'].map(p=>new URL(p,base).href);
-self.addEventListener('install',event=>event.waitUntil(caches.open(NAME).then(async c=>{await c.addAll(modules.filter(url=>!url.includes('_LOCATOR_INDEX.json')));await Promise.allSettled(modules.filter(url=>url.includes('_LOCATOR_INDEX.json')).map(url=>c.add(url)))}).then(()=>self.skipWaiting())));
+/* This worker is intentionally scoped to peterson/; never touch legacy caches/storage. */
+const RELEASE='20261220-r6', NAME='kuboschet-peterson-v6';
+const base=self.registration.scope,baseURL=new URL(base),missingOK=new Set(['registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json']);
+const pages=['index.html','lesson.html','progress.html'];
+const versioned=['components/app.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json',...missingOK];
+const versionedPath=path=>{const u=new URL(path,base);u.searchParams.set('v',RELEASE);return u.href};
+const fresh=u=>new Request(u,{cache:'reload'});
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(NAME);
+ await cache.addAll([...pages.map(path=>fresh(new URL(path,base))),...versioned.filter(path=>!missingOK.has(path)).map(path=>fresh(versionedPath(path)))]);
+ await Promise.allSettled([...missingOK].map(path=>cache.add(fresh(versionedPath(path)))));
+ await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
- if(req.method!=='GET'||!req.url.startsWith(base)||u.origin!==self.location.origin)return;
- const path=u.pathname.slice(new URL(base).pathname.length);
- const normalized=req.mode==='navigate'&&path===''?new URL('index.html',base).href:u.origin+u.pathname;
- if(!modules.includes(normalized)&&!/^assets\/page-previews\/[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/.test(path)&&!/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(path))return;
- const key=req.mode==='navigate'?normalized:req;
+ if(req.method!=='GET'||u.origin!==baseURL.origin||!u.pathname.startsWith(baseURL.pathname))return;
+ let path=u.pathname.slice(baseURL.pathname.length);if(req.mode==='navigate'&&path==='')path='index.html';
+ const isPage=req.mode==='navigate'&&pages.includes(path);
+ const isModule=versioned.includes(path),isCard=/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(path),isPreview=/^assets\/page-previews\/[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/.test(path);
+ if(!isPage&&!isModule&&!isCard&&!isPreview)return;
+ const requestedVersion=u.searchParams.get('v');
+ const staleRequest=requestedVersion!==null&&requestedVersion!==RELEASE;
+ // An already open older template must never overwrite the new shell's cache.
+ const key=isPage?new URL(path,base).href:(isModule||isCard)&&!staleRequest?versionedPath(path):req.url;
  event.respondWith((async()=>{
   const cache=await caches.open(NAME);
-  try{const response=await fetch(req);if(response.ok)await cache.put(key,response.clone());return response}
-  catch(e){return (await cache.match(key))??Response.error()}
+  try{
+   const response=await fetch(req,{cache:'no-cache'});
+   if(response.ok){try{await cache.put(key,response.clone())}catch{/* Online content still renders if the cache cannot be written. */}}
+   return response;
+  }catch{
+   const saved=await cache.match(key);
+   if(saved)return saved;
+   // Prior own-section caches only; never serve an unrelated cached home document.
+   const ownNames=(await caches.keys()).filter(n=>/^kuboschet-peterson-v\d+$/i.test(n)&&n!==NAME).reverse();
+   for(const name of ownNames){
+    const old=await caches.open(name),hit=await old.match(key)??(staleRequest?await old.match(req.url):isCard?await old.match(u.origin+u.pathname):null);
+    if(hit)return hit;
+   }
+   return Response.error();
+  }
  })());
 });
