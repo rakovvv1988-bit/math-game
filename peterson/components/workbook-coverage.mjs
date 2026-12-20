@@ -112,7 +112,37 @@ export function workbookPageWorklist(locator,selection,exactEntries=[],reference
  }
  return {totals,unmatched,groups:[...groups.values()]};
 }
-export function createWorkbookPageWorklist(E,model){
+
+const holdLabels=Object.freeze({
+ visual_unverified:'Рисунок и его пункты ещё не сверены',
+ variant_conflict:'В источниках разные варианты задания',
+ options_unverified:'Варианты ответа ещё не сверены',
+ plan_missing:'Часть с планом решения пока без разбора',
+ response_options_partial:'Разбор не включает все варианты ответа',
+ review_pending:'Разбор ещё не готов',
+});
+const publishedLabel=e=>{
+ if(typeof e?.exercise!=='string'&&!Number.isSafeInteger(e?.exercise))return '';
+ return String(e.exercise).trim().toLowerCase().replace(/^№\s*/u,'').replace(/\s+/gu,'');
+};
+export function knownWorkbookHolds(manifest,selection,exactEntries=[],referenceEntries=[]){
+ const {book,part,page}=selection??{};
+ if(book!=='workbook'||!WORKBOOK_PARTS.includes(part)||!Number.isInteger(page)||page<1||page>WORKBOOK_PAGES||manifest?.version!==1)return [];
+ const rows=manifest.parts?.[part]?.[page];
+ if(!Array.isArray(rows))return [];
+ const available=new Set([...(Array.isArray(exactEntries)?exactEntries:[]),...(Array.isArray(referenceEntries)?referenceEntries:[])].filter(x=>x?.page===page).map(publishedLabel));
+ const out=[],seen=new Set();
+ for(const x of rows.slice(0,20)){
+  if(!Array.isArray(x)||x.length!==2)continue;
+  const [label,code]=x;
+  if(typeof label!=='string'||!/^[1-9]\d?(?:\.[1-9]\d?){0,3}[а-яёa-z]?\*?$/iu.test(label)||typeof code!=='string'||!Object.hasOwn(holdLabels,code))continue;
+  if(seen.has(label)||code==='review_pending'&&available.has(label.toLowerCase()))continue;
+  seen.add(label);out.push({label,description:holdLabels[code]});
+ }
+ return out;
+}
+
+export function createWorkbookPageWorklist(E,model,holds=[]){
  if(!model)return null;
  const {totals,unmatched,groups}=model;
  const missing=groups.filter(g=>g.exact===0&&g.reference===0);
@@ -121,6 +151,9 @@ export function createWorkbookPageWorklist(E,model){
  return E('section',{class:'panel worklist-panel'},E('h2',{},'Разборы по номерам'),
   E('p',{class:'worklist-status'},totals.exact||totals.reference?'Разборы есть. Полнота страницы не сверена.':'Разборов пока нет. Полнота страницы не сверена.'),
   E('p',{class:'worklist-totals'},E('span',{},'Карточки 2026: '+totals.exact),E('span',{},'Справочные карточки 2025: '+totals.reference)),
+  holds.length?E('div',{class:'worklist-holds'},E('h3',{},'Известные пробелы в заданиях'),
+   E('p',{class:'muted'},'Это не полный список. У номера может быть карточка, даже если отдельный подпункт ещё не разобран.'),
+   E('ul',{'aria-label':'Известные пробелы в заданиях'},holds.map(h=>E('li',{},E('strong',{},'№ '+h.label),E('span',{},h.description))))):null,
   groups.length?E('details',{open:groups.length<=12?'':null},E('summary',{},'Предварительный список номеров'),
    E('p',{class:'muted'},'Номера взяты из прежнего указателя и могут отличаться в твоей тетради. Карточка с совпавшим номером не означает, что разобраны все подпункты.'),
    numbers('Разборов с этим номером пока нет','missing',missing),
