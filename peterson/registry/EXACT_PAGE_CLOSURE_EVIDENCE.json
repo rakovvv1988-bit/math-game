@@ -132,6 +132,164 @@
       "independentReview": "passed",
       "continuesOnNextPage": "2",
       "reviewBoundary": "Independent second review reopened the complete original leaf, reconciled all six subtask labels against published exact cards, checked both paper multiplication demonstrations, and confirmed group 2 continues on the following leaf. The proof certifies content coverage, not handwriting assessment or audio."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 25,
+      "lesson": 12,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Original 2026 leaf reviewed edge-to-edge including printed page label; reconciled against the exact cards and separately verified original schematic. No images or access references published.",
+      "groups": [
+        {
+          "display": "2",
+          "subtasks": [
+            "2.3",
+            "2.4*"
+          ],
+          "scope": "Continuation from p24; group 2 ends on p25."
+        },
+        {
+          "display": "3",
+          "subtasks": [
+            "3"
+          ]
+        },
+        {
+          "display": "4",
+          "subtasks": [
+            "4"
+          ]
+        },
+        {
+          "display": "5",
+          "subtasks": [
+            "5а",
+            "5б"
+          ]
+        },
+        {
+          "display": "6*",
+          "subtasks": [
+            "6*"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "2.3",
+          "cardId": "peterson-workbook-2-025-2-3",
+          "positions": [
+            {
+              "display": "первая и вторая грядки",
+              "units": 2,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Два результата выведены моделью суммы и разности."
+        },
+        {
+          "display": "2.4*",
+          "cardId": "peterson-workbook-2-025-2-4-star",
+          "positions": [
+            {
+              "display": "количество треугольников",
+              "units": 1,
+              "coverage": "automatic_with_original_schematic"
+            }
+          ],
+          "teachingNote": "Авторский веер с общей вершиной, четырьмя лучами и двумя полными основаниями; 12 пар лучей за два уровня. Упражнение просит одно число."
+        },
+        {
+          "display": "3",
+          "cardId": "peterson-workbook-2-025-3",
+          "positions": [
+            {
+              "display": "шесть расстояний в сантиметрах",
+              "units": 6,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Все преобразования проверены по столбцам с сохранением единиц."
+        },
+        {
+          "display": "4",
+          "cardId": "peterson-workbook-2-025-4",
+          "positions": [
+            {
+              "display": "шесть примеров · два поля (частное и остаток) в каждом",
+              "units": 12,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "В исходном упражнении требуется деление с остатком; обратные проверки добавлены как объяснение."
+        },
+        {
+          "display": "5а",
+          "cardId": "peterson-workbook-2-025-5a",
+          "positions": [
+            {
+              "display": "первый ряд · две клетки",
+              "units": 2,
+              "coverage": "automatic"
+            },
+            {
+              "display": "второй ряд · две клетки",
+              "units": 2,
+              "coverage": "automatic"
+            },
+            {
+              "display": "третий ряд · четыре клетки",
+              "units": 4,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "У каждой пропущенной цифры свой ввод; переносы объясняются в столбике."
+        },
+        {
+          "display": "5б",
+          "cardId": "peterson-workbook-2-025-5b",
+          "positions": [
+            {
+              "display": "первый ряд · четыре клетки",
+              "units": 4,
+              "coverage": "automatic"
+            },
+            {
+              "display": "второй ряд · три клетки",
+              "units": 3,
+              "coverage": "automatic"
+            },
+            {
+              "display": "третий ряд · три клетки",
+              "units": 3,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "У каждой пропущенной цифры свой ввод; проверены разрядные размены."
+        },
+        {
+          "display": "6*",
+          "cardId": "peterson-workbook-2-025-6-star",
+          "positions": [
+            {
+              "display": "результаты для трёх братьев",
+              "units": 3,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Называет все три улова и связывает общую сумму с двумя разницами."
+        }
+      ],
+      "limitations": [
+        "The original publisher picture is not reproduced; the authored diagram is topology-faithful, not a tracing.",
+        "No claims about audio, complete workbook, or p26."
+      ],
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "continuedFromPreviousPage": "2",
+      "reviewBoundary": "A second reviewer independently reopened the entire original leaf, reconciled all seven exact cards and 42 graded outputs, and tested all 12 selectable triangles in the reconstructed schematic."
     }
   ]
 }
