@@ -95,16 +95,58 @@ function key(i){if(!run||locked)return;tick();if(!run)return
 if(i===11){if(!val)return;locked=true;let ok=+val===q[1];run.answers.push([...q,+val]);streak=ok?streak+1:0;if(ok)jump=performance.now();$('msg').className=ok?'good':'bad';$('msg').textContent=ok?(score()%10?'Верно! +1 блок':'Мост готов! Новый мир!'):'Правильный ответ — '+q[1];let old=run;setTimeout(()=>{if(old===run)next()},ok?(score()%10?650:1500):1800);return}
 val=i===9?val.slice(0,-1):(val+(i===10?0:i+1)).slice(0,6);$('out').textContent=val||'?'}
 document.onkeydown=e=>{if(!run)return;let i=['1','2','3','4','5','6','7','8','9','Backspace','0','Enter'].indexOf(e.key);if(i>=0){e.preventDefault();key(i)}}
-function finish(){clearInterval(clock);let l=run;run=null;l.duration=Math.min(l.limit||Infinity,Math.floor((Date.now()-l.t)/1000));log.unshift(l);localStorage.setItem('mathgame-v1-'+l.id,JSON.stringify(l));sync();detail(l,true)}
-function pending(){return Object.keys(localStorage).filter(k=>k.startsWith('mathgame-v1-')).map(k=>JSON.parse(localStorage[k]))}
+function finish(){clearInterval(clock);let l=run;run=null;l.duration=Math.min(l.limit||Infinity,Math.floor((Date.now()-l.t)/1000));log.unshift(l);localStorage.setItem(prefix+l.id,JSON.stringify(l));sync();detail(l,true)}
+function pending(){return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage[k]))}
 
-function sync(){log=pending().sort((a,b)=>b.t-a.t)}
+const api='https://zhaistxibnmjqsvensno.supabase.co/rest/v1/lessons',pub='sb_publishable_E5LBoVFgNnAGQq6OSO63aA_Fom-tR6Z'
+let group=localStorage.cubeFamily
+if(/^#join=[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(location.hash)){
+let invite=location.hash.slice(6)
+history.replaceState(null,'',location.pathname)
+if(invite!==group&&confirm('Подключить семейный журнал? На этом устройстве будет доступна история занятий семьи.'))group=invite
+}
+if(!group)group=crypto.randomUUID()+'.'+[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('')
+localStorage.cubeFamily=group
+const [family,secret]=group.split('.'),prefix='mathgame-v1-'+family+'-',headers={apikey:pub,'x-family':family},cipher=crypto.subtle.importKey('raw',new Uint8Array(secret.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['encrypt','decrypt'])
+for(let k of Object.keys(localStorage))if(k.startsWith('mathgame-v1-')&&k.length===48){localStorage.setItem(prefix+k.slice(12),localStorage[k]);localStorage.removeItem(k)}
+async function pair(){
+let url=location.origin+location.pathname+'#join='+group
+try{if(navigator.share)await navigator.share({title:'Личная ссылка на семейный журнал',url});else{await navigator.clipboard.writeText(url);alert('Личная ссылка скопирована. Открой её на втором устройстве.')}}catch(e){if(e.name!=='AbortError')prompt('Ссылка только для семьи',url)}}
+async function seal(l){
+let iv=crypto.getRandomValues(new Uint8Array(12)),data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await cipher,new TextEncoder().encode(JSON.stringify(l))))
+return btoa(Array.from([...iv,...data],x=>String.fromCharCode(x)).join(''))}
+async function unpack(body){
+let a=Uint8Array.from(atob(body),x=>x.charCodeAt(0))
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},await cipher,a.slice(12))))}
+let busy=false,again=false,statusText='Синхронизация…'
+function statusLine(s){statusText=s;if($('cloud'))$('cloud').textContent=s}
+async function sync(){
+if(busy){again=true;return}busy=true
+try{
+let found=new Set()
+for(let offset=0;;offset+=500){
+let res=await fetch(api+'?select=id,body&order=id&limit=500&offset='+offset,{headers,cache:'no-store',signal:AbortSignal.timeout(12000)})
+if(!res.ok)throw Error()
+let rows=await res.json()
+for(let row of rows){found.add(row.id);if(!localStorage[prefix+row.id]){let l=await unpack(row.body);if(l.id===row.id&&!/[<>]/.test(JSON.stringify(l)))localStorage.setItem(prefix+l.id,JSON.stringify(l))}}
+if(rows.length<500)break}
+for(let l of pending())if(!found.has(l.id)){
+let r=await fetch(api,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({family,id:l.id,body:await seal(l)}),signal:AbortSignal.timeout(12000)})
+if(!r.ok&&r.status!==409)throw Error()}
+log=pending().sort((a,b)=>b.t-a.t)
+if($('list'))renderList()
+statusLine('Семейный журнал синхронизирован · '+new Date().toLocaleTimeString('ru-RU'))
+}catch{statusLine('Сохранено на устройстве. Повторим синхронизацию позже.')}
+finally{busy=false;if(again){again=false;sync()}}}
+setInterval(()=>{if(!document.hidden&&$('list'))sync()},30000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
+
 let report
 async function sendReport(){
 let text=report
 try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert('Отчёт скопирован')}}catch(e){if(e.name!=='AbortError')prompt('Скопируй отчёт',text)}}
 const right=a=>a.filter(x=>x[1]===x[2]).length,pct=a=>a.length?Math.round(right(a)*100/a.length)+'%':'—',date=l=>new Date(l.t).toLocaleString('ru-RU',{timeZone:'Asia/Novosibirsk',dateStyle:'short',timeStyle:'short'}),stats=(a,n,label)=>grid([[n,label],[right(a)+' / '+a.length,'Верно'],[pct(a),'Точность']].map(([v,s])=>'<div class="stat center"><b>'+v+'</b>'+s+'</div>'))
-function historyView(){if(!leave())return;nav(true);$('app').innerHTML=box('<h1>Журнал уроков</h1><p>На этом устройстве · Время Новосибирска</p><div id=list></div>');renderList();sync();scrollTo(0,0)}
+function historyView(){if(!leave())return;nav(true);$('app').innerHTML=box('<h1>Журнал уроков</h1><p>Время Новосибирска</p><p id=cloud>'+statusText+'</p>'+btn('Подключить второе устройство','pair()',false,'link')+'<p><small>Открой личную ссылку на втором устройстве. У каждого, кто её получит, будет доступ к журналу.</small></p><div id=list></div>');renderList();sync();scrollTo(0,0)}
 function renderList(){$('list').innerHTML=stats(log.flatMap(l=>l.answers),log.length,'Уроков')+(log.length?log.map((l,i)=>btn('<span>'+l.title+'<br><small>'+date(l)+' · '+l.grade+' класс · '+time(l.duration)+'</small></span><span>'+right(l.answers)+' из '+l.answers.length+' · '+pct(l.answers)+' ›</span>','detail(log['+i+'])',false,'lesson spread')).join(''):'<p>Здесь появится результат первого урока.</p>'+btn('Начать тренировку','home()',false,'link'))}
 let mistakes
 function detail(l,done=false){report=[date(l),l.title,'Время '+time(l.duration),'Верно '+right(l.answers)+' из '+l.answers.length,...l.answers.map(([s,v,u])=>s+' = '+u+(v===u?' ✓':' (верно '+v+')'))].join('\n');streak=0;mistakes=l.answers.filter(x=>x[1]!==x[2]);$('app').innerHTML=(done?landscape():'')+box('<h1>'+(done?'Урок завершён!':l.title)+'</h1><p>'+date(l)+' · '+l.grade+' класс · '+(l.limit?'Таймер '+time(l.limit):'Без таймера')+'</p>'+stats(l.answers,time(l.duration),'Время')+(mistakes.length?btn('Повторить ошибки ('+mistakes.length+')','start(mistakes)',false,'start'):'')+btn('Поделиться отчётом','sendReport()',false,'link')+btn('К журналу','historyView()',false,'link')+btn('Новый урок','home()',false,'link')+'<h3>Разбор ответов</h3>'+l.answers.map(([s,v,u])=>'<p class="'+(v===u?'good':'bad')+'">'+s+' = '+u+(v===u?' ✓':' · Верно — '+v)+'</p>').join(''));scrollTo(0,0)}
