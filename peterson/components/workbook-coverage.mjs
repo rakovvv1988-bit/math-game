@@ -73,3 +73,58 @@ export function createWorkbookGrid({E,manifest,referenceManifest,onPage}){
   active.textContent='Часть '+part+' · стр. '+page+' · '+(page>WORKBOOK_PAGES?'выбрана через поле страницы':info(c,r)+'.');
  }};
 }
+
+function topLevelExercise(value){
+ const raw=typeof value==='number'&&Number.isSafeInteger(value)?String(value):typeof value==='string'?value.trim():'';
+ const m=/^(?:№\s*)?([1-9]\d?)(?:\.[1-9]\d?){0,3}(?:\s*[а-яёa-z])?\s*\*?$/iu.exec(raw);
+ return m?Number(m[1]):null;
+}
+function locatorGroups(locator,part,page){
+ if(locator?.book!=='workbook'||!Array.isArray(locator.parts))return [];
+ const found=locator.parts.find(p=>p?.part===part)?.page_labels?.[page];
+ if(!Array.isArray(found))return [];
+ const groups=new Set();
+ for(const entry of found){
+  if(!Array.isArray(entry)||typeof entry[1]!=='string'||!entry[1])continue;
+  const label=typeof entry[0]==='string'?entry[0].trim():Number.isSafeInteger(entry[0])?String(entry[0]):'';
+  if(/^[1-9]\d?$/.test(label))groups.add(Number(label));
+ }
+ return [...groups].sort((a,b)=>a-b);
+}
+export function workbookPageWorklist(locator,selection,exactEntries=[],referenceEntries=[]){
+ const {book,part,page}=selection??{};
+ if(book!=='workbook'||!WORKBOOK_PARTS.includes(part)||!Number.isInteger(page)||page<1||page>WORKBOOK_PAGES)return null;
+ const numbers=locatorGroups(locator,part,page);
+ const groups=new Map(numbers.map(n=>[n,{number:n,exact:0,reference:0}]));
+ const refPath='data/reference-2025/workbook/part-'+part+'/';
+ const totals={exact:0,reference:0},unmatched={exact:0,reference:0};
+ for(const [kind,entries] of [['exact',exactEntries],['reference',referenceEntries]]){
+  const seen=new Set();
+  for(const entry of (Array.isArray(entries)?entries:[])){
+   if(entry?.page!==page||seen.has(entry.id))continue;
+   if(kind==='exact'&&!validIndexEntry(entry,part))continue;
+   if(kind==='reference'&&(entry.reference_status!=='independently_verified'||typeof entry.id!=='string'
+    ||!new RegExp('^peterson-ref2025-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)||entry.path!==refPath+entry.id+'.json'))continue;
+   seen.add(entry.id);totals[kind]++;
+   const group=groups.get(topLevelExercise(entry.exercise));
+   if(group)group[kind]++;else unmatched[kind]++;
+  }
+ }
+ return {totals,unmatched,groups:[...groups.values()]};
+}
+export function createWorkbookPageWorklist(E,model){
+ if(!model)return null;
+ const {totals,unmatched,groups}=model;
+ const missing=groups.filter(g=>g.exact===0&&g.reference===0);
+ const available=groups.filter(g=>g.exact>0||g.reference>0);
+ const numbers=(title,key,list)=>list.length?E('div',{class:'worklist-block'},E('h3',{},title),E('ul',{'aria-label':title,class:'worklist-numbers'},list.map(g=>E('li',{class:'worklist-'+key},'№ '+g.number,key==='available'?E('small',{},[g.exact?'2026: '+g.exact:null,g.reference?'2025: '+g.reference:null].filter(Boolean).join(' · ')):null)))):null;
+ return E('section',{class:'panel worklist-panel'},E('h2',{},'Разборы по номерам'),
+  E('p',{class:'worklist-status'},totals.exact||totals.reference?'Разборы есть. Полнота страницы не сверена.':'Разборов пока нет. Полнота страницы не сверена.'),
+  E('p',{class:'worklist-totals'},E('span',{},'Карточки 2026: '+totals.exact),E('span',{},'Справочные карточки 2025: '+totals.reference)),
+  groups.length?E('details',{open:groups.length<=12?'':null},E('summary',{},'Предварительный список номеров'),
+   E('p',{class:'muted'},'Номера взяты из прежнего указателя и могут отличаться в твоей тетради. Карточка с совпавшим номером не означает, что разобраны все подпункты.'),
+   numbers('Разборов с этим номером пока нет','missing',missing),
+   numbers('Есть карточки с этим номером','available',available),
+   unmatched.exact||unmatched.reference?E('p',{class:'muted'},'Не сопоставились с номерами прежнего указателя: 2026 — '+unmatched.exact+', 2025 — '+unmatched.reference+'. Доступные карточки остаются в списке заданий.'):null)
+  :E('p',{class:'muted'},'В прежнем указателе нет списка номеров этой страницы. Это не значит, что заданий нет.'));
+}
