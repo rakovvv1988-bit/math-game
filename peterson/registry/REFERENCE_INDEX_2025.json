@@ -114,6 +114,150 @@
           "topic": "Три случая обратного действия",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-007-10.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-008-1",
+          "page": 8,
+          "exercise": "1",
+          "topic": "Как расшифровать слово по вычислениям",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-008-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-008-2",
+          "page": 8,
+          "exercise": "2",
+          "topic": "Принадлежность разным множествам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-008-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-008-3-a",
+          "page": 8,
+          "exercise": "3а",
+          "topic": "Порядок действий в двух скобках",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-008-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-008-3-b",
+          "page": 8,
+          "exercise": "3б",
+          "topic": "Деление и умножение слева направо",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-008-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-2",
+          "page": 9,
+          "exercise": "2",
+          "topic": "Как задать множество свойством",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-3-a",
+          "page": 9,
+          "exercise": "3а",
+          "topic": "Двузначные числа с равными цифрами",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-3-b",
+          "page": 9,
+          "exercise": "3б",
+          "topic": "Различные буквы в слове",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-4-205",
+          "page": 9,
+          "exercise": "4 · 205 см",
+          "topic": "Метры и остаток сантиметров",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-4-205.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-4-250",
+          "page": 9,
+          "exercise": "4 · 250 см",
+          "topic": "Сантиметры и дециметры в записи длины",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-4-250.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-4-256",
+          "page": 9,
+          "exercise": "4 · 256 см",
+          "topic": "Разложение длины по трём единицам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-4-256.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-5",
+          "page": 9,
+          "exercise": "5",
+          "topic": "Сложение и вычитание длин",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-009-6-star",
+          "page": 9,
+          "exercise": "6*",
+          "topic": "Слово с заданным множеством букв",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-009-6-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-010-1",
+          "page": 10,
+          "exercise": "1а, б",
+          "topic": "Равенство множеств по элементам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-010-2",
+          "page": 10,
+          "exercise": "2",
+          "topic": "Порядок не меняет множество",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-010-3",
+          "page": 10,
+          "exercise": "3",
+          "topic": "Пустое и непустое множества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-010-4",
+          "page": 10,
+          "exercise": "4",
+          "topic": "Скобки и действия одинакового приоритета",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-010-5",
+          "page": 10,
+          "exercise": "5",
+          "topic": "Разные роли неизвестного в делении",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-010-6-star",
+          "page": 10,
+          "exercise": "6*",
+          "topic": "Шесть записей одного множества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-010-6-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
