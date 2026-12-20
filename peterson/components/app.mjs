@@ -1,7 +1,7 @@
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r11';
 import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r11';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r11';
-import {createWorkbookGrid} from './workbook-coverage.mjs?v=20261220-r11';
+import {createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist} from './workbook-coverage.mjs?v=20261220-r11';
 import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl} from './reference-mode.mjs?v=20261220-r11';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
@@ -31,7 +31,7 @@ async function catalog(){
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
  const n=E('input',{type:'number',min:1,max:999,step:1,required:'',value:s.page,name:'page'});
- const shot=E('div'),secondary=E('div');let currentPhoto,photoKey;
+ const shot=E('div'),secondary=E('div'),worklistSlot=E('div');let currentPhoto,photoKey;
  const out=E('div',{id:'peterson-selected-exercises','aria-live':'polite'}), box=E('form',{class:'selectors'},l,l2,E('label',{},'Страница',n),E('button',{class:'primary'},'Показать'));
  const pageGrid=createWorkbookGrid({E,manifest:data,referenceManifest:referenceData,onPage:page=>{n.value=page;update()}});
  function update(){
@@ -42,12 +42,14 @@ async function catalog(){
  const scope=photoScope(localStorage),nextKey=scopedPhotoKey(q,scope);if(nextKey!==photoKey){currentPhoto?.dispose();currentPhoto=createPagePhotoPanel(q,{previews,scope,publishedPage:filtered.length>0});shot.replaceChildren(currentPhoto.panel);photoKey=nextKey}
  const locator=(q.book==='textbook'?tx:wb)?.parts?.find(z=>+z.part===q.part)?.page_labels?.[q.page];
  const labels=Array.isArray(locator)?locator.map(k=>k[0]).filter(v=>typeof v==='string'||typeof v==='number').join(' · '):'';
- mount(out,h(BOOKS[q.book]+', часть '+q.part+' · страница '+q.page),filtered.length?E('ul',{class:'list'},filtered.map(x=>E('li',{},A(cardURL(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:''))))):P('Проверенных карточек для этой страницы пока нет.','muted'),labels?P('Номера в прежнем указателе, без сверки с изданием: '+labels,'muted'):null,A('../books.html?'+new URLSearchParams({author:'peterson',type:q.book,part:q.part,page:q.page}),'Открыть прежний указатель'));
- const extra=referenceCards(referenceData,q);secondary.replaceChildren();if(extra.length)secondary.append(E('section',{class:'panel reference-panel','aria-label':REFERENCE_LABEL},P('Отдельный режим','eyebrow'),h(REFERENCE_LABEL),P(REFERENCE_NOTICE,'muted'),E('ul',{class:'list'},extra.map(x=>E('li',{},A(referenceCardUrl(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:'')))))));
+ mount(out,h(BOOKS[q.book]+', часть '+q.part+' · страница '+q.page),filtered.length?E('ul',{class:'list'},filtered.map(x=>E('li',{},A(cardURL(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:''))))):P('Проверенных карточек для этой страницы пока нет.','muted'),q.book==='textbook'&&labels?P('Номера в прежнем указателе, без сверки с изданием: '+labels,'muted'):null,A('../books.html?'+new URLSearchParams({author:'peterson',type:q.book,part:q.part,page:q.page}),'Открыть прежний указатель'));
+ const extra=referenceCards(referenceData,q);
+ mount(worklistSlot,createWorkbookPageWorklist(E,workbookPageWorklist(wb,q,filtered,extra)));
+ secondary.replaceChildren();if(extra.length)secondary.append(E('section',{class:'panel reference-panel','aria-label':REFERENCE_LABEL},P('Отдельный режим','eyebrow'),h(REFERENCE_LABEL),P(REFERENCE_NOTICE,'muted'),E('ul',{class:'list'},extra.map(x=>E('li',{},A(referenceCardUrl(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:'')))))));
  }
  box.addEventListener('submit',e=>{e.preventDefault();update()});
  b.addEventListener('change',update);p.addEventListener('change',update);n.addEventListener('change',update);
- main.append(section(box,out),secondary,shot,pageGrid.panel,section(h('Попробуй тренажёр'),P('Авторский пример про карандаши, не задание из пособия. Демонстрационные результаты сохраняются отдельно.'),A(cardURL(DEMO.id),'Открыть пример','button primary')));
+ main.append(section(box,out),secondary,worklistSlot,shot,pageGrid.panel,section(h('Попробуй тренажёр'),P('Авторский пример про карандаши, не задание из пособия. Демонстрационные результаты сохраняются отдельно.'),A(cardURL(DEMO.id),'Открыть пример','button primary')));
  watchPhotoProfile({storage:localStorage,onChange:()=>{currentPhoto?.dispose();currentPhoto=null;photoKey=null;shot.replaceChildren();update()}});
  update();
 }
