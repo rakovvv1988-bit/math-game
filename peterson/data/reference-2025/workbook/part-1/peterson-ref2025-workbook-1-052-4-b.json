@@ -1,0 +1,77 @@
+{
+  "id": "peterson-ref2025-workbook-1-052-4-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-34-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 52,
+  "exercise": "4б",
+  "topic": "Умножение столбиком с нулями",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 56×9000 столбиком.",
+  "hints": [
+    "Запиши ненулевые части так, чтобы не потерять позиции десятков, сотен и тысяч.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "56×9000=504000",
+      "explanation": "Запиши ненулевые части так, чтобы не потерять позиции десятков, сотен и тысяч.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "masks": [
+          "56",
+          "9000",
+          "= 504000"
+        ],
+        "operator": "×"
+      },
+      "narration": "Запиши ненулевые части так, чтобы не потерять позиции десятков, сотен и тысяч.",
+      "subtitles": "Запиши ненулевые части так, чтобы не потерять позиции десятков, сотен и тысяч.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 504000,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "56×9000=504000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 54×100.",
+      "answer": 5400
+    },
+    {
+      "prompt": "Вычисли 70000×4.",
+      "answer": 280000
+    },
+    {
+      "prompt": "Вычисли 32×1000.",
+      "answer": 32000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-34/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

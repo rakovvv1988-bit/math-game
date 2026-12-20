@@ -2554,6 +2554,150 @@
           "topic": "Число 100 из пяти цифр 1",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-050-5-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-1",
+          "page": 51,
+          "exercise": "1",
+          "topic": "Перестановка и группировка множителей",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-2",
+          "page": 51,
+          "exercise": "2",
+          "topic": "Умножение на 10 и 100",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-3-a",
+          "page": 51,
+          "exercise": "3а",
+          "topic": "Сколько даст три больших группы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-3-b",
+          "page": 51,
+          "exercise": "3б",
+          "topic": "Обосновать умножение на степени десяти",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-4",
+          "page": 51,
+          "exercise": "4",
+          "topic": "Шесть умножений на круглые числа",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-5",
+          "page": 51,
+          "exercise": "5",
+          "topic": "Сравнение буквенных выражений",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-051-6-star",
+          "page": 51,
+          "exercise": "6*",
+          "topic": "Конечные нули произведения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-051-6-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-1",
+          "page": 52,
+          "exercise": "1",
+          "topic": "Перегруппировка множителей для десятки",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-2-a",
+          "page": 52,
+          "exercise": "2а",
+          "topic": "Один множитель больше втрое",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-2-b",
+          "page": 52,
+          "exercise": "2б",
+          "topic": "Разделить значащие цифры и нули",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-3",
+          "page": 52,
+          "exercise": "3",
+          "topic": "Умножение с конечными нулями",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-4-a",
+          "page": 52,
+          "exercise": "4а",
+          "topic": "Умножение столбиком с нулями",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-4-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-4-b",
+          "page": 52,
+          "exercise": "4б",
+          "topic": "Умножение столбиком с нулями",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-4-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-4-v",
+          "page": 52,
+          "exercise": "4в",
+          "topic": "Умножение столбиком с нулями",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-4-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-5-a",
+          "page": 52,
+          "exercise": "5а",
+          "topic": "Проверить, все ли буквы покрыты группами",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-5-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-5-v",
+          "page": 52,
+          "exercise": "5в",
+          "topic": "Найти контрпример среди чисел",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-5-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-5-g",
+          "page": 52,
+          "exercise": "5г",
+          "topic": "Числовые и буквенные выражения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-5-g.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-052-6-star",
+          "page": 52,
+          "exercise": "6*",
+          "topic": "Наименьшее число из всех цифр",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-052-6-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
