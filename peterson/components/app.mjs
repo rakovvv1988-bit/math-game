@@ -1,12 +1,12 @@
-import {createDeviceReader} from './device-reader.mjs?v=20261220-r37';
-import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r37';
-import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r37';
-import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r37';
-import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r37';
-import {columnPracticeFor,acceptsColumnCompletion} from './column-practice-adapter.mjs?v=20261220-r37';
-import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r37';
-import {WORKBOOK_PAGES,createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r37';
-import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey,legacyReferenceLessonTarget,legacyReferenceLessonEntry} from './reference-mode.mjs?v=20261220-r37';
+import {createDeviceReader} from './device-reader.mjs?v=20261220-r38';
+import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r38';
+import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r38';
+import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r38';
+import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r38';
+import {columnPracticeFor,acceptsColumnCompletion} from './column-practice-adapter.mjs?v=20261220-r38';
+import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r38';
+import {WORKBOOK_PAGES,createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r38';
+import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey,legacyReferenceLessonTarget,legacyReferenceLessonEntry} from './reference-mode.mjs?v=20261220-r38';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
 const mount=(node,...children)=>node.replaceChildren(...children.flat(Infinity).filter(x=>x!=null));
@@ -15,7 +15,7 @@ const B=(t,fn,a={})=>E('button',{type:'button',onclick:fn,...a},t);
 const section=(...c)=>E('section',{class:'panel'},c);
 const h=(s)=>E('h2',{},s);
 const P=(s,c)=>E('p',{class:c},s);
-const RELEASE='20261220-r37';
+const RELEASE='20261220-r38';
 const json=async path=>{const url=new URL(path,location.href);url.searchParams.set('v',RELEASE);const r=await fetch(url.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('fetch');return r.json()};
 const index=()=>json('registry/engine-index.json').catch(()=>({books:{}}));
 const referenceIndex=()=>json('registry/REFERENCE_INDEX_2025.json').catch(()=>null);
@@ -26,6 +26,16 @@ const pagePreviews=()=>json('registry/PAGE_PREVIEWS.json').catch(()=>({pages:{}}
 const cardURL=id=>'lesson.html?'+new URLSearchParams({id});
 const route=(view,s)=>view+'.html?'+new URLSearchParams(s);
 const catalogSelection=s=>({...normalizeSelection(s),year:String(s?.year)==='2025'?'2025':'2026'});
+const VIRTUAL_P27='page27.html';
+const VIRTUAL_P27_FROM='virtual-p27';
+const VIRTUAL_P27_CARDS=new Set(['1-1a','1-1b','1-2','1-3a','1-3b','1-4-star'].map(exercise=>'peterson-ref2025-workbook-2-027-'+exercise));
+function fromVirtualP27(p,card){
+ return p.getAll('mode').length===1&&p.get('mode')===REFERENCE_MODE&&
+  p.getAll('id').length===1&&p.get('id')===card.id&&
+  p.getAll('from').length===1&&p.get('from')===VIRTUAL_P27_FROM&&
+  !['locator','book','part','page','lesson'].some(key=>p.has(key))&&
+  card.mode===REFERENCE_MODE&&card.book==='workbook'&&card.part===2&&card.page===27&&VIRTUAL_P27_CARDS.has(card.id);
+}
 const validPath=p=>typeof p==='string'&&/^data\/(?:textbook|workbook)\/part-[123]\/[a-z0-9._-]+\.json$/.test(p)&&!p.includes('..');
 function select(label,values,selected){
  const s=E('select',{name:label},values.map(([v,t])=>E('option',{value:v},t)));s.value=String(selected);return [E('label',{},label,s),s];
@@ -158,8 +168,14 @@ async function catalog(){
  outTitle.textContent=BOOKS[q.book]+', часть '+q.part+' · страница '+q.page;
  const yearJump=B(refYear?'Открыть издание 2026':'Открыть справочный режим 2025',()=>chooseYear(otherYear),{class:'button catalog-year-jump'});
  const empty=refYear?(q.book==='textbook'?'Для учебника нет проверенных справочных карточек 2025.':'На этой странице пока нет справочных карточек 2025.'):'На этой странице пока нет проверенных карточек издания 2026.';
+ const virtualReady=q.book==='workbook'&&q.part===2&&q.page===27&&
+  [...VIRTUAL_P27_CARDS].every(id=>extra.some(row=>row.id===id));
+ const virtualLink=virtualReady&&(refYear||!filtered.length)?E('div',{class:'catalog-year-empty'},
+  P('Авторская схема страницы 27 по справочным разборам 2025. Это не скан и не подтверждённая страница издания 2026.','muted'),
+  A(VIRTUAL_P27,refYear?'Открыть виртуальную страницу':'Открыть виртуальную страницу · справочно 2025',refYear?'button primary':'button')):null;
  mount(outBody,
   refYear?P(REFERENCE_NOTICE,'muted'):null,
+  virtualLink,
   q.page>limit?P('Этот номер пришёл из старой ссылки. В указателе этой части есть страницы 1–'+limit+'.','muted'):
   rows.length?E('ul',{class:'exercise-list','aria-label':refYear?'Справочные задания по ГДЗ 2025':'Проверенные задания издания 2026'},rows.map(x=>exactRow(x,refYear))):
   E('div',{class:'catalog-year-empty'},P(empty,'muted'),yearJump),
@@ -244,7 +260,8 @@ async function lesson(){
   const now=performance.now();a=updateAttempt(a,{type:'time',ms:document.hidden?0:Math.min(now-last,30000)});last=now;
   let ok=saveAttempt(localStorage,key,a);saved.textContent=ok?'Записано на этом устройстве':'Запись на этом устройстве не удалась';
  };
- const saved=P('Сохраняется на этом устройстве','muted'), top=E('div',{class:'row topbar'},A(lessonOnly?lessonReferenceCatalogUrl(c.part,c.lesson):route('index',s),'← К выбору','button'),saved);
+ const fromVirtual=fromVirtualP27(params,c);
+ const saved=P('Сохраняется на этом устройстве','muted'), top=E('div',{class:'row topbar'},A(fromVirtual?VIRTUAL_P27:lessonOnly?lessonReferenceCatalogUrl(c.part,c.lesson):route('index',s),fromVirtual?'← К виртуальной странице':'← К выбору','button'),saved);
  const status=E('p',{'aria-live':'polite',class:'muted'},a.status),mentor=E('strong',{},mentorNames[voice]),stage=E('section',{class:'panel','aria-label':'Текущий шаг'}),actions=E('div',{class:'actions','aria-label':'Режим работы'});
  const reader=createDeviceReader(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance);
  const sayText=E('p',{class:'muted','aria-live':'polite'});
@@ -344,7 +361,7 @@ async function lesson(){
    if(eligible){
     const target=E('div',{'aria-busy':'true'});let completed=false;
     mount(practiceSlot,E('h3',{},'Считать в столбик'),target,f);
-    import('./column-practice-widget.mjs?v=20261220-r37').then(({mountColumnPractice})=>{
+    import('./column-practice-widget.mjs?v=20261220-r38').then(({mountColumnPractice})=>{
      if(!active())return;
      columnPractice=mountColumnPractice(target,{a:eligible.a,b:eligible.b,op:eligible.op,onComplete:result=>{
       if(!active()||completed||!acceptsColumnCompletion(eligible,result))return;
@@ -379,5 +396,5 @@ function progress(){
  const list=rows.map(r=>E('li',{},E('strong',{},r.topic??'Задание'),E('br'),(r.book?BOOKS[r.book]+' · часть '+r.part+(lessonOnly?' · урок '+r.lesson+' · печатная страница не подтверждена':reference&&legacyReferenceLessonTarget(r.cardId)?' · прежняя привязка страницы не подтверждена':' · стр. '+r.page)+' · № '+r.exercise+' · ':''),r.status+' · '+novDate(r.t),E('br'),'Попыток: '+r.answers.length+' · первая проверка: '+(r.answers[0]?.result===true?'верно':r.answers[0]?.result===false?'неверно':'нет оценки')+' · подсказки: '+r.hints+' · разбор: '+(r.viewed?'да':'нет')+' · закрепление: '+r.practiceCorrect.length+' · активное время: '+Math.round(r.activeMs/1000)+' с'));
  main.append(section(h(demo?'Демонстрационные занятия':lessonOnly?'Справочные попытки по номеру урока':reference?'Попытки по решебнику 2025':'Занятия Петерсон'),reference?P('Этот журнал хранится только в этом браузере и не входит в прогресс по изданию 2026 года.','muted'):null,E('div',{class:'row'},A('progress.html','Задания Петерсон','button'),A('progress.html?demo=1','Авторский пример','button'),hasRef?A('progress.html?mode='+REFERENCE_MODE,'По решебнику 2025','button'):null,lessonRows.length?A(lessonProgressUrl(),'По номеру урока','button'):null),rows.length?E('div',{},E('div',{class:'stats'},Object.entries(counts).map(([k,v])=>E('div',{class:'stat'},k+': '+v))),E('ul',{class:'list'},list)):P('Завершённых попыток пока нет.','muted'),A(lessonOnly?'index.html?view='+LESSON_ONLY_VIEW:'index.html','К заданиям','button primary')));
 }
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=20261220-r37',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=20261220-r38',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 const app={index:catalog,lesson,progress};Promise.resolve(app[document.body.dataset.view]()).catch(()=>{header('Кубосчёт','Не удалось открыть раздел','Попробуй ещё раз или вернись к выбору задания.');main.append(A('index.html','К выбору заданий','button'));});
