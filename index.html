@@ -18,7 +18,7 @@ button,.op b,.logo b,nav button,.box,.stat{border-radius:8px}button{border:2px s
 details{margin:16px 0}summary{cursor:pointer;color:#65f4c8}.modes button{padding:12px 1px;font-size:clamp(11px,3.2vw,16px)}
 @media(max-height:760px){.play .studio{min-height:72px;height:72px}.play .sum{margin:4px auto}.play .pad button{padding:5px}.play .track{margin-bottom:5px}.play .box{padding:8px}.play .actions{margin-top:7px}.play .actions button{padding:8px 2px}.play .hud{padding:4px}.play #msg{margin-bottom:5px}}
 </style>
-<header><nav><div class=logo><b>±</b>Кубосчёт</div><div class=row><button id=train onclick="home()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h6l3 2 3-2h6v15h-6l-3 2-3-2H3zM12 6v15"/></svg>Игра</button><button id=journal onclick="historyView()"><svg width="19" height="19" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 16v-5m6 5V3m6 13V7"/></svg>Журнал</button></div><button id=sound onclick="sound()">Звук вкл</button></nav></header><div id=warn></div><main id=app></main>
+<link rel="stylesheet" data-kubo-style href="peterson/components/kubo-shell.css?v=20261220-r25"><body class="kb-home"><a class="kb-skip" href="#app">К содержанию</a><header class="kb-shell"><div class="kb-shell-inner"><a class="kb-brand" href="./" onclick="return showTrainer(event)"><span class="kb-brand-mark" aria-hidden="true">±</span><span>Кубосчёт</span></a><nav class="kb-primary" aria-label="Разделы Кубосчёта"><a data-section="trainer" href="./" aria-current="location" onclick="return showTrainer(event)">Тренажёр</a><a data-section="textbook" href="peterson/index.html?book=textbook" onclick="return followStudy(event,this)">Учебник</a><a data-section="workbook" href="peterson/index.html?book=workbook" onclick="return followStudy(event,this)">Рабочие тетради</a></nav><div class="kb-tools" aria-label="Настройки тренажёра"><button type="button" id="journal" onclick="historyView()"><svg aria-hidden="true" width="17" height="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 15v-5m5 5V3m5 12V7"/></svg>Журнал</button><button type="button" id="sound" onclick="sound()">Звук вкл</button></div></div></header><div id=warn></div><main id="app" tabindex="-1"></main>
 <dialog id="end"><h3>Завершить урок?</h3><p>Сохраним ответы и покажем разбор. Текущий нерешённый пример не учитывается.</p><button class=start onclick="finish()">Завершить и сохранить</button><button onclick="document.getElementById('end').close()">Продолжить урок</button></dialog><script src="voice.js"></script><script src="coach.js"></script><script src="numbers.js"></script><script src="tutor.js"></script><script src="learn.js"></script><script>
 const worlds=['Небесный лес','Ледяные пики','Янтарные скалы','Лунный сад']
 let streak=0,jump=0,frame=0
@@ -124,7 +124,12 @@ function landscape(){
  requestAnimationFrame(scene)
  return '<div class="studio"><div class="feed"><div class="face"></div><span>● МАКС</span></div><div class="info"><div class="row"><i></i><i></i><i></i><i></i><i></i> МАКС / НАСТАВНИК</div><strong id="words">'+(run?'Погнали!':'Привет, Артём! Как сам?')+'</strong>'+(!run?btn('▶ Послушать','if(muted)sound();else intro()',false,'listen'):'')+'</div></div><div class="track"><canvas width="400" height="120" id="land"></canvas><div class="hud"><b id="zone"></b><b id="xp"></b></div></div>'
 }
-function leave(){if(!run)return true;if(introducing){introducing=false;run=null;silence();return true}silence();$('end').showModal();return false}
+let nextStudyPage=null
+function plainNavigation(e){return e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
+function showTrainer(e){if(!plainNavigation(e))return true;e.preventDefault();home();return false}
+function followStudy(e,a){if(!plainNavigation(e)||leave(a.href))return true;return false}
+document.getElementById('end').addEventListener('close',()=>{nextStudyPage=null})
+function leave(destination=null){if(!run)return true;if(introducing){introducing=false;run=null;silence();return true}nextStudyPage=destination;silence();$('end').showModal();return false}
 function numberParts(n){
  let result=[]
  for(let step of [1000,100,10]){
@@ -181,7 +186,7 @@ function feedback(ok){if(priority){tone(ok?[660,880]:[260,190]);return}if(ok)ton
 let grade=3,digits=3,ops=[2],mins=10,maxFactor=10,names=['Сложение','Вычитание','Умножение','Деление'],symbols=['+','−','×','÷'],log=[],run=null,clock,q,val,locked,repeat=[]
 const $=id=>document.getElementById(id),btn=(label,action,on=false,cls='')=>'<button class="'+cls+(on?' on':'')+'" onclick="'+action+'">'+label+'</button>', grid=(a,n=a.length,cl='')=>'<div class="grid '+cl+'" style="--n:'+n+'">'+a.join('')+'</div>',sec=(t,x)=>'<section><h3>'+t+'</h3>'+x+'</section>',box=x=>'<div class=box>'+x+'</div>'
 function toggle(a,i){if(a.includes(i)){if(a.length>1)a.splice(a.indexOf(i),1)}else a.push(i);home()}
-function nav(j){$('train').className=j?'':'on';$('journal').className=j?'on':''}
+function nav(j){$('journal').className=j?'on':'';$('journal').setAttribute('aria-pressed',String(j))}
 function home(){if(!leave())return;streak=0;nav(false)
 $('app').innerHTML=landscape()+box('<p class="mission">Собери мост из 10 блоков, чтобы открыть новый мир. Верный ответ даёт один блок.</p>'+
 modePicker()+sec('Класс',grid([1,2,3,4].map(i=>btn(i+' класс','preset('+i+')',grade===i))))+
@@ -223,8 +228,8 @@ reminders();$('timer').textContent=time(run.limit?run.limit-t:t);$('bar').value=
 function key(i,choice=false){if(!run||(!choice&&helped)||locked||$('end').open)return;tick();if(!run)return
 if(i===11){if(!val)return;locked=true;let ok=+val===q[1];saveTry(+val);streak=ok?streak+1:0;if(ok)jump=performance.now();if(ok||run.mode!==0)feedback(ok);$('msg').className=ok?'good':'bad';$('msg').textContent=ok?(score()%10?'Верно! +1 блок':'Мост готов! Новый мир!'):'Ошибка. Разберём в конце!';if(!ok&&run.mode===0){explain();return}let old=run;setTimeout(()=>{if(old===run)next()},ok?(score()%10?820:1500):1000);return}
 val=i===9?val.slice(0,-1):(val+(i===10?0:i+1)).slice(0,6);$('out').textContent=val||'?'}
-document.onkeydown=e=>{if(!run||introducing||helped||$('end').open||e.repeat)return;if(e.key==='Enter'&&e.target.closest('button:not(.pad button)'))return;let i=['1','2','3','4','5','6','7','8','9','Backspace','0','Enter'].indexOf(e.key);if(i>=0){e.preventDefault();tone([550],.035);key(i)}}
-function finish(){if(!run)return;if($('end').open)$('end').close();clearInterval(clock);let l=run;run=null;l.duration=Math.min(l.limit||Infinity,Math.floor((Date.now()-l.t)/1000));log.unshift(l);detail(l,true);say(15);try{localStorage.setItem(prefix+l.id,JSON.stringify(l));sync()}catch{$('warn').textContent='Не удалось сохранить урок. Поделись отчётом до выхода.'}}
+document.onkeydown=e=>{if(!run||introducing||helped||$('end').open||e.repeat)return;if(e.key==='Enter'&&e.target.closest('a[href],button:not(.pad button)'))return;let i=['1','2','3','4','5','6','7','8','9','Backspace','0','Enter'].indexOf(e.key);if(i>=0){e.preventDefault();tone([550],.035);key(i)}}
+function finish(){if(!run)return;const destination=nextStudyPage;nextStudyPage=null;if($('end').open)$('end').close();clearInterval(clock);let l=run;run=null;l.duration=Math.min(l.limit||Infinity,Math.floor((Date.now()-l.t)/1000));log.unshift(l);detail(l,true);say(15);try{localStorage.setItem(prefix+l.id,JSON.stringify(l));sync();if(destination)location.assign(destination)}catch{$('warn').textContent='Не удалось сохранить урок. Поделись отчётом до выхода.'}}
 function pending(){return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage[k]))}
 
 const api='https://zhaistxibnmjqsvensno.supabase.co/rest/v1/lessons',pub='sb_publishable_E5LBoVFgNnAGQq6OSO63aA_Fom-tR6Z'
@@ -280,4 +285,4 @@ function renderList(){$('list').innerHTML=stats(log.flatMap(l=>l.answers),log.le
 let mistakes
 function detail(l,done=false){report=[date(l),l.title,'Время '+time(l.duration),'Верно '+right(l.answers)+' из '+l.answers.length,...l.answers.map(([s,v,u])=>s+(u===null?' · пропущено':' = '+u)+(v===u?' ✓':' (верно '+v+')'))].join('\n');streak=0;mistakes=l.answers.filter(x=>x[1]!==x[2]);$('app').innerHTML=(done?landscape():'')+box('<h1>'+(done?'Урок завершён!':l.title)+'</h1><p>'+date(l)+' · '+l.grade+' класс · '+(l.limit?'Таймер '+time(l.limit):'Без таймера')+'</p>'+stats(l.answers,time(l.duration),'Время')+(mistakes.length?btn('Повторить ошибки и пропуски ('+mistakes.length+')','start(mistakes)',false,'start'):'')+btn('Поделиться отчётом','sendReport()',false,'link')+btn('К журналу','historyView()',false,'link')+btn('Новый урок','home()',false,'link')+breakdown(l)+'<h3>Разбор ответов</h3><p>Ошибок — '+l.answers.filter(a=>a[2]!==null&&a[1]!==a[2]).length+' · Пропущено — '+l.answers.filter(a=>a[2]===null).length+'</p>'+l.answers.map(([s,v,u])=>'<p class="'+(v===u?'good':'bad')+'">'+s+(u===null?' · пропущено':' = '+u)+(v===u?' ✓':' · Верно — '+v)+'</p>').join(''));scrollTo(0,0)}
 $('sound').textContent=muted?'Звук выкл':'Звук вкл';log=pending();home();sync();window.addEventListener('online',sync)
-if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})</script></html>
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})</script></body></html>

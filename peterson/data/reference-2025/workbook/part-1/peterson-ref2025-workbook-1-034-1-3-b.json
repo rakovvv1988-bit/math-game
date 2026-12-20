@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-034-1-3-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-19-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 34,
+  "exercise": "1.3б",
+  "topic": "Путь с постоянной скоростью",
+  "type": "guided_practice",
+  "prompt_summary": "Лиса пробегает 21 км за 3 ч. Какой путь она пройдёт за 5 ч в том же темпе?",
+  "hints": [
+    "Найди расстояние за один час.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "21 : 3 = 7 км/ч",
+      "explanation": "Найди расстояние за один час.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Найди расстояние за один час.",
+      "subtitles": "Найди расстояние за один час.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7 × 5 = 35 км",
+      "explanation": "Если темп не меняется, в каждом часе она проходит ещё 7 км.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Если темп не меняется, в каждом часе она проходит ещё 7 км.",
+      "subtitles": "Если темп не меняется, в каждом часе она проходит ещё 7 км.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 35,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "21 : 3 = 7 км/ч",
+      "7 × 5 = 35 км"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "За 2 ч пройдено 8 км. Какой путь за 3 ч с той же скоростью, в км?",
+      "answer": 12
+    },
+    {
+      "prompt": "За 3 ч пройдено 18 км. Какой путь за 4 ч с той же скоростью, в км?",
+      "answer": 24
+    },
+    {
+      "prompt": "Скорость 5 км/ч. Путь за 6 ч в км?",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-19/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

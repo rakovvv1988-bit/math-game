@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-3-047-3-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-25-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 47,
+  "exercise": "3б",
+  "topic": "Пересечение двух лучей",
+  "type": "guided_practice",
+  "prompt_summary": "На горизонтальной прямой размести A, B, C по порядку слева направо. Обведи синим луч AB и зелёным CA. Красным покажи точки, принадлежащие обоим лучам.",
+  "hints": [
+    "Первая буква показывает начало, вторая — направление.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Луч AB: от A через B вправо",
+      "explanation": "Первая буква показывает начало, вторая — направление.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Первая буква показывает начало, вторая — направление.",
+      "subtitles": "Первая буква показывает начало, вторая — направление.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Луч CA: от C через A влево",
+      "explanation": "Старт обратного луча находится у правого края общей части.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Старт обратного луча находится у правого края общей части.",
+      "subtitles": "Старт обратного луча находится у правого края общей части.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Ответ: отрезок AC",
+      "explanation": "За A слева нет синего луча; за C справа нет зелёного. Между A и C есть оба.",
+      "check": null,
+      "visual_state": null,
+      "narration": "За A слева нет синего луча; за C справа нет зелёного. Между A и C есть оба.",
+      "subtitles": "За A слева нет синего луча; за C справа нет зелёного. Между A и C есть оба.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Луч AB начинается в A и направлен вправо; луч CA начинается в C и направлен влево.",
+      "Их общая часть — отрезок AC вместе с A и C.",
+      "Красный участок идёт от A до C через B, и не продолжается за эти точки."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Луч AB: от A через B вправо",
+      "Луч CA: от C через A влево",
+      "Ответ: отрезок AC"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько концов у отрезка AC?",
+      "answer": 2
+    },
+    {
+      "prompt": "Имеет ли точка B между A и C принадлежность обоим лучам? 1 — да, 0 — нет.",
+      "answer": 1
+    },
+    {
+      "prompt": "Точка стоит правее C. Принадлежит ли она лучу CA? 1 — да, 0 — нет.",
+      "answer": 0
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-25/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

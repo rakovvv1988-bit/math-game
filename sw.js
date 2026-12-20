@@ -1,16 +1,27 @@
-const root=new URL('./',self.location.href).href,version='cube-math-studio6'
-const files=[root,root+'voice.js',root+'mentor.css',root+'coach.js',root+'numbers.js',root+'learn.js',root+'tutor.js',root+'books.html']
-self.oninstall=e=>e.waitUntil((async()=>{let c=await caches.open(version);await c.addAll(files.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})())
-self.onactivate=e=>e.waitUntil(self.clients.claim())
+const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261220-r25';
+const scope=new URL(root),section=new URL('peterson/',root),bookPage=new URL('books.html',root).href;
+const shellPaths=new Set(['peterson/components/kubo-shell.css','peterson/components/kubo-nav.js']);
+const rootAssets=['voice.js','mentor.css','coach.js','numbers.js','learn.js','tutor.js'];
+const files=[root,bookPage,...rootAssets.map(p=>new URL(p,root).href),...[...shellPaths].map(p=>new URL(p+'?v='+shellVersion,root).href)];
+const rootAssetURLs=new Set(rootAssets.map(p=>new URL(p,root).href));
+self.oninstall=e=>e.waitUntil((async()=>{const cache=await caches.open(version);await cache.addAll(files.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})());
+self.onactivate=e=>e.waitUntil(self.clients.claim());
 self.onfetch=e=>{
- let req=e.request
- if(!req.url.startsWith(root))return
- // The Peterson section has its own narrower offline cache. Do not serve the root document in its place.
- const path=new URL(req.url).pathname,section=new URL('peterson/',root).pathname
- if(path===section.slice(0,-1)||path.startsWith(section))return
- let url=req.mode==='navigate'?root:req.url
- if(!files.includes(url))return
- e.respondWith((async()=>{let cache=await caches.open(version)
- try{let res=await fetch(req);if(!res.ok)throw Error();await cache.put(url,res.clone());return res}
- catch{return await cache.match(url)||Response.error()}})())
-}
+ const req=e.request,u=new URL(req.url);
+ if(req.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+ const relative=u.pathname.slice(scope.pathname.length);
+ const shell=shellPaths.has(relative);
+ // The inner service worker owns every other academic asset and route.
+ if((u.pathname===section.pathname.slice(0,-1)||u.pathname.startsWith(section.pathname))&&!shell)return;
+ let key;
+ if(shell&&req.mode!=='navigate')key=req.url;
+ else if(req.mode==='navigate'&&(relative===''||relative==='index.html'))key=root;
+ else if(req.mode==='navigate'&&relative==='books.html')key=bookPage;
+ else if(rootAssetURLs.has(req.url))key=req.url;
+ if(!key)return;
+ e.respondWith((async()=>{
+  const cache=await caches.open(version);
+  try{const response=await fetch(req);if(!response.ok)throw Error();try{await cache.put(key,response.clone())}catch{}return response}
+  catch{return await cache.match(key)||Response.error()}
+ })());
+};

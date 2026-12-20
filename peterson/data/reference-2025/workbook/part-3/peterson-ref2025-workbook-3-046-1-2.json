@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-046-1-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-25-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 46,
+  "exercise": "1.2",
+  "topic": "Уравнение со скобками",
+  "type": "guided_practice",
+  "prompt_summary": "Найди x в 60×(x:20−4)=720. Затем подставь x и запиши проверку.",
+  "hints": [
+    "Убираем внешний множитель 60 делением.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "x:20−4 = 720:60 = 12",
+      "explanation": "Убираем внешний множитель 60 делением.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убираем внешний множитель 60 делением.",
+      "subtitles": "Убираем внешний множитель 60 делением.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x:20 = 16; x = 320",
+      "explanation": "Прибавь 4 и умножь на 20.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прибавь 4 и умножь на 20.",
+      "subtitles": "Прибавь 4 и умножь на 20.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "60×(320:20−4)=720",
+      "explanation": "В скобках 16−4=12; 60×12=720.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В скобках 16−4=12; 60×12=720.",
+      "subtitles": "В скобках 16−4=12; 60×12=720.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 320,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "x:20−4 = 720:60 = 12",
+      "x:20 = 16; x = 320",
+      "60×(320:20−4)=720"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Реши 5×(x:4−2)=20.",
+      "answer": 24
+    },
+    {
+      "prompt": "Реши 8×(x:3−3)=24.",
+      "answer": 18
+    },
+    {
+      "prompt": "Реши 9×(x:7−2)=36.",
+      "answer": 42
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-25/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

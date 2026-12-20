@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-045-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-24-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 45,
+  "exercise": "5",
+  "topic": "Снять действия в обратном порядке",
+  "type": "guided_practice",
+  "prompt_summary": "Реши 405 − (9×x+70):4 = 383.",
+  "hints": [
+    "Неизвестное вычитаемое равно разности 405 и 383.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "(9×x+70):4 = 22",
+      "explanation": "Неизвестное вычитаемое равно разности 405 и 383.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Неизвестное вычитаемое равно разности 405 и 383.",
+      "subtitles": "Неизвестное вычитаемое равно разности 405 и 383.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "9×x+70 = 88",
+      "explanation": "Умножь результат деления на 4.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь результат деления на 4.",
+      "subtitles": "Умножь результат деления на 4.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "9×x = 18; x = 2",
+      "explanation": "Вычти 70 и раздели на 9. Подстановка даёт 405−(18+70):4=383.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти 70 и раздели на 9. Подстановка даёт 405−(18+70):4=383.",
+      "subtitles": "Вычти 70 и раздели на 9. Подстановка даёт 405−(18+70):4=383.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 2,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "(9×x+70):4 = 22",
+      "9×x+70 = 88",
+      "9×x = 18; x = 2"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Реши 30 − (2×x+6):3 = 24.",
+      "answer": 6
+    },
+    {
+      "prompt": "Реши 45 − (4×x+8):4 = 36.",
+      "answer": 7
+    },
+    {
+      "prompt": "Реши 52 − (3×x+12):6 = 48.",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-24/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
