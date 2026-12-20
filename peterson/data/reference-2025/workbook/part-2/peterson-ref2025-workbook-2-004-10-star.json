@@ -1,0 +1,105 @@
+{
+  "id": "peterson-ref2025-workbook-2-004-10-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 1. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 4,
+  "exercise": "10*",
+  "topic": "Минимум с заданным остатком",
+  "type": "reference_exercise",
+  "prompt_summary": "Какое самое маленькое трёхзначное число при делении на 8 даёт остаток 3? Докажи, что меньшее не подойдёт.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "Числа имеют вид 8q + 3",
+      "explanation": "Они идут с постоянным шагом 8.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Они идут с постоянным шагом 8.",
+      "subtitles": "Они идут с постоянным шагом 8.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 × 12 + 3 = 99",
+      "explanation": "Это последнее двузначное число такого вида.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это последнее двузначное число такого вида.",
+      "subtitles": "Это последнее двузначное число такого вида.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 × 13 + 3 = 107",
+      "explanation": "Это следующее число ряда, поэтому подходящего трёхзначного между 99 и 107 нет.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это следующее число ряда, поэтому подходящего трёхзначного между 99 и 107 нет.",
+      "subtitles": "Это следующее число ряда, поэтому подходящего трёхзначного между 99 и 107 нет.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 107,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "number_line",
+    "values": [
+      91,
+      99,
+      107,
+      115
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "Числа имеют вид 8q + 3",
+      "8 × 12 + 3 = 99",
+      "8 × 13 + 3 = 107"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Минимальное трёхзначное с остатком 1 при делении на 5?",
+      "answer": 101
+    },
+    {
+      "prompt": "Минимальное трёхзначное с остатком 1 при делении на 3?",
+      "answer": 100
+    },
+    {
+      "prompt": "Остаток у 222 при делении на 8?",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-1/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

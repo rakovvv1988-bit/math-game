@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-2-010-1-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 5. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 10,
+  "exercise": "1.3",
+  "topic": "Неизвестное вычитаемое",
+  "type": "reference_exercise",
+  "prompt_summary": "Найди x из 600 500 − x = 4825. Проверь подстановкой.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "x = 600 500 − 4825",
+      "explanation": "Вычитаемое — сколько ушло. Для него из исходного числа вычти остаток.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычитаемое — сколько ушло. Для него из исходного числа вычти остаток.",
+      "subtitles": "Вычитаемое — сколько ушло. Для него из исходного числа вычти остаток.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 595 675",
+      "explanation": "Удобная группировка: от 600 500 вычтем сначала 4800, затем 25.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Удобная группировка: от 600 500 вычтем сначала 4800, затем 25.",
+      "subtitles": "Удобная группировка: от 600 500 вычтем сначала 4800, затем 25.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "600 500 − 595 675 = 4825",
+      "explanation": "Подставь результат в исходную строку.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставь результат в исходную строку.",
+      "subtitles": "Подставь результат в исходную строку.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 595675,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x = 600 500 − 4825",
+      "x = 595 675",
+      "600 500 − 595 675 = 4825"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x = 600 500 − 4825",
+      "x = 595 675",
+      "600 500 − 595 675 = 4825"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "50 600 − x = 1700",
+      "answer": 48900
+    },
+    {
+      "prompt": "208 050 − x = 3430",
+      "answer": 204620
+    },
+    {
+      "prompt": "123 000 − x = 75",
+      "answer": 122925
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-5/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

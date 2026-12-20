@@ -1,0 +1,107 @@
+{
+  "id": "peterson-ref2025-workbook-2-012-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 6. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 12,
+  "exercise": "2а",
+  "topic": "Делим удобные части",
+  "type": "reference_exercise",
+  "prompt_summary": "Разложи 536 на несколько слагаемых, каждое из которых можно разделить на 4 без остатка. Затем раздели 536 на 4 по частям.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "536 = 520 + 16",
+      "explanation": "И 520, и 16 делятся на четыре. Это не единственное разложение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "И 520, и 16 делятся на четыре. Это не единственное разложение.",
+      "subtitles": "И 520, и 16 делятся на четыре. Это не единственное разложение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "520 : 4 = 130; 16 : 4 = 4",
+      "explanation": "Каждую часть делим отдельно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Каждую часть делим отдельно.",
+      "subtitles": "Каждую часть делим отдельно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "130 + 4 = 134",
+      "explanation": "Складываем частные. Можно также взять 400+120+16.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Складываем частные. Можно также взять 400+120+16.",
+      "subtitles": "Складываем частные. Можно также взять 400+120+16.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 134,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "536 = 520 + 16",
+      "520 : 4 = 130; 16 : 4 = 4",
+      "130 + 4 = 134"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "536 = 520 + 16",
+      "520 : 4 = 130; 16 : 4 = 4",
+      "130 + 4 = 134"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "744 : 4",
+      "answer": 186
+    },
+    {
+      "prompt": "528 : 4",
+      "answer": 132
+    },
+    {
+      "prompt": "396 : 4",
+      "answer": 99
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "self_check": [
+    "Любое верное разложение на части, кратные четырём, допустимо. Форма проверяет частное, не разложение."
+  ],
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-6/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

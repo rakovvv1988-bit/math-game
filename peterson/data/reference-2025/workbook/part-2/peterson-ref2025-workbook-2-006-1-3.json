@@ -1,0 +1,110 @@
+{
+  "id": "peterson-ref2025-workbook-2-006-1-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 3. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 6,
+  "exercise": "1.3",
+  "topic": "Три отрезка пути",
+  "type": "reference_exercise",
+  "prompt_summary": "В первую минуту пчела пролетела 297 м. За вторую вдвое больше. За третью на 185 м меньше, чем за вторую. Каков весь путь?",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "297 × 2 = 594 м",
+      "explanation": "Вторая минута даёт две первые по длине пути.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вторая минута даёт две первые по длине пути.",
+      "subtitles": "Вторая минута даёт две первые по длине пути.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "594 − 185 = 409 м",
+      "explanation": "Третью часть отсчитываем от второй, не от первой.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Третью часть отсчитываем от второй, не от первой.",
+      "subtitles": "Третью часть отсчитываем от второй, не от первой.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "297 + 594 + 409 = 1300 м",
+      "explanation": "Удобно сначала соединить 297 и 409: 706. Затем добавь 594.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Удобно сначала соединить 297 и 409: 706. Затем добавь 594.",
+      "subtitles": "Удобно сначала соединить 297 и 409: 706. Затем добавь 594.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 1300,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "Первая минута",
+      "Вторая минута",
+      "Третья минута"
+    ],
+    "values": [
+      297,
+      594,
+      409
+    ],
+    "total": 1300
+  },
+  "notebook": {
+    "lines": [
+      "297 × 2 = 594 м",
+      "594 − 185 = 409 м",
+      "297 + 594 + 409 = 1300 м"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В первый отрезок 82 м, второй в 2 раза больше. Второй?",
+      "answer": 164
+    },
+    {
+      "prompt": "С 246 м вычли 17 м",
+      "answer": 229
+    },
+    {
+      "prompt": "80 м, 160 м и 130 м. Путь всего?",
+      "answer": 370
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-3/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
