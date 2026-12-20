@@ -1,0 +1,223 @@
+{
+  "id": "peterson-ref2025-workbook-2-036-2-1b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 20. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 36,
+  "exercise": "2.1б",
+  "topic": "Деление уголком",
+  "type": "long_division",
+  "prompt_summary": "15 030 000 : 500; запиши деление и проверь.",
+  "hints": [
+    "Начни с первого числа слева, которое можно поделить.",
+    "Умножь записанную цифру частного на делитель и вычти.",
+    "Снеси следующую цифру; не пропускай нули в частном."
+  ],
+  "steps": [
+    {
+      "action": "15 030 000 : 500 → 150 300 : 5",
+      "explanation": "Раздели оба числа на 100. Частное не изменится.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели оба числа на 100. Частное не изменится.",
+      "subtitles": "Раздели оба числа на 100. Частное не изменится.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "15 : 5 → 3; 15 − 15 = 0",
+      "explanation": "Возьми столько делителей, сколько помещается. Вычти полученное произведение, затем снеси следующую цифру, если она есть.",
+      "check": 3,
+      "visual_state": null,
+      "narration": "Возьми столько делителей, сколько помещается. Вычти полученное произведение, затем снеси следующую цифру, если она есть.",
+      "subtitles": "Возьми столько делителей, сколько помещается. Вычти полученное произведение, затем снеси следующую цифру, если она есть.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 : 5 → 0; 0 − 0 = 0",
+      "explanation": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "check": 0,
+      "visual_state": null,
+      "narration": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "subtitles": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 : 5 → 0; 3 − 0 = 3",
+      "explanation": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "check": 0,
+      "visual_state": null,
+      "narration": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "subtitles": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30 : 5 → 6; 30 − 30 = 0",
+      "explanation": "Возьми столько делителей, сколько помещается. Вычти полученное произведение, затем снеси следующую цифру, если она есть.",
+      "check": 6,
+      "visual_state": null,
+      "narration": "Возьми столько делителей, сколько помещается. Вычти полученное произведение, затем снеси следующую цифру, если она есть.",
+      "subtitles": "Возьми столько делителей, сколько помещается. Вычти полученное произведение, затем снеси следующую цифру, если она есть.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "0 : 5 → 0; 0 − 0 = 0",
+      "explanation": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "check": 0,
+      "visual_state": null,
+      "narration": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "subtitles": "Делитель больше текущего числа. Запиши ноль в частном и не пропускай этот разряд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30 060 × 500 = 15 030 000",
+      "explanation": "Проверка: верни исходное делимое умножением. Если есть остаток, прибавь его и убедись, что он меньше делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка: верни исходное делимое умножением. Если есть остаток, прибавь его и убедись, что он меньше делителя.",
+      "subtitles": "Проверка: верни исходное делимое умножением. Если есть остаток, прибавь его и убедись, что он меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 30060,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "division",
+    "dividend": 150300,
+    "divisor": 5,
+    "quotient": 30060,
+    "digits": [
+      {
+        "current": 15,
+        "digit": 3,
+        "subtract": 15,
+        "remainder": 0
+      },
+      {
+        "current": 0,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 0
+      },
+      {
+        "current": 3,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 3
+      },
+      {
+        "current": 30,
+        "digit": 6,
+        "subtract": 30,
+        "remainder": 0
+      },
+      {
+        "current": 0,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 0
+      }
+    ],
+    "scale": 100,
+    "finalRemainder": 0
+  },
+  "notebook": {
+    "layout": "division",
+    "dividend": 150300,
+    "divisor": 5,
+    "quotient": 30060,
+    "digits": [
+      {
+        "current": 15,
+        "digit": 3,
+        "subtract": 15,
+        "remainder": 0
+      },
+      {
+        "current": 0,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 0
+      },
+      {
+        "current": 3,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 3
+      },
+      {
+        "current": 30,
+        "digit": 6,
+        "subtract": 30,
+        "remainder": 0
+      },
+      {
+        "current": 0,
+        "digit": 0,
+        "subtract": 0,
+        "remainder": 0
+      }
+    ],
+    "lines": [
+      "15 030 000 : 500 = 30 060",
+      "Проверка: 30 060 × 500 = 15 030 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "211 200 : 40",
+      "answer": 5280
+    },
+    {
+      "prompt": "121 800 : 60",
+      "answer": 2030
+    },
+    {
+      "prompt": "1 544 400 : 30",
+      "answer": 51480
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-20/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

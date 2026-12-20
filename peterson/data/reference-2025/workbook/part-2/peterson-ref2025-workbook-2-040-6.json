@@ -1,0 +1,102 @@
+{
+  "id": "peterson-ref2025-workbook-2-040-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 23. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 40,
+  "exercise": "6",
+  "topic": "Порядок действий",
+  "type": "order_operations",
+  "prompt_summary": "Найди значение выражения, соблюдая порядок действий.",
+  "hints": [
+    "Начни со скобок.",
+    "Умножение и деление одной ступени выполняй слева направо.",
+    "Только потом переходи к сложению и вычитанию."
+  ],
+  "steps": [
+    {
+      "action": "26 : 2 − 6 : 6 = 13 − 1 = 12; 9 − 7 = 2",
+      "explanation": "Начни со скобок, в первой деление выполняется прежде вычитания.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Начни со скобок, в первой деление выполняется прежде вычитания.",
+      "subtitles": "Начни со скобок, в первой деление выполняется прежде вычитания.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "850 : 50 × 4 = 17 × 4 = 68",
+      "explanation": "У деления и умножения одна ступень, поэтому действуем слева направо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У деления и умножения одна ступень, поэтому действуем слева направо.",
+      "subtitles": "У деления и умножения одна ступень, поэтому действуем слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "68 − 2 × 12 + 2 × 28 = 68 − 24 + 56 = 100",
+      "explanation": "Сначала посчитай два произведения. Останутся вычитание и сложение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала посчитай два произведения. Останутся вычитание и сложение.",
+      "subtitles": "Сначала посчитай два произведения. Останутся вычитание и сложение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 100,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "850 : 50 × 4 − 2 × (26 : 2 − 6 : 6) + (9 − 7) × 28"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "26 : 2 − 6 : 6 = 13 − 1 = 12; 9 − 7 = 2",
+      "850 : 50 × 4 = 17 × 4 = 68",
+      "68 − 2 × 12 + 2 × 28 = 68 − 24 + 56 = 100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "6 × (9 − 5) : 3 + 2",
+      "answer": 10
+    },
+    {
+      "prompt": "(18 : 3 + 2) × 4 − 9",
+      "answer": 23
+    },
+    {
+      "prompt": "25 − 8 : 4 × 3 + 0 × 10",
+      "answer": 19
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-23/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

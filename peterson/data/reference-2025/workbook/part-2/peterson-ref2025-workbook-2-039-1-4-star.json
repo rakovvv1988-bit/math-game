@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-2-039-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 23. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 39,
+  "exercise": "1.4*",
+  "topic": "На сколько дней сдвигается неделя",
+  "type": "reference_exercise",
+  "prompt_summary": "Известно, что 01.01.2030 — вторник. Определи день недели 01.01.2031.",
+  "hints": [
+    "Определи, обычный год или високосный.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "365 = 52 × 7 + 1",
+      "explanation": "2030-й не кратен четырём, это обычный год. Он состоит из пятидесяти двух полных недель и ещё одного дня.",
+      "check": null,
+      "visual_state": null,
+      "narration": "2030-й не кратен четырём, это обычный год. Он состоит из пятидесяти двух полных недель и ещё одного дня.",
+      "subtitles": "2030-й не кратен четырём, это обычный год. Он состоит из пятидесяти двух полных недель и ещё одного дня.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "вторник → среда",
+      "explanation": "Полные недели день недели не меняют. Сдвинься только на один оставшийся день.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Полные недели день недели не меняют. Сдвинься только на один оставшийся день.",
+      "subtitles": "Полные недели день недели не меняют. Сдвинься только на один оставшийся день.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": "среда",
+  "input": {
+    "kind": "text"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "365 = 52 × 7 + 1",
+      "вторник → среда"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "365 = 52 × 7 + 1",
+      "вторник → среда"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какой день после понедельника?",
+      "answer": "вторник"
+    },
+    {
+      "prompt": "Какой день недели через 8 суток после четверга?",
+      "answer": "пятница"
+    },
+    {
+      "prompt": "Сколько суток сверх 52 полных недель в обычном году?",
+      "answer": 1
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-23/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

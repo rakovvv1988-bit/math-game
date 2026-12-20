@@ -1,0 +1,147 @@
+{
+  "id": "peterson-ref2025-workbook-2-040-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 23. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 40,
+  "exercise": "5",
+  "topic": "Числовой шифр по возрастанию",
+  "type": "reference_exercise",
+  "prompt_summary": "Посчитай примеры для четырёх букв и прочитай название по возрастанию результатов.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "О: 35 828 + 236 899 = 272 727",
+      "explanation": "Сложи по разрядам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сложи по разрядам.",
+      "subtitles": "Сложи по разрядам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "К: 90 350 × 900 = 81 315 000",
+      "explanation": "Умножь на девять, затем увеличь в сто раз.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь на девять, затем увеличь в сто раз.",
+      "subtitles": "Умножь на девять, затем увеличь в сто раз.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Й: 245 567 − 83 951 = 161 616",
+      "explanation": "Вычти по разрядам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти по разрядам.",
+      "subtitles": "Вычти по разрядам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Р: 30 364 200 : 60 = 506 070",
+      "explanation": "Уменьши оба числа в десять раз и выполни деление.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Уменьши оба числа в десять раз и выполни деление.",
+      "subtitles": "Уменьши оба числа в десять раз и выполни деление.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "161 616 < 272 727 < 506 070 < 81 315 000",
+      "explanation": "Прочитай соответствующие буквы от меньшего к большему.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прочитай соответствующие буквы от меньшего к большему.",
+      "subtitles": "Прочитай соответствующие буквы от меньшего к большему.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    272727,
+    81315000,
+    161616,
+    506070,
+    "ЙОРК"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "О",
+      "К",
+      "Й",
+      "Р",
+      "Слово"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "О: 35 828 + 236 899 = 272 727",
+      "К: 90 350 × 900 = 81 315 000",
+      "Й: 245 567 − 83 951 = 161 616",
+      "Р: 30 364 200 : 60 = 506 070",
+      "161 616 < 272 727 < 506 070 < 81 315 000"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "О: 35 828 + 236 899 = 272 727",
+      "К: 90 350 × 900 = 81 315 000",
+      "Й: 245 567 − 83 951 = 161 616",
+      "Р: 30 364 200 : 60 = 506 070",
+      "161 616 < 272 727 < 506 070 < 81 315 000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какую букву прочтёшь первой по возрастанию: А=132, Б=112, В=123?",
+      "answer": "Б"
+    },
+    {
+      "prompt": "85000 × 200",
+      "answer": 17000000
+    },
+    {
+      "prompt": "5 200 : 40",
+      "answer": 130
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-23/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
