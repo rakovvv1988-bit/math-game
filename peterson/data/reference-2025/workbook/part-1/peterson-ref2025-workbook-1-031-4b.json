@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-1-031-4b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-16-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 31,
+  "exercise": "4б",
+  "topic": "Литры молока на килограмм творога",
+  "type": "guided_practice",
+  "prompt_summary": "Из 20 л молока по одной пропорции получается 5 кг творога. Сколько килограммов получится из 92 л? Запиши одно выражение.",
+  "hints": [
+    "Сначала узнаём, сколько литров нужно на килограмм.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "20:5=4 л на 1 кг",
+      "explanation": "Сначала узнаём, сколько литров нужно на килограмм.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала узнаём, сколько литров нужно на килограмм.",
+      "subtitles": "Сначала узнаём, сколько литров нужно на килограмм.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "92:(20:5)=23 кг",
+      "explanation": "Выясняем, сколько раз по четыре есть в 92 литрах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Выясняем, сколько раз по четыре есть в 92 литрах.",
+      "subtitles": "Выясняем, сколько раз по четыре есть в 92 литрах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 23,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "20:5=4 л на 1 кг",
+      "92:(20:5)=23 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Из 15 л выходит 3 кг. Сколько кг из 35 л?",
+      "answer": 7
+    },
+    {
+      "prompt": "Из 20 л выходит 4 кг. Сколько кг из 60 л?",
+      "answer": 12
+    },
+    {
+      "prompt": "Из 24 л выходит 6 кг. Сколько кг из 76 л?",
+      "answer": 19
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-16/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

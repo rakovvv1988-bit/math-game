@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-037-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-20-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 37,
+  "exercise": "5*",
+  "topic": "Трёхзначные числа без повторов",
+  "type": "guided_practice",
+  "prompt_summary": "Сколько трёхзначных чисел можно составить из цифр 0, 2, 5, 8 без повторов? В тетради покажи дерево выбора, чтобы проверить отсутствие повторов.",
+  "hints": [
+    "Ноль не может быть цифрой сотен.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Первый разряд: 2, 5 или 8",
+      "explanation": "Ноль не может быть цифрой сотен.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ноль не может быть цифрой сотен.",
+      "subtitles": "Ноль не может быть цифрой сотен.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Второй разряд: три оставшиеся цифры; третий: две",
+      "explanation": "Выбранную цифру использовать второй раз нельзя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Выбранную цифру использовать второй раз нельзя.",
+      "subtitles": "Выбранную цифру использовать второй раз нельзя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3×3×2=18",
+      "explanation": "Проверь: для каждого выбора сотен ровно шесть продолжений.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверь: для каждого выбора сотен ровно шесть продолжений.",
+      "subtitles": "Проверь: для каждого выбора сотен ровно шесть продолжений.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 18,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Первый разряд: 2, 5 или 8",
+      "Второй разряд: три оставшиеся цифры; третий: две",
+      "3×3×2=18"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько двузначных чисел из 0,2,5,8 без повторов?",
+      "answer": 9
+    },
+    {
+      "prompt": "Сколько трёхзначных чисел из 1,2,3 без повторов?",
+      "answer": 6
+    },
+    {
+      "prompt": "Сколько трёхзначных чисел из 0,1,2 без повторов?",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-20/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

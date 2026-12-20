@@ -1,0 +1,101 @@
+{
+  "id": "peterson-ref2025-workbook-3-039-8-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-21-8); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 39,
+  "exercise": "8*",
+  "topic": "Вчера и послезавтра",
+  "type": "guided_practice",
+  "prompt_summary": "Послезавтра вторник. Вчера девочка ходила в театр. В какой день недели был её поход?",
+  "hints": [
+    "От вторника надо отступить на два дня, чтобы найти «сегодня».",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Вторник ← понедельник ← воскресенье",
+      "explanation": "От вторника надо отступить на два дня, чтобы найти «сегодня».",
+      "check": null,
+      "visual_state": null,
+      "narration": "От вторника надо отступить на два дня, чтобы найти «сегодня».",
+      "subtitles": "От вторника надо отступить на два дня, чтобы найти «сегодня».",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "До воскресенья — суббота",
+      "explanation": "Значит, вчера была суббота.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Значит, вчера была суббота.",
+      "subtitles": "Значит, вчера была суббота.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "text",
+    "value": "суббота",
+    "values": [
+      "в субботу"
+    ]
+  },
+  "input": {
+    "kind": "text"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Вторник ← понедельник ← воскресенье",
+      "До воскресенья — суббота"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Если послезавтра четверг, какой сегодня день?",
+      "answer": {
+        "type": "text",
+        "value": "вторник",
+        "values": []
+      }
+    },
+    {
+      "prompt": "Если завтра понедельник, какой день был вчера?",
+      "answer": {
+        "type": "text",
+        "value": "суббота",
+        "values": []
+      }
+    },
+    {
+      "prompt": "Если послезавтра пятница, какой день был вчера?",
+      "answer": {
+        "type": "text",
+        "value": "вторник",
+        "values": []
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-21/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

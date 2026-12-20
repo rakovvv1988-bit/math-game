@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-037-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-20-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 37,
+  "exercise": "3",
+  "topic": "Сначала решаем три скобки",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши программу действий и вычисли 100−60:(14−9)−27:(63:7)+(7+33):8.",
+  "hints": [
+    "Сначала все скобки.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "14−9=5; 63:7=9; 7+33=40",
+      "explanation": "Сначала все скобки.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала все скобки.",
+      "subtitles": "Сначала все скобки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "60:5=12; 27:9=3; 40:8=5",
+      "explanation": "Затем три независимых деления.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Затем три независимых деления.",
+      "subtitles": "Затем три независимых деления.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "100−12−3+5=90",
+      "explanation": "Оставшиеся сложение и вычитания выполняй слева направо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Оставшиеся сложение и вычитания выполняй слева направо.",
+      "subtitles": "Оставшиеся сложение и вычитания выполняй слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 90,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "14−9=5; 63:7=9; 7+33=40",
+      "60:5=12; 27:9=3; 40:8=5",
+      "100−12−3+5=90"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "90−42:(12−6)−24:(48:8)+(12+28):8=?",
+      "answer": 84
+    },
+    {
+      "prompt": "80−30:(8−3)−18:(54:9)+(10+25):7=?",
+      "answer": 76
+    },
+    {
+      "prompt": "75−63:(12−3)−30:(36:6)+(9+33):7=?",
+      "answer": 67
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-20/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

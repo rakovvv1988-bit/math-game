@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-1-029-1-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-15-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 29,
+  "exercise": "1.2а",
+  "topic": "Объединение двух наклонных овалов",
+  "type": "guided_practice",
+  "prompt_summary": "Посмотри на рисунок с пересекающимися овалами C и D. Раскрась C∪D, сохраняя белой область вне обоих овалов.",
+  "hints": [
+    "Каждая его точка уже входит в объединение.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Сначала представь весь овал C",
+      "explanation": "Каждая его точка уже входит в объединение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Каждая его точка уже входит в объединение.",
+      "subtitles": "Каждая его точка уже входит в объединение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Дополни оставшейся частью D",
+      "explanation": "Центральную область не исключаем.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Центральную область не исключаем.",
+      "subtitles": "Центральную область не исключаем.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Выделены все части обоих овалов: только C, только D и общая область.",
+      "Не выделена часть вне обоих овалов."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Сначала представь весь овал C",
+      "Дополни оставшейся частью D"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Два овала пересекаются. Сколько отдельных видов внутренних областей: только первый, только второй, оба?",
+      "answer": 3
+    },
+    {
+      "prompt": "В двух наборах по 4 элемента, один общий. Сколько разных в объединении?",
+      "answer": 7
+    },
+    {
+      "prompt": "Два одинаковых набора по 3 элемента. Сколько элементов в объединении?",
+      "answer": 3
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-15/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

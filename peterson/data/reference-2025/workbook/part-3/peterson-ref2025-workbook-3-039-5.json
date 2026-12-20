@@ -1,0 +1,132 @@
+{
+  "id": "peterson-ref2025-workbook-3-039-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-21-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 39,
+  "exercise": "5",
+  "topic": "Время зависит от темпа",
+  "type": "guided_practice",
+  "prompt_summary": "Газон имеет площадь 240 м². Найди время при темпе 40, 60, 80 и 120 м²/ч. Запиши общую формулу для производительности w.",
+  "hints": [
+    "Работа одна и та же, время меняется.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "240:40=6 ч; 240:60=4 ч",
+      "explanation": "Работа одна и та же, время меняется.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Работа одна и та же, время меняется.",
+      "subtitles": "Работа одна и та же, время меняется.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "240:80=3 ч; 240:120=2 ч",
+      "explanation": "Чем быстрее темп, тем меньше времени потребуется.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чем быстрее темп, тем меньше времени потребуется.",
+      "subtitles": "Чем быстрее темп, тем меньше времени потребуется.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "t=240:w при w>0",
+      "explanation": "Так находим часы при любой допустимой положительной производительности.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Так находим часы при любой допустимой положительной производительности.",
+      "subtitles": "Так находим часы при любой допустимой положительной производительности.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    6,
+    4,
+    3,
+    2
+  ],
+  "input": {
+    "labels": [
+      "40 м²/ч",
+      "60 м²/ч",
+      "80 м²/ч",
+      "120 м²/ч"
+    ],
+    "kind": "list"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "w, м²/ч",
+      "t, ч"
+    ],
+    "rows": [
+      [
+        "40",
+        "?"
+      ],
+      [
+        "60",
+        "?"
+      ],
+      [
+        "80",
+        "?"
+      ],
+      [
+        "120",
+        "?"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "240:40=6 ч; 240:60=4 ч",
+      "240:80=3 ч; 240:120=2 ч",
+      "t=240:w при w>0"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "240 м² при 30 м²/ч. Сколько часов?",
+      "answer": 8
+    },
+    {
+      "prompt": "240 м² при 48 м²/ч. Сколько часов?",
+      "answer": 5
+    },
+    {
+      "prompt": "240 м² при 24 м²/ч. Сколько часов?",
+      "answer": 10
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-21/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

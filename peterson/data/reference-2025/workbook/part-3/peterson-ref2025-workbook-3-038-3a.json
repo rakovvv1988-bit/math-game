@@ -1,0 +1,130 @@
+{
+  "id": "peterson-ref2025-workbook-3-038-3a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-21-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 38,
+  "exercise": "3а",
+  "topic": "Таблица объёма работы",
+  "type": "guided_practice",
+  "prompt_summary": "Заполни пропуски: 35 штук при темпе 5 шт./ч; 720 л за 9 мин; 60 кг в день в течение 4 дней.",
+  "hints": [
+    "Чтобы найти время, дели работу на производительность.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "35:5=7 ч",
+      "explanation": "Чтобы найти время, дели работу на производительность.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти время, дели работу на производительность.",
+      "subtitles": "Чтобы найти время, дели работу на производительность.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "720:9=80 л/мин",
+      "explanation": "Чтобы найти производительность, дели работу на время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти производительность, дели работу на время.",
+      "subtitles": "Чтобы найти производительность, дели работу на время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "60×4=240 кг",
+      "explanation": "Чтобы найти работу, умножай темп на время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы найти работу, умножай темп на время.",
+      "subtitles": "Чтобы найти работу, умножай темп на время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    7,
+    80,
+    240
+  ],
+  "input": {
+    "labels": [
+      "ч",
+      "л/мин",
+      "кг"
+    ],
+    "kind": "list"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "A",
+      "w",
+      "t"
+    ],
+    "rows": [
+      [
+        "35 шт.",
+        "5 шт./ч",
+        "?"
+      ],
+      [
+        "720 л",
+        "?",
+        "9 мин"
+      ],
+      [
+        "?",
+        "60 кг/день",
+        "4 дня"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "35:5=7 ч",
+      "720:9=80 л/мин",
+      "60×4=240 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "48 деталей при 6 шт./ч. Сколько часов?",
+      "answer": 8
+    },
+    {
+      "prompt": "540 л за 9 мин. Сколько л/мин?",
+      "answer": 60
+    },
+    {
+      "prompt": "70 кг в день за 3 дня. Сколько кг?",
+      "answer": 210
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-21/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

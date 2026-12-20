@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-038-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-21-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 38,
+  "exercise": "2а",
+  "topic": "Одинаковая работа каждую минуту",
+  "type": "guided_practice",
+  "prompt_summary": "За минуту готовятся 3 блина. Сколько приготовится за 5 минут при том же темпе? Запиши формулу и назови величину, которую этот темп измеряет.",
+  "hints": [
+    "Одна и та же порция работы повторилась пять раз.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "3×5=15 блинов",
+      "explanation": "Одна и та же порция работы повторилась пять раз.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Одна и та же порция работы повторилась пять раз.",
+      "subtitles": "Одна и та же порция работы повторилась пять раз.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "A=3t",
+      "explanation": "Число 3 — производительность, то есть число блинов за минуту.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Число 3 — производительность, то есть число блинов за минуту.",
+      "subtitles": "Число 3 — производительность, то есть число блинов за минуту.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 15,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "3×5=15 блинов",
+      "A=3t"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "За минуту готовят 4 блина. Сколько за 5 мин?",
+      "answer": 20
+    },
+    {
+      "prompt": "По 3 блина в минуту. Сколько за 7 мин?",
+      "answer": 21
+    },
+    {
+      "prompt": "По 2 блина в минуту. Сколько за 9 мин?",
+      "answer": 18
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-21/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
