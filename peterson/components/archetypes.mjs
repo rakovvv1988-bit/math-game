@@ -245,6 +245,87 @@ function diagramData(raw){
  }
  return null;
 }
+
+export const isDivisionDiagram=raw=>['division','division_column','long_division','division_sequence'].includes(raw?.kind);
+function divisionIndex(raw,d){
+ return Number.isInteger(raw?.problem_index)?Math.max(0,Math.min(d.items.length-1,raw.problem_index)):0;
+}
+// A row is addressed by its final dividend column, not by the width of the product.
+export function divisionPaperRows(item,shown){
+ const count=Number.isSafeInteger(shown)?Math.max(0,shown):0,visible=item.rows.slice(0,count);
+ return {visible,quotient:visible.map(r=>r.digit).join(''),done:visible.length===item.rows.length,
+  rows:visible.flatMap(r=>[
+   {kind:'subtract',value:r.product,end:r.digitIndex},
+   {kind:'rule',span:String(r.partial).length,end:r.digitIndex},
+   r.nextDigit===null?{kind:'remainder',value:r.remainder,end:r.digitIndex}:
+    {kind:'bring',value:r.remainder*10+r.nextDigit,end:r.digitIndex+1},
+  ])};
+}
+const divisionVisual=(step,fallback)=>step?.visual_state&&typeof step.visual_state==='object'&&step.visual_state.kind?step.visual_state:fallback;
+function divisionSignature(raw){
+ const data=diagramData(raw);
+ if(data?.kind!=='division')return null;
+ const i=divisionIndex(raw,data),item=data.items[i];
+ return {signature:i+':'+item.dividend+':'+item.divisor,item};
+}
+const divisionSubtractions=step=>{
+ const action=typeof step==='string'?step:step?.operation??step?.math??step?.action??'';
+ if(typeof action!=='string')return [];
+ return [...action.matchAll(/([0-9][0-9 \u00a0\u202f]*?)\s*[−-]\s*([0-9][0-9 \u00a0\u202f]*?)\s*=\s*([0-9][0-9 \u00a0\u202f]*)/gu)].map(m=>m.slice(1).map(x=>Number(x.replace(/\s/gu,''))));
+};
+// On a setup/check step keep the same diagram. An explicit row explanation opens
+// exactly its own digit. Older summary-only cards fall back to per-example steps.
+export function divisionExplainRows(steps,stepIndex,fallback){
+ if(!Array.isArray(steps)||!Number.isSafeInteger(stepIndex)||stepIndex<0||stepIndex>=steps.length)return 0;
+ const current=divisionSignature(divisionVisual(steps[stepIndex],fallback));
+ if(!current)return stepIndex+1;
+ let first=stepIndex,last=stepIndex;
+ const same=i=>divisionSignature(divisionVisual(steps[i],fallback))?.signature===current.signature;
+ while(first>0&&same(first-1))first--;
+ while(last+1<steps.length&&same(last+1))last++;
+ const rowSet=current.item.rows;
+ let matches=0,display=0;
+ for(let i=first;i<=last;i++){
+  const row=rowSet[matches];
+  if(row&&divisionSubtractions(steps[i]).some(([a,b,c])=>a===row.partial&&b===row.product&&c===row.remainder))matches++;
+  if(i===stepIndex)display=matches;
+ }
+ return matches>0?display:stepIndex-first+1;
+}
+function divisionFigure(raw,item,shown,make,example=null){
+ const {visible,quotient,done,rows}=divisionPaperRows(item,shown);
+ const value=(n,end,cls,bring=false)=>{
+  const digits=String(n).split(''),start=end-digits.length+3;
+  return make('span',{class:'division-value'+(cls?' '+cls:''),style:'grid-column:'+start+' / span '+digits.length},
+   digits.map((number,i)=>make('span',{class:bring&&i===digits.length-1?'division-brought':null},number)));
+ };
+ const pos=(end,span)=>'grid-column:'+(end-span+3)+' / span '+span;
+ const tape=[make('div',{class:'division-line division-dividend-row'},value(item.dividend,String(item.dividend).length-1,'division-dividend'))];
+ for(const row of rows){
+  if(row.kind==='subtract'){
+   const digits=String(row.value).length;
+   tape.push(make('div',{class:'division-line division-subtract-row'},
+    make('span',{class:'division-minus',style:'grid-column:'+(row.end-digits+2)},'−'),
+    value(row.value,row.end,'division-product')));
+  }else if(row.kind==='rule'){
+   tape.push(make('div',{class:'division-line division-rule-row'},make('span',{class:'division-rule',style:pos(row.end,row.span)})));
+  }else tape.push(make('div',{class:'division-line division-'+row.kind+'-row'},value(row.value,row.end,'division-'+row.kind,row.kind==='bring')));
+ }
+ const scaled=Number.isSafeInteger(raw?.scale)&&raw.scale>1;
+ const description='Делимое '+item.dividend+'; делитель '+item.divisor+'. '+(quotient?'В частном записано '+quotient+'.':'Цифры частного ещё не записаны.');
+ return make('figure',{class:'column-diagram division-figure'},
+  make('figcaption',{},'Деление уголком'+(example===null?'':' · пример '+example)+(scaled?' · после сокращения':'')),
+  make('div',{class:'division-scroll'},
+   make('div',{class:'division-paper',style:'--division-columns:'+(String(item.dividend).length+1),'aria-hidden':'true'},
+    make('div',{class:'division-left'},tape),
+    make('div',{class:'division-right'},make('div',{class:'division-divisor'},item.divisor),make('div',{class:'division-quotient'},quotient)))),
+  make('p',{class:'division-sr'},description),
+  visible.length?make('details',{class:'division-verbal'},make('summary',{},'Действия по строкам'),
+   make('ol',{},visible.map(st=>make('li',{},st.partial+' − '+st.product+' = '+st.remainder+
+    (st.nextDigit!==null?'. Сносим '+st.nextDigit+': получаем '+(st.remainder*10+st.nextDigit)+'.':'.'))))):null,
+  done?make('p',{class:'division-result'},'Частное: '+item.quotient+' · '+(scaled?'Остаток после сокращения: ':'Остаток: ')+item.remainder):null);
+}
+
 export {diagramData};
 export function lessonDiagram(raw,shown,make,doc=globalThis.document){
  const d=diagramData(raw);if(!d)return null;
@@ -272,7 +353,9 @@ export function lessonDiagram(raw,shown,make,doc=globalThis.document){
  if(d.kind==='bar_summary')return make('figure',{class:'parts-diagram'},make('figcaption',{},'Схема сравнения'),make('ul',{},d.labels.map((x,i)=>make('li',{},x,d.offsets[i]!=null?' · смещение '+d.offsets[i]:''))),d.total!==null?make('p',{},'Всего: '+d.total):null,d.difference!==null?make('p',{},'Разница: '+d.difference):null);
  if(d.kind==='bars')return make('figure',{class:'parts-diagram'},make('figcaption',{},'Схема частей'),make('div',{class:'parts-bar'},d.segments.map(part=>make('span',{style:'--part:'+part.value/d.total},part.label))));
  if(d.kind==='table')return make('table',{class:'math-table'},make('caption',{},'Таблица величин'),make('thead',{},make('tr',{},d.headers.map(s=>make('th',{scope:'col'},s)))),make('tbody',{},d.rows.map(row=>make('tr',{},row.map(s=>make('td',{},s))))));
- const n=Math.max(1,shown),problemIndex=Number.isInteger(raw?.problem_index)?Math.max(0,Math.min(d.items.length-1,raw.problem_index)):0,item=d.items[problemIndex],visible=item.rows.slice(0,n),visibleQuotient=visible.map(r=>r.digit).join('');
- return make('figure',{class:'column-diagram'},make('figcaption',{},'Деление уголком'),make('div',{class:'division-head'},make('span',{},item.dividend),make('strong',{},item.divisor),make('b',{},visibleQuotient)),
- make('ol',{},visible.map(st=>make('li',{},st.partial+' − '+st.product+' = '+st.remainder+(st.nextDigit!==null?' · Следующая цифра: '+st.nextDigit:'')))),n>=item.rows.length?make('p',{},'Частное: '+item.quotient+' · Остаток: '+item.remainder):null);
+ if(d.kind!=='division')return null;
+ if(raw.kind==='division_sequence'&&shown===Number.MAX_SAFE_INTEGER&&!Number.isInteger(raw.problem_index)&&d.items.length>1){
+  return make('div',{class:'division-examples'},d.items.map((item,i)=>divisionFigure(raw,item,shown,make,i+1)));
+ }
+ return divisionFigure(raw,d.items[divisionIndex(raw,d)],shown,make);
 }
