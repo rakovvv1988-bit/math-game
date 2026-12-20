@@ -17,7 +17,11 @@ for(const part of [1,2,3]){
  assert.equal(Object.keys(pages).length,64);
  for(let n=1;n<=64;n++){
   const p=pages[n];assert.ok(p);
-  assert.equal(p.pageClosure,expectedCertified.has(part+'/'+n)?'certified_content_at_snapshot':'not_certified');
+  const certified=expectedCertified.has(part+'/'+n);
+  assert.equal(p.pageClosure,certified?'certified_content_at_snapshot':'not_certified');
+  assert.equal(p.subtaskInventoryStatus==='verified_exact_at_snapshot',certified);
+  assert.equal(Object.hasOwn(p,'legacySubtaskInventoryStatus'),certified);
+  if(certified)assert.ok(['unverified_total','partially_identified_with_holds'].includes(p.legacySubtaskInventoryStatus));
   assert.deepEqual([...p.exactCardIds].sort(),match(e.books.workbook[part],n));
   assert.deepEqual([...p.referenceCardIds].sort(),match(r.books.workbook[part],n));
   assert.ok(p.knownSubtasks.every(v=>v.cardId&&p.exactCardIds.concat(p.referenceCardIds,p.candidateCardIds).includes(v.cardId)));
@@ -36,8 +40,15 @@ const loadExactCard=read;
 const certification=doc=>Object.entries(doc.parts).flatMap(([part,x])=>Object.entries(x.pages)
   .filter(([,p])=>p.pageClosure!=='not_certified').map(([page])=>part+'/'+page));
 assert.deepEqual(await sync({closureProof:proof,loadExactCard}),l);
-assert.deepEqual(certification(await sync({loadExactCard})),[]);
-assert.deepEqual(certification(await sync({closureProof:proof})),[]);
+for(const options of [{loadExactCard},{closureProof:proof}]){
+  const unchecked=await sync(options);
+  assert.deepEqual(certification(unchecked),[]);
+  for(const key of expectedCertified){
+    const [part,page]=key.split('/'),status=unchecked.parts[part].pages[page];
+    assert.equal(status.subtaskInventoryStatus,l.parts[part].pages[page].legacySubtaskInventoryStatus);
+    assert.ok(!Object.hasOwn(status,'legacySubtaskInventoryStatus'));
+  }
+}
 const drift=e.books.workbook[2].find(x=>x.page===25);
 for(const replacement of [
   async ()=>{throw Error('card unavailable')},
@@ -47,7 +58,11 @@ for(const replacement of [
 ]){
   const snapshot=await sync({closureProof:proof,loadExactCard:path=>path===drift.path?replacement(path):read(path)});
   assert.deepEqual(certification(snapshot),['2/17','2/23','2/24']);
-  assert.ok(snapshot.parts[2].pages[25].holds.some(x=>x.scope==='completeness'));
+  const status=snapshot.parts[2].pages[25];
+  assert.ok(status.holds.some(x=>x.scope==='completeness'));
+  assert.equal(status.subtaskInventoryStatus,l.parts[2].pages[25].legacySubtaskInventoryStatus);
+  assert.ok(!Object.hasOwn(status,'legacySubtaskInventoryStatus'));
+  assert.equal(snapshot.parts[2].pages[23].subtaskInventoryStatus,'verified_exact_at_snapshot');
 }
 const indexWithoutCard=structuredClone(e);
 indexWithoutCard.books.workbook[2]=indexWithoutCard.books.workbook[2].filter(x=>x.id!==drift.id);
@@ -67,4 +82,18 @@ const removeRubric=async path=>{
 };
 assert.deepEqual(certification(await sync({closureProof:proof,loadExactCard:removeRubric})),['2/17','2/24','2/25']);
 await assert.rejects(syncWorkbookLedger({...l,targetEdition:2025},e,r,{closureProof:proof,loadExactCard}),/target edition/);
-console.log('Ledger closure snapshot agrees with live gates, and invalid or missing proof is not retained');
+const injected=structuredClone(l);
+Object.assign(injected.parts[2].pages[26],{pageClosure:'certified_content_at_snapshot',subtaskInventoryStatus:'verified_exact_at_snapshot',legacySubtaskInventoryStatus:'partially_identified_with_holds'});
+// An earlier hand-authored partial status is preserved even if exact proof is valid once.
+const p23=injected.parts[2].pages[23];
+p23.subtaskInventoryStatus='partially_identified_with_holds';
+delete p23.legacySubtaskInventoryStatus;
+const rechecked=await syncWorkbookLedger(injected,e,r,{closureProof:proof,loadExactCard});
+assert.deepEqual(rechecked.parts[2].pages[26],l.parts[2].pages[26]);
+assert.equal(rechecked.parts[2].pages[23].subtaskInventoryStatus,'verified_exact_at_snapshot');
+assert.equal(rechecked.parts[2].pages[23].legacySubtaskInventoryStatus,'partially_identified_with_holds');
+const afterDrift=await syncWorkbookLedger(rechecked,e,r,{closureProof:proof,loadExactCard:removeRubric});
+assert.deepEqual(certification(afterDrift),['2/17','2/24','2/25']);
+assert.equal(afterDrift.parts[2].pages[23].subtaskInventoryStatus,'partially_identified_with_holds');
+assert.ok(!Object.hasOwn(afterDrift.parts[2].pages[23],'legacySubtaskInventoryStatus'));
+console.log('Ledger closure and inventory agree with live gates; stale proof restores the prior legacy status');

@@ -18,7 +18,9 @@ test('compact public manifest is reproducibly derived and never publishes ledger
  assert.ok(Buffer.byteLength(serialized)<1000);
  assert.doesNotMatch(serialized,/https?:|803|385|358|reason|source|no_exact_cards|peterson-ref|gdz/i);
  assert.deepEqual(actual.parts[1][5],[['6б','variant_conflict']]);
- assert.equal(actual.tracks['2/4/0'],'reference-2025');
+ assert.equal(actual.tracks['2/29/0'],'reference-2025');
+ assert.equal(actual.parts[2][4],undefined);
+ assert.equal(actual.parts[2][45],undefined);
  assert.equal(actual.tracks['3/6/0'],undefined);
  assert.ok(Object.values(actual.tracks).every(t=>['exact-2026','reference-2025'].includes(t)));
  assert.equal(actual.parts[1][6],undefined);

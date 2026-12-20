@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-3-034-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-18-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 34,
+  "exercise": "4",
+  "topic": "Два уравнения с обратными действиями",
+  "type": "guided_practice",
+  "prompt_summary": "Реши (45−56:x)×4=152 и (y+450):6−29=71. Введи x и y, проверь подстановкой.",
+  "hints": [
+    "Для x сначала раздели 152 на 4, затем вычти 38 из 45.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "45−56:x=38; 56:x=7",
+      "explanation": "Для x сначала раздели 152 на 4, затем вычти 38 из 45.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для x сначала раздели 152 на 4, затем вычти 38 из 45.",
+      "subtitles": "Для x сначала раздели 152 на 4, затем вычти 38 из 45.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x=56:7=8",
+      "explanation": "Обратная проверка: (45−7)×4=152.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Обратная проверка: (45−7)×4=152.",
+      "subtitles": "Обратная проверка: (45−7)×4=152.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(y+450):6=100; y+450=600; y=150",
+      "explanation": "Для y сначала прибавь 29, умножь на 6, вычти 450. При подстановке 600:6−29=71.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для y сначала прибавь 29, умножь на 6, вычти 450. При подстановке 600:6−29=71.",
+      "subtitles": "Для y сначала прибавь 29, умножь на 6, вычти 450. При подстановке 600:6−29=71.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    8,
+    150
+  ],
+  "input": {
+    "labels": [
+      "x",
+      "y"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "45−56:x=38; 56:x=7",
+      "x=56:7=8",
+      "(y+450):6=100; y+450=600; y=150"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "(30−48:x)×3=72. Найди x.",
+      "answer": 8
+    },
+    {
+      "prompt": "(y+400):5−20=100. Найди y.",
+      "answer": 200
+    },
+    {
+      "prompt": "(50−54:x)×5=205. Найди x.",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-18/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

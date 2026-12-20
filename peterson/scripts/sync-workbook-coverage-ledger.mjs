@@ -6,6 +6,8 @@ import {canVerifyExactPageClosure, verifyExactPageClosure} from '../components/w
 const EX = 'verified_2026';
 const REF = 'approved_reference_2025';
 const CAN = 'candidate_2025';
+const PROVEN_INVENTORY = 'verified_exact_at_snapshot';
+const LEGACY_INVENTORIES = new Set(['unverified_total','partially_identified_with_holds']);
 const parts = [1,2,3];
 const root = new URL('../registry/', import.meta.url);
 
@@ -44,6 +46,12 @@ export async function syncWorkbookLedger(audit, exact, reference, {snapshotLabel
         closureProof, selection, exact.books?.workbook?.[part]?.filter(e=>e.page===page), loadExactCard, {subtle:webcrypto.subtle}
       );
       slot.pageClosure = contentCertified ? 'certified_content_at_snapshot' : 'not_certified';
+      // Restore the authored locator status if a previously verified proof no longer passes.
+      const priorInventory = slot.subtaskInventoryStatus===PROVEN_INVENTORY?slot.legacySubtaskInventoryStatus:slot.subtaskInventoryStatus;
+      const authoredInventory = LEGACY_INVENTORIES.has(priorInventory)?priorInventory:'unverified_total';
+      slot.subtaskInventoryStatus = contentCertified?PROVEN_INVENTORY:authoredInventory;
+      if(contentCertified)slot.legacySubtaskInventoryStatus = authoredInventory;
+      else delete slot.legacySubtaskInventoryStatus;
       const old = slot.knownSubtasks ?? [];
       const supported = [...ex.get(page),...ref.get(page)];
       const currentIds = new Set(supported.map(x=>x.cardId));
@@ -72,7 +80,7 @@ export async function syncWorkbookLedger(audit, exact, reference, {snapshotLabel
       )));
       if(page>=3&&!slot.exactCardIds.length){
         held.push({scope:'exact-2026',reason:'No verified exact-2026 card/source match for this page; legacy or 2025 is not sufficient.'});
-      }else if(page>=3&&slot.subtaskInventoryStatus==='unverified_total'&&!contentCertified){
+      }else if(page>=3&&authoredInventory==='unverified_total'&&!contentCertified){
         held.push({scope:'completeness',reason:'Exact cards exist, but total printed exercise and subpart inventory not yet certified.'});
       }
       slot.holds = held;

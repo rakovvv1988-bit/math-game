@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-028-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-14-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 28,
+  "exercise": "3",
+  "topic": "Объединение C и D с цветными фигурами",
+  "type": "guided_practice",
+  "prompt_summary": "C={жёлтый квадрат, d, синий круг, 4}; D={5, d, синий круг}. Запиши C∪D и размести элементы по областям диаграммы.",
+  "hints": [
+    "Они входят сразу в оба списка.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Помести d и синий круг в общую область",
+      "explanation": "Они входят сразу в оба списка.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Они входят сразу в оба списка.",
+      "subtitles": "Они входят сразу в оба списка.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Добавь не совпавшее",
+      "explanation": "Это квадрат, 4 и 5. Вместе пять разных элементов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это квадрат, 4 и 5. Вместе пять разных элементов.",
+      "subtitles": "Это квадрат, 4 и 5. Вместе пять разных элементов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "C∪D={жёлтый квадрат,d,синий круг,4,5}.",
+      "Только C: квадрат и 4, только D: 5, общая область: d и синий круг.",
+      "Синий круг и d не записываются дважды."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Помести d и синий круг в общую область",
+      "Добавь не совпавшее"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько элементов в C по задаче?",
+      "answer": 4
+    },
+    {
+      "prompt": "Сколько элементов входят в C∩D?",
+      "answer": 2
+    },
+    {
+      "prompt": "Сколько элементов входят в C∪D?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-14/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

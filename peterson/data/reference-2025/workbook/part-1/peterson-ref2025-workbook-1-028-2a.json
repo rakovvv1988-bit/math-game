@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-028-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-14-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 28,
+  "exercise": "2а",
+  "topic": "Распредели по A и B",
+  "type": "guided_practice",
+  "prompt_summary": "A={m, красная звезда, 7}, B={красная звезда, зелёный треугольник, 7, b}. Поставь элементы на диаграмму, затем отметь принадлежность каждого элемента A и B.",
+  "hints": [
+    "Там один элемент одновременно принадлежит обоим множествам.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Помести совпадающие звезду и 7 в общую область",
+      "explanation": "Там один элемент одновременно принадлежит обоим множествам.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Там один элемент одновременно принадлежит обоим множествам.",
+      "subtitles": "Там один элемент одновременно принадлежит обоим множествам.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Раздели остальные фигуры и буквы",
+      "explanation": "m кладём только в A, зелёный треугольник и b только в B.",
+      "check": null,
+      "visual_state": null,
+      "narration": "m кладём только в A, зелёный треугольник и b только в B.",
+      "subtitles": "m кладём только в A, зелёный треугольник и b только в B.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "В центре — красная звезда и 7, только в A — m, только в B — треугольник и b.",
+      "A: m, звезда, 7 принадлежат; треугольник и b не принадлежат.",
+      "B: звезда, 7, треугольник, b принадлежат; m не принадлежит."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Помести совпадающие звезду и 7 в общую область",
+      "Раздели остальные фигуры и буквы"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько элементов A по задаче?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько элементов B по задаче?",
+      "answer": 4
+    },
+    {
+      "prompt": "Сколько элементов принадлежат обоим?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-14/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
