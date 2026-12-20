@@ -71,7 +71,7 @@ export function lessonDiagram(raw,shown,make){
  if(d.kind==='equations')return make('ul',{class:'list'},d.problems.slice(0,Math.max(1,shown)).map(a=>make('li',{},a)));
  if(d.kind==='bars')return make('figure',{class:'parts-diagram'},make('figcaption',{},'Схема частей'),make('div',{class:'parts-bar'},d.segments.map(part=>make('span',{style:'--part:'+part.value/d.total},part.label))));
  if(d.kind==='table')return make('table',{class:'math-table'},make('caption',{},'Таблица величин'),make('thead',{},make('tr',{},d.headers.map(s=>make('th',{scope:'col'},s)))),make('tbody',{},d.rows.map(row=>make('tr',{},row.map(s=>make('td',{},s))))));
- const n=Math.max(1,shown),item=d.items[Math.min(d.items.length-1,n-1)],visible=item.rows.slice(0,n),visibleQuotient=visible.map(r=>r.digit).join('');
+ const n=Math.max(1,shown),problemIndex=Number.isInteger(raw?.problem_index)?Math.max(0,Math.min(d.items.length-1,raw.problem_index)):0,item=d.items[problemIndex],visible=item.rows.slice(0,n),visibleQuotient=visible.map(r=>r.digit).join('');
  return make('figure',{class:'column-diagram'},make('figcaption',{},'Деление уголком'),make('div',{class:'division-head'},make('span',{},item.dividend),make('strong',{},item.divisor),make('b',{},visibleQuotient)),
  make('ol',{},visible.map(st=>make('li',{},st.partial+' − '+st.product+' = '+st.remainder+(st.nextDigit!==null?' · Следующая цифра: '+st.nextDigit:'')))),n>=item.rows.length?make('p',{},'Частное: '+item.quotient+' · Остаток: '+item.remainder):null);
 }
