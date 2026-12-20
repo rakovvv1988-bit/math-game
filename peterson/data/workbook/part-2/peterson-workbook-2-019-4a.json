@@ -1,0 +1,105 @@
+{
+  "id": "peterson-workbook-2-019-4a",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 19, № 4а.",
+  "book": "workbook",
+  "part": 2,
+  "page": 19,
+  "exercise": "4а",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "x : 6 = 80 050",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 80 050 × 6 = 480 300",
+      "explanation": "Частное показывает, сколько групп получилось. Умножь число групп на размер группы, чтобы собрать исходное число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Частное показывает, сколько групп получилось. Умножь число групп на размер группы, чтобы собрать исходное число.",
+      "subtitles": "Частное показывает, сколько групп получилось. Умножь число групп на размер группы, чтобы собрать исходное число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "480 300 : 6 = 80 050",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 480300,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x : 6 = 80 050"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x : 6 = 80 050",
+      "x = 80 050 × 6 = 480 300",
+      "Проверка: 480 300 : 6 = 80 050"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x : 7 = 12",
+      "answer": 84
+    },
+    {
+      "prompt": "x : 8 = 24",
+      "answer": 192
+    },
+    {
+      "prompt": "x : 9 = 30",
+      "answer": 270
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

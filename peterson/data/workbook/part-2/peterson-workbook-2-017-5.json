@@ -1,0 +1,123 @@
+{
+  "id": "peterson-workbook-2-017-5",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 17, № 5.",
+  "book": "workbook",
+  "part": 2,
+  "page": 17,
+  "exercise": "5",
+  "topic": "Большее число из суммы и разности",
+  "type": "word_problem",
+  "prompt_summary": "Найди большее число: сумма равна 16, разница равна 8.",
+  "hints": [
+    "Представь одну короткую и одну длинную полоску.",
+    "Отними от суммы добавку длинной полоски.",
+    "Ответом будет большая часть, а не половина."
+  ],
+  "steps": [
+    {
+      "action": "16 − 8 = 8",
+      "explanation": "Убрали разницу. Остались две равные части.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убрали разницу. Остались две равные части.",
+      "subtitles": "Убрали разницу. Остались две равные части.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 : 2 = 4",
+      "explanation": "Это меньшая часть.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это меньшая часть.",
+      "subtitles": "Это меньшая часть.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4 + 8 = 12",
+      "explanation": "Вернули добавку и получили большее число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вернули добавку и получили большее число.",
+      "subtitles": "Вернули добавку и получили большее число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12 + 4 = 16; 12 − 4 = 8",
+      "explanation": "И сумма, и разность совпали с условием.",
+      "check": null,
+      "visual_state": null,
+      "narration": "И сумма, и разность совпали с условием.",
+      "subtitles": "И сумма, и разность совпали с условием.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 12,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "Меньшее",
+      "Большее"
+    ],
+    "values": [
+      4,
+      12
+    ],
+    "total": 16
+  },
+  "notebook": {
+    "lines": [
+      "(16 − 8) : 2 = 4",
+      "4 + 8 = 12 — большее число"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сумма 30, разность 8. Найди большее.",
+      "answer": 19
+    },
+    {
+      "prompt": "Сумма 21, разность 9. Найди большее.",
+      "answer": 15
+    },
+    {
+      "prompt": "Сумма 46, разность 12. Найди большее.",
+      "answer": 29
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

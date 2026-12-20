@@ -24,5 +24,17 @@
     ],
     "local_photos": "mock_tests; native iPhone not verified",
     "official_preview": "part 1 p6 product link only"
-  }
+  },
+  "batch3": {
+    "cards": 47,
+    "published_cards_total": 90,
+    "additional_practice": 141,
+    "practice_total": 270,
+    "math": "47 independently checked; 40 automatic and 7 manual",
+    "scopes": [
+      "часть 2, стр. 3, 9, 11, 14–19"
+    ],
+    "public_safety": "no rehosted photos, private links or identities"
+  },
+  "cache_rollout": "52 isolated transport checks passed; live validation separate"
 }

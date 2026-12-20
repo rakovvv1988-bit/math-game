@@ -46,6 +46,335 @@
       ],
       "2": [
         {
+          "id": "peterson-workbook-2-003-1",
+          "page": 3,
+          "exercise": "1",
+          "topic": "Площадь прямоугольника по частям",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-2a",
+          "page": 3,
+          "exercise": "2а",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-2a.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-2b",
+          "page": 3,
+          "exercise": "2б",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-2b.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-3",
+          "page": 3,
+          "exercise": "3",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-4",
+          "page": 3,
+          "exercise": "4",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-003-5",
+          "page": 3,
+          "exercise": "5",
+          "topic": "Сравнение многозначных чисел",
+          "path": "data/workbook/part-2/peterson-workbook-2-003-5.json"
+        },
+        {
+          "id": "peterson-workbook-2-009-4",
+          "page": 9,
+          "exercise": "4",
+          "topic": "Стороны, площадь и периметр",
+          "path": "data/workbook/part-2/peterson-workbook-2-009-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-009-5",
+          "page": 9,
+          "exercise": "5",
+          "topic": "Сравнение выражений со скобками",
+          "path": "data/workbook/part-2/peterson-workbook-2-009-5.json"
+        },
+        {
+          "id": "peterson-workbook-2-009-6-star",
+          "page": 9,
+          "exercise": "6*",
+          "topic": "Области пересечения и объединения",
+          "path": "data/workbook/part-2/peterson-workbook-2-009-6-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-2-2",
+          "page": 11,
+          "exercise": "2.2",
+          "topic": "Умножение столбиком",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-2-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-2-3",
+          "page": 11,
+          "exercise": "2.3",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-2-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-2-4-star",
+          "page": 11,
+          "exercise": "2.4*",
+          "topic": "Как восстановить делимое",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-2-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-3",
+          "page": 11,
+          "exercise": "3",
+          "topic": "Единицы длины и массы",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-011-4-star",
+          "page": 11,
+          "exercise": "4*",
+          "topic": "Дороги: исключаем варианты",
+          "path": "data/workbook/part-2/peterson-workbook-2-011-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-1",
+          "page": 14,
+          "exercise": "1.1",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-2",
+          "page": 14,
+          "exercise": "1.2",
+          "topic": "Проверка деления с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-3a",
+          "page": 14,
+          "exercise": "1.3а",
+          "topic": "Сумма и разность длин",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-3a.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-3b",
+          "page": 14,
+          "exercise": "1.3б",
+          "topic": "Сумма и разность масс",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-3b.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-1-4-star",
+          "page": 14,
+          "exercise": "1.4*",
+          "topic": "Действия с нулём",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-1-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-014-2-1",
+          "page": 14,
+          "exercise": "2.1",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-014-2-1.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-2",
+          "page": 15,
+          "exercise": "2.2",
+          "topic": "Проверка деления с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-3a",
+          "page": 15,
+          "exercise": "2.3а",
+          "topic": "Перевод единиц длины с поправкой",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-3a.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-3b",
+          "page": 15,
+          "exercise": "2.3б",
+          "topic": "Центнеры, тонны, килограммы, граммы",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-3b.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-2-4-star",
+          "page": 15,
+          "exercise": "2.4*",
+          "topic": "Действия с нулём",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-2-4-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-3",
+          "page": 15,
+          "exercise": "3",
+          "topic": "Порядок действий",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-4",
+          "page": 15,
+          "exercise": "4",
+          "topic": "Разница цены двух частей",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-4.json"
+        },
+        {
+          "id": "peterson-workbook-2-015-5-star",
+          "page": 15,
+          "exercise": "5*",
+          "topic": "Ноль среди множителей",
+          "path": "data/workbook/part-2/peterson-workbook-2-015-5-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-016-1a",
+          "page": 16,
+          "exercise": "1а",
+          "topic": "Деление с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-016-1a.json"
+        },
+        {
+          "id": "peterson-workbook-2-016-1b",
+          "page": 16,
+          "exercise": "1б",
+          "topic": "Деление с остатком",
+          "path": "data/workbook/part-2/peterson-workbook-2-016-1b.json"
+        },
+        {
+          "id": "peterson-workbook-2-016-2a",
+          "page": 16,
+          "exercise": "2а",
+          "topic": "Разряды при делении",
+          "path": "data/workbook/part-2/peterson-workbook-2-016-2a.json"
+        },
+        {
+          "id": "peterson-workbook-2-016-2b",
+          "page": 16,
+          "exercise": "2б",
+          "topic": "Разряды при делении",
+          "path": "data/workbook/part-2/peterson-workbook-2-016-2b.json"
+        },
+        {
+          "id": "peterson-workbook-2-016-3",
+          "page": 16,
+          "exercise": "3",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-016-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-017-4a",
+          "page": 17,
+          "exercise": "4а",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-017-4a.json"
+        },
+        {
+          "id": "peterson-workbook-2-017-4b",
+          "page": 17,
+          "exercise": "4б",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-017-4b.json"
+        },
+        {
+          "id": "peterson-workbook-2-017-4c",
+          "page": 17,
+          "exercise": "4в",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-017-4c.json"
+        },
+        {
+          "id": "peterson-workbook-2-017-4d",
+          "page": 17,
+          "exercise": "4г",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-017-4d.json"
+        },
+        {
+          "id": "peterson-workbook-2-017-5",
+          "page": 17,
+          "exercise": "5",
+          "topic": "Большее число из суммы и разности",
+          "path": "data/workbook/part-2/peterson-workbook-2-017-5.json"
+        },
+        {
+          "id": "peterson-workbook-2-017-6-star",
+          "page": 17,
+          "exercise": "6*",
+          "topic": "Пары с общим участником",
+          "path": "data/workbook/part-2/peterson-workbook-2-017-6-star.json"
+        },
+        {
+          "id": "peterson-workbook-2-018-1a",
+          "page": 18,
+          "exercise": "1а",
+          "topic": "Разряды при делении",
+          "path": "data/workbook/part-2/peterson-workbook-2-018-1a.json"
+        },
+        {
+          "id": "peterson-workbook-2-018-1b",
+          "page": 18,
+          "exercise": "1б",
+          "topic": "Разряды при делении",
+          "path": "data/workbook/part-2/peterson-workbook-2-018-1b.json"
+        },
+        {
+          "id": "peterson-workbook-2-018-2",
+          "page": 18,
+          "exercise": "2",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-018-2.json"
+        },
+        {
+          "id": "peterson-workbook-2-019-3",
+          "page": 19,
+          "exercise": "3",
+          "topic": "Деление уголком и проверка",
+          "path": "data/workbook/part-2/peterson-workbook-2-019-3.json"
+        },
+        {
+          "id": "peterson-workbook-2-019-4a",
+          "page": 19,
+          "exercise": "4а",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-019-4a.json"
+        },
+        {
+          "id": "peterson-workbook-2-019-4b",
+          "page": 19,
+          "exercise": "4б",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-019-4b.json"
+        },
+        {
+          "id": "peterson-workbook-2-019-4c",
+          "page": 19,
+          "exercise": "4в",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-019-4c.json"
+        },
+        {
+          "id": "peterson-workbook-2-019-4d",
+          "page": 19,
+          "exercise": "4г",
+          "topic": "Решение уравнения",
+          "path": "data/workbook/part-2/peterson-workbook-2-019-4d.json"
+        },
+        {
+          "id": "peterson-workbook-2-019-5-star",
+          "page": 19,
+          "exercise": "5*",
+          "topic": "Две разницы складываются",
+          "path": "data/workbook/part-2/peterson-workbook-2-019-5-star.json"
+        },
+        {
           "id": "peterson-workbook-2-020-1-1",
           "page": 20,
           "exercise": "1.1",

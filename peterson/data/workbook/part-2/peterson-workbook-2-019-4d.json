@@ -1,0 +1,105 @@
+{
+  "id": "peterson-workbook-2-019-4d",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 19, № 4г.",
+  "book": "workbook",
+  "part": 2,
+  "page": 19,
+  "exercise": "4г",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "400 000 − x = 99 999",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 400 000 − 99 999 = 300 001",
+      "explanation": "От исходного числа отними то, что осталось. Узнаешь, сколько убрали.",
+      "check": null,
+      "visual_state": null,
+      "narration": "От исходного числа отними то, что осталось. Узнаешь, сколько убрали.",
+      "subtitles": "От исходного числа отними то, что осталось. Узнаешь, сколько убрали.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "400 000 − 300 001 = 99 999",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 300001,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "400 000 − x = 99 999"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "400 000 − x = 99 999",
+      "x = 400 000 − 99 999 = 300 001",
+      "Проверка: 400 000 − 300 001 = 99 999"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "50 − x = 27",
+      "answer": 23
+    },
+    {
+      "prompt": "121 − x = 98",
+      "answer": 23
+    },
+    {
+      "prompt": "590 − x = 455",
+      "answer": 135
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

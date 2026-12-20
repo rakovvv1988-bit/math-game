@@ -1,0 +1,105 @@
+{
+  "id": "peterson-workbook-2-017-4b",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 17, № 4б.",
+  "book": "workbook",
+  "part": 2,
+  "page": 17,
+  "exercise": "4б",
+  "topic": "Решение уравнения",
+  "type": "equation",
+  "prompt_summary": "Найди x и проверь его подстановкой.",
+  "hints": [
+    "Определи, какая часть действия неизвестна.",
+    "Воспользуйся обратным действием.",
+    "Подставь результат вместо x."
+  ],
+  "steps": [
+    {
+      "action": "450 063 : x = 9",
+      "explanation": "Сначала отметь положение икса в уравнении.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь положение икса в уравнении.",
+      "subtitles": "Сначала отметь положение икса в уравнении.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 450 063 : 9 = 50 007",
+      "explanation": "Делимое уже разложено на известное количество равных частей. Раздели его на частное, чтобы узнать размер части.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Делимое уже разложено на известное количество равных частей. Раздели его на частное, чтобы узнать размер части.",
+      "subtitles": "Делимое уже разложено на известное количество равных частей. Раздели его на частное, чтобы узнать размер части.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "450 063 : 50 007 = 9",
+      "explanation": "Подставили вычисленное число: левая и правая части равны.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подставили вычисленное число: левая и правая части равны.",
+      "subtitles": "Подставили вычисленное число: левая и правая части равны.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 50007,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "450 063 : x = 9"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "450 063 : x = 9",
+      "x = 450 063 : 9 = 50 007",
+      "Проверка: 450 063 : 50 007 = 9"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "42 : x = 7",
+      "answer": 6
+    },
+    {
+      "prompt": "120 : x = 8",
+      "answer": 15
+    },
+    {
+      "prompt": "225 : x = 9",
+      "answer": 25
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}
