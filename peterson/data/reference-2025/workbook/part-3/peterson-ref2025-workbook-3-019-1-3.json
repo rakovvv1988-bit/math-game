@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-3-019-1-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-10-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 19,
+  "exercise": "1.3",
+  "topic": "Объём и вырезанная площадь",
+  "type": "guided_practice",
+  "prompt_summary": "По размерам из справочной задачи вычисли объём 9 м × 2 м × 3 м и площадь прямоугольника 12 дм × 5 дм после удаления прямоугольника 6 дм × 2 дм. В тетради заштрихуй остающуюся часть своей схемы.",
+  "hints": [
+    "Объём равен произведению трёх размеров.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "9×2×3=54 м³",
+      "explanation": "Объём равен произведению трёх размеров.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Объём равен произведению трёх размеров.",
+      "subtitles": "Объём равен произведению трёх размеров.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12×5−6×2=48 дм²",
+      "explanation": "Найди площадь всего прямоугольника и вычти вырез.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Найди площадь всего прямоугольника и вычти вырез.",
+      "subtitles": "Найди площадь всего прямоугольника и вычти вырез.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    54,
+    48
+  ],
+  "input": {
+    "labels": [
+      "Объём, м³",
+      "Площадь, дм²"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "9×2×3=54 м³",
+      "12×5−6×2=48 дм²"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди объём коробки размером 4 м × 3 м × 2 м. Ответ в м³.",
+      "answer": 24
+    },
+    {
+      "prompt": "От 11×4 дм отрезают 3×2 дм. Какова оставшаяся площадь в дм²?",
+      "answer": 38
+    },
+    {
+      "prompt": "Объём кирпича размерами 3×2×5 см в см³?",
+      "answer": 30
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-10/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

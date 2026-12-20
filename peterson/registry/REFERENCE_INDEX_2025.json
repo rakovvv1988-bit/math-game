@@ -474,6 +474,94 @@
           "topic": "Строгие границы множества чисел",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-015-5-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-016-1a",
+          "page": 16,
+          "exercise": "1а",
+          "topic": "Вложенные множества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-016-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-016-1b",
+          "page": 16,
+          "exercise": "1б",
+          "topic": "Перекрывающиеся множества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-016-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-016-2a",
+          "page": 16,
+          "exercise": "2а",
+          "topic": "Диаграмма двух кругов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-016-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-016-2b",
+          "page": 16,
+          "exercise": "2б",
+          "topic": "Диаграмма: шахматные фигуры",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-016-2b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-016-3",
+          "page": 16,
+          "exercise": "3",
+          "topic": "Порядок действий",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-016-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-016-4",
+          "page": 16,
+          "exercise": "4",
+          "topic": "Четыре множества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-016-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-017-1a",
+          "page": 17,
+          "exercise": "1а",
+          "topic": "Цена одного килограмма",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-017-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-017-1b",
+          "page": 17,
+          "exercise": "1б",
+          "topic": "Общая стоимость",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-017-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-017-2",
+          "page": 17,
+          "exercise": "2",
+          "topic": "Расчёт на одно дерево",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-017-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-017-3",
+          "page": 17,
+          "exercise": "3",
+          "topic": "Квартиры в одинаковых домах",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-017-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-017-4-star",
+          "page": 17,
+          "exercise": "4*",
+          "topic": "Элементы и подмножества",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-017-4-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
@@ -2597,6 +2685,182 @@
           "exercise": "3*",
           "topic": "Два чередующихся числовых ряда",
           "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-018-3-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-019-1-1",
+          "page": 19,
+          "exercise": "1.1",
+          "topic": "Скорость на новом маршруте",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-019-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-019-1-2",
+          "page": 19,
+          "exercise": "1.2",
+          "topic": "Перевод единиц",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-019-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-019-1-3",
+          "page": 19,
+          "exercise": "1.3",
+          "topic": "Объём и вырезанная площадь",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-019-1-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-019-1-4-star",
+          "page": 19,
+          "exercise": "1.4*",
+          "topic": "Дерево перестановок",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-019-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-020-2-1",
+          "page": 20,
+          "exercise": "2.1",
+          "topic": "Скорость возвращения",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-020-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-020-2-2",
+          "page": 20,
+          "exercise": "2.2",
+          "topic": "Смешанные единицы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-020-2-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-020-2-3",
+          "page": 20,
+          "exercise": "2.3",
+          "topic": "Объём и площадь с вырезом",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-020-2-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-020-3-star",
+          "page": 20,
+          "exercise": "3*",
+          "topic": "Пять связанных групп",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-020-3-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-1",
+          "page": 21,
+          "exercise": "1.1",
+          "topic": "Разность скоростей",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-2-a",
+          "page": 21,
+          "exercise": "1.2а",
+          "topic": "Формула общего пути",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-2-b",
+          "page": 21,
+          "exercise": "1.2б",
+          "topic": "Формула разности скоростей",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-2-v",
+          "page": 21,
+          "exercise": "1.2в",
+          "topic": "Скорость на остатке пути",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-2-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-3-a",
+          "page": 21,
+          "exercise": "1.3а",
+          "topic": "Сложение массы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-3-b",
+          "page": 21,
+          "exercise": "1.3б",
+          "topic": "Занимаем минуту для вычитания",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-021-1-4-star",
+          "page": 21,
+          "exercise": "1.4*",
+          "topic": "Чередование двух рядов",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-021-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-2-1",
+          "page": 22,
+          "exercise": "2.1",
+          "topic": "Во сколько раз отличаются скорости",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-2-2-a",
+          "page": 22,
+          "exercise": "2.2а",
+          "topic": "Общий путь, разные обозначения",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-2-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-2-2-b",
+          "page": 22,
+          "exercise": "2.2б",
+          "topic": "Разность скоростей лодки",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-2-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-2-2-v",
+          "page": 22,
+          "exercise": "2.2в",
+          "topic": "Формула оставшегося расстояния",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-2-2-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-2-3-a",
+          "page": 22,
+          "exercise": "2.3а",
+          "topic": "Вычитание массы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-2-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-2-3-b",
+          "page": 22,
+          "exercise": "2.3б",
+          "topic": "Перенос минут в часы",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-2-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-022-3-star",
+          "page": 22,
+          "exercise": "3*",
+          "topic": "Проверка длинного произведения",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-022-3-star.json",
           "reference_status": "independently_verified"
         }
       ]

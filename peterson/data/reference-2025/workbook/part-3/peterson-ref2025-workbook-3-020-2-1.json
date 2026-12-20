@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-020-2-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-10-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 20,
+  "exercise": "2.1",
+  "topic": "Скорость возвращения",
+  "type": "guided_practice",
+  "prompt_summary": "Катер шёл туда 2 ч со скоростью 27 км/ч, а на возвращение по тому же маршруту ушло на 1 ч больше. Найди обратную скорость. Запиши s, v, t для обоих направлений в тетради.",
+  "hints": [
+    "Путь туда и обратно одинаков по длине.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "27×2=54 км",
+      "explanation": "Путь туда и обратно одинаков по длине.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Путь туда и обратно одинаков по длине.",
+      "subtitles": "Путь туда и обратно одинаков по длине.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2+1=3 ч",
+      "explanation": "Обратно катер шёл дольше.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Обратно катер шёл дольше.",
+      "subtitles": "Обратно катер шёл дольше.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "54:3=18 км/ч",
+      "explanation": "Чем больше время на тот же путь, тем меньше скорость.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чем больше время на тот же путь, тем меньше скорость.",
+      "subtitles": "Чем больше время на тот же путь, тем меньше скорость.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 18,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "27×2=54 км",
+      "2+1=3 ч",
+      "54:3=18 км/ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Туда 2 ч со скоростью 18 км/ч, назад 3 ч. Какая обратная скорость?",
+      "answer": 12
+    },
+    {
+      "prompt": "Туда 3 ч по 20 км/ч, назад 4 ч. Какая обратная скорость?",
+      "answer": 15
+    },
+    {
+      "prompt": "Туда 2 ч по 30 км/ч, назад 3 ч. Какая обратная скорость?",
+      "answer": 20
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-10/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

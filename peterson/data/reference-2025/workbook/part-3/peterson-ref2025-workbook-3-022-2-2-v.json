@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-3-022-2-2-v",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-11-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 22,
+  "exercise": "2.2в",
+  "topic": "Формула оставшегося расстояния",
+  "type": "guided_practice",
+  "prompt_summary": "Между городами x км. Вертолёт уже летел 2 ч со скоростью y км/ч. Сколько километров ещё осталось? Напиши формулу.",
+  "hints": [
+    "Прошедшее время умножаем на скорость.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "2y",
+      "explanation": "Прошедшее время умножаем на скорость.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прошедшее время умножаем на скорость.",
+      "subtitles": "Прошедшее время умножаем на скорость.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x−2y",
+      "explanation": "Из всего расстояния вычти уже пройденный путь.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из всего расстояния вычти уже пройденный путь.",
+      "subtitles": "Из всего расстояния вычти уже пройденный путь.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Уже пройдено 2y.",
+      "Осталось x−2y; скобки вокруг 2y допустимы."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "2y",
+      "x−2y"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Всего 400 км. Два часа по 150 км/ч. Остаток?",
+      "answer": 100
+    },
+    {
+      "prompt": "Всего 500 км. Два часа по 180 км/ч. Остаток?",
+      "answer": 140
+    },
+    {
+      "prompt": "Всего 360 км. Два часа по 110 км/ч. Остаток?",
+      "answer": 140
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-11/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

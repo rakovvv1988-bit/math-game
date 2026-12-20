@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-1-016-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-07-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 16,
+  "exercise": "3",
+  "topic": "Порядок действий",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 280 : (5 × 8) × 30 − 5 × (12 − 7) × 6 + 0 : 14. Проставь порядок действий в тетради.",
+  "hints": [
+    "Начни с двух действий в скобках.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "5×8=40; 12−7=5",
+      "explanation": "Начни с двух действий в скобках.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Начни с двух действий в скобках.",
+      "subtitles": "Начни с двух действий в скобках.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "280:40×30=210; 5×5×6=150; 0:14=0",
+      "explanation": "Затем выполняй деление и умножение слева направо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Затем выполняй деление и умножение слева направо.",
+      "subtitles": "Затем выполняй деление и умножение слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "210−150+0=60",
+      "explanation": "В конце выполни вычитание и сложение в порядке записи.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В конце выполни вычитание и сложение в порядке записи.",
+      "subtitles": "В конце выполни вычитание и сложение в порядке записи.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 60,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "5×8=40; 12−7=5",
+      "280:40×30=210; 5×5×6=150; 0:14=0",
+      "210−150+0=60"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Посчитай 240 : (3 × 8) × 4 − 6.",
+      "answer": 34
+    },
+    {
+      "prompt": "Посчитай 4 × (13 − 8) × 2 + 0 : 5.",
+      "answer": 40
+    },
+    {
+      "prompt": "Посчитай 120 : (3 × 5) − 2 × (3 − 1).",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-7/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

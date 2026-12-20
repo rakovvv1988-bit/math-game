@@ -1,0 +1,92 @@
+{
+  "id": "peterson-ref2025-workbook-3-022-2-3-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-11-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 22,
+  "exercise": "2.3а",
+  "topic": "Вычитание массы",
+  "type": "guided_practice",
+  "prompt_summary": "Из 6 т 3 кг вычти 8 ц 78 кг. Введи т, ц, кг. В тетради проверь разность в килограммах столбиком.",
+  "hints": [
+    "Удобно сначала выполнить обычное вычитание в одних единицах.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "6003−878=5125 кг",
+      "explanation": "Удобно сначала выполнить обычное вычитание в одних единицах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Удобно сначала выполнить обычное вычитание в одних единицах.",
+      "subtitles": "Удобно сначала выполнить обычное вычитание в одних единицах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "5125 кг=5 т 1 ц 25 кг",
+      "explanation": "Отдели пять тысяч, одну сотню и остаток.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отдели пять тысяч, одну сотню и остаток.",
+      "subtitles": "Отдели пять тысяч, одну сотню и остаток.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    5,
+    1,
+    25
+  ],
+  "input": {
+    "labels": [
+      "т",
+      "ц",
+      "кг"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "6003−878=5125 кг",
+      "5125 кг=5 т 1 ц 25 кг"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2 т 30 кг − 6 ц 20 кг. Сколько кг?",
+      "answer": 1410
+    },
+    {
+      "prompt": "5 т 10 кг − 9 ц. Сколько кг?",
+      "answer": 4110
+    },
+    {
+      "prompt": "4 т − 4 ц 60 кг. Сколько кг?",
+      "answer": 3540
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-11/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
