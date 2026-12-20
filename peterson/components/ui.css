@@ -50,3 +50,15 @@
 .marked-segment-stroke{stroke:#116850;stroke-width:2;vector-effect:non-scaling-stroke}
 .marked-segment-dot{fill:#116850}.marked-segment-label{fill:var(--text);font:700 14px system-ui,sans-serif}
 @media (forced-colors:active){.marked-segment-stroke{stroke:CanvasText}.marked-segment-dot,.marked-segment-label{fill:CanvasText}}
+
+.triangle-fan{margin:.65rem 0;padding:.6rem;border:1px solid var(--line);border-radius:.7rem;max-width:100%;min-width:0}
+.triangle-fan figcaption,.fan-total{font-weight:780}.triangle-fan p{margin:.3rem 0}
+.fan-plot{display:block;width:100%;max-width:30rem;height:auto;margin:.2rem auto}
+.fan-ray,.fan-base,.fan-triangle{vector-effect:non-scaling-stroke;stroke-width:1.75}
+.fan-ray,.fan-point{stroke:#116850}.fan-point{fill:#116850}.fan-base{stroke:#243c34}
+.fan-label{fill:var(--text);font:700 13px system-ui,sans-serif}
+.fan-fill{fill:#e2cdef;opacity:.72}.fan-triangle{fill:none;stroke:#713d91;stroke-width:2.6;stroke-linejoin:round}
+.fan-actions{margin-top:.4rem}.fan-choice{min-height:44px;min-width:44px}.fan-choice[aria-pressed=true]{border:2px solid #713d91;background:#f4eafa;color:#462060;font-weight:750}
+.fan-choice:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.fan-selection{font-weight:650}
+@media (forced-colors:active){.fan-ray,.fan-base,.fan-point,.fan-triangle{stroke:CanvasText}.fan-label,.fan-point{fill:CanvasText}.fan-fill{fill:Canvas;opacity:1}.fan-triangle{stroke:Highlight;stroke-width:3}.fan-choice[aria-pressed=true]{border:2px solid Highlight}}
