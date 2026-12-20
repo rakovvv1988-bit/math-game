@@ -53,7 +53,7 @@ export function lessonReferenceId(part,lesson,exercise){
 }
 const lessonPath=(id,part)=>'data/reference-2025/lessons/part-'+part+'/'+id+'.json';
 const lessonEntry=(x,part)=>{
- if(!x||!isLessonReferenceId(x.id)||x.id!==lessonReferenceId(part,x.lesson,x.exercise)
+ if(!x||x.part!=null&&x.part!==part||!isLessonReferenceId(x.id)||x.id!==lessonReferenceId(part,x.lesson,x.exercise)
   ||x.page!==null||x.path!==lessonPath(x.id,part)||x.reference_status!=='independently_verified'||x.locator_mode!==LESSON_ONLY_LOCATOR)return false;
  return x.topic==null||typeof x.topic==='string'&&x.topic.trim().length>0&&x.topic.length<=160;
 };
