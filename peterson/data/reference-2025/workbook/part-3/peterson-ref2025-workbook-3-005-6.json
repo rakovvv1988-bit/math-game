@@ -1,0 +1,122 @@
+{
+  "id": "peterson-ref2025-workbook-3-005-6",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», урок 2; номера и данные сверены с видимой печатной страницей 5 в галерее Лабиринта. Точный ISBN страницы не установлен.",
+  "book": "workbook",
+  "part": 3,
+  "page": 5,
+  "exercise": "6",
+  "topic": "Обратные действия в уравнениях",
+  "type": "equation",
+  "prompt_summary": "Реши (4 × x) : 2 = 10; y : 6 − 7 = 1; 9 + 4 : z = 11; 8 × (k + 5) = 40.",
+  "hints": [
+    "В каждом уравнении найди последнее действие над неизвестным.",
+    "Отмени последнее действие обратным.",
+    "Для z ищи делитель, а не делимое; ноль для k допустим."
+  ],
+  "steps": [
+    {
+      "action": "4 × x = 20; x = 5",
+      "explanation": "Убери деление на два, затем раздели двадцать на четыре.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убери деление на два, затем раздели двадцать на четыре.",
+      "subtitles": "Убери деление на два, затем раздели двадцать на четыре.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "y : 6 = 8; y = 48",
+      "explanation": "Прибавь обратно семь, затем восстанови делимое умножением.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прибавь обратно семь, затем восстанови делимое умножением.",
+      "subtitles": "Прибавь обратно семь, затем восстанови делимое умножением.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4 : z = 2; z = 2",
+      "explanation": "Убери девять. Чтобы частное было два, четыре нужно делить на два.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убери девять. Чтобы частное было два, четыре нужно делить на два.",
+      "subtitles": "Убери девять. Чтобы частное было два, четыре нужно делить на два.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "k + 5 = 5; k = 0",
+      "explanation": "Сними умножение на восемь; из пяти вычти добавленные пять.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сними умножение на восемь; из пяти вычти добавленные пять.",
+      "subtitles": "Сними умножение на восемь; из пяти вычти добавленные пять.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    5,
+    48,
+    2,
+    0
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "x",
+      "y",
+      "z",
+      "k"
+    ]
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4 × x = 20; x = 5",
+      "y : 6 = 8; y = 48",
+      "4 : z = 2; z = 2",
+      "k + 5 = 5; k = 0"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди x: (3 × x) : 2 = 9.",
+      "answer": 6
+    },
+    {
+      "prompt": "Найди y: y : 4 − 6 = 2.",
+      "answer": 32
+    },
+    {
+      "prompt": "Найди z: 7 + 12 : z = 10.",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-2/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "retailer_printed_page_match"
+}

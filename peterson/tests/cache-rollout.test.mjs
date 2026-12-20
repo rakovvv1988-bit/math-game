@@ -5,7 +5,7 @@ const base='https://example.test/math-game/peterson/',root=new URL('../',base).h
 const src=await readFile(new URL('../sw.js',import.meta.url),'utf8'),legacy=await readFile(new URL('../../sw.js',import.meta.url),'utf8');
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
-const byName=new Map(),sw=()=>{let handlers={},self={registration:{scope:base},location:new URL(base+'sw.js?v=20261220-r10'),addEventListener:(type,f)=>handlers[type]=f,clients:{claim(){}},skipWaiting(){}},calls=[],opts={offline:false,status:200},failedWrites=false;
+const byName=new Map(),sw=()=>{let handlers={},self={registration:{scope:base},location:new URL(base+'sw.js?v=20261220-r11'),addEventListener:(type,f)=>handlers[type]=f,clients:{claim(){}},skipWaiting(){}},calls=[],opts={offline:false,status:200},failedWrites=false;
 const cache=n=>{if(!byName.has(n))byName.set(n,new Map());const m=byName.get(n);return {
  addAll:async all=>{for(let r of all){eq(r.cache,'reload');m.set(r.url,new Response('prefetched '+r.url))}},
  add:async r=>{eq(r.cache,'reload');m.set(r.url,new Response('prefetched '+r.url))},
@@ -17,20 +17,20 @@ runInNewContext(src,globals);
 return {handlers,self,calls,opts,cache,globals,failWrites(){failedWrites=true}};
 };
 async function event(handler,url,mode='navigate',method='GET'){let answer;handler({request:{url,mode,method},respondWith:p=>answer=p});return answer?await answer:null}
-for(const name of ['index','lesson','progress']){const body=await read(name+'.html');eq(body.includes('app.mjs?v=20261220-r10'),true);eq(body.includes('ui.css?v=20261220-r10'),true)}
-const app=await read('components/app.mjs');for(const name of ['core','archetypes','page-photo','workbook-coverage','reference-mode'])eq(app.includes(name+'.mjs?v=20261220-r10'),true);
-eq(app.includes('sw.js?v=20261220-r10'),true);eq(app.includes("cache:'no-cache'"),true);
-for(const name of ['archetypes','page-photo'])eq((await read('components/'+name+'.mjs')).includes("core.mjs?v=20261220-r10"),true);
-const w=sw();let installation;w.handlers.install({waitUntil:x=>installation=x});await installation;eq(byName.has('kuboschet-peterson-v10'),true);
+for(const name of ['index','lesson','progress']){const body=await read(name+'.html');eq(body.includes('app.mjs?v=20261220-r11'),true);eq(body.includes('ui.css?v=20261220-r11'),true)}
+const app=await read('components/app.mjs');for(const name of ['core','archetypes','page-photo','workbook-coverage','reference-mode'])eq(app.includes(name+'.mjs?v=20261220-r11'),true);
+eq(app.includes('sw.js?v=20261220-r11'),true);eq(app.includes("cache:'no-cache'"),true);
+for(const name of ['archetypes','page-photo'])eq((await read('components/'+name+'.mjs')).includes("core.mjs?v=20261220-r11"),true);
+const w=sw();let installation;w.handlers.install({waitUntil:x=>installation=x});await installation;eq(byName.has('kuboschet-peterson-v11'),true);
 const page=await event(w.handlers.fetch,base+'?part=1&page=6');eq(await page.text(),'fresh '+base+'?part=1&page=6');eq(w.calls.at(-1)[1],'no-cache');
-const manifest=base+'registry/engine-index.json?v=20261220-r10';eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);eq(w.calls.at(-1)[1],'no-cache');
-const blob=base+'data/workbook/part-1/sample.json?v=20261220-r10';eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
+const manifest=base+'registry/engine-index.json?v=20261220-r11';eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);eq(w.calls.at(-1)[1],'no-cache');
+const blob=base+'data/workbook/part-1/sample.json?v=20261220-r11';eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
 w.opts.offline=true;eq(await (await event(w.handlers.fetch,base+'?part=3&page=30')).text(),'fresh '+base+'?part=1&page=6');
 eq(await (await event(w.handlers.fetch,manifest,'cors')).text(),'fresh '+manifest);
 eq(await (await event(w.handlers.fetch,blob,'cors')).text(),'fresh '+blob);
 const previous=w.cache('kuboschet-peterson-v5');await previous.put(base+'data/workbook/part-2/old.json',new Response('old own'));
-eq(await (await event(w.handlers.fetch,base+'data/workbook/part-2/old.json?v=20261220-r10','cors')).text(),'old own');
-const modern=base+'components/app.mjs?v=20261220-r10',older=base+'components/app.mjs?v=older';
+eq(await (await event(w.handlers.fetch,base+'data/workbook/part-2/old.json?v=20261220-r11','cors')).text(),'old own');
+const modern=base+'components/app.mjs?v=20261220-r11',older=base+'components/app.mjs?v=older';
 w.opts.offline=false;eq(await (await event(w.handlers.fetch,older,'cors')).text(),'fresh '+older);w.opts.offline=true;
 eq(await (await event(w.handlers.fetch,modern,'cors')).text(),'prefetched '+modern);
 eq(await event(w.handlers.fetch,root+'index.html'),null);

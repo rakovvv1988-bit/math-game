@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-005-7",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», урок 2; номера и данные сверены с видимой печатной страницей 5 в галерее Лабиринта. Точный ISBN страницы не установлен.",
+  "book": "workbook",
+  "part": 3,
+  "page": 5,
+  "exercise": "7",
+  "topic": "Как удвоить разность",
+  "type": "calculation",
+  "prompt_summary": "Найди значение удвоенной разности чисел 500 и 138 и укажи подходящую запись.",
+  "hints": [
+    "Сначала найди разность, а не сумму.",
+    "Разность должна целиком оказаться под удвоением.",
+    "Проверь: скобки меняют, что именно удваивается."
+  ],
+  "steps": [
+    {
+      "action": "500 − 138 = 362",
+      "explanation": "Разность двух чисел равна трёмстам шестидесяти двум.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разность двух чисел равна трёмстам шестидесяти двум.",
+      "subtitles": "Разность двух чисел равна трёмстам шестидесяти двум.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(500 − 138) × 2 = 724",
+      "explanation": "Именно разность берём дважды. Запись без скобок удвоила бы только сто тридцать восемь.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Именно разность берём дважды. Запись без скобок удвоила бы только сто тридцать восемь.",
+      "subtitles": "Именно разность берём дважды. Запись без скобок удвоила бы только сто тридцать восемь.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 724,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "500 − 138 = 362",
+      "(500 − 138) × 2 = 724"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Удвой разность 300 и 78.",
+      "answer": 444
+    },
+    {
+      "prompt": "Удвой разность 240 и 95.",
+      "answer": 290
+    },
+    {
+      "prompt": "Найди удвоенную разность 700 и 285.",
+      "answer": 830
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-2/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "retailer_printed_page_match"
+}
