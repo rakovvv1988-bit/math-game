@@ -1,0 +1,119 @@
+{
+  "id": "peterson-ref2025-workbook-2-057-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 37. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 57,
+  "exercise": "3",
+  "topic": "Вычисление по веткам",
+  "type": "reference_exercise",
+  "prompt_summary": "Вычисли 420 200 − (6975 + 1 847 200 : 800) × 9.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "1 847 200 : 800 = 2309",
+      "explanation": "Внутри скобок деление выполняется прежде сложения.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Внутри скобок деление выполняется прежде сложения.",
+      "subtitles": "Внутри скобок деление выполняется прежде сложения.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6975 + 2309 = 9284",
+      "explanation": "Теперь получено значение всей скобки.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Теперь получено значение всей скобки.",
+      "subtitles": "Теперь получено значение всей скобки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "9284 × 9 = 83 556",
+      "explanation": "Умножь, не раскладывая внешний минус.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь, не раскладывая внешний минус.",
+      "subtitles": "Умножь, не раскладывая внешний минус.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "420 200 − 83 556 = 336 644",
+      "explanation": "Вычти произведение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти произведение.",
+      "subtitles": "Вычти произведение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 336644,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "1 847 200 : 800 = 2309",
+      "6975 + 2309 = 9284",
+      "9284 × 9 = 83 556",
+      "420 200 − 83 556 = 336 644"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "1 847 200 : 800 = 2309",
+      "6975 + 2309 = 9284",
+      "9284 × 9 = 83 556",
+      "420 200 − 83 556 = 336 644"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "3800 − (500 + 1600 : 80) × 3",
+      "answer": 2240
+    },
+    {
+      "prompt": "3000 − (90 + 2500 : 50) × 4",
+      "answer": 2440
+    },
+    {
+      "prompt": "10 000 − (350 + 6600 : 60) × 5",
+      "answer": 7700
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-37/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

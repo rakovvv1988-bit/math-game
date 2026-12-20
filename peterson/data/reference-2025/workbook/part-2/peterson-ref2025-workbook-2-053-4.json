@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-2-053-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 34. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 53,
+  "exercise": "4",
+  "topic": "Перевод минут и часов",
+  "type": "reference_exercise",
+  "prompt_summary": "Пять часов двадцать пять минут переведи в минуты. Восемь суток и семь часов переведи в часы.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "5 × 60 + 25 = 325 мин",
+      "explanation": "Сначала переведи полные часы в минуты.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала переведи полные часы в минуты.",
+      "subtitles": "Сначала переведи полные часы в минуты.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 × 24 + 7 = 199 ч",
+      "explanation": "В каждых сутках двадцать четыре часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждых сутках двадцать четыре часа.",
+      "subtitles": "В каждых сутках двадцать четыре часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    325,
+    199
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "а · минуты",
+      "б · часы"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "5 × 60 + 25 = 325 мин",
+      "8 × 24 + 7 = 199 ч"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "5 × 60 + 25 = 325 мин",
+      "8 × 24 + 7 = 199 ч"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "6 ч 6 мин → мин",
+      "answer": 366
+    },
+    {
+      "prompt": "5 сут. 11 ч → ч",
+      "answer": 131
+    },
+    {
+      "prompt": "2 сут. 1 ч → ч",
+      "answer": 49
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-34/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
