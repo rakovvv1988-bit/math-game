@@ -1,9 +1,12 @@
+import {familyKey} from './core.mjs';
 /* Page photos stay in this browser; this module has no network operations. */
 export const PHOTO_MAX_BYTES=10*1024*1024;
-const DB='kuboschet-peterson-local-page-photos-v1', STORE='pages';
+const DB='kuboschet-peterson-local-page-photos-v2', STORE='pages';
 const MIME=['image/jpeg','image/png','image/webp'];
-const WB2='2026-isbn-9785091286885';
+const WB1='2026-isbn-9785091286878',WB2='2026-isbn-9785091286885';
+const FAMILY_ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 export function pageEdition(book,part){
+ if(book==='workbook'&&+part===1)return {key:WB1,label:'Издательский фрагмент: 2026, 3-е стереотипное издание. ISBN 978-5-09-128687-8. Сверь со своим экземпляром.'};
  return book==='workbook'&&+part===2?{key:WB2,label:'2026, 3-е стереотипное издание. ISBN 978-5-09-128688-5.'}:{key:'edition-unverified',label:'Точное издание этой части ещё не сверено.'};
 }
 export function pagePhotoKey({book,part,page}){
@@ -106,7 +109,25 @@ export function photoRepository(adapter=transaction,temporary=new Map()){
  });
 }
 export function photoScope(storage){
- try{const id=(storage?.getItem('cubeFamily')??'').split('.')[0];return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)?id.toLowerCase():'browser'}catch{return 'browser'}
+ const scope=familyKey(storage,null).split(':').at(-1);
+ return FAMILY_ID.test(scope)?scope.toLowerCase():'standalone';
+}
+export function scopedPhotoKey(position,scope='standalone'){
+ if(scope!=='standalone'&&!FAMILY_ID.test(scope))throw new Error('profile');
+ return 'v2:'+scope.toLowerCase()+':'+pagePhotoKey(position);
+}
+export function watchPhotoProfile({storage,window:win=globalThis.window,document:doc=globalThis.document,onChange}){
+ let last=photoScope(storage);
+ const check=()=>{const next=photoScope(storage);if(next!==last){last=next;onChange(next)}};
+ const onStorage=e=>{if(e.key==='cubeFamily'||e.key===null)check()};
+ const onVisible=()=>{if(!doc.hidden)check()};
+ win.addEventListener('storage',onStorage);win.addEventListener('pageshow',check);doc.addEventListener('visibilitychange',onVisible);
+ return check;
+}
+const PROSV_PART1='https://prosv.ru/product/matematika-3-klass-rabochaya-tetrad-k-uchebniku-uglublyonnogo-urovnya-v-3-chastyah-chast-101/';
+export function officialPublisherFragment(position,publishedPage){
+ if(publishedPage!==true||position?.book!=='workbook'||+position.part!==1||+position.page!==6)return null;
+ return {url:PROSV_PART1,label:'Открыть фрагмент у издателя',note:'На странице «Просвещения» нажми «Читать фрагмент» и открой печатную страницу 6. ISBN 978-5-09-128687-8; сверь со своей тетрадью.'};
 }
 export function approvedPagePreview(manifest,position){
  const key=pagePhotoKey(position),x=manifest?.pages?.[key],prefix='assets/page-previews/';
@@ -116,8 +137,8 @@ export function approvedPagePreview(manifest,position){
 }
 const broker=photoRepository(transaction,memory);
 const errorMessage=e=>({size:'Фото должно быть не больше 10 МБ.',format:'Выбери именно фото JPG, PNG или WebP.',animated:'Выбери неподвижное фото страницы.',dimensions:'Слишком большое изображение. Уменьши его и попробуй снова.','decode-unsupported':'В этом браузере нет безопасной обработки фото. Фото не было сохранено.'})[e?.message]??'Не удалось обработать фото. Проверь файл и попробуй ещё раз.';
-export function createPagePhotoPanel(position,{repository=broker,sanitize=stripPhoto,doc=globalThis.document,urls=globalThis.URL,previews=null,scope=photoScope()}={}){
- const pageKey=pagePhotoKey(position),safeScope=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(scope)?scope.toLowerCase():'browser',key=safeScope==='browser'?pageKey:safeScope+':'+pageKey,edition=pageEdition(position.book,position.part);
+export function createPagePhotoPanel(position,{repository=broker,sanitize=stripPhoto,doc=globalThis.document,urls=globalThis.URL,previews=null,scope='standalone',publishedPage=false}={}){
+ const key=scopedPhotoKey(position,scope),edition=pageEdition(position.book,position.part);
  const E=(tag,attrs={},...children)=>{const a=doc.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)a.setAttribute(k,String(v));for(const c of children.flat(Infinity))if(c!=null)a.append(c);return a};
  const panel=E('section',{class:'panel page-photo','aria-label':'Фото страницы'});
  const input=E('input',{type:'file',accept:'image/jpeg,image/png,image/webp',hidden:''});
@@ -141,6 +162,8 @@ export function createPagePhotoPanel(position,{repository=broker,sanitize=stripP
   builtClose.addEventListener('click',shut);builtDialog.addEventListener('close',()=>builtThumb.focus());builtDialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();shut()}});
   published.append(E('strong',{},'Проверенное изображение'),builtThumb,E('p',{class:'muted'},'Источник: '+approved.sourceLabel),builtDialog);
  }else published.append(E('p',{class:'muted'},'Проверенное изображение этой страницы с разрешением на публикацию пока не найдено.'));
+ const official=officialPublisherFragment(position,publishedPage);
+ if(official)published.append(E('p',{},E('a',{href:official.url,target:'_blank',rel:'noopener noreferrer'},official.label)),E('p',{class:'muted'},official.note));
  panel.append(title,published,caption,input,E('div',{class:'row'},add,remove),thumb,status,dlg);
  let uri=null,disposed=false,op=0;
  function setBusy(b){add.disabled=b;remove.disabled=b}
@@ -155,7 +178,7 @@ export function createPagePhotoPanel(position,{repository=broker,sanitize=stripP
  function show(v){
   if(disposed)return;hideDialog();
   if(uri){urls.revokeObjectURL(uri);uri=null}
-  if(v.blob){uri=urls.createObjectURL(v.blob);thumbImg.src=uri;fullImg.src=uri;thumb.hidden=false;remove.hidden=false;add.textContent='Заменить фото';status.textContent=v.persistent?'Фото сохранено только в этом браузере.':'Фото открыто временно и не сохраняется при переходе на другую страницу.'}
+  if(v.blob){uri=urls.createObjectURL(v.blob);thumbImg.src=uri;fullImg.src=uri;thumb.hidden=false;remove.hidden=false;add.textContent='Заменить фото';status.textContent=v.persistent?'Твоё фото сохранено только в этом браузере. Это не изображение издателя.':'Фото открыто временно и не сохраняется при переходе на другую страницу.'}
   else{thumbImg.removeAttribute('src');fullImg.removeAttribute('src');thumb.hidden=true;remove.hidden=true;add.textContent='Добавить фото';status.textContent='Фото этой страницы не добавлено.'}
  }
  thumb.addEventListener('click',()=>{
@@ -180,5 +203,5 @@ export function createPagePhotoPanel(position,{repository=broker,sanitize=stripP
   }finally{if(!disposed&&tag===op)setBusy(false)}
  });
  const tag=op;repository.get(key).then(v=>{if(!disposed&&tag===op)show(v)}).catch(()=>{if(!disposed&&tag===op)show({blob:null})});
- return {panel,dispose(){disposed=true;op++;hideDialog();if(uri){urls.revokeObjectURL(uri);uri=null}}};
+ return {panel,dispose(){disposed=true;op++;hideDialog();if(uri){urls.revokeObjectURL(uri);uri=null}thumbImg.removeAttribute('src');fullImg.removeAttribute('src');const opened=typeof panel.querySelector==='function'?panel.querySelectorAll('dialog[open]'):[];for(const dialog of opened){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}}};
 }
