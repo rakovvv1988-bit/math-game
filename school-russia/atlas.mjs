@@ -1,4 +1,5 @@
 import {RUSSIAN_NIGHT} from './school-russia-russian-night.mjs?v=20261221-night1';
+import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-night3';
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 const VERSION='20261221-s2';
 export const SUBJECTS=Object.freeze({
@@ -216,7 +217,7 @@ if(typeof document!=='undefined'){
   if(!r.ok)throw Error('catalog');return r.json();
  }).then(data=>{
   const c=normalizeCatalog(data);if(!c)throw Error('catalog format');
-  c.practice=normalizePractice([...RUSSIAN_NIGHT,...WORLD_NIGHT],c.volumes);
+  c.practice=normalizePractice([...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...WORLD_NIGHT],c.volumes);
   display(main,pickRoute(new URLSearchParams(location.search),c),c);
  }).catch(()=>main.replaceChildren(home(),cover({title:'Материалы не загрузились',detail:'Обнови страницу или вернись в школьное демо.'}),A('school.html','Вернуться в школьное демо','button')));
 }
