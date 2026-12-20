@@ -2,6 +2,56 @@
   "version": 1,
   "books": {
     "workbook": {
+      "1": [
+        {
+          "id": "peterson-ref2025-workbook-1-005-5-1",
+          "page": 5,
+          "exercise": "5.1",
+          "topic": "Сравнение натуральных чисел",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-5-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-005-5-2",
+          "page": 5,
+          "exercise": "5.2",
+          "topic": "Сложение и вычитание по разрядам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-5-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-005-5-3",
+          "page": 5,
+          "exercise": "5.3",
+          "topic": "Две группы, одна больше другой",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-5-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-005-5-4a",
+          "page": 5,
+          "exercise": "5.4а*",
+          "topic": "Знаки и скобки в выражении",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-5-4a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-005-5-4b",
+          "page": 5,
+          "exercise": "5.4б*",
+          "topic": "Знаки и скобки в выражении",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-5-4b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-005-6-a",
+          "page": 5,
+          "exercise": "6а",
+          "topic": "Неизвестное уменьшаемое",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-005-6-a.json",
+          "reference_status": "independently_verified"
+        }
+      ],
       "2": [
         {
           "id": "peterson-ref2025-workbook-2-027-1-1a",
@@ -241,6 +291,48 @@
           "exercise": "1.4*",
           "topic": "Почему пересечение пустое",
           "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-035-1-4-star.json",
+          "reference_status": "independently_verified"
+        }
+      ],
+      "3": [
+        {
+          "id": "peterson-ref2025-workbook-3-005-4",
+          "page": 5,
+          "exercise": "4",
+          "topic": "Один путь при разных скоростях",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-005-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-005-5",
+          "page": 5,
+          "exercise": "5",
+          "topic": "Составное уравнение с прибавлением",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-005-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-005-6",
+          "page": 5,
+          "exercise": "6",
+          "topic": "Обратные действия в уравнениях",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-005-6.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-005-7",
+          "page": 5,
+          "exercise": "7",
+          "topic": "Как удвоить разность",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-005-7.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-005-8-star",
+          "page": 5,
+          "exercise": "8*",
+          "topic": "Что меняется при перестановке цифр",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-005-8-star.json",
           "reference_status": "independently_verified"
         }
       ]

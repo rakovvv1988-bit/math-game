@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-1-005-5-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», раздел «Повторение»; номера и данные сверены с видимой печатной страницей 5 в галерее Майшоп. Точный ISBN страницы не установлен.",
+  "book": "workbook",
+  "part": 1,
+  "page": 5,
+  "exercise": "5.3",
+  "topic": "Две группы, одна больше другой",
+  "type": "word_problem",
+  "prompt_summary": "Сначала 29 ребят. Позже пришла группа на 12 человек больше первой. Сколько ребят вместе?",
+  "hints": [
+    "29 относится только к первой группе.",
+    "Добавь 12 к 29, чтобы узнать размер второй группы.",
+    "После этого сложи размеры обеих групп."
+  ],
+  "steps": [
+    {
+      "action": "29 + 12 = 41",
+      "explanation": "Вторая группа равна первой и ещё двенадцати.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вторая группа равна первой и ещё двенадцати.",
+      "subtitles": "Вторая группа равна первой и ещё двенадцати.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "29 + 41 = 70",
+      "explanation": "Теперь объединяем две группы; число двенадцать само по себе не размер второй группы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Теперь объединяем две группы; число двенадцать само по себе не размер второй группы.",
+      "subtitles": "Теперь объединяем две группы; число двенадцать само по себе не размер второй группы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 70,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "первая группа",
+      "столько же во второй",
+      "прибавка во второй"
+    ],
+    "values": [
+      29,
+      29,
+      12
+    ],
+    "total": 70
+  },
+  "notebook": {
+    "lines": [
+      "29 + 12 = 41",
+      "29 + 41 = 70"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Было 18 детей. Пришло на 7 больше, чем было. Сколько стало?",
+      "answer": 43
+    },
+    {
+      "prompt": "В первом отряде 22 человека, во втором на 5 больше. Сколько в двух?",
+      "answer": 49
+    },
+    {
+      "prompt": "В автобусе 17 человек, в следующем на 8 больше. Сколько в двух?",
+      "answer": 42
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-2-prt-5/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "retailer_printed_page_match"
+}

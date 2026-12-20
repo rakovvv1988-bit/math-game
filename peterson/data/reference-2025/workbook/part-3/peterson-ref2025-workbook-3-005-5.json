@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-005-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», урок 2; номера и данные сверены с видимой печатной страницей 5 в галерее Лабиринта. Точный ISBN страницы не установлен.",
+  "book": "workbook",
+  "part": 3,
+  "page": 5,
+  "exercise": "5",
+  "topic": "Составное уравнение с прибавлением",
+  "type": "equation",
+  "prompt_summary": "Прибавь к неизвестному 345, чтобы получить частное 110 400 и 4. Найди неизвестное.",
+  "hints": [
+    "Равенство имеет вид x + 345 = 110 400 : 4.",
+    "Сначала вычисли правую часть.",
+    "Из полученной суммы вычти 345."
+  ],
+  "steps": [
+    {
+      "action": "110 400 : 4 = 27 600",
+      "explanation": "Это число должно получиться после прибавления.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это число должно получиться после прибавления.",
+      "subtitles": "Это число должно получиться после прибавления.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "x = 27 600 − 345 = 27 255",
+      "explanation": "Из целой суммы убери уже известное слагаемое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из целой суммы убери уже известное слагаемое.",
+      "subtitles": "Из целой суммы убери уже известное слагаемое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "27 255 + 345 = 27 600",
+      "explanation": "Подстановка даёт ровно правую часть равенства.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подстановка даёт ровно правую часть равенства.",
+      "subtitles": "Подстановка даёт ровно правую часть равенства.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 27255,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "110 400 : 4 = 27 600",
+      "x = 27 600 − 345 = 27 255",
+      "27 255 + 345 = 27 600"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди x: x + 180 = 12 000 : 3.",
+      "answer": 3820
+    },
+    {
+      "prompt": "Найди x: x + 75 = 600 : 2.",
+      "answer": 225
+    },
+    {
+      "prompt": "Найди x: x + 450 = 8400 : 4.",
+      "answer": 1650
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-2/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "retailer_printed_page_match"
+}

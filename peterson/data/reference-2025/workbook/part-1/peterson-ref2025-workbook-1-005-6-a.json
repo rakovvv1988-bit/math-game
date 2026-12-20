@@ -1,0 +1,94 @@
+{
+  "id": "peterson-ref2025-workbook-1-005-6-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, «Решебник 2025 (углублённый уровень)», раздел «Повторение»; номера и данные сверены с видимой печатной страницей 5 в галерее Майшоп. Точный ISBN страницы не установлен. У второго уравнения на странице есть расхождение с решебником; этот разбор относится только к 6а.",
+  "book": "workbook",
+  "part": 1,
+  "page": 5,
+  "exercise": "6а",
+  "topic": "Неизвестное уменьшаемое",
+  "type": "equation",
+  "prompt_summary": "Найди x: x − 92 = 258.",
+  "hints": [
+    "Какое число было до вычитания?",
+    "Восстанови его обратным действием.",
+    "Подставь найденное число."
+  ],
+  "steps": [
+    {
+      "action": "x = 258 + 92 = 350",
+      "explanation": "Чтобы восстановить число до вычитания, верни к остатку то, что вычли.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы восстановить число до вычитания, верни к остатку то, что вычли.",
+      "subtitles": "Чтобы восстановить число до вычитания, верни к остатку то, что вычли.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "350 − 92 = 258",
+      "explanation": "Слева и справа получилось одинаковое число.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Слева и справа получилось одинаковое число.",
+      "subtitles": "Слева и справа получилось одинаковое число.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 350,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "остаток",
+      "убрали"
+    ],
+    "values": [
+      258,
+      92
+    ],
+    "total": 350
+  },
+  "notebook": {
+    "lines": [
+      "x = 258 + 92 = 350",
+      "350 − 92 = 258"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди x: x − 36 = 146.",
+      "answer": 182
+    },
+    {
+      "prompt": "Найди x: x − 87 = 209.",
+      "answer": 296
+    },
+    {
+      "prompt": "Найди x: x − 45 = 355.",
+      "answer": 400
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-2-prt-6/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "retailer_printed_page_match"
+}
