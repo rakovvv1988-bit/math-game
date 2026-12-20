@@ -1,0 +1,114 @@
+{
+  "id": "peterson-ref2025-workbook-1-054-5",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-36-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 54,
+  "exercise": "5",
+  "topic": "Сумма трёх кладов",
+  "type": "guided_practice",
+  "prompt_summary": "Первый клад содержит 6800 монет, второй в 10 раз больше первого, третий в 100 раз меньше второго. Сколько монет во всех трёх кладах?",
+  "hints": [
+    "Второй клад в десять раз больше первого.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Второй: 6800×10=68000",
+      "explanation": "Второй клад в десять раз больше первого.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Второй клад в десять раз больше первого.",
+      "subtitles": "Второй клад в десять раз больше первого.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Третий: 68000:100=680",
+      "explanation": "Третий сравнивается со вторым, а не с первым.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Третий сравнивается со вторым, а не с первым.",
+      "subtitles": "Третий сравнивается со вторым, а не с первым.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6800+68000+680=75480",
+      "explanation": "Сложи три количества.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сложи три количества.",
+      "subtitles": "Сложи три количества.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 75480,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Клад",
+      "Первый",
+      "Второй",
+      "Третий"
+    ],
+    "rows": [
+      [
+        "Монеты",
+        "6800",
+        "68000",
+        "680"
+      ]
+    ],
+    "reveal_at_step": 3
+  },
+  "notebook": {
+    "lines": [
+      "Второй: 6800×10=68000",
+      "Третий: 68000:100=680",
+      "6800+68000+680=75480"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Первый клад 400, второй в 10 раз больше, третий в 100 раз меньше второго. Сколько у третьего?",
+      "answer": 40
+    },
+    {
+      "prompt": "Сложи 700+7000+70.",
+      "answer": 7770
+    },
+    {
+      "prompt": "Сложи 25+250+50.",
+      "answer": 325
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-36/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
