@@ -1,0 +1,36 @@
+import {isApproved} from './core.mjs?v=20261220-r39';
+
+const isbn={1:'978-5-09-128687-8',2:'978-5-09-128688-5',3:'978-5-09-128689-2'};
+export function virtualWorkbookRows(index,part,page){
+ const list=index?.books?.workbook?.[part];
+ if(!Object.hasOwn(isbn,part)||!Number.isInteger(part)||!Number.isInteger(page)||page<1||page>64||!Array.isArray(list))return [];
+ const matching=list.filter(row=>row?.page===page);
+ const prefix='peterson-workbook-'+part+'-'+String(page).padStart(3,'0')+'-';
+ const suffix=/^[1-9][0-9]*(?:-[1-9][0-9]*)?[a-z]?(?:-star)?$/;
+ const selected=matching.filter(x=>typeof x.id==='string'&&x.id.startsWith(prefix)&&suffix.test(x.id.slice(prefix.length))&&
+   x.path==='data/workbook/part-'+part+'/'+x.id+'.json'&&typeof x.exercise==='string'&&/^[1-9][0-9]*(?:\.[1-9][0-9]*)?[а-я]?\*?$/u.test(x.exercise));
+ return selected.length===matching.length&&new Set(selected.map(x=>x.id)).size===selected.length&&new Set(selected.map(x=>x.exercise)).size===selected.length?selected:[];
+}
+export function verifiedVirtualCard(card,row,part,page){
+ return !!row&&!!isApproved(card)&&card.mode==null&&card.book==='workbook'&&card.id===row.id&&
+   card.part===part&&card.page===page&&card.exercise===row.exercise&&card.edition?.year===2026&&
+   card.edition?.isbn===isbn[part]&&card.verification_status==='independently_verified'&&
+   (card.math_review_status==='independently_matched'||(part===1&&card.math_review_status==='pending_independent_review'));
+}
+export function virtualWorkbookLeaves(index){
+ const leaves=[];
+ for(let part=1;part<=3;part++)for(let page=1;page<=64;page++){
+  const rows=virtualWorkbookRows(index,part,page);if(rows.length)leaves.push({part,page,rows});
+ }
+ return leaves;
+}
+export function virtualWorkbookUrl(part,page){
+ return 'virtual-workbook.html?'+new URLSearchParams({part,page});
+}
+export function parseVirtualWorkbook(params){
+ const part=params.get('part'), page=params.get('page');
+ if(!params.has('part')&&!params.has('page'))return {overview:true};
+ if(params.getAll('part').length!==1||params.getAll('page').length!==1||!(/^[123]$/.test(part))||
+    !(/^(?:[1-9]|[1-5][0-9]|6[0-4])$/.test(page)))return null;
+ return {part:Number(part),page:Number(page)};
+}

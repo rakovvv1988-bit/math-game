@@ -1,0 +1,173 @@
+/*
+ * Reusable notebook primitives. Load after virtual-page.css.
+ * The renderer supplies only source-checked givens and safe previews; no answers are drawn by styles.
+ */
+.kb-virtual-workbook{
+  --vw-divider:color-mix(in srgb,var(--vp-rule) 72%,transparent);
+  --vw-line:color-mix(in srgb,var(--vp-rule) 80%,var(--vp-paper));
+  --vw-paper-soft:color-mix(in srgb,var(--vp-paper) 83%,var(--vp-mild));
+  --vw-tint:color-mix(in srgb,var(--vp-mild) 65%,transparent);
+  --vw-ink-rule:color-mix(in srgb,var(--vp-ink) 82%,var(--vp-paper));
+  --vw-safe-space:clamp(.24rem,.9vw,.5rem);
+}
+.kb-virtual-workbook [hidden]{display:none!important}
+.kb-virtual-workbook .vp-sheet{overflow:visible}
+.kb-virtual-workbook .vp-exercise{min-width:0;border-top-color:var(--vw-divider,var(--vp-rule))}
+.kb-virtual-workbook .vp-exercise :is(h2,h3){overflow-wrap:anywhere}
+.kb-virtual-workbook .vp-cue{max-width:70ch}
+.kb-virtual-workbook :is(.vw-item,.vw-unavailable){
+  min-width:0;margin:0;padding:var(--vw-safe-space);
+  border:1px solid transparent;border-radius:.32rem;color:var(--vp-ink);
+  overflow-wrap:anywhere;
+}
+.kb-virtual-workbook a.vw-item{display:block;min-height:44px;text-decoration:none}
+.kb-virtual-workbook a.vw-item:is(:hover,:focus-visible){
+  color:var(--vp-ink);background:var(--vp-hover);border-color:var(--vp-rule);
+}
+.kb-virtual-workbook :is(a.vw-item,a.vw-tile,.vw-navigation a):focus-visible{
+  outline:2px solid var(--vp-focus);outline-offset:2px;
+}
+.kb-virtual-workbook :is(.vp-columns,.vw-layout,.vw-grid){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.28rem clamp(.52rem,3vw,2.2rem);align-items:start;
+}
+.kb-virtual-workbook :is(.vp-columns,.vw-layout,.vw-grid)>.vw-wide{grid-column:1/-1}
+.kb-virtual-workbook .vw-single{grid-template-columns:minmax(0,1fr)}
+.kb-virtual-workbook .vw-unavailable{
+  color:var(--vp-muted);border-color:var(--vw-divider,var(--vp-rule));border-style:dashed;
+  background:var(--vw-paper-soft,var(--vp-paper));
+}
+.kb-virtual-workbook .vw-unavailable p{margin:.25rem 0}
+.kb-virtual-workbook .vw-note{
+  margin:.28rem 0;color:var(--vp-muted);font-size:.875rem;line-height:1.42;
+}
+.kb-virtual-workbook .vw-status{
+  display:inline-block;max-width:100%;margin:.12rem 0;padding:.16rem .43rem;
+  color:var(--vp-badge);background:var(--vp-mild);border:1px solid var(--vp-rule);
+  border-radius:.31rem;font-size:.78rem;font-weight:720;line-height:1.3;
+}
+.kb-virtual-workbook .vw-expression{
+  display:block;margin:.33rem 0;max-width:100%;font-size:clamp(1rem,2.45vw,1.25rem);
+  line-height:1.4;font-weight:770;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.kb-virtual-workbook .vw-expression.vw-expression-list{
+  list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));
+  gap:.28rem .7rem;
+}
+.kb-virtual-workbook .vw-expression-list>*{margin:0;min-width:0}
+.kb-virtual-workbook :is(.vw-measure,.vw-answer-line){
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.22rem .48rem;margin:.35rem 0;color:var(--vp-muted);
+}
+.kb-virtual-workbook :is(.vw-measure,.vw-answer-line) :is(.vw-blank,[data-blank]){
+  display:inline-block;min-width:2.2em;min-height:1.13em;
+  border-bottom:1px solid var(--vw-ink-rule,var(--vp-ink));
+}
+.kb-virtual-workbook .vw-scratch{
+  display:block;min-height:calc(var(--vp-cell-size) * 2);max-width:100%;margin:.32rem 0 .1rem;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--vp-cell-size) - 1px),
+    var(--vw-line,var(--vp-rule)) calc(var(--vp-cell-size) - 1px),var(--vw-line,var(--vp-rule)) var(--vp-cell-size));
+}
+.kb-virtual-workbook .vw-scratch.vw-scratch-tall{min-height:calc(var(--vp-cell-size) * 3)}
+.kb-virtual-workbook .vp-angle{
+  max-width:100%;grid-template-columns:minmax(0,max-content) minmax(max-content,7ch);
+  font-size:clamp(.86rem,3.55vw,1.12rem);
+}
+.kb-virtual-workbook .vp-angle :is(.vp-dividend,.vp-divisor){white-space:nowrap;overflow-wrap:normal}
+.kb-virtual-workbook .vw-figure{
+  display:block;min-width:0;max-width:100%;margin:.4rem 0 .28rem;color:var(--vp-ink);
+}
+.kb-virtual-workbook .vw-figure :is(svg,img,canvas){
+  display:block;max-width:100%;height:auto;margin-inline:auto;object-fit:contain;
+}
+.kb-virtual-workbook .vw-figure>svg{width:min(100%,34rem)}
+.kb-virtual-workbook .vw-figure img{max-height:clamp(7.5rem,24vw,14rem)}
+.kb-virtual-workbook .vw-figure figcaption{
+  margin:.22rem 0 0;color:var(--vp-muted);font-size:.82rem;line-height:1.35;
+}
+.kb-virtual-workbook .vw-figure :is(svg .vw-diagram-stroke,svg .vw-axis){
+  stroke:var(--vp-action);vector-effect:non-scaling-stroke;
+}
+.kb-virtual-workbook .vw-figure :is(svg .vw-diagram-fill,svg .vw-point){fill:var(--vp-action)}
+.kb-virtual-workbook .vw-figure :is(svg .vw-diagram-label,svg text.vw-label){fill:var(--vp-ink)}
+.kb-virtual-workbook .vw-table-wrap{
+  width:100%;min-width:0;max-width:100%;overflow:auto;overscroll-behavior-inline:contain;
+  margin:.38rem 0 .24rem;
+}
+.kb-virtual-workbook .vw-table{
+  border-collapse:collapse;inline-size:100%;color:var(--vp-ink);
+  font-size:clamp(.84rem,1.8vw,1rem);line-height:1.25;font-variant-numeric:tabular-nums;
+}
+.kb-virtual-workbook .vw-table caption{
+  padding:.22rem 0;text-align:start;color:var(--vp-muted);font-size:.82rem;
+}
+.kb-virtual-workbook .vw-table :is(th,td){
+  padding:.35rem .44rem;border:1px solid var(--vw-divider,var(--vp-rule));text-align:start;
+  vertical-align:top;overflow-wrap:break-word;
+}
+.kb-virtual-workbook .vw-table :is(thead th,th[scope=row]){
+  background:var(--vw-tint,var(--vp-mild));font-weight:770;
+}
+.kb-virtual-workbook .vw-table :is(.vw-num,.vw-quantity){font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}
+.kb-virtual-workbook .vw-navigation{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.1rem .75rem;margin:.4rem 0;padding:0;min-width:0;
+}
+.kb-virtual-workbook .vw-navigation :is(a,button){
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  min-width:44px;max-width:100%;color:var(--vp-action);font-size:.9rem;font-weight:740;
+}
+.kb-virtual-workbook .vw-navigation a{padding:.32rem 0;text-underline-offset:.18em}
+.kb-virtual-workbook .vw-navigation [aria-current=page]{font-weight:850}
+.kb-virtual-workbook .vw-navigation :is([disabled],[aria-disabled=true]){color:var(--vp-muted)}
+.kb-virtual-workbook :is(.vw-tiles,.vw-index-grid){
+  list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  gap:0 .7rem;margin:.25rem 0;padding:0;min-width:0;
+}
+.kb-virtual-workbook .vw-tile{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem;
+  min-height:44px;min-width:0;padding:.35rem .15rem;margin:0;text-underline-offset:.18em;
+  border:0;border-bottom:1px solid var(--vw-divider,var(--vp-rule));color:var(--vp-action);
+}
+.kb-virtual-workbook a.vw-tile:is(:hover,:focus-visible){background:var(--vp-hover)}
+.kb-virtual-workbook .vw-tile [data-state]{font-size:.8rem;color:var(--vp-muted)}
+@media(max-width:625px){
+  .kb-virtual-workbook :is(.vw-layout,.vw-grid){gap:.18rem .55rem}
+  .kb-virtual-workbook .vw-figure img{max-height:8.5rem}
+}
+@media(max-width:465px){
+  .kb-virtual-workbook :is(.vp-columns,.vw-layout,.vw-grid){grid-template-columns:minmax(0,1fr)}
+  .kb-virtual-workbook :is(.vp-columns,.vw-layout,.vw-grid) .vw-item+.vw-item{border-top-color:var(--vw-divider,var(--vp-rule))}
+  .kb-virtual-workbook .vw-table :is(th,td){padding:.23rem .29rem}
+  .kb-virtual-workbook :is(.vw-tiles,.vw-index-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .48rem}
+  .kb-virtual-workbook .vw-navigation{gap:.02rem .56rem}
+}
+@media print{
+  .kb-virtual-workbook .vp-sheet{box-shadow:none}
+  .kb-virtual-workbook .vp-sheet :is(section,.vw-item,figure){break-inside:avoid}
+}
+@media(forced-colors:active){
+  .kb-virtual-workbook :is(a.vw-item,a.vw-tile,.vw-navigation a):focus-visible{outline-color:Highlight}
+  .kb-virtual-workbook :is(.vw-unavailable,.vw-table th,.vw-table td,.vw-status){border-color:CanvasText}
+  .kb-virtual-workbook .vw-figure :is(svg .vw-diagram-stroke,svg .vw-axis){stroke:CanvasText}
+  .kb-virtual-workbook .vw-figure :is(svg .vw-diagram-fill,svg .vw-point,svg .vw-diagram-label,svg text.vw-label){fill:CanvasText}
+}
+.kb-virtual-workbook .vw-sr-only{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.kb-virtual-workbook .vp-task-top{max-width:none;align-items:start}
+.kb-virtual-workbook .vw-task-label{min-width:0;display:flex;align-items:baseline;gap:.45rem}
+.kb-virtual-workbook .vw-task-label>.vp-letter{flex:none}
+.kb-virtual-workbook .vw-task-topic{font-size:clamp(1rem,2.4vw,1.22rem);line-height:1.23}
+.kb-virtual-workbook .vp-open{flex:none}
+.kb-virtual-workbook .vw-task-prompt{display:block;max-width:70ch;margin:.31rem 0;color:var(--vp-ink)}
+.kb-virtual-workbook .vw-angle-group{display:flex;flex-wrap:wrap;column-gap:clamp(.65rem,3vw,2.2rem)}
+.kb-virtual-workbook .vw-paper-note{display:block;font-style:italic}
+.kb-virtual-workbook .vw-columns-written{
+  display:grid;width:max-content;max-width:100%;margin:.5rem .3rem .1rem;
+  font:750 clamp(.9rem,3vw,1.16rem)/1.44 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:clamp(.06em,.5vw,.17em);text-align:right;padding-inline:.25rem;
+}
+.kb-virtual-workbook .vw-carry-rule{border-bottom:2px solid currentColor}
+.kb-virtual-workbook .vw-figure>svg{width:min(100%,21rem);margin-inline:0}
+.kb-virtual-workbook .vp-sheet-foot .vw-note{min-height:44px;display:flex;align-items:center;margin:0}
+@media(min-width:650px){.kb-virtual-workbook .vw-task-prompt:has(+.vw-figure){max-width:61ch}}

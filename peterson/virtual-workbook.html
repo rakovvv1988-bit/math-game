@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" data-kubo-theme="adult">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Виртуальная тетрадь: рисованные интерактивные страницы рабочей тетради Петерсон за 2026 год.">
+  <title>Виртуальная тетрадь · 2026 · Кубосчёт</title>
+  <script>try{if(localStorage.getItem('kuboschet:theme')==='child')document.documentElement.setAttribute('data-kubo-theme','child')}catch{}</script>
+  <link rel="stylesheet" href="components/ui.css?v=20261220-r39">
+  <link rel="stylesheet" data-kubo-style href="components/kubo-shell.css?v=20261220-r39">
+  <link rel="stylesheet" href="components/kubo-ambient-ui.css?v=20261220-r39">
+  <link rel="stylesheet" data-kubo-theme-style href="components/kubo-themes.css?v=20261220-r39">
+  <link rel="stylesheet" href="components/virtual-page.css?v=20261220-r39">
+  <script defer src="components/kubo-theme.js?v=20261220-r39"></script>
+  <script defer src="components/kubo-ambient.js?v=20261220-r39"></script>
+  <script defer src="components/kubo-ambient-ui.js?v=20261220-r39"></script>
+  <link rel="stylesheet" href="components/virtual-workbook.css?v=20261220-r39">
+</head>
+<body class="kb-study kb-virtual kb-virtual-workbook">
+  <a class="kb-skip" href="#virtual-page-main">К содержанию</a>
+  <header class="kb-shell">
+    <div class="kb-shell-inner">
+      <a class="kb-brand" href="../"><span class="kb-brand-mark" aria-hidden="true">±</span><span>Кубосчёт</span></a>
+      <nav class="kb-primary" aria-label="Разделы Кубосчёта">
+        <a href="../">Тренажёр</a>
+        <a href="index.html?book=textbook">Учебник</a>
+        <a id="vw-header-workbook" href="index.html?book=workbook&amp;year=2026" aria-current="location">Рабочие тетради</a>
+      </nav>
+      <div class="kb-theme-switch" role="group" aria-label="Оформление">
+        <button type="button" data-theme-option="child" aria-pressed="false">Тёмная</button>
+        <button type="button" data-theme-option="adult" aria-pressed="true">Светлая</button>
+      </div>
+    </div>
+  </header>
+  <main id="virtual-page-main" tabindex="-1">
+    <p role="status">Открываем виртуальную тетрадь…</p>
+  </main>
+  <noscript>Для виртуальной тетради нужен JavaScript. <a href="index.html?book=workbook&amp;year=2026">К обычному каталогу</a>.</noscript>
+  <script type="module" src="components/virtual-workbook.mjs?v=20261220-r39"></script>
+</body>
+</html>
