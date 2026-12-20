@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru" data-kubo-theme="adult">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Свой маршрут: демо школьной карты для 3 класса с действующими занятиями и разборами Петерсон.">
+  <title>Свой маршрут · школьное демо</title>
+  <script>try{if(localStorage.getItem('kuboschet:theme')==='child')document.documentElement.setAttribute('data-kubo-theme','child')}catch{}</script>
+  <link rel="stylesheet" href="peterson/components/ui.css?v=20261220-r36">
+  <link rel="stylesheet" data-kubo-style href="peterson/components/kubo-shell.css?v=20261220-r36">
+  <link rel="stylesheet" href="peterson/components/kubo-ambient-ui.css?v=20261220-r36">
+  <link rel="stylesheet" data-kubo-theme-style href="peterson/components/kubo-themes.css?v=20261220-r36">
+  <link rel="stylesheet" href="peterson/components/school.css?v=20261220-r36">
+  <script defer src="peterson/components/kubo-theme.js?v=20261220-r36"></script>
+  <script defer src="peterson/components/kubo-ambient.js?v=20261220-r36"></script>
+  <script defer src="peterson/components/kubo-ambient-ui.js?v=20261220-r36"></script>
+</head>
+<body class="kb-study kb-school">
+  <a class="kb-skip" href="#school-main">К содержанию</a>
+  <header class="kb-shell">
+    <div class="kb-shell-inner">
+      <a class="kb-brand" href="school.html"><span class="kb-brand-mark" aria-hidden="true">◇</span><span>Свой маршрут</span></a>
+      <nav class="kb-primary" aria-label="Разделы учебного портала">
+        <a href="school.html" aria-current="page">Школа</a>
+        <a href="./">Тренажёр</a>
+        <a href="peterson/index.html?book=workbook">Петерсон</a>
+      </nav>
+      <div class="kb-theme-switch" role="group" aria-label="Оформление">
+        <button type="button" data-theme-option="child" aria-pressed="false">Тёмная</button>
+        <button type="button" data-theme-option="adult" aria-pressed="true">Светлая</button>
+      </div>
+    </div>
+  </header>
+  <main id="school-main" tabindex="-1">
+    <section id="school-login" class="school-entry" aria-labelledby="school-title">
+      <div class="school-cover">
+        <p class="school-eyebrow">Школьный атлас <span aria-hidden="true">/</span> Демо</p>
+        <h1 id="school-title">Свой <br>маршрут<span aria-hidden="true">.</span></h1>
+        <p class="school-cover-lead">Выбери предмет и сделай первый шаг.</p>
+        <a class="school-mobile-entry" href="#school-name">К тестовому входу <span aria-hidden="true">↓</span></a>
+        <div class="school-map" aria-hidden="true">
+          <span class="school-map-tag">Карта 01</span>
+          <span class="school-contour school-contour-a"></span><span class="school-contour school-contour-b"></span>
+          <span class="school-trail school-trail-a"></span><span class="school-trail school-trail-b"></span>
+          <span class="school-pin school-pin-a">01</span><span class="school-pin school-pin-b">02</span><span class="school-pin school-pin-c">03</span>
+          <span class="school-compass">✦</span>
+        </div>
+        <p class="school-cover-note">3 класс · Математика и русский язык</p>
+      </div>
+      <div class="school-signin panel">
+        <p class="school-eyebrow">Точка старта</p>
+        <h2>Попробуй маршрут</h2>
+        <p class="muted">Укажи имя или ник. Без регистрации.</p>
+        <form id="school-login-form" method="dialog" autocomplete="off">
+          <label for="school-name">Введите своё имя</label>
+          <input id="school-name" type="text" autocomplete="off" placeholder="Имя или ник" maxlength="40" required aria-describedby="school-privacy-note">
+          <label for="school-password">Код входа в демо</label>
+          <input id="school-password" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="Тестовый пароль" maxlength="5" required aria-describedby="school-code-hint">
+          <p id="school-code-hint" class="school-code-hint">Тестовый пароль: <code>12345</code></p>
+          <button type="submit" class="primary school-enter">Начать маршрут <span aria-hidden="true">→</span></button>
+          <p id="school-login-status" class="school-live" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+        <p id="school-privacy-note" class="school-privacy">Это открытое демо, а не защищённый аккаунт. Имя и код никуда не отправляются. Результаты школьного демо остаются в текущей вкладке до обновления.</p>
+        <noscript><p class="school-privacy">Для пробного входа нужен JavaScript. <a href="peterson/index.html?book=workbook">Открыть задачи Петерсон</a> можно без входа.</p></noscript>
+      </div>
+    </section>
+
+    <section id="school-dashboard" class="school-dashboard" aria-labelledby="school-person" hidden>
+      <div class="school-brief">
+        <div>
+          <p class="school-eyebrow">Атлас / 3 класс / Демо</p>
+          <h1 id="school-person" aria-live="polite" tabindex="-1">Свой маршрут</h1>
+          <p class="muted">Здесь можно переключаться между видом ученика и родителя без нового входа.</p>
+        </div>
+        <button type="button" id="school-logout" class="button school-logout">Выйти из демо</button>
+      </div>
+      <div class="school-roles" role="group" aria-label="Режим просмотра">
+        <button type="button" data-school-role="student" aria-controls="school-student" aria-pressed="true">Ученик</button>
+        <button type="button" data-school-role="parent" aria-controls="school-parent" aria-pressed="false">Родитель</button>
+      </div>
+
+      <section id="school-student" aria-labelledby="school-subjects">
+        <div class="school-heading">
+          <div><p class="school-eyebrow">Открытые точки</p><h2 id="school-subjects" tabindex="-1">Предметы</h2></div>
+          <p class="muted">Начни с любой доступной точки.</p>
+        </div>
+        <div class="school-route-grid">
+          <article class="panel school-route school-route-math" aria-labelledby="school-math-title">
+            <div class="school-route-top"><span class="school-route-number" aria-hidden="true">01</span><span class="school-badge school-badge-ready">Доступно</span></div>
+            <h3 id="school-math-title">Математика</h3>
+            <p class="muted">Тренажёр и разборы Петерсон. Выбери, что сегодня потренировать.</p>
+            <div class="school-route-links">
+              <a class="button primary" href="./">Тренажёр расчётов <span aria-hidden="true">→</span></a>
+              <a class="button" href="peterson/columns.html">В столбик</a>
+              <a class="button" href="peterson/index.html?book=textbook">Учебник Петерсон</a>
+              <a class="button" href="peterson/index.html?book=workbook&amp;year=2026">Тетради · издание 2026</a>
+              <a class="button" href="peterson/index.html?book=workbook&amp;year=2025">Тетради · справочно 2025</a>
+            </div>
+          </article>
+          <article class="panel school-route school-route-russian" aria-labelledby="school-russian-title">
+            <div class="school-route-top"><span class="school-route-number" aria-hidden="true">02</span><span class="school-badge school-badge-ready">3 задания</span></div>
+            <h3 id="school-russian-title">Русский язык</h3>
+            <p class="muted">Короткая авторская практика: это не упражнения из школьного учебника.</p>
+            <div id="school-ru" class="school-practice"></div>
+          </article>
+        </div>
+        <div class="school-heading school-planned-heading">
+          <div><p class="school-eyebrow">Дальше по карте</p><h2>В планах</h2></div>
+          <p class="muted">Материалы этих предметов ещё не открыты.</p>
+        </div>
+        <ul class="school-planned">
+          <li><span class="school-route-number" aria-hidden="true">03</span><span>Английский язык</span><span class="school-badge">В планах</span></li>
+          <li><span class="school-route-number" aria-hidden="true">04</span><span>Окружающий мир</span><span class="school-badge">В планах</span></li>
+        </ul>
+      </section>
+
+      <section id="school-parent" aria-labelledby="school-parent-title" hidden>
+        <div class="school-heading">
+          <div><p class="school-eyebrow">Обзор маршрута</p><h2 id="school-parent-title" tabindex="-1">Наблюдения за учёбой</h2></div>
+        </div>
+        <div class="school-route-grid">
+          <article class="panel school-route" aria-labelledby="school-now-title">
+            <h3 id="school-now-title">В этой вкладке</h3>
+            <p class="muted">Результаты короткой практики по русскому в текущем демо-сеансе, не школьные оценки.</p>
+            <dl class="school-stats">
+              <div><dt>Заданий с ответом</dt><dd id="school-parent-attempts">0</dd></div>
+              <div><dt>Верных ответов</dt><dd id="school-parent-correct">0</dd></div>
+              <div><dt>Последнее действие</dt><dd id="school-parent-last">—</dd></div>
+            </dl>
+          </article>
+          <article class="panel school-route" aria-labelledby="school-semester-title">
+            <h3 id="school-semester-title">Прогресс за семестр</h3>
+            <p class="muted">Общего отчёта за семестр в демо пока нет. Открой существующий журнал математики, чтобы посмотреть сохранённые на этом устройстве попытки.</p>
+            <div class="school-route-links">
+              <a class="button primary" href="peterson/progress.html?book=workbook">Журнал Петерсон <span aria-hidden="true">→</span></a>
+              <a class="button" href="./">Тренажёр → кнопка «Журнал»</a>
+            </div>
+          </article>
+        </div>
+        <aside class="school-family">
+          <span class="school-badge">В планах</span>
+          <h3>Семейный доступ</h3>
+          <p class="muted">Связанные профили и отчёт за семестр пока не работают. Здесь нет оплаты и подписки.</p>
+        </aside>
+      </section>
+    </section>
+    <footer class="school-footer"><span>Школьный атлас / Свой маршрут</span><span>Открытое школьное демо · 3 класс</span></footer>
+  </main>
+  <script type="module" src="peterson/components/school.mjs?v=20261220-r36"></script>
+</body>
+</html>

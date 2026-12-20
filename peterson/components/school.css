@@ -1,0 +1,200 @@
+/* Свой маршрут — a small atlas across the current light and dark skins. */
+.kb-school{
+  --atlas-cover:#eef3fc;--atlas-map:#e8effb;--atlas-grid:#5676af24;
+  --atlas-country:#b1c5e0;--atlas-route:#325bc7;--atlas-path:#c7d7f0;
+  --atlas-cover-ink:#172548;--atlas-cover-muted:#4a5b74;
+  --atlas-map-label:#f9fbff;--atlas-pin-end:#fee8c0;
+  --atlas-route-base:#e8eefc;--atlas-route-alt:#f4ead6;
+  --atlas-muted-surface:#edf1f8;
+}
+html[data-kubo-theme="child"] .kb-school{
+  --atlas-cover:#252a44;--atlas-map:#1b223b;--atlas-grid:#93a6f42b;
+  --atlas-country:#747fb3;--atlas-route:#c8f76d;--atlas-path:#374c58;
+  --atlas-cover-ink:#f7f8ff;--atlas-cover-muted:#c6cae3;
+  --atlas-map-label:#262d47;--atlas-pin-end:#ffe6a7;
+  --atlas-route-base:#293f37;--atlas-route-alt:#413666;
+  --atlas-muted-surface:#292e4a;
+}
+.kb-school>main{
+  max-width:1100px;padding-top:clamp(16px,4vw,47px);padding-bottom:20px;
+}
+.kb-school [hidden]{display:none!important}
+.kb-school .school-eyebrow{
+  margin:0 0 .45rem;color:var(--kb-mint);font-size:.77rem;line-height:1.35;
+  text-transform:uppercase;letter-spacing:.105em;font-weight:780;
+}
+.school-eyebrow span{opacity:.74;margin-inline:.25em}
+.school-entry{
+  display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);
+  gap:clamp(12px,2.1vw,22px);align-items:stretch;
+}
+.school-cover{
+  display:grid;align-content:space-between;min-width:0;min-height:100%;
+  padding:clamp(1.05rem,3.8vw,2.55rem);
+  border:1px solid var(--kb-border);border-radius:calc(var(--kt-card-radius,14px) + 4px);
+  background:var(--atlas-cover);color:var(--atlas-cover-ink);box-shadow:var(--kt-card-shadow);
+}
+.kb-school .school-cover h1{
+  color:var(--atlas-cover-ink);margin:.15rem 0 .5rem;
+  font-size:clamp(2.4rem,7.15vw,5.25rem);line-height:.98;font-weight:840;letter-spacing:-.061em;
+}
+.school-cover h1 span{color:var(--kb-mint)}
+.school-cover-lead{max-width:29ch;margin:.4rem 0 .9rem;color:var(--atlas-cover-muted);font-size:clamp(1rem,2.05vw,1.23rem);line-height:1.38}
+.school-cover-note{margin:.8rem 0 0;color:var(--atlas-cover-muted);font-size:.82rem;font-weight:650}
+.school-mobile-entry{display:none}
+.school-map{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:clamp(140px,21vw,208px);
+  border:1px solid var(--kb-border);border-radius:var(--kt-control-radius,9px);background-color:var(--atlas-map);
+  background-image:linear-gradient(to right,var(--atlas-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--atlas-grid) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+.school-map-tag{
+  z-index:2;position:absolute;inset:10px auto auto 10px;padding:.26rem .46rem;
+  background:var(--atlas-map-label);border:1px solid var(--kb-border);border-radius:.32rem;
+  color:var(--atlas-cover-muted);font:.75rem/1.2 ui-monospace,monospace;
+}
+.school-contour{
+  position:absolute;border:1px solid var(--atlas-country);border-radius:47% 54% 37% 56%;opacity:.85;
+  box-shadow:0 0 0 8px var(--atlas-path),0 0 0 9px var(--atlas-country),0 0 0 18px var(--atlas-path),0 0 0 19px var(--atlas-country);
+}
+.school-contour-a{inset:22% 55% 11% -4%;transform:rotate(-25deg)}
+.school-contour-b{inset:5% -5% 29% 56%;transform:rotate(21deg);border-radius:54% 44% 49% 38%}
+.school-trail{z-index:1;position:absolute;transform-origin:left center;width:32%;border-top:3px dashed var(--atlas-route)}
+.school-trail-a{left:18%;top:71%;transform:rotate(-20deg)}
+.school-trail-b{left:45.5%;top:47%;transform:rotate(-11deg);width:38%;border-top-style:solid}
+.school-pin{
+  z-index:2;position:absolute;display:grid;place-items:center;min-width:36px;height:36px;
+  border:2px solid var(--atlas-route);border-radius:50%;background:var(--atlas-map-label);
+  color:var(--atlas-cover-ink);font:800 .85rem/1 ui-monospace,monospace;box-shadow:0 0 0 4px var(--atlas-map);transform:translate(-50%,-50%);
+}
+.school-pin-a{left:18%;top:71%}
+.school-pin-b{left:46%;top:47%}
+.school-pin-c{left:81%;top:31%;background:var(--atlas-pin-end);color:#322822}
+.school-compass{
+  position:absolute;right:9px;bottom:7px;display:grid;place-items:center;width:35px;height:35px;
+  border:1px solid var(--kb-border);border-radius:50%;background:var(--atlas-map-label);color:var(--atlas-route);font-size:1.28rem;
+}
+.kb-school .school-signin,.kb-school .school-route{
+  margin:0;padding:clamp(1rem,3.1vw,2rem);
+}
+.school-signin{align-self:center}
+.school-signin h2{margin:.12rem 0 .38rem;font-size:clamp(1.5rem,3.6vw,2.15rem);line-height:1.12;letter-spacing:-.024em}
+.school-signin>p:not(.school-eyebrow){margin:.45rem 0 1rem}
+#school-login-form{display:grid;gap:.45rem}
+#school-login-form label{margin:.28rem 0 0;font-weight:690}
+#school-login-form input{width:100%;min-height:46px;font-size:1rem}
+#school-login-form input::placeholder{color:var(--kb-muted);opacity:1}
+.kb-school #school-login-form input[aria-invalid=true]{border-color:var(--kt-bad);outline:1px solid var(--kt-bad)}
+.kb-school #school-login-form .school-enter{
+  min-height:48px;display:flex;justify-content:space-between;gap:.65rem;width:100%;margin-top:.25rem;font-size:1rem;
+}
+.school-code-hint,.kb-school .school-privacy{margin:.18rem 0 .38rem;color:var(--kb-muted);font-size:.875rem;line-height:1.45}
+.school-code-hint code{
+  padding:.12rem .34rem;border:1px solid var(--kb-border);border-radius:.25rem;background:var(--kb-inset);
+  color:var(--kb-text);font-size:.92em;letter-spacing:.08em;
+}
+.kb-school .school-privacy{padding-top:.75rem;border-top:1px solid var(--kb-border);margin:.65rem 0 0}
+.school-live{margin:.15rem 0 0;color:var(--kt-bad);font-size:.9rem;font-weight:700}
+.school-live:empty{margin:0}
+.school-footer{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;
+  margin-top:clamp(1.2rem,4vw,2.5rem);padding:.9rem 0;
+  border-top:1px solid var(--kb-border);color:var(--kb-muted);font-size:.85rem;
+}
+.school-brief{
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
+  padding:clamp(1rem,3.1vw,2rem);background:var(--atlas-cover);border:1px solid var(--kb-border);
+  border-radius:var(--kt-card-radius,14px);margin-bottom:1rem;
+}
+.school-brief>div{flex:1 1 17rem;min-width:0}
+.school-brief h1{margin:.1rem 0 .4rem;overflow-wrap:anywhere}
+.school-brief p:last-child{margin:.35rem 0 0}
+.school-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:24rem}
+.school-roles button{min-height:44px;font-weight:790}
+.school-heading{
+  margin:1.4rem 0 .7rem;display:flex;flex-wrap:wrap;gap:.12rem 1rem;align-items:end;justify-content:space-between;
+}
+.school-heading h2{margin:0;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.05;letter-spacing:-.03em}
+.school-heading p:not(.school-eyebrow){margin:.25rem 0 0}
+.school-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1rem);align-items:start}
+.school-route-top{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
+.school-route-number{
+  display:grid;place-items:center;min-width:34px;height:34px;padding:0 .25rem;
+  border:1px solid var(--kb-border);border-radius:calc(var(--kt-control-radius,8px) - 2px);
+  background:var(--atlas-route-base);color:var(--kb-text);
+  font:760 .88rem/1 ui-monospace,monospace;
+}
+.school-route-russian .school-route-number,.school-planned li:nth-child(2) .school-route-number{background:var(--atlas-route-alt)}
+.school-badge{
+  display:inline-block;padding:.18rem .48rem;border:1px solid var(--kb-border);border-radius:1rem;
+  background:var(--kb-inset);color:var(--kb-muted);font-size:.76rem;line-height:1.28;font-weight:720;
+}
+.school-badge-ready{border-color:var(--kt-good-border);background:var(--kt-good-bg);color:var(--kt-good)}
+.school-route h3,.school-family h3{margin:.58rem 0 .36rem;font-size:1.26rem;line-height:1.15}
+.school-route p{margin:.38rem 0 .8rem}
+.school-route-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}
+.school-route-links a{
+  min-height:44px;text-align:center;line-height:1.22;gap:.26rem;
+  padding:.46rem .58rem;overflow-wrap:anywhere;font-weight:720;
+}
+.school-route-links a:first-child{grid-column:1/-1}
+.school-route-links a span{margin-inline-start:.35em}
+.school-planned{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.school-planned li{
+  display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:.5rem;align-items:center;
+  padding:.65rem;border:1px dashed var(--kb-border);border-radius:var(--kt-control-radius,8px);
+  background:var(--atlas-muted-surface);overflow-wrap:anywhere;
+}
+.school-planned li>span:nth-child(2){font-weight:690}
+.school-stats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.75rem 0 0}
+.school-stats div{padding:.68rem;background:var(--kb-inset);border:1px solid var(--kb-border);border-radius:var(--kt-control-radius,8px)}
+.school-stats div:last-child{grid-column:1/-1}
+.school-stats dt{color:var(--kb-muted);font-size:.82rem}
+.school-stats dd{margin:.28rem 0 0;font-size:1.35rem;font-weight:810;overflow-wrap:anywhere}
+.school-stats div:last-child dd{font-size:1rem}
+.school-family{
+  margin-top:1rem;padding:1rem;border:1px dashed var(--kb-border);border-radius:var(--kt-control-radius,8px);
+  background:var(--atlas-muted-surface);
+}
+.school-family p{margin:.42rem 0 0}
+.school-practice{padding-top:.35rem;border-top:1px solid var(--kb-border)}
+.school-practice fieldset{margin:.4rem 0 .65rem;padding:0;min-width:0;border:0}
+.school-practice legend{padding:0 0 .35rem;font-weight:750;color:var(--kb-text);line-height:1.3}
+.school-practice .school-ru-choice{
+  min-height:44px;display:flex;gap:.5rem;align-items:center;margin:.28rem 0;padding:.4rem .55rem;
+  border:1px solid var(--kb-border);border-radius:var(--kt-control-radius,8px);cursor:pointer;overflow-wrap:anywhere;
+}
+.school-practice .school-ru-choice:has(input:checked){border-color:var(--kt-selected-border);background:var(--kt-selected);color:var(--kt-selected-ink)}
+.school-practice input[type=radio]{flex:none;width:1.05rem;height:1.05rem;margin:.08rem .1rem;accent-color:var(--kb-mint)}
+.school-practice :is(.school-ru-check,.school-ru-next){min-height:44px;margin:0 .32rem .22rem 0}
+.school-ru-feedback{overflow-wrap:anywhere}
+.kb-school :is(.school-live,#school-person,.school-heading h2,.school-ru-feedback):focus-visible{
+  outline:2px solid var(--kb-gold);outline-offset:.25rem;
+}
+@media (max-width:665px){
+  .school-entry,.school-route-grid,.school-planned{grid-template-columns:minmax(0,1fr)}
+  .school-cover{padding:1rem}
+  .kb-school .school-cover h1{font-size:clamp(2rem,7.3vw,2.9rem);line-height:1.04}
+  .school-cover h1 br{display:none}
+  .school-cover-lead{max-width:none;margin:.25rem 0 .62rem}
+  .school-cover-note{margin-top:.55rem}
+  .school-map{min-height:82px}
+  .school-contour{box-shadow:0 0 0 5px var(--atlas-path),0 0 0 6px var(--atlas-country),0 0 0 12px var(--atlas-path),0 0 0 13px var(--atlas-country)}
+}
+@media (max-width:370px){
+  .school-mobile-entry{
+    display:inline-flex;align-items:center;justify-self:start;gap:.45rem;min-height:44px;
+    margin:0 0 .45rem;padding:0 .55rem;border:1px solid var(--kt-control-border);
+    border-radius:var(--kt-control-radius,9px);background:var(--atlas-map-label);
+    color:var(--kb-mint);font-size:.875rem;font-weight:720;text-decoration:none;
+  }
+  #school-name{scroll-margin-block-start:5.25rem}
+  .school-route-links{grid-template-columns:minmax(0,1fr)}
+  .school-route-links a:first-child{grid-column:auto}
+  .school-planned li{gap:.3rem}
+}
+@media (forced-colors:active){
+  .school-map,.school-trail,.school-pin,.school-badge{border-color:CanvasText}
+  .school-practice .school-ru-choice:has(input:checked){outline:1px solid Highlight}
+}

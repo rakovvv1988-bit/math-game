@@ -1,8 +1,8 @@
-const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261220-r35';
-const scope=new URL(root),section=new URL('peterson/',root),bookPage=new URL('books.html',root).href;
-const shellPaths=new Set(['peterson/components/kubo-shell.css','peterson/components/kubo-nav.js','peterson/components/kubo-theme.js','peterson/components/kubo-themes.css','peterson/components/kubo-ambient.js','peterson/components/kubo-ambient-ui.js','peterson/components/kubo-ambient-ui.css']);
+const root=new URL('./',self.location.href).href,version='cube-math-studio7',shellVersion='20261220-r36';
+const scope=new URL(root),section=new URL('peterson/',root),bookPage=new URL('books.html',root).href,schoolPage=new URL('school.html',root).href;
+const shellPaths=new Set(['peterson/components/kubo-shell.css','peterson/components/kubo-nav.js','peterson/components/kubo-theme.js','peterson/components/kubo-themes.css','peterson/components/kubo-ambient.js','peterson/components/kubo-ambient-ui.js','peterson/components/kubo-ambient-ui.css','peterson/components/school.css','peterson/components/school.mjs']);
 const rootAssets=['voice.js','mentor.css','coach.js','numbers.js','learn.js','tutor.js'];
-const files=[root,bookPage,...rootAssets.map(p=>new URL(p,root).href),...[...shellPaths].map(p=>new URL(p+'?v='+shellVersion,root).href)];
+const files=[root,bookPage,schoolPage,...rootAssets.map(p=>new URL(p,root).href),...[...shellPaths].map(p=>new URL(p+'?v='+shellVersion,root).href)];
 const rootAssetURLs=new Set(rootAssets.map(p=>new URL(p,root).href));
 self.oninstall=e=>e.waitUntil((async()=>{const cache=await caches.open(version);await cache.addAll(files.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})());
 self.onactivate=e=>e.waitUntil(self.clients.claim());
@@ -17,6 +17,7 @@ self.onfetch=e=>{
  if(shell&&req.mode!=='navigate')key=req.url;
  else if(req.mode==='navigate'&&(relative===''||relative==='index.html'))key=root;
  else if(req.mode==='navigate'&&relative==='books.html')key=bookPage;
+ else if(req.mode==='navigate'&&relative==='school.html')key=schoolPage;
  else if(rootAssetURLs.has(req.url))key=req.url;
  if(!key)return;
  e.respondWith((async()=>{

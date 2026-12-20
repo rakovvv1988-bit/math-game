@@ -232,6 +232,14 @@ html[data-kubo-theme="child"] .kb-theme-child-copy{display:block}
 .kb-theme-hero .kb-theme-hero-copy{position:relative;z-index:1;min-width:0}
 .kb-theme-hero h1{font-size:clamp(1.75rem,5.25vw,3.35rem);font-weight:820;line-height:1.04;letter-spacing:-.043em;overflow-wrap:anywhere}
 .kb-theme-hero p{margin:.5rem 0 0;max-width:42ch}
+.kb-theme-hero .kb-school-entry{
+ display:inline-flex;align-items:center;gap:.45rem;min-height:44px;max-width:100%;
+ padding:.3rem .6rem;margin-top:.62rem;color:var(--kt-selected-ink,var(--kb-text));
+ background:var(--kt-selected,var(--kb-inset));border:1px solid var(--kt-control-border,var(--kb-border));
+ border-radius:var(--kt-control-radius,9px);font:730 .86rem/1.18 system-ui,sans-serif;text-decoration:none;
+}
+.kb-theme-hero .kb-school-entry:hover{text-decoration:underline}
+
 html[data-kubo-theme] .kb-home .kb-theme-hero .kb-theme-kicker{margin:0 0 .45rem;color:var(--kb-mint);font-size:.77rem;letter-spacing:.11em;font-weight:780;text-transform:uppercase}
 .kb-theme-cubes{position:relative;min-width:0;height:100%;min-height:5rem;pointer-events:none}
 .kb-theme-cubes i{
