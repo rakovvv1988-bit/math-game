@@ -1,5 +1,5 @@
 import {createDeviceReader} from './device-reader.mjs?v=20261220-r38';
-import {verifiedVirtualCard} from './virtual-workbook-data.mjs?v=20261220-r38';
+import {verifiedVirtualCard,virtualWorkbookRows,virtualWorkbookUrl} from './virtual-workbook-data.mjs?v=20261220-r38';
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r38';
 import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r38';
 import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r38';
@@ -229,11 +229,11 @@ async function readVirtualWorkbookCard(query){
  const manifest=await index(),entries=manifest?.books?.workbook?.[part];
  const matches=Array.isArray(entries)?entries.filter(row=>row?.id===id):[];
  if(matches.length!==1)return null;
- const [row]=matches,path='data/workbook/part-'+part+'/'+id+'.json';
- if(row.path!==path||row.page!==page)return null;
+ const row=virtualWorkbookRows(manifest,part,page).find(item=>item.id===id);
+ if(!row)return null;
  try{
-  const card=await json(path);
-  return verifiedVirtualCard(card,row,part,page)?{card,href:route('virtual-workbook',{part,page})}:null;
+  const card=await json(row.path);
+  return verifiedVirtualCard(card,row,part,page)?{card,href:virtualWorkbookUrl(part,page)}:null;
  }catch{return null;}
 }
 async function readLessonReferenceCard(entry){
