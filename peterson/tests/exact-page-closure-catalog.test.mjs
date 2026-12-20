@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
 
-test('p24 proves closure through catalog, never leaks to p25, and Solve draws the corrected star exercise',async()=>{
+test('p24 and p25 verify independently through catalog, p26 is unmarked, and Solve preserves point geometry',async()=>{
  const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
  const index=await read('registry/engine-index.json'),proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
- const exact=index.books.workbook[2].filter(x=>x.page===24),star=exact.find(x=>x.exercise==='1.4*');
+ const exact=index.books.workbook[2].filter(x=>[24,25].includes(x.page)),star=exact.find(x=>x.page===24&&x.exercise==='1.4*');
  const cards=Object.fromEntries(await Promise.all(exact.map(async e=>[e.path,await read(e.path)])));
  class N {
   constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.handlers={};this.dataset={};}
@@ -32,7 +32,7 @@ test('p24 proves closure through catalog, never leaks to p25, and Solve draws th
  globalThis.fetch=async p=>{
   const u=new URL(p);assert.equal(u.origin,'https://example.test');
   const rel=u.pathname.replace('/math-game/peterson/','');requests.push(rel);
-  if(cards[rel])await blocked;
+  if(cards[rel]?.page===24)await blocked;
   return {ok:true,json:async()=>rel==='registry/engine-index.json'?index:rel==='registry/EXACT_PAGE_CLOSURE_PUBLIC.json'?proof:cards[rel]??null};
  };
  const find=(match,n=root)=>n.children.flatMap(x=>x instanceof N?(match(x)?[x]:[]).concat(find(match,x)):[]);
@@ -42,9 +42,13 @@ test('p24 proves closure through catalog, never leaks to p25, and Solve draws th
  await import('../components/app.mjs?closure-catalog-fixture');
  await wait(()=>requests.filter(p=>p.startsWith('data/workbook/part-2/')).length===6);
  assert.equal(badge(),undefined);assert.match(root.textContent,/Полнота страницы не сверена/);
- page(25).handlers.click();unblock();
- await new Promise(r=>setTimeout(r,20));
- assert.equal(badge(),undefined);assert.equal(location.searchParams.get('page'),'25');
+ page(25).handlers.click();await wait(badge);
+ assert.equal(location.searchParams.get('page'),'25');
+ assert.match(root.textContent,/Здесь заканчивается № 2, начатый на стр\. 24/);
+ unblock();await new Promise(r=>setTimeout(r,20));
+ assert.match(root.textContent,/Здесь заканчивается № 2, начатый на стр\. 24/);
+ page(26).handlers.click();assert.equal(badge(),undefined);assert.match(root.textContent,/Полнота страницы не сверена/);
+ assert.equal(requests.filter(p=>p.startsWith('data/workbook/part-2/')).length,13);
  page(24).handlers.click();await wait(badge);assert.equal(badge().textContent,'Все задания на этой странице сверены');
  assert.match(root.textContent,/№ 2 продолжается на стр\. 25/);
  assert.equal(requests.filter(p=>p==='registry/EXACT_PAGE_CLOSURE_PUBLIC.json').length,1);
