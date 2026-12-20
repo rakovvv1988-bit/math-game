@@ -13,7 +13,8 @@ const proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
 const evidence=await read('registry/EXACT_PAGE_CLOSURE_EVIDENCE.json');
 const registry=await read('registry/engine-index.json');
 const entries=registry.books.workbook[2].filter(x=>x.page===24), star=entries.find(x=>x.exercise==='1.4*');
-const cards=new Map(await Promise.all(entries.map(async e=>[e.path,await read(e.path)])));
+const entries25=registry.books.workbook[2].filter(x=>x.page===25),q25={...q,page:25};
+const cards=new Map(await Promise.all([...entries,...entries25].map(async e=>[e.path,await read(e.path)])));
 const load=path=>structuredClone(cards.get(path));
 
 test('independent source proof reproduces exactly from six current approved cards and printed positions',async()=>{
@@ -24,7 +25,7 @@ test('independent source proof reproduces exactly from six current approved card
 });
 test('wrong page, textbook, unknown/missing proof, pending confirmation and untrusted editions fail closed before fetching cards',async()=>{
  let calls=0;const tryLoad=()=>{calls++;return {}};
- for(const where of [{...q,page:25},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
+ for(const where of [{...q,page:1},{...q,page:23},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
   assert.equal(canVerifyExactPageClosure(where),false);assert.equal(await verifyExactPageClosure(proof,where,entries,tryLoad,signer),false);
  }
  for(const p of [null,{...proof,isbn:'978-5-09-128687-8'},{...proof,independentReview:'pending'},{...proof,fullLeafVerified:false},{...proof,contentStatus:'partial'},{...proof,continuesOnNextPage:'1'},{...proof,items:proof.items.slice(1)},{...proof,items:[...proof.items.slice(1),proof.items[1]]}]){
@@ -68,4 +69,28 @@ test('star card uses the graded quantity and an actual original six-point segmen
  const badge=exactClosureBadge(make);
  assert.match(badge[0].kids[0],/Все задания на этой странице сверены/);
  assert.match(badge[1].kids[0],/№ 2 продолжается на стр\. 25/);assert.match(badge[1].kids[0],/озвучка в эту отметку не входит/);
+});
+
+test('p25 closes separately only with all seven approved exact cards and 42 graded fields',async()=>{
+ const [p25]=proof.additionalAudits;
+ assert.equal(p25.page,25);assert.equal(p25.continuedFromPreviousPage,'2');assert.equal(p25.continuesOnNextPage,undefined);
+ assert.equal(p25.items.length,7);assert.equal(p25.items.reduce((n,x)=>n+x.positions,0),42);assert.ok(p25.items.every(x=>x.manual===0));
+ assert.ok(await verifyExactPageClosure(proof,q25,entries25,load,signer));
+ assert.equal(await verifyExactPageClosure(proof,q25,entries,load,signer),false);
+ assert.equal(await verifyExactPageClosure(proof,q,entries25,load,signer),false);
+ assert.equal(await verifyExactPageClosure(proof,q25,entries25.slice(1),load,signer),false);
+ assert.equal(await verifyExactPageClosure({...proof,additionalAudits:[p25,p25]},q25,entries25,load,signer),false);
+ assert.equal(await verifyExactPageClosure({...proof,additionalAudits:[{...p25,independentReview:'pending'}]},q25,entries25,load,signer),false);
+ assert.equal(await verifyExactPageClosure({...proof,additionalAudits:[{...p25,continuesOnNextPage:'2'}]},q25,entries25,load,signer),false);
+ const e=entries25.find(x=>x.exercise==='2.4*'),old=load(e.path);
+ old.visualization={kind:'equations',problems:['Текстовая схема']};
+ const rehash=await digestExactPageCard(old,webcrypto.subtle);
+ const oldProof={...p25,items:p25.items.map(m=>m.cardId===e.id?{...m,digest:rehash}:m)};
+ assert.equal(await verifyExactPageClosure(oldProof,q25,entries25,path=>path===e.path?old:load(path),signer),false);
+});
+test('p25 closure notice explains the continuation and no badge is produced for front leaves or p26',()=>{
+ const E=(tag,attrs,text)=>({tag,attrs,text});
+ const [head,note]=exactClosureBadge(E,25);
+ assert.equal(head.text,'Все задания на этой странице сверены');assert.match(note.text,/Здесь заканчивается № 2, начатый на стр\. 24/);
+ for(const p of [1,2,23,26,34])assert.deepEqual(exactClosureBadge(E,p),[]);
 });
