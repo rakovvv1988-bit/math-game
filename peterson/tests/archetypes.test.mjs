@@ -26,4 +26,14 @@ eq(diagramData({kind:'bar_model',segments:[{value:3,label:'3 шт.'},{value:5,la
 const fn=(tag,attrs,...children)=>({tag,attrs,children});const visual=lessonDiagram({kind:'division',dividend:1002,divisor:5},1,fn);
 eq(visual.tag,'figure');eq(visual.children.at(-1),null);
 const full=lessonDiagram({kind:'division',dividend:1002,divisor:5},3,fn);assert(full.children.at(-1).children[0].includes('Частное: 200'));n++;
+eq(diagramData({kind:'equations',problems:[[17,5],[30,7]]}).problems,['17 : 5','30 : 7']);
+eq(diagramData({kind:'remainders',problems:[[41,9],[7,0]]}).problems,['41 : 9']);
+eq(diagramData({kind:'bar_model',labels:['было','осталось'],values:[18,7]}).segments,[{value:18,label:'было'},{value:7,label:'осталось'}]);
+eq(diagramData({kind:'bar_model',labels:['первое','второе'],offsets:[0,6],total:42}).kind,'bar_summary');
+eq(diagramData({kind:'unit_table',columns:['дм','см'],conversions:[['2 дм',20]]}).rows,[['2 дм','20']]);
+eq(diagramData({kind:'sequence',terms:[2,4,8,'?']}).items,['2','4','8','?']);
+eq(diagramData({kind:'number_line',points:['0','2','10']}).points.map(v=>v.pos),[0,0.2,1]);
+eq(diagramData({kind:'column_digits',operator:'+',
+masks:['4□','□7','64']}).masks,['4□','□7','64']);
+eq(diagramData({kind:'triangle_fan',rays:5,bases:2}),null);
 console.log(n+' проверок форм и схем; дополнительно 7350 целочисленных делений');
