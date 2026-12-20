@@ -1,0 +1,61 @@
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {webcrypto} from 'node:crypto';
+
+test('p24 proves closure through catalog, never leaks to p25, and Solve draws the corrected star exercise',async()=>{
+ const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
+ const index=await read('registry/engine-index.json'),proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
+ const exact=index.books.workbook[2].filter(x=>x.page===24),star=exact.find(x=>x.exercise==='1.4*');
+ const cards=Object.fromEntries(await Promise.all(exact.map(async e=>[e.path,await read(e.path)])));
+ class N {
+  constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.handlers={};this.dataset={};}
+  append(...c){this.children.push(...c)} replaceChildren(...c){this.children=c} setAttribute(k,v){this.attrs[k]=v;if(k==='value')this.value=v}
+  addEventListener(k,f){this.handlers[k]=f} removeAttribute(k){delete this.attrs[k]} hasAttribute(k){return Object.hasOwn(this.attrs,k)}
+  checkValidity(){return true} focus(){this.focused=true}
+  set textContent(x){this.children=[String(x)]}
+  get textContent(){return this.children.map(x=>typeof x==='string'?x:x.textContent).join(' ')}
+ }
+ let root=new N('main');
+ globalThis.Node=N;
+ globalThis.document={body:{dataset:{view:'index'}},getElementById:()=>root,createElement:n=>new N(n),createElementNS:(_,n)=>new N(n),addEventListener(){}};
+ globalThis.window={addEventListener(){}};
+ Object.defineProperty(globalThis,'navigator',{value:{},configurable:true});
+ Object.defineProperty(globalThis,'crypto',{value:webcrypto,configurable:true});
+ globalThis.location=new URL('https://example.test/math-game/peterson/index.html?book=workbook&part=2&page=24');
+ globalThis.history={replaceState(_a,_b,rel){globalThis.location=new URL(rel,location.href);}};
+ globalThis.localStorage={getItem:()=>null,setItem(){}};
+ let unblock;
+ const blocked=new Promise(resolve=>{unblock=resolve});
+ const requests=[];
+ globalThis.fetch=async p=>{
+  const u=new URL(p);assert.equal(u.origin,'https://example.test');
+  const rel=u.pathname.replace('/math-game/peterson/','');requests.push(rel);
+  if(cards[rel])await blocked;
+  return {ok:true,json:async()=>rel==='registry/engine-index.json'?index:rel==='registry/EXACT_PAGE_CLOSURE_PUBLIC.json'?proof:cards[rel]??null};
+ };
+ const find=(match,n=root)=>n.children.flatMap(x=>x instanceof N?(match(x)?[x]:[]).concat(find(match,x)):[]);
+ const wait=async f=>{for(let i=0;i<80;i++){if(f())return;await new Promise(r=>setTimeout(r,5));}assert.fail('Catalog state did not update')};
+ const page=n=>find(x=>x.tag==='button'&&x.attrs['aria-label']?.startsWith('Страница '+n+';'))[0];
+ const badge=()=>find(x=>x.className==='closure-badge')[0];
+ await import('../components/app.mjs?closure-catalog-fixture');
+ await wait(()=>requests.filter(p=>p.startsWith('data/workbook/part-2/')).length===6);
+ assert.equal(badge(),undefined);assert.match(root.textContent,/Полнота страницы не сверена/);
+ page(25).handlers.click();unblock();
+ await new Promise(r=>setTimeout(r,20));
+ assert.equal(badge(),undefined);assert.equal(location.searchParams.get('page'),'25');
+ page(24).handlers.click();await wait(badge);assert.equal(badge().textContent,'Все задания на этой странице сверены');
+ assert.match(root.textContent,/№ 2 продолжается на стр\. 25/);
+ assert.equal(requests.filter(p=>p==='registry/EXACT_PAGE_CLOSURE_PUBLIC.json').length,1);
+ assert.ok(!requests.some(p=>p==='registry/EXACT_PAGE_CLOSURE_EVIDENCE.json'));
+ const href=find(x=>x.tag==='a'&&x.attrs.href?.includes(star.id))[0].attrs.href;
+ root=new N('main');document.body.dataset.view='lesson';globalThis.location=new URL(href,location.href);
+ await import('../components/app.mjs?closure-star-fixture');
+ await wait(()=>find(x=>x.tag==='svg').length);
+ assert.equal(find(x=>x.tag==='circle').length,6);
+ assert.match(root.textContent,/Посчитай отрезки.*Введи количество/);
+ assert.doesNotMatch(root.textContent,/= 15/);
+ const form=find(x=>x.tag==='form')[0];find(x=>x.tag==='input',form)[0].value='15';form.handlers.submit({preventDefault(){}});
+ assert.match(root.textContent,/Верно!/);
+});
