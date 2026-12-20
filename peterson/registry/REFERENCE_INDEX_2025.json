@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "books": {
+    "workbook": {
+      "2": [
+        {
+          "id": "peterson-ref2025-workbook-2-027-1-1a",
+          "page": 27,
+          "exercise": "1.1а",
+          "topic": "Деление уголком",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-027-1-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-027-1-1b",
+          "page": 27,
+          "exercise": "1.1б",
+          "topic": "Деление уголком",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-027-1-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-027-1-2",
+          "page": 27,
+          "exercise": "1.2",
+          "topic": "Когда остаток требует ещё одну группу",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-027-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-027-1-3a",
+          "page": 27,
+          "exercise": "1.3а",
+          "topic": "Смешанные единицы длины",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-027-1-3a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-027-1-3b",
+          "page": 27,
+          "exercise": "1.3б",
+          "topic": "Смешанные единицы длины",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-027-1-3b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-027-1-4-star",
+          "page": 27,
+          "exercise": "1.4*",
+          "topic": "Связь двух разниц",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-027-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-028-2-1a",
+          "page": 28,
+          "exercise": "2.1а",
+          "topic": "Деление уголком",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-028-2-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-028-2-1b",
+          "page": 28,
+          "exercise": "2.1б",
+          "topic": "Деление уголком",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-028-2-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-028-2-2",
+          "page": 28,
+          "exercise": "2.2",
+          "topic": "Сколько целых покупок доступно",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-028-2-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-028-2-3a",
+          "page": 28,
+          "exercise": "2.3а",
+          "topic": "Смешанные единицы длины",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-028-2-3a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-028-2-3b",
+          "page": 28,
+          "exercise": "2.3б",
+          "topic": "Смешанные единицы длины",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-028-2-3b.json",
+          "reference_status": "independently_verified"
+        }
+      ]
+    }
+  }
+}

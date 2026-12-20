@@ -1,0 +1,95 @@
+{
+  "id": "peterson-ref2025-workbook-2-027-1-3b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 14. Номер печатной страницы привязан по сторонним указателям, а не по выходным данным издательства.",
+  "book": "workbook",
+  "part": 2,
+  "page": 27,
+  "exercise": "1.3б",
+  "topic": "Смешанные единицы длины",
+  "type": "word_problem",
+  "prompt_summary": "Найди разность 14 км 52 м и 7 км 957 м; ответ запиши в километрах и метрах.",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "14 052 − 7 957 = 6 095 м",
+      "explanation": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "subtitles": "Приведи обе величины к одной самой мелкой единице. Теперь их можно складывать или вычитать.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Ответ: 6 км 95 м",
+      "explanation": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "subtitles": "В крупной единице запиши только полные группы. Остаток оставь в указанной меньшей единице.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    6,
+    95
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Километры",
+      "Оставшиеся метры"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "14 052 − 7 957 м"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "14 052 − 7 957 = 6 095 м",
+      "Ответ: 6 км 95 м"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "2 км 604 м — сколько м?",
+      "answer": 2604
+    },
+    {
+      "prompt": "3 005 м — сколько полных км?",
+      "answer": 3
+    },
+    {
+      "prompt": "6 км 200 м минус 1 км 950 м — сколько м?",
+      "answer": 4250
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-14/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
