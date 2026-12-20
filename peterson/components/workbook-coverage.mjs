@@ -1,6 +1,6 @@
 import {answerShape,fieldsOf} from './archetypes.mjs?v=20261220-r17';
 import {isApproved} from './core.mjs?v=20261220-r17';
-import {referenceCards} from './reference-mode.mjs?v=20261220-r17';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r17';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -105,7 +105,7 @@ export function workbookPageWorklist(locator,selection,exactEntries=[],reference
   for(const entry of (Array.isArray(entries)?entries:[])){
    if(entry?.page!==page||seen.has(entry.id))continue;
    if(kind==='exact'&&!validIndexEntry(entry,part))continue;
-   if(kind==='reference'&&(entry.reference_status!=='independently_verified'||typeof entry.id!=='string'
+   if(kind==='reference'&&(entry.reference_status!=='independently_verified'||typeof entry.id!=='string'||isLessonReferenceId(entry.id)
     ||!new RegExp('^peterson-ref2025-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)||entry.path!==refPath+entry.id+'.json'))continue;
    seen.add(entry.id);totals[kind]++;
    const group=groups.get(topLevelExercise(entry.exercise));
