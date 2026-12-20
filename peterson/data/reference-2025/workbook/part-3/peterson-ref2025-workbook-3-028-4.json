@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-028-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-15-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 28,
+  "exercise": "4",
+  "topic": "Проволока на рёбра куба",
+  "type": "guided_practice",
+  "prompt_summary": "Собирают каркас куба с ребром 6 см. Сколько сантиметров проволоки нужно на рёбра без припусков?",
+  "hints": [
+    "Четыре ребра сверху, четыре снизу, четыре соединяют верх и низ.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4+4+4=12 рёбер",
+      "explanation": "Четыре ребра сверху, четыре снизу, четыре соединяют верх и низ.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Четыре ребра сверху, четыре снизу, четыре соединяют верх и низ.",
+      "subtitles": "Четыре ребра сверху, четыре снизу, четыре соединяют верх и низ.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12×6=72 см",
+      "explanation": "У куба все рёбра одной длины.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У куба все рёбра одной длины.",
+      "subtitles": "У куба все рёбра одной длины.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 72,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4+4+4=12 рёбер",
+      "12×6=72 см"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Куб с ребром 3 см. Сколько см проволоки нужно?",
+      "answer": 36
+    },
+    {
+      "prompt": "Куб с ребром 5 см. Сколько см проволоки?",
+      "answer": 60
+    },
+    {
+      "prompt": "Куб с ребром 9 см. Сколько см проволоки?",
+      "answer": 108
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-15/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

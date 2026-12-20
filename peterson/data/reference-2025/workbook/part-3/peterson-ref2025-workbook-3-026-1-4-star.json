@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-026-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-14-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 26,
+  "exercise": "1.4*",
+  "topic": "Сдача за две покупки",
+  "type": "guided_practice",
+  "prompt_summary": "За четыре ручки по 10 ₽ и пять карандашей по 5 ₽ заплатили двумя купюрами по 50 ₽. Сколько сдачи? В тетради запиши одно выражение.",
+  "hints": [
+    "Складываем стоимость двух покупок.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4×10+5×5=65 ₽",
+      "explanation": "Складываем стоимость двух покупок.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Складываем стоимость двух покупок.",
+      "subtitles": "Складываем стоимость двух покупок.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2×50=100 ₽",
+      "explanation": "Находим сумму, переданную продавцу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Находим сумму, переданную продавцу.",
+      "subtitles": "Находим сумму, переданную продавцу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2×50−(4×10+5×5)=35 ₽",
+      "explanation": "Сдача равна разности оплаты и покупки.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сдача равна разности оплаты и покупки.",
+      "subtitles": "Сдача равна разности оплаты и покупки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 35,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4×10+5×5=65 ₽",
+      "2×50=100 ₽",
+      "2×50−(4×10+5×5)=35 ₽"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Купили 3 ручки по 8 ₽ и 4 карандаша по 5 ₽. Сдача со 100 ₽?",
+      "answer": 56
+    },
+    {
+      "prompt": "Купили 2 ручки по 15 ₽ и 3 карандаша по 7 ₽. Сдача с 70 ₽?",
+      "answer": 19
+    },
+    {
+      "prompt": "За 5 карандашей по 9 ₽ заплатили 50 ₽. Сдача?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-14/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

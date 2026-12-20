@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-024-1-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-12-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 24,
+  "exercise": "1.1",
+  "topic": "Пересечение T и S",
+  "type": "guided_practice",
+  "prompt_summary": "T содержит 7, жёлтый квадрат, b и 12. S содержит d, 7, жёлтый круг, b и 9. Расположи элементы на диаграмме и закрась общую часть синим. Выпиши T∩S.",
+  "hints": [
+    "Только они идут в середину.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "7 и b есть в обеих записях",
+      "explanation": "Только они идут в середину.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Только они идут в середину.",
+      "subtitles": "Только они идут в середину.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Квадрат и круг — разные фигуры",
+      "explanation": "Совпадение цвета не делает их одним элементом.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Совпадение цвета не делает их одним элементом.",
+      "subtitles": "Совпадение цвета не делает их одним элементом.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "T∩S={7,b}.",
+      "Только в T — 12 и жёлтый квадрат; только в S — d, 9 и жёлтый круг.",
+      "Синим выделяется общая область, а не все элементы жёлтого цвета."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "7 и b есть в обеих записях",
+      "Квадрат и круг — разные фигуры"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько элементов {7,9,12} совпадает с {7,12,15}?",
+      "answer": 2
+    },
+    {
+      "prompt": "Сколько разных форм у одного круга и одного квадрата?",
+      "answer": 2
+    },
+    {
+      "prompt": "В {d,7,b,9} сколько букв?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-12/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

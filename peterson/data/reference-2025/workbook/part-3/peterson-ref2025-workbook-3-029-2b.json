@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-3-029-2b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-16-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 29,
+  "exercise": "2б",
+  "topic": "Цена тетради через общую сумму",
+  "type": "guided_practice",
+  "prompt_summary": "Ручка и четыре одинаковые тетради стоили b ₽. Цена ручки c ₽. Запиши цену одной тетради.",
+  "hints": [
+    "Вычти стоимость отдельной ручки.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "b−c",
+      "explanation": "Вычти стоимость отдельной ручки.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти стоимость отдельной ручки.",
+      "subtitles": "Вычти стоимость отдельной ручки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(b−c):4",
+      "explanation": "У четырёх тетрадей одна и та же цена.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У четырёх тетрадей одна и та же цена.",
+      "subtitles": "У четырёх тетрадей одна и та же цена.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Все четыре тетради стоят b−c ₽.",
+      "Цена одной — (b−c):4 ₽."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "b−c",
+      "(b−c):4"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Покупка 105 ₽, ручка 25 ₽, четыре тетради. Цена одной?",
+      "answer": 20
+    },
+    {
+      "prompt": "Покупка 140 ₽, ручка 28 ₽, четыре тетради. Цена одной?",
+      "answer": 28
+    },
+    {
+      "prompt": "Покупка 85 ₽, ручка 17 ₽, четыре тетради. Цена одной?",
+      "answer": 17
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-16/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

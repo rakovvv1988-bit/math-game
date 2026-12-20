@@ -1,0 +1,112 @@
+{
+  "id": "peterson-ref2025-workbook-1-024-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-12-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 24,
+  "exercise": "1.4*",
+  "topic": "Номер области по форме и цвету",
+  "type": "guided_practice",
+  "prompt_summary": "K — круги, D — зелёные фигуры. Код 1 — только K, 2 — обе области, 3 — только D. Ставь 0, если фигура вне обоих, как в справочном ответе. Введи коды для шести фигур слева направо по столбцам.",
+  "hints": [
+    "Они круги, но не зелёные.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Жёлтый круг и красный круг → 1",
+      "explanation": "Они круги, но не зелёные.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Они круги, но не зелёные.",
+      "subtitles": "Они круги, но не зелёные.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Зелёные треугольник и квадрат → 3",
+      "explanation": "Они зелёные, но не круги.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Они зелёные, но не круги.",
+      "subtitles": "Они зелёные, но не круги.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Зелёный круг → 2; синий квадрат → 0",
+      "explanation": "Только первый обладает обоими признаками, а последний ни одним.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Только первый обладает обоими признаками, а последний ни одним.",
+      "subtitles": "Только первый обладает обоими признаками, а последний ни одним.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    1,
+    3,
+    0,
+    3,
+    1,
+    2
+  ],
+  "input": {
+    "labels": [
+      "жёлтый круг",
+      "зелёный треугольник",
+      "синий квадрат",
+      "зелёный квадрат",
+      "красный круг",
+      "зелёный круг"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Жёлтый круг и красный круг → 1",
+      "Зелёные треугольник и квадрат → 3",
+      "Зелёный круг → 2; синий квадрат → 0"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какой код у красного треугольника?",
+      "answer": 0
+    },
+    {
+      "prompt": "Какой код у синего круга?",
+      "answer": 1
+    },
+    {
+      "prompt": "Какой код у зелёной звезды?",
+      "answer": 3
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-12/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

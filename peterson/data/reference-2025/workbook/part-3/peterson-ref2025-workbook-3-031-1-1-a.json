@@ -1,0 +1,107 @@
+{
+  "id": "peterson-ref2025-workbook-3-031-1-1-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-17-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 31,
+  "exercise": "1.1а",
+  "topic": "Столбик и конечные нули",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 9050 × 37 столбиком. В тетради покажи, какие нули снимал и почему потом их возвращаешь.",
+  "hints": [
+    "Отдели 1 конечных нулей вместе, не трогай нули в середине чисел.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "9050=905×10; 37=37×1",
+      "explanation": "Отдели 1 конечных нулей вместе, не трогай нули в середине чисел.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отдели 1 конечных нулей вместе, не трогай нули в середине чисел.",
+      "subtitles": "Отдели 1 конечных нулей вместе, не трогай нули в середине чисел.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "905×37=33485",
+      "explanation": "Два неполных произведения: 6335 и 27150. У второго больше разрядов, потому что это произведение на десятки.",
+      "check": null,
+      "visual_state": {
+        "kind": "column_digits",
+        "operator": "×",
+        "masks": [
+          "905",
+          "37",
+          "6335",
+          "27150",
+          "= 33485"
+        ]
+      },
+      "narration": "Два неполных произведения: 6335 и 27150. У второго больше разрядов, потому что это произведение на десятки.",
+      "subtitles": "Два неполных произведения: 6335 и 27150. У второго больше разрядов, потому что это произведение на десятки.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "33485×10=334850",
+      "explanation": "Верни конечные нули к полученному произведению.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Верни конечные нули к полученному произведению.",
+      "subtitles": "Верни конечные нули к полученному произведению.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 334850,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "9050=905×10; 37=37×1",
+      "905×37=33485",
+      "33485×10=334850"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 8050 × 36.",
+      "answer": 289800
+    },
+    {
+      "prompt": "Вычисли 7050 × 47.",
+      "answer": 331350
+    },
+    {
+      "prompt": "Вычисли 9050 × 36.",
+      "answer": 325800
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

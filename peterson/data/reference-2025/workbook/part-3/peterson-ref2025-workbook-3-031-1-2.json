@@ -1,0 +1,116 @@
+{
+  "id": "peterson-ref2025-workbook-3-031-1-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-17-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 31,
+  "exercise": "1.2",
+  "topic": "Во сколько раз выросла стоимость",
+  "type": "guided_practice",
+  "prompt_summary": "Составь свою задачу по данным: раньше — 6 штук по 70 ₽; потом — 4 штуки по 210 ₽. Найди, во сколько раз изменилась общая стоимость. В тетради добавь условие и вопрос.",
+  "hints": [
+    "Это стоимость до изменения.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "70×6=420 ₽",
+      "explanation": "Это стоимость до изменения.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это стоимость до изменения.",
+      "subtitles": "Это стоимость до изменения.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "210×4=840 ₽",
+      "explanation": "Это стоимость после изменения.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это стоимость после изменения.",
+      "subtitles": "Это стоимость после изменения.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "840:420=2",
+      "explanation": "По таблице сравниваем кратность, а не разность.",
+      "check": null,
+      "visual_state": null,
+      "narration": "По таблице сравниваем кратность, а не разность.",
+      "subtitles": "По таблице сравниваем кратность, а не разность.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 2,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Покупка",
+      "Цена единицы",
+      "Штук"
+    ],
+    "rows": [
+      [
+        "Было",
+        "70 ₽",
+        "6"
+      ],
+      [
+        "Стало",
+        "210 ₽",
+        "4"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "70×6=420 ₽",
+      "210×4=840 ₽",
+      "840:420=2"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Раньше 3 шт. по 60 ₽, потом 2 шт. по 180 ₽. Во сколько раз выросла сумма?",
+      "answer": 2
+    },
+    {
+      "prompt": "Раньше 5 шт. по 30 ₽, потом 3 шт. по 150 ₽. Во сколько раз выросла сумма?",
+      "answer": 3
+    },
+    {
+      "prompt": "Раньше 6 шт. по 50 ₽, потом 4 шт. по 150 ₽. Во сколько раз выросла сумма?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

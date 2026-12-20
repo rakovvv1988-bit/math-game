@@ -722,6 +722,158 @@
           "topic": "Общие буквы двух слов",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-021-7-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-022-1",
+          "page": 22,
+          "exercise": "1",
+          "topic": "Перестановка и группировка",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-022-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-022-2a",
+          "page": 22,
+          "exercise": "2а",
+          "topic": "Контрпримеры для вычитания",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-022-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-022-2b",
+          "page": 22,
+          "exercise": "2б",
+          "topic": "Контрпримеры для деления",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-022-2b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-022-3a",
+          "page": 22,
+          "exercise": "3а",
+          "topic": "Пересечения в любом порядке",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-022-3a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-022-3b",
+          "page": 22,
+          "exercise": "3б",
+          "topic": "Отметь пересечения овалов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-022-3b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-023-4",
+          "page": 23,
+          "exercise": "4",
+          "topic": "Запись свойств пересечения",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-023-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-023-5",
+          "page": 23,
+          "exercise": "5а–г",
+          "topic": "Удобные перестановки",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-023-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-023-6",
+          "page": 23,
+          "exercise": "6",
+          "topic": "Расход от недели к месяцу",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-023-6.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-023-7",
+          "page": 23,
+          "exercise": "7",
+          "topic": "Увеличение дневной нормы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-023-7.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-023-8-star-a",
+          "page": 23,
+          "exercise": "8*а",
+          "topic": "Три элемента и два в каждом множестве",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-023-8-star-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-023-8-star-b",
+          "page": 23,
+          "exercise": "8*б",
+          "topic": "Все три элемента в каждом множестве",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-023-8-star-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-024-1-1",
+          "page": 24,
+          "exercise": "1.1",
+          "topic": "Пересечение T и S",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-024-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-024-1-2-a",
+          "page": 24,
+          "exercise": "1.2а",
+          "topic": "Формула раскроя ткани",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-024-1-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-024-1-2-b",
+          "page": 24,
+          "exercise": "1.2б",
+          "topic": "Разность количеств через букву",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-024-1-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-024-1-3",
+          "page": 24,
+          "exercise": "1.3а–г",
+          "topic": "Сгруппируй удобные числа",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-024-1-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-024-1-4-star",
+          "page": 24,
+          "exercise": "1.4*",
+          "topic": "Номер области по форме и цвету",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-024-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-024-2-1",
+          "page": 24,
+          "exercise": "2.1",
+          "topic": "Треугольники разных цветов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-024-2-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-025-3",
+          "page": 25,
+          "exercise": "3",
+          "topic": "Сравнение буквенных выражений",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-025-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-025-4-star",
+          "page": 25,
+          "exercise": "4*",
+          "topic": "Рабочие, дни и число кустов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-025-4-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [
@@ -3429,6 +3581,318 @@
           "exercise": "9*",
           "topic": "Из км/ч в м/с",
           "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-025-9-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-1-1-a",
+          "page": 26,
+          "exercise": "1.1а",
+          "topic": "Умножение в столбик",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-1-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-1-1-b",
+          "page": 26,
+          "exercise": "1.1б",
+          "topic": "Умножение в столбик",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-1-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-1-2",
+          "page": 26,
+          "exercise": "1.2",
+          "topic": "Цена единицы, количество и сумма",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-1-3",
+          "page": 26,
+          "exercise": "1.3",
+          "topic": "Шесть переводов единиц",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-1-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-1-4-star",
+          "page": 26,
+          "exercise": "1.4*",
+          "topic": "Сдача за две покупки",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-2-1-a",
+          "page": 26,
+          "exercise": "2.1а",
+          "topic": "Умножение в столбик",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-2-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-026-2-1-b",
+          "page": 26,
+          "exercise": "2.1б",
+          "topic": "Умножение в столбик",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-026-2-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-027-3a",
+          "page": 27,
+          "exercise": "3а",
+          "topic": "Пять килограммов по одной цене",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-027-3a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-027-3b",
+          "page": 27,
+          "exercise": "3б",
+          "topic": "Цена одного пирожка",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-027-3b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-027-4",
+          "page": 27,
+          "exercise": "4",
+          "topic": "Два умножения перед сложением",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-027-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-027-5-star",
+          "page": 27,
+          "exercise": "5*",
+          "topic": "Собранные грибы до обмена",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-027-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-1",
+          "page": 28,
+          "exercise": "1",
+          "topic": "Отделяем конечные нули",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-2a",
+          "page": 28,
+          "exercise": "2а",
+          "topic": "Умножение с конечными нулями",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-2b",
+          "page": 28,
+          "exercise": "2б",
+          "topic": "Порядок умножения круглых чисел",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-2b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-3a",
+          "page": 28,
+          "exercise": "3а",
+          "topic": "Умножение с конечными нулями",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-3a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-3b",
+          "page": 28,
+          "exercise": "3б",
+          "topic": "Умножение с конечными нулями",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-3b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-3v",
+          "page": 28,
+          "exercise": "3в",
+          "topic": "Умножение с конечными нулями",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-3v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-028-4",
+          "page": 28,
+          "exercise": "4",
+          "topic": "Проволока на рёбра куба",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-028-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-029-1a",
+          "page": 29,
+          "exercise": "1а",
+          "topic": "Покупка по двум ценам",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-029-1a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-029-1b",
+          "page": 29,
+          "exercise": "1б",
+          "topic": "Цена одного ноутбука",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-029-1b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-029-2a",
+          "page": 29,
+          "exercise": "2а",
+          "topic": "Стоимость после повышения",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-029-2a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-029-2b",
+          "page": 29,
+          "exercise": "2б",
+          "topic": "Цена тетради через общую сумму",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-029-2b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-029-2v",
+          "page": 29,
+          "exercise": "2в",
+          "topic": "Остаток после покупки",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-029-2v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-030-3",
+          "page": 30,
+          "exercise": "3",
+          "topic": "Целые покупки на ограниченный бюджет",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-030-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-030-4",
+          "page": 30,
+          "exercise": "4",
+          "topic": "Столбик, уголок и вычитание",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-030-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-030-5",
+          "page": 30,
+          "exercise": "5а–з",
+          "topic": "Восемь переводов единиц",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-030-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-030-6",
+          "page": 30,
+          "exercise": "6",
+          "topic": "Разница в сутках и часах",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-030-6.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-030-7-star",
+          "page": 30,
+          "exercise": "7*",
+          "topic": "Пешком и на велосипеде",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-030-7-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-1-a",
+          "page": 31,
+          "exercise": "1.1а",
+          "topic": "Столбик и конечные нули",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-1-b",
+          "page": 31,
+          "exercise": "1.1б",
+          "topic": "Столбик и конечные нули",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-2",
+          "page": 31,
+          "exercise": "1.2",
+          "topic": "Во сколько раз выросла стоимость",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-3-a",
+          "page": 31,
+          "exercise": "1.3а",
+          "topic": "Стоимость марок и открыток",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-3-b",
+          "page": 31,
+          "exercise": "1.3б",
+          "topic": "Остаток после четырёх покупок",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-3-v",
+          "page": 31,
+          "exercise": "1.3в",
+          "topic": "Находим исходную сумму",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-3-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-1-4-star",
+          "page": 31,
+          "exercise": "1.4*",
+          "topic": "Увеличение площади квадрата",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-2-1-a",
+          "page": 31,
+          "exercise": "2.1а",
+          "topic": "Столбик и конечные нули",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-2-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-031-2-1-b",
+          "page": 31,
+          "exercise": "2.1б",
+          "topic": "Столбик и конечные нули",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-031-2-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-032-3",
+          "page": 32,
+          "exercise": "3",
+          "topic": "Увеличение площади зала",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-032-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-032-4-star",
+          "page": 32,
+          "exercise": "4*",
+          "topic": "Зеркальное число на счётчике",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-032-4-star.json",
           "reference_status": "independently_verified"
         },
         {
