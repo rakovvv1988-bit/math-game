@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-033-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-18-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 33,
+  "exercise": "2а",
+  "topic": "Разбиение чисел по длине записи",
+  "type": "guided_practice",
+  "prompt_summary": "B={3,8,12,35,80,206}. Разбей B на однозначные, двузначные и трёхзначные числа. Запиши группы в тетради.",
+  "hints": [
+    "Разделяем по длине записи.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "У 3 и 8 по одной цифре",
+      "explanation": "Разделяем по длине записи.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разделяем по длине записи.",
+      "subtitles": "Разделяем по длине записи.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12, 35 и 80 содержат две цифры; 206 — три",
+      "explanation": "Ни одно число не попадает одновременно в две части.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ни одно число не попадает одновременно в две части.",
+      "subtitles": "Ни одно число не попадает одновременно в две части.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Однозначные {3,8}.",
+      "Двузначные {12,35,80}.",
+      "Трёхзначные {206}."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "У 3 и 8 по одной цифре",
+      "12, 35 и 80 содержат две цифры; 206 — три"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько цифр в 206?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько двузначных чисел в B?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько однозначных чисел в B?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-18/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

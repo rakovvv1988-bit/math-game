@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-032-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-17-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 32,
+  "exercise": "2а",
+  "topic": "Свойства объединения",
+  "type": "guided_practice",
+  "prompt_summary": "Предложи буквенные записи для перестановки двух множеств при объединении и для группировки трёх. Объясни, почему они верны.",
+  "hints": [
+    "Набор всего, что есть хотя бы в одном из двух исходных множеств, не изменится.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "A∪B и B∪A",
+      "explanation": "Набор всего, что есть хотя бы в одном из двух исходных множеств, не изменится.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Набор всего, что есть хотя бы в одном из двух исходных множеств, не изменится.",
+      "subtitles": "Набор всего, что есть хотя бы в одном из двух исходных множеств, не изменится.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(A∪B)∪C и A∪(B∪C)",
+      "explanation": "Для каждого элемента достаточно принадлежности хотя бы одному из трёх множеств.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для каждого элемента достаточно принадлежности хотя бы одному из трёх множеств.",
+      "subtitles": "Для каждого элемента достаточно принадлежности хотя бы одному из трёх множеств.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "A∪B=B∪A.",
+      "(A∪B)∪C=A∪(B∪C).",
+      "Достаточно вхождения в одно из данных множеств, порядок или группировка не меняют результат."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "A∪B и B∪A",
+      "(A∪B)∪C и A∪(B∪C)"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько элементов в {1,2}∪{2,3}?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько в объединении {1}, {2}, {1,3}?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько в объединении {1,2}, {1,2}, {2}?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
