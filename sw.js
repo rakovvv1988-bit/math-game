@@ -5,6 +5,9 @@ self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
  let req=e.request
  if(!req.url.startsWith(root))return
+ // The Peterson section has its own narrower offline cache. Do not serve the root document in its place.
+ const path=new URL(req.url).pathname,section=new URL('peterson/',root).pathname
+ if(path===section.slice(0,-1)||path.startsWith(section))return
  let url=req.mode==='navigate'?root:req.url
  if(!files.includes(url))return
  e.respondWith((async()=>{let cache=await caches.open(version)
