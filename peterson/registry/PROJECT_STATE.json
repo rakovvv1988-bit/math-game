@@ -1,0 +1,14 @@
+{
+  "base_revision": "b1af1f7412ee4da186036048f20c85086ac6aa3b",
+  "stage": "isolated_preview",
+  "language": "ru",
+  "grade": 3,
+  "scope": "Петерсон · учебник-тетрадь и отдельная рабочая тетрадь",
+  "book_editions_verified": false,
+  "voice_approved": {
+    "max": false,
+    "alisa": false
+  },
+  "family_sync_verified": false,
+  "budget_rub": 0
+}
