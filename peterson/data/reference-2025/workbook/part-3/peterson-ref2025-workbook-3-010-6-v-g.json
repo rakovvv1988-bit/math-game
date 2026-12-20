@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-3-010-6-v-g",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-05-6); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 10,
+  "exercise": "6в, г",
+  "topic": "Сгруппируй вычитаемые",
+  "type": "guided_practice",
+  "prompt_summary": "Вычисли 517 − 88 − 212 и 263 − (79 + 163) удобным способом.",
+  "hints": [
+    "Два вычитаемых удобно сложить: вместе они образуют ровно три сотни.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "517 − (88 + 212) = 517 − 300 = 217",
+      "explanation": "Два вычитаемых удобно сложить: вместе они образуют ровно три сотни.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Два вычитаемых удобно сложить: вместе они образуют ровно три сотни.",
+      "subtitles": "Два вычитаемых удобно сложить: вместе они образуют ровно три сотни.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(263 − 163) − 79 = 100 − 79 = 21",
+      "explanation": "Из суммы в скобках можно вычитать её части в любом порядке. Начни с числа, которое даёт круглую разность.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из суммы в скобках можно вычитать её части в любом порядке. Начни с числа, которое даёт круглую разность.",
+      "subtitles": "Из суммы в скобках можно вычитать её части в любом порядке. Начни с числа, которое даёт круглую разность.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    217,
+    21
+  ],
+  "input": {
+    "labels": [
+      "Пункт в",
+      "Пункт г"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "517 − (88 + 212) = 517 − 300 = 217",
+      "(263 − 163) − 79 = 100 − 79 = 21"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 640 − 135 − 165.",
+      "answer": 340
+    },
+    {
+      "prompt": "Вычисли 452 − (73 + 352).",
+      "answer": 27
+    },
+    {
+      "prompt": "Вычисли 810 − 170 − 130.",
+      "answer": 510
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-5/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1310,6 +1310,126 @@
           "topic": "Цифра справа и увеличение числа",
           "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-007-4-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-008-1-a",
+          "page": 8,
+          "exercise": "1а",
+          "topic": "Путь как функция времени",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-008-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-008-1-b",
+          "page": 8,
+          "exercise": "1б",
+          "topic": "Движение с постоянной скоростью на луче",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-008-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-008-2",
+          "page": 8,
+          "exercise": "2",
+          "topic": "Скорость на фиксированном маршруте",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-008-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-008-3",
+          "page": 8,
+          "exercise": "3",
+          "topic": "Путь при разных скоростях за 6 часов",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-008-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-008-4-star",
+          "page": 8,
+          "exercise": "4*",
+          "topic": "Группировка цифр и расстановка действий",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-008-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-009-1-a",
+          "page": 9,
+          "exercise": "1а",
+          "topic": "Направление движения и время",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-009-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-009-1-b",
+          "page": 9,
+          "exercise": "1б",
+          "topic": "Путь и расстояния до двух точек",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-009-1-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-009-1-v",
+          "page": 9,
+          "exercise": "1в",
+          "topic": "Три зависимости от времени",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-009-1-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-009-2",
+          "page": 9,
+          "exercise": "2",
+          "topic": "Время на неизменной дистанции",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-009-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-009-3",
+          "page": 9,
+          "exercise": "3",
+          "topic": "Хватит ли времени на дорогу",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-009-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-010-4",
+          "page": 10,
+          "exercise": "4",
+          "topic": "Оставшееся время и путь",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-010-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-010-5",
+          "page": 10,
+          "exercise": "5",
+          "topic": "Порядок действий с многозначными числами",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-010-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-010-6-a-b",
+          "page": 10,
+          "exercise": "6а, б",
+          "topic": "Удобная группировка слагаемых",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-010-6-a-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-010-6-v-g",
+          "page": 10,
+          "exercise": "6в, г",
+          "topic": "Сгруппируй вычитаемые",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-010-6-v-g.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-3-010-7-star",
+          "page": 10,
+          "exercise": "7*",
+          "topic": "Разложение суммы на доли",
+          "path": "data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-010-7-star.json",
+          "reference_status": "independently_verified"
         }
       ]
     }
