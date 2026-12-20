@@ -1,7 +1,7 @@
 // Static school demo. This is not authentication: the public code just opens a sample.
 const DEMO_PASSWORD = '12345';
 export const SCHOOL_QUESTIONS = Object.freeze([
-  Object.freeze({ prompt:'Выбери букву, чтобы получилось слово «лы_и».', options:Object.freeze(['ы','и']), correct:1, word:'лыжи', rule:'В сочетаниях ЖИ и ШИ пишем И.' }),
+  Object.freeze({ prompt:'Выбери букву, чтобы получилось слово «лыж_».', options:Object.freeze(['ы','и']), correct:1, word:'лыжи', rule:'В сочетаниях ЖИ и ШИ пишем И.' }),
   Object.freeze({ prompt:'Выбери букву, чтобы получилось слово «ч_шка».', options:Object.freeze(['а','я']), correct:0, word:'чашка', rule:'В сочетаниях ЧА и ЩА пишем А.' }),
   Object.freeze({ prompt:'Выбери букву, чтобы получилось слово «щ_ка».', options:Object.freeze(['ю','у']), correct:1, word:'щука', rule:'В сочетаниях ЧУ и ЩУ пишем У.' }),
 ]);
@@ -25,7 +25,7 @@ export function mountSchoolDemo(doc) {
       !['student','parent'].every(role => roleButtons.some(button => button.dataset.schoolRole === role))) return;
 
   // Everything here lives only in this page instance, including nickname and results.
-  let entered = false, position = 0, results = [];
+  let entered = false, position = 0, results = [], renderToken = 0;
   const node = (tag, text = '') => {
     const out = doc.createElement(tag);
     if (text) out.textContent = text;
@@ -57,6 +57,7 @@ export function mountSchoolDemo(doc) {
     }
   }
   function drawPractice(moveFocus = false) {
+    const token = ++renderToken;
     const question = SCHOOL_QUESTIONS[position];
     practice.replaceChildren();
     if (!question) {
@@ -64,6 +65,7 @@ export function mountSchoolDemo(doc) {
       const score = node('p','Верно с первого ответа: ' + results.filter(item => item.correct).length + ' из ' + SCHOOL_QUESTIONS.length + '.');
       const replay = button('Пройти заново','school-ru-check');
       replay.addEventListener('click', () => {
+        if (!entered || token !== renderToken) return;
         position = 0;
         results = [];
         updateStats();
@@ -101,7 +103,7 @@ export function mountSchoolDemo(doc) {
     const next = button(position + 1 === SCHOOL_QUESTIONS.length ? 'Показать итог' : 'Следующее задание','school-ru-next');
     next.hidden = true;
     check.addEventListener('click', () => {
-      if (!entered || check.hidden) return;
+      if (!entered || token !== renderToken || check.hidden) return;
       if (picked < 0) {
         recap.textContent = 'Сначала выбери букву.';
         focus(inputs[0]);
@@ -118,7 +120,7 @@ export function mountSchoolDemo(doc) {
       focus(recap);
     });
     next.addEventListener('click',() => {
-      if (!entered || next.hidden) return;
+      if (!entered || token !== renderToken || next.hidden) return;
       // Guard against queued extra clicks on the previous question.
       next.hidden = true;
       position++;
@@ -167,6 +169,7 @@ export function mountSchoolDemo(doc) {
   logout.addEventListener('click', () => {
     if (!entered) return;
     entered = false;
+    renderToken++;
     position = 0;
     results = [];
     practice.replaceChildren();
