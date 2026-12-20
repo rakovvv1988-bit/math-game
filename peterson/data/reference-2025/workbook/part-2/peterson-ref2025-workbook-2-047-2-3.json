@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-2-047-2-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 28. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 47,
+  "exercise": "2.3",
+  "topic": "Размен часа перед вычитанием",
+  "type": "reference_exercise",
+  "prompt_summary": "Вычисли 7 ч 26 мин − 3 ч 52 мин + 1 ч 46 мин.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "7 ч 26 мин = 6 ч 86 мин",
+      "explanation": "Разменяй один час.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Разменяй один час.",
+      "subtitles": "Разменяй один час.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6 ч 86 мин − 3 ч 52 мин = 3 ч 34 мин",
+      "explanation": "Сначала вычитание, поскольку сложение и вычитание одной ступени.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала вычитание, поскольку сложение и вычитание одной ступени.",
+      "subtitles": "Сначала вычитание, поскольку сложение и вычитание одной ступени.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 ч 34 мин + 1 ч 46 мин = 4 ч 80 мин = 5 ч 20 мин",
+      "explanation": "В восьмидесяти минутах один полный час и двадцать минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В восьмидесяти минутах один полный час и двадцать минут.",
+      "subtitles": "В восьмидесяти минутах один полный час и двадцать минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    5,
+    20
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Часы",
+      "Минуты"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "7 ч 26 мин = 6 ч 86 мин",
+      "6 ч 86 мин − 3 ч 52 мин = 3 ч 34 мин",
+      "3 ч 34 мин + 1 ч 46 мин = 4 ч 80 мин = 5 ч 20 мин"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "7 ч 26 мин = 6 ч 86 мин",
+      "6 ч 86 мин − 3 ч 52 мин = 3 ч 34 мин",
+      "3 ч 34 мин + 1 ч 46 мин = 4 ч 80 мин = 5 ч 20 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "6 ч 20 мин − 2 ч 45 мин. Сколько полных часов?",
+      "answer": 3
+    },
+    {
+      "prompt": "3 ч 35 мин + 2 ч 40 мин. Сколько минут сверх полных часов?",
+      "answer": 15
+    },
+    {
+      "prompt": "3 ч 34 мин. Сколько это минут?",
+      "answer": 214
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-28/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

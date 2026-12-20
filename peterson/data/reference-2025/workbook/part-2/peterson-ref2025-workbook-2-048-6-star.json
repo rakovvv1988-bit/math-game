@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-2-048-6-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 29. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 48,
+  "exercise": "6*",
+  "topic": "Последняя среда января",
+  "type": "reference_exercise",
+  "prompt_summary": "В этом январе 1-е число приходится на среду. Какого числа будет последняя среда месяца?",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "1, 8, 15, 22, 29",
+      "explanation": "Отсчитывай по семь от первой среды.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отсчитывай по семь от первой среды.",
+      "subtitles": "Отсчитывай по семь от первой среды.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "29 + 7 = 36 > 31",
+      "explanation": "Следующая среда уже вне января, поэтому последняя приходится на двадцать девятое.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Следующая среда уже вне января, поэтому последняя приходится на двадцать девятое.",
+      "subtitles": "Следующая среда уже вне января, поэтому последняя приходится на двадцать девятое.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 29,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "1, 8, 15, 22, 29",
+      "29 + 7 = 36 > 31"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "1, 8, 15, 22, 29",
+      "29 + 7 = 36 > 31"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Если 2-е число — пятница, какого числа следующая пятница?",
+      "answer": 9
+    },
+    {
+      "prompt": "Сколько суток между 8 и 29 января?",
+      "answer": 21
+    },
+    {
+      "prompt": "Остаток от 31 при делении на семь?",
+      "answer": 3
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-29/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "peterson-ref2025-workbook-1-004-4-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-00-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 4,
+  "exercise": "4.1",
+  "topic": "Сравнение чисел",
+  "type": "guided_practice",
+  "prompt_summary": "Подбери знак в четырёх парах: 7 и 416; 304 и 95; 642 и 624; 0 и 51.",
+  "hints": [
+    "При разных разрядностях больше положительное число с большим количеством цифр.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "7 < 416; 304 > 95",
+      "explanation": "При разных разрядностях больше положительное число с большим количеством цифр.",
+      "check": null,
+      "visual_state": null,
+      "narration": "При разных разрядностях больше положительное число с большим количеством цифр.",
+      "subtitles": "При разных разрядностях больше положительное число с большим количеством цифр.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "642 > 624; 0 < 51",
+      "explanation": "При равных сотнях сравни десятки. Ноль меньше любого положительного числа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "При равных сотнях сравни десятки. Ноль меньше любого положительного числа.",
+      "subtitles": "При равных сотнях сравни десятки. Ноль меньше любого положительного числа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    "<",
+    ">",
+    ">",
+    "<"
+  ],
+  "input": {
+    "labels": [
+      "7 и 416",
+      "304 и 95",
+      "642 и 624",
+      "0 и 51"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "7 < 416; 304 > 95",
+      "642 > 624; 0 < 51"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сравни 63 и 168.",
+      "answer": "<"
+    },
+    {
+      "prompt": "Сравни 502 и 498.",
+      "answer": ">"
+    },
+    {
+      "prompt": "Сравни 300 и 300.",
+      "answer": "="
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-2-prt-4/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

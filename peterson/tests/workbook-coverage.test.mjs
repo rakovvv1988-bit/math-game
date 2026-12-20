@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {workbookCoverage,createWorkbookGrid,pageMove,WORKBOOK_PAGES} from '../components/workbook-coverage.mjs';
+import {workbookCoverage,referenceWorkbookCoverage,createWorkbookGrid,pageMove,WORKBOOK_PAGES} from '../components/workbook-coverage.mjs';
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
 const record=(p,page,q='1')=>({page,id:'peterson-workbook-'+p+'-'+page+'-'+q,path:'data/workbook/part-'+p+'/sample-'+page+'-'+q+'.json'});
 const manifest={books:{workbook:{1:[record(1,6),record(1,6,'2'),record(1,6),record(1,64),record(1,65),null,{...record(1,27),path:'../../fake.json'},record(2,30)],2:[record(2,14)],3:[]},textbook:{1:[{page:5}]}}};
@@ -30,4 +30,44 @@ g.update('workbook',2,14);eq(button()[13].attrs['aria-current'],'page');eq(butto
 g.update('workbook',2,74);eq(button().filter(x=>x.attrs['aria-current']).length,0);eq(button()[0].attrs.tabindex,'0');eq(g.panel.textContent.includes('выбрана через поле страницы'),true);
 g.update('textbook',2,14);eq(g.panel.hidden,true);
 g.update('workbook',3,1);eq(g.panel.hidden,false);eq(button()[0].textContent,'1—');
+
+const refRecord=(p,page,q='1')=>{
+ const id='peterson-ref2025-workbook-'+p+'-'+page+'-'+q;
+ return {page,id,path:'data/reference-2025/workbook/part-'+p+'/'+id+'.json',exercise:q,reference_status:'independently_verified'};
+};
+const refs={version:1,books:{workbook:{
+ 1:[refRecord(1,6),refRecord(1,30),refRecord(1,30),refRecord(1,30,'2'),refRecord(1,65),null,
+    {...refRecord(1,1),reference_status:'held'}, {...refRecord(1,2),path:'../../x.json'}],
+ 2:[refRecord(2,27),refRecord(2,27,'2'),refRecord(3,27,'wrong-part')],
+ 3:[refRecord(3,5)]
+}}};
+const rc=referenceWorkbookCoverage(refs);
+eq([rc[1].cards,rc[1].coveredPages,rc[1].counts[30]],[3,2,2]);
+eq([rc[2].cards,rc[2].coveredPages,rc[2].counts[27]],[2,1,2]);
+eq([rc[3].cards,rc[3].coveredPages,rc[3].counts[5]],[1,1,1]);
+eq(rc[1].counts.slice(1,3),[0,0]);eq(referenceWorkbookCoverage(null)[1].cards,0);
+eq(referenceWorkbookCoverage({...refs,version:2})[1].cards,0);eq(workbookCoverage(refs)[1].cards,0);
+const visits=[],both=createWorkbookGrid({E,manifest,referenceManifest:refs,onPage:p=>{visits.push(p);both.update('workbook',lastPart,p)}});
+let lastPart=1;
+const b=page=>flat(both.panel).filter(a=>a.tag==='button')[page-1];
+both.update('workbook',1,30);
+eq(b(30).textContent,'30Р');eq(b(30).attrs.class,'coverage-page coverage-reference');
+eq(b(30).attrs['aria-label'],'Страница 30; пока нет проверенных карточек 2026; 2 справочные карточки 2025');
+eq(b(6).textContent,'6✓ Р');eq(b(6).attrs.class,'coverage-page coverage-ready');
+eq(b(6).attrs['aria-label'],'Страница 6; 2 проверенные карточки издания 2026; 1 справочная карточка 2025');
+eq(b(64).textContent,'64✓');eq(b(1).textContent,'1—');eq(b(30).attrs['aria-current'],'page');
+eq(both.panel.textContent.includes('2026 · Часть 1: 3 карт. · 2/64 стр.'),true);
+eq(both.panel.textContent.includes('2025 · Часть 1: 3 карт. · 2/64 стр.'),true);
+eq(both.panel.textContent.includes('сверь их с тетрадью'),true);
+eq(flat(both.panel).find(e=>e.tag==='a').attrs.href,'#peterson-selected-exercises');
+const before=b(30);let handled=false;
+b(30).handlers.keydown({key:'ArrowRight',preventDefault:()=>{handled=true}});eq(handled,true);eq(b(31).focused,true);
+b(30).handlers.click();eq(visits,[30]);eq(b(30),before);eq(b(30).attrs.tabindex,'0');
+lastPart=2;both.update('workbook',2,27);eq(b(27).textContent,'27Р');eq(b(14).textContent,'14✓');eq(b(30).textContent,'30—');
+lastPart=3;both.update('workbook',3,5);eq(b(5).textContent,'5Р');eq(b(5).attrs['aria-current'],'page');
+both.update('textbook',3,5);eq(both.panel.hidden,true);
+both.update('workbook',3,80);eq(both.panel.hidden,false);eq(b(1).attrs.tabindex,'0');eq(b(5).attrs['aria-current'],undefined);
+eq(both.panel.textContent.includes('выбрана через поле страницы'),true);
+const bare=createWorkbookGrid({E,manifest,referenceManifest:{version:1},onPage:()=>{}});
+bare.update('workbook',3,5);eq(flat(bare.panel).filter(x=>x.attrs.class==='coverage-count coverage-count-reference').length,0);
 console.log(n+' проверок сетки рабочей тетради прошли');

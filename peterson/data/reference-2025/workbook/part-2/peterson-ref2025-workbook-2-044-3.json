@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-2-044-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 26. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 44,
+  "exercise": "3",
+  "topic": "Из минут в секунды",
+  "type": "reference_exercise",
+  "prompt_summary": "Мультфильм шёл с 18:15 до 18:35. Найди продолжительность в секундах.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "35 − 15 = 20 мин",
+      "explanation": "Час не менялся, поэтому вычти показания минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Час не менялся, поэтому вычти показания минут.",
+      "subtitles": "Час не менялся, поэтому вычти показания минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "20 × 60 = 1 200 с",
+      "explanation": "Теперь переведи двадцать минут в секунды. Именно секунды нужны в ответе.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Теперь переведи двадцать минут в секунды. Именно секунды нужны в ответе.",
+      "subtitles": "Теперь переведи двадцать минут в секунды. Именно секунды нужны в ответе.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 1200,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "35 − 15 = 20 мин",
+      "20 × 60 = 1 200 с"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "35 − 15 = 20 мин",
+      "20 × 60 = 1 200 с"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "9 минут — сколько секунд?",
+      "answer": 540
+    },
+    {
+      "prompt": "Фильм шёл с 12:07 до 12:25. Сколько секунд?",
+      "answer": 1080
+    },
+    {
+      "prompt": "530 секунд. Сколько полных минут?",
+      "answer": 8
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-26/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

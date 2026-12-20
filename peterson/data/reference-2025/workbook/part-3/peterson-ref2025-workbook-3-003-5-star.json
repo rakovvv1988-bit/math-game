@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-3-003-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-01-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 3,
+  "exercise": "5*",
+  "topic": "Половина части целого",
+  "type": "guided_practice",
+  "prompt_summary": "Какую долю целого получим, если возьмём половину одной трети?",
+  "hints": [
+    "Раздели целое на три одинаковых части.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "3 × 2 = 6 равных частей",
+      "explanation": "Раздели целое на три одинаковых части. Теперь каждую треть мысленно разрежь пополам: всего станет шесть одинаковых долей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели целое на три одинаковых части. Теперь каждую треть мысленно разрежь пополам: всего станет шесть одинаковых долей.",
+      "subtitles": "Раздели целое на три одинаковых части. Теперь каждую треть мысленно разрежь пополам: всего станет шесть одинаковых долей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Половина трети = 1/6",
+      "explanation": "Мы берём только одну из этих шести частей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Мы берём только одну из этих шести частей.",
+      "subtitles": "Мы берём только одну из этих шести частей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "number",
+    "value": "1/6"
+  },
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "выбранная доля",
+      "вторая половина трети",
+      "остальные четыре доли"
+    ],
+    "values": [
+      1,
+      1,
+      4
+    ],
+    "total": 6
+  },
+  "notebook": {
+    "lines": [
+      "3 × 2 = 6 равных частей",
+      "Половина трети = 1/6"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какую долю целого составляет половина четверти?",
+      "answer": {
+        "type": "number",
+        "value": "1/8"
+      }
+    },
+    {
+      "prompt": "Какую долю целого составляет треть половины?",
+      "answer": {
+        "type": "number",
+        "value": "1/6"
+      }
+    },
+    {
+      "prompt": "Какую долю целого составляет половина пятой части?",
+      "answer": {
+        "type": "number",
+        "value": "1/10"
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-1/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

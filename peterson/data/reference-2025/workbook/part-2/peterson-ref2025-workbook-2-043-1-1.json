@@ -1,0 +1,168 @@
+{
+  "id": "peterson-ref2025-workbook-2-043-1-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 26. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 43,
+  "exercise": "1.1",
+  "topic": "Часы, секунды, сутки",
+  "type": "reference_exercise",
+  "prompt_summary": "Переведи шесть величин. Когда нужны две единицы, запиши оба числа.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "5 × 60 = 300 мин",
+      "explanation": "Умножь число часов на шестьдесят.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Умножь число часов на шестьдесят.",
+      "subtitles": "Умножь число часов на шестьдесят.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "12 × 60 = 720 с",
+      "explanation": "В каждой минуте шестьдесят секунд.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждой минуте шестьдесят секунд.",
+      "subtitles": "В каждой минуте шестьдесят секунд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 × 24 + 7 = 79 ч",
+      "explanation": "Сначала переведи полные сутки в часы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала переведи полные сутки в часы.",
+      "subtitles": "Сначала переведи полные сутки в часы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "450 = 7 × 60 + 30",
+      "explanation": "Из четырёхсот пятидесяти минут получаются семь часов и тридцать минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из четырёхсот пятидесяти минут получаются семь часов и тридцать минут.",
+      "subtitles": "Из четырёхсот пятидесяти минут получаются семь часов и тридцать минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "340 = 5 × 60 + 40",
+      "explanation": "В трёхстах сорока секундах пять минут и сорок секунд.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В трёхстах сорока секундах пять минут и сорок секунд.",
+      "subtitles": "В трёхстах сорока секундах пять минут и сорок секунд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 × 60 + 56 = 176 мин",
+      "explanation": "Два часа дают сто двадцать минут; добавь остальные.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Два часа дают сто двадцать минут; добавь остальные.",
+      "subtitles": "Два часа дают сто двадцать минут; добавь остальные.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    300,
+    720,
+    79,
+    7,
+    30,
+    5,
+    40,
+    176
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "5 ч → мин",
+      "12 мин → с",
+      "3 сут. 7 ч → ч",
+      "450 мин → полные часы",
+      "450 мин → остаются минуты",
+      "340 с → полные минуты",
+      "340 с → остаются секунды",
+      "2 ч 56 мин → мин"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "5 × 60 = 300 мин",
+      "12 × 60 = 720 с",
+      "3 × 24 + 7 = 79 ч",
+      "450 = 7 × 60 + 30",
+      "340 = 5 × 60 + 40",
+      "2 × 60 + 56 = 176 мин"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "5 × 60 = 300 мин",
+      "12 × 60 = 720 с",
+      "3 × 24 + 7 = 79 ч",
+      "450 = 7 × 60 + 30",
+      "340 = 5 × 60 + 40",
+      "2 × 60 + 56 = 176 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Два часа и 12 минут, сколько минут?",
+      "answer": 132
+    },
+    {
+      "prompt": "Остаток секунд после выделения минут из 375 с?",
+      "answer": 15
+    },
+    {
+      "prompt": "Три суток и два часа, сколько часов?",
+      "answer": 74
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-26/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

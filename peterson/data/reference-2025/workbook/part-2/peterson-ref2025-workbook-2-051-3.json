@@ -1,0 +1,126 @@
+{
+  "id": "peterson-ref2025-workbook-2-051-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 32. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 51,
+  "exercise": "3",
+  "topic": "Три равенства из одного сравнения",
+  "type": "reference_exercise",
+  "prompt_summary": "Запиши по три равенства для четырёх связей: x больше 5 на 3; 9 меньше y на 4; k вдвое меньше m; m в шесть раз больше n.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "x = 5 + 3; x − 5 = 3; x − 3 = 5",
+      "explanation": "Убедись, что во всех вариантах x больше.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Убедись, что во всех вариантах x больше.",
+      "subtitles": "Убедись, что во всех вариантах x больше.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "y = 9 + 4; y − 9 = 4; y − 4 = 9",
+      "explanation": "Теперь больше y; прибавляем разницу к девяти.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Теперь больше y; прибавляем разницу к девяти.",
+      "subtitles": "Теперь больше y; прибавляем разницу к девяти.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "m = 2 × k; k = m : 2; m : k = 2",
+      "explanation": "Третья запись имеет смысл, когда k не ноль.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Третья запись имеет смысл, когда k не ноль.",
+      "subtitles": "Третья запись имеет смысл, когда k не ноль.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "m = 6 × n; n = m : 6; m : n = 6",
+      "explanation": "Третья запись имеет смысл, когда n не ноль.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Третья запись имеет смысл, когда n не ноль.",
+      "subtitles": "Третья запись имеет смысл, когда n не ноль.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "В каждом пункте есть три равносильных для ненулевых величин записи.",
+      "Знаки не перепутаны: х и y больше соответствующих известных чисел, m больше k и n.",
+      "При делении на букву она не равна нулю."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "x = 5 + 3; x − 5 = 3; x − 3 = 5",
+      "y = 9 + 4; y − 9 = 4; y − 4 = 9",
+      "m = 2 × k; k = m : 2; m : k = 2",
+      "m = 6 × n; n = m : 6; m : n = 6"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "x = 5 + 3; x − 5 = 3; x − 3 = 5",
+      "y = 9 + 4; y − 9 = 4; y − 4 = 9",
+      "m = 2 × k; k = m : 2; m : k = 2",
+      "m = 6 × n; n = m : 6; m : n = 6"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "x больше 7 на 4. Чему равно x?",
+      "answer": 11
+    },
+    {
+      "prompt": "8 вдвое меньше m. Чему равно m?",
+      "answer": 16
+    },
+    {
+      "prompt": "36 в 6 раз больше n. Чему равно n?",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-32/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

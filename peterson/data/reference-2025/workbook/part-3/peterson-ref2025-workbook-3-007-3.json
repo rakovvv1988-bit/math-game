@@ -1,0 +1,113 @@
+{
+  "id": "peterson-ref2025-workbook-3-007-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-03-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 7,
+  "exercise": "3",
+  "topic": "Один маршрут, разное время",
+  "type": "guided_practice",
+  "prompt_summary": "Машина проходит маршрут за 2 часа при 54 км/ч. На том же маршруте квадроцикл едет 3 часа. Найди его скорость.",
+  "hints": [
+    "Длина одного и того же маршрута одинакова для двух участников.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "54 × 2 = 108 км",
+      "explanation": "Длина одного и того же маршрута одинакова для двух участников.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Длина одного и того же маршрута одинакова для двух участников.",
+      "subtitles": "Длина одного и того же маршрута одинакова для двух участников.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "108 : 3 = 36 км/ч",
+      "explanation": "Раздели общий путь на три часа движения квадроцикла.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели общий путь на три часа движения квадроцикла.",
+      "subtitles": "Раздели общий путь на три часа движения квадроцикла.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "36 × 3 = 108 км",
+      "explanation": "Обратная проверка приводит к тому же расстоянию.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Обратная проверка приводит к тому же расстоянию.",
+      "subtitles": "Обратная проверка приводит к тому же расстоянию.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 36,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "Время, ч",
+      "Известная величина"
+    ],
+    "rows": [
+      [
+        2,
+        "54 км/ч"
+      ],
+      [
+        3,
+        "та же длина пути"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "54 × 2 = 108 км",
+      "108 : 3 = 36 км/ч",
+      "36 × 3 = 108 км"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Машина ехала 2 ч при 60 км/ч. Велосипедист затратил 6 ч. Какова его скорость?",
+      "answer": 20
+    },
+    {
+      "prompt": "Машина ехала 3 ч при 45 км/ч. Другой участник затратил 5 ч. Какова его скорость?",
+      "answer": 27
+    },
+    {
+      "prompt": "Машина ехала 2 ч при 72 км/ч. На мотоцикле путь занял 3 ч. Какова его скорость?",
+      "answer": 48
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-3/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-003-4-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-01-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 3,
+  "exercise": "4а",
+  "topic": "Уравнение с неизвестным делителем",
+  "type": "guided_practice",
+  "prompt_summary": "Найди x: 39 : (4 × x − 25) = 13.",
+  "hints": [
+    "Скобки целиком обозначают делитель.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "4 × x − 25 = 39 : 13 = 3",
+      "explanation": "Скобки целиком обозначают делитель. Чтобы его получить, делимое разделим на частное.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Скобки целиком обозначают делитель. Чтобы его получить, делимое разделим на частное.",
+      "subtitles": "Скобки целиком обозначают делитель. Чтобы его получить, делимое разделим на частное.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4 × x = 28; x = 28 : 4 = 7",
+      "explanation": "Прибавь обратно двадцать пять. Потом раздели обе части на четыре.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прибавь обратно двадцать пять. Потом раздели обе части на четыре.",
+      "subtitles": "Прибавь обратно двадцать пять. Потом раздели обе части на четыре.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "39 : (4 × 7 − 25) = 39 : 3 = 13",
+      "explanation": "Подстановка сохраняет исходное равенство и не создаёт нулевого делителя.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Подстановка сохраняет исходное равенство и не создаёт нулевого делителя.",
+      "subtitles": "Подстановка сохраняет исходное равенство и не создаёт нулевого делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 7,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "4 × x − 25 = 39 : 13 = 3",
+      "4 × x = 28; x = 28 : 4 = 7",
+      "39 : (4 × 7 − 25) = 39 : 3 = 13"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди x: 42 : (3 × x − 8) = 6.",
+      "answer": 5
+    },
+    {
+      "prompt": "Найди x: 28 : (3 × x − 5) = 4.",
+      "answer": 4
+    },
+    {
+      "prompt": "Найди x: 54 : (2 × x − 3) = 6.",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-1/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

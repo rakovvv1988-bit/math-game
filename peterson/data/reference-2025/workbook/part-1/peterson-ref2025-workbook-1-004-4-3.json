@@ -1,0 +1,94 @@
+{
+  "id": "peterson-ref2025-workbook-1-004-4-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-00-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 4,
+  "exercise": "4.3",
+  "topic": "Сумма и разность двух количеств",
+  "type": "guided_practice",
+  "prompt_summary": "Утром принесли 32 ведра воды, после обеда на 4 ведра меньше. Сколько принесли за день?",
+  "hints": [
+    "Послеобеденное число отличается от утреннего на четыре в меньшую сторону.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "32 − 4 = 28",
+      "explanation": "Послеобеденное число отличается от утреннего на четыре в меньшую сторону.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Послеобеденное число отличается от утреннего на четыре в меньшую сторону.",
+      "subtitles": "Послеобеденное число отличается от утреннего на четыре в меньшую сторону.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "32 + 28 = 60",
+      "explanation": "Теперь складываем два количества, а не число вёдер и разницу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Теперь складываем два количества, а не число вёдер и разницу.",
+      "subtitles": "Теперь складываем два количества, а не число вёдер и разницу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 60,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": {
+    "kind": "bar_model",
+    "labels": [
+      "до обеда",
+      "после обеда"
+    ],
+    "values": [
+      32,
+      28
+    ],
+    "total": 60
+  },
+  "notebook": {
+    "lines": [
+      "32 − 4 = 28",
+      "32 + 28 = 60"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Утром 29 вёдер, позже на 5 меньше. Сколько всего?",
+      "answer": 53
+    },
+    {
+      "prompt": "Утром 34, позже на 2 меньше. Сколько всего?",
+      "answer": 66
+    },
+    {
+      "prompt": "Утром 20, позже на 3 меньше. Сколько всего?",
+      "answer": 37
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-2-prt-4/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

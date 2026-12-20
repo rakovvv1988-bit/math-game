@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-3-004-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-02-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 4,
+  "exercise": "2",
+  "topic": "Формула пути на числовом луче",
+  "type": "guided_practice",
+  "prompt_summary": "Пешеход проходит 4 км за каждый час. Укажи путь через один, два, три, четыре и пять часов. В тетради запиши правило для t часов и для произвольной скорости.",
+  "hints": [
+    "Каждый час добавляет одинаковые четыре километра.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "0 → 4 → 8 → 12 → 16 → 20",
+      "explanation": "Каждый час добавляет одинаковые четыре километра.",
+      "check": null,
+      "visual_state": {
+        "kind": "number_line",
+        "points": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ]
+      },
+      "narration": "Каждый час добавляет одинаковые четыре километра.",
+      "subtitles": "Каждый час добавляет одинаковые четыре километра.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "s = 4 × t; в общем виде s = v × t",
+      "explanation": "Расстояние за один час умножаем на число таких часов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Расстояние за один час умножаем на число таких часов.",
+      "subtitles": "Расстояние за один час умножаем на число таких часов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "input": {
+    "labels": [
+      "За 1 ч",
+      "За 2 ч",
+      "За 3 ч",
+      "За 4 ч",
+      "За 5 ч"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "0 → 4 → 8 → 12 → 16 → 20",
+      "s = 4 × t; в общем виде s = v × t"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "При 6 км/ч сколько километров пройдут за 4 ч?",
+      "answer": 24
+    },
+    {
+      "prompt": "При 5 км/ч сколько километров пройдут за 3 ч?",
+      "answer": 15
+    },
+    {
+      "prompt": "При 8 км/ч сколько километров пройдут за 2 ч?",
+      "answer": 16
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-2/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

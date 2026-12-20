@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-2-043-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 26. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 43,
+  "exercise": "1.4*",
+  "topic": "Пять поездок туда и обратно",
+  "type": "reference_exercise",
+  "prompt_summary": "Время пути в одну сторону: 5 лет 3 месяца. Найди время пяти поездок туда и обратно.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "5 × 2 = 10",
+      "explanation": "В каждой поездке два одинаковых отрезка пути; всего десять отрезков.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждой поездке два одинаковых отрезка пути; всего десять отрезков.",
+      "subtitles": "В каждой поездке два одинаковых отрезка пути; всего десять отрезков.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "10 × 5 лет + 10 × 3 месяца = 50 лет 30 месяцев",
+      "explanation": "Годы и месяцы можно умножить отдельно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Годы и месяцы можно умножить отдельно.",
+      "subtitles": "Годы и месяцы можно умножить отдельно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30 месяцев = 2 года 6 месяцев; итог 52 года 6 месяцев",
+      "explanation": "За каждые двенадцать месяцев добавляем год.",
+      "check": null,
+      "visual_state": null,
+      "narration": "За каждые двенадцать месяцев добавляем год.",
+      "subtitles": "За каждые двенадцать месяцев добавляем год.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    52,
+    6
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Полные годы",
+      "Оставшиеся месяцы"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "5 × 2 = 10",
+      "10 × 5 лет + 10 × 3 месяца = 50 лет 30 месяцев",
+      "30 месяцев = 2 года 6 месяцев; итог 52 года 6 месяцев"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "5 × 2 = 10",
+      "10 × 5 лет + 10 × 3 месяца = 50 лет 30 месяцев",
+      "30 месяцев = 2 года 6 месяцев; итог 52 года 6 месяцев"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Три поездки туда и обратно: сколько отрезков?",
+      "answer": 6
+    },
+    {
+      "prompt": "Сколько полных лет в 31 месяце?",
+      "answer": 2
+    },
+    {
+      "prompt": "Сколько месяцев составляют 2 года 5 месяцев?",
+      "answer": 29
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-26/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

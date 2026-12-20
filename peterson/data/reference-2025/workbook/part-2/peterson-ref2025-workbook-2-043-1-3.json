@@ -1,0 +1,110 @@
+{
+  "id": "peterson-ref2025-workbook-2-043-1-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 26. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 43,
+  "exercise": "1.3",
+  "topic": "Сколько времени прошло",
+  "type": "reference_exercise",
+  "prompt_summary": "Матчи начались в 11:25 и закончились в 19:40. Найди суммарное время. Запиши часы и минуты отдельно.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "11:25 → 19:40",
+      "explanation": "Переведи каждое показание в минуты от начала суток.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переведи каждое показание в минуты от начала суток.",
+      "subtitles": "Переведи каждое показание в минуты от начала суток.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1180 − 685 = 495 мин",
+      "explanation": "Из времени конца вычти время начала.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Из времени конца вычти время начала.",
+      "subtitles": "Из времени конца вычти время начала.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "495 мин = 8 ч 15 мин",
+      "explanation": "Отдели группы по шестьдесят минут от остатка.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Отдели группы по шестьдесят минут от остатка.",
+      "subtitles": "Отдели группы по шестьдесят минут от остатка.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    8,
+    15
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Часы",
+      "Минуты"
+    ]
+  },
+  "visualization": {
+    "kind": "sequence",
+    "terms": [
+      "11:25",
+      "19:40"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "11:25 → 19:40",
+      "1180 − 685 = 495 мин",
+      "495 мин = 8 ч 15 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько минут с 08:15 до 11:00?",
+      "answer": 165
+    },
+    {
+      "prompt": "Сколько минут с 09:35 до 10:10?",
+      "answer": 35
+    },
+    {
+      "prompt": "Сколько полных часов составляют 275 минут?",
+      "answer": 4
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-26/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

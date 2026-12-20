@@ -1,0 +1,95 @@
+{
+  "id": "peterson-ref2025-workbook-2-052-2-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 33. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 52,
+  "exercise": "2.2",
+  "topic": "Сколько мелков осталось",
+  "type": "reference_exercise",
+  "prompt_summary": "Дано 4 мелка, израсходовано k. Запиши остаток и все допустимые значения k.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "4 − k",
+      "explanation": "Вычти количество использованных мелков из четырёх.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычти количество использованных мелков из четырёх.",
+      "subtitles": "Вычти количество использованных мелков из четырёх.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "k = 0, 1, 2, 3, 4",
+      "explanation": "Нельзя потратить больше четырёх. Ноль значит ничего не использовали, четыре — использовали все.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Нельзя потратить больше четырёх. Ноль значит ничего не использовали, четыре — использовали все.",
+      "subtitles": "Нельзя потратить больше четырёх. Ноль значит ничего не использовали, четыре — использовали все.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Выражение 4−k.",
+      "Указано, что k — целое от 0 до 4."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "4 − k",
+      "k = 0, 1, 2, 3, 4"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "4 − k",
+      "k = 0, 1, 2, 3, 4"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Использовали 1 из 4. Остаток?",
+      "answer": 3
+    },
+    {
+      "prompt": "Использовали все 4. Остаток?",
+      "answer": 0
+    },
+    {
+      "prompt": "Было 4, осталось 2. Сколько потратили?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-33/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

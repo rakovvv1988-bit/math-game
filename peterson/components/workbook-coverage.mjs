@@ -1,3 +1,4 @@
+import {referenceCards} from './reference-mode.mjs?v=20261220-r12';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -13,30 +14,48 @@ export function workbookCoverage(manifest){
  }
  return out;
 }
+export function referenceWorkbookCoverage(manifest){
+ const out=Object.fromEntries(WORKBOOK_PARTS.map(part=>[part,{cards:0,coveredPages:0,counts:new Array(WORKBOOK_PAGES+1).fill(0)}]));
+ for(const entry of referenceCards(manifest)){
+  const v=out[entry.part];
+  if(v.counts[entry.page]++===0)v.coveredPages++;
+  v.cards++;
+ }
+ return out;
+}
 export function pageMove(page,key){
  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1,PageUp:-8,PageDown:8};
  if(key==='Home')return 1;if(key==='End')return WORKBOOK_PAGES;
  return Object.hasOwn(delta,key)?Math.max(1,Math.min(WORKBOOK_PAGES,page+delta[key])):null;
 }
-export function createWorkbookGrid({E,manifest,onPage}){
- const coverage=workbookCoverage(manifest);
+export function createWorkbookGrid({E,manifest,referenceManifest,onPage}){
+ const coverage=workbookCoverage(manifest),references=referenceWorkbookCoverage(referenceManifest);
  const label=E('strong',{},'Страницы рабочей тетради');
- const counts=E('div',{class:'coverage-counts','aria-label':'Покрытие по частям'});
+ const counts=E('div',{class:'coverage-counts','aria-label':'Карточки издания 2026 по частям'});
  for(const part of WORKBOOK_PARTS){
   const v=coverage[part];
-  counts.append(E('span',{class:'coverage-count'},'Часть '+part+': '+v.cards+' карт. · '+v.coveredPages+'/'+WORKBOOK_PAGES+' стр.'));
+  counts.append(E('span',{class:'coverage-count'},'2026 · Часть '+part+': '+v.cards+' карт. · '+v.coveredPages+'/'+WORKBOOK_PAGES+' стр.'));
  }
- const marks=E('p',{class:'muted coverage-legend'},'✓ Есть проверенные карточки · — Пока нет проверенных карточек. ✓ не означает, что решены все задания на странице.');
+ const hasReferences=WORKBOOK_PARTS.some(part=>references[part].cards>0);
+ const refCounts=hasReferences?E('div',{class:'coverage-counts','aria-label':'Справочные карточки 2025 по частям'},
+  WORKBOOK_PARTS.map(part=>{
+   const v=references[part];
+   return E('span',{class:'coverage-count coverage-count-reference'},'2025 · Часть '+part+': '+v.cards+' карт. · '+v.coveredPages+'/'+WORKBOOK_PAGES+' стр.');
+  })):null;
+ const marks=E('p',{class:'muted coverage-legend'},'✓ Есть проверенные карточки 2026. Р — справочные разборы по решебнику 2025; сверь их с тетрадью. — Нет карточек в обоих режимах. Метки не означают, что готовы все задания на странице.');
  const active=E('p',{class:'coverage-current','aria-live':'polite'}),selectedLink=E('a',{href:'#peterson-selected-exercises'},'Смотреть задания выбранной страницы');
  const grid=E('div',{class:'coverage-grid',role:'group','aria-label':'Выбор страницы, от 1 до 64'});
- const panel=E('details',{class:'panel coverage-panel',open:''},E('summary',{},label),counts,marks,active,grid,selectedLink);
+ const panel=E('details',{class:'panel coverage-panel',open:''},E('summary',{},label),counts,refCounts,marks,active,grid,selectedLink);
  let buttons=[],renderedPart,selectedPage;
  const shortCount=n=>n%10===1&&n%100!==11?n+' проверенная карточка':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?n+' проверенные карточки':n+' проверенных карточек';
+ const refCount=n=>n%10===1&&n%100!==11?n+' справочная карточка 2025':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?n+' справочные карточки 2025':n+' справочных карточек 2025';
+ const info=(c,r)=>[c?shortCount(c)+' издания 2026':'пока нет проверенных карточек 2026',r?refCount(r):'нет справочных карточек 2025'].join('; ');
  function focus(page){for(let i=0;i<buttons.length;i++)buttons[i].setAttribute('tabindex',i+1===page?'0':'-1');buttons[page-1]?.focus()}
  function draw(part){
   renderedPart=part;buttons=Array.from({length:WORKBOOK_PAGES},(_,i)=>{
-   const page=i+1,c=coverage[part].counts[page],mark=c?'✓':'—';
-   const node=E('button',{type:'button',class:'coverage-page'+(c?' coverage-ready':''),'aria-label':'Страница '+page+'; '+(c?shortCount(c):'пока нет проверенных карточек'),tabindex:'-1'},E('span',{},page),E('span',{class:'coverage-mark','aria-hidden':'true'},mark));
+   const page=i+1,c=coverage[part].counts[page],r=references[part].counts[page];
+   const node=E('button',{type:'button',class:'coverage-page'+(c?' coverage-ready':r?' coverage-reference':''),'aria-label':'Страница '+page+'; '+info(c,r),tabindex:'-1'},
+    E('span',{},page),E('span',{class:'coverage-mark','aria-hidden':'true'},c?'✓':null,c&&r?' ':null,r?E('span',{class:'coverage-ref-mark'},'Р'):null,!c&&!r?'—':null));
    node.addEventListener('keydown',e=>{const target=pageMove(page,e.key);if(target!==null){e.preventDefault();focus(target)}});
    node.addEventListener('click',()=>onPage(page));return node;
   });
@@ -50,7 +69,62 @@ export function createWorkbookGrid({E,manifest,onPage}){
    if(sel)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
    n.setAttribute('tabindex',sel||selectedPage>WORKBOOK_PAGES&&i===0?'0':'-1');
   }
-  let c=coverage[part].counts[page]??0;
-  active.textContent='Часть '+part+' · стр. '+page+(page>WORKBOOK_PAGES?' · выбрана через поле страницы':c?' · '+shortCount(c):' · пока нет проверенных карточек.');
+  const c=coverage[part].counts[page]??0,r=references[part].counts[page]??0;
+  active.textContent='Часть '+part+' · стр. '+page+' · '+(page>WORKBOOK_PAGES?'выбрана через поле страницы':info(c,r)+'.');
  }};
+}
+
+function topLevelExercise(value){
+ const raw=typeof value==='number'&&Number.isSafeInteger(value)?String(value):typeof value==='string'?value.trim():'';
+ const m=/^(?:№\s*)?([1-9]\d?)(?:\.[1-9]\d?){0,3}(?:\s*[а-яёa-z])?\s*\*?$/iu.exec(raw);
+ return m?Number(m[1]):null;
+}
+function locatorGroups(locator,part,page){
+ if(locator?.book!=='workbook'||!Array.isArray(locator.parts))return [];
+ const found=locator.parts.find(p=>p?.part===part)?.page_labels?.[page];
+ if(!Array.isArray(found))return [];
+ const groups=new Set();
+ for(const entry of found){
+  if(!Array.isArray(entry)||typeof entry[1]!=='string'||!entry[1])continue;
+  const label=typeof entry[0]==='string'?entry[0].trim():Number.isSafeInteger(entry[0])?String(entry[0]):'';
+  if(/^[1-9]\d?$/.test(label))groups.add(Number(label));
+ }
+ return [...groups].sort((a,b)=>a-b);
+}
+export function workbookPageWorklist(locator,selection,exactEntries=[],referenceEntries=[]){
+ const {book,part,page}=selection??{};
+ if(book!=='workbook'||!WORKBOOK_PARTS.includes(part)||!Number.isInteger(page)||page<1||page>WORKBOOK_PAGES)return null;
+ const numbers=locatorGroups(locator,part,page);
+ const groups=new Map(numbers.map(n=>[n,{number:n,exact:0,reference:0}]));
+ const refPath='data/reference-2025/workbook/part-'+part+'/';
+ const totals={exact:0,reference:0},unmatched={exact:0,reference:0};
+ for(const [kind,entries] of [['exact',exactEntries],['reference',referenceEntries]]){
+  const seen=new Set();
+  for(const entry of (Array.isArray(entries)?entries:[])){
+   if(entry?.page!==page||seen.has(entry.id))continue;
+   if(kind==='exact'&&!validIndexEntry(entry,part))continue;
+   if(kind==='reference'&&(entry.reference_status!=='independently_verified'||typeof entry.id!=='string'
+    ||!new RegExp('^peterson-ref2025-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)||entry.path!==refPath+entry.id+'.json'))continue;
+   seen.add(entry.id);totals[kind]++;
+   const group=groups.get(topLevelExercise(entry.exercise));
+   if(group)group[kind]++;else unmatched[kind]++;
+  }
+ }
+ return {totals,unmatched,groups:[...groups.values()]};
+}
+export function createWorkbookPageWorklist(E,model){
+ if(!model)return null;
+ const {totals,unmatched,groups}=model;
+ const missing=groups.filter(g=>g.exact===0&&g.reference===0);
+ const available=groups.filter(g=>g.exact>0||g.reference>0);
+ const numbers=(title,key,list)=>list.length?E('div',{class:'worklist-block'},E('h3',{},title),E('ul',{'aria-label':title,class:'worklist-numbers'},list.map(g=>E('li',{class:'worklist-'+key},'№ '+g.number,key==='available'?E('small',{},[g.exact?'2026: '+g.exact:null,g.reference?'2025: '+g.reference:null].filter(Boolean).join(' · ')):null)))):null;
+ return E('section',{class:'panel worklist-panel'},E('h2',{},'Разборы по номерам'),
+  E('p',{class:'worklist-status'},totals.exact||totals.reference?'Разборы есть. Полнота страницы не сверена.':'Разборов пока нет. Полнота страницы не сверена.'),
+  E('p',{class:'worklist-totals'},E('span',{},'Карточки 2026: '+totals.exact),E('span',{},'Справочные карточки 2025: '+totals.reference)),
+  groups.length?E('details',{open:groups.length<=12?'':null},E('summary',{},'Предварительный список номеров'),
+   E('p',{class:'muted'},'Номера взяты из прежнего указателя и могут отличаться в твоей тетради. Карточка с совпавшим номером не означает, что разобраны все подпункты.'),
+   numbers('Разборов с этим номером пока нет','missing',missing),
+   numbers('Есть карточки с этим номером','available',available),
+   unmatched.exact||unmatched.reference?E('p',{class:'muted'},'Не сопоставились с номерами прежнего указателя: 2026 — '+unmatched.exact+', 2025 — '+unmatched.reference+'. Доступные карточки остаются в списке заданий.'):null)
+  :E('p',{class:'muted'},'В прежнем указателе нет списка номеров этой страницы. Это не значит, что заданий нет.'));
 }

@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-003-4-b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-01-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 3,
+  "exercise": "4б",
+  "topic": "Вырази неизвестное по одному действию",
+  "type": "guided_practice",
+  "prompt_summary": "Найди y: 40 − 720 : (y + 34) = 32.",
+  "hints": [
+    "Вычитаемое равно разности между уменьшаемым и результатом.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "720 : (y + 34) = 40 − 32 = 8",
+      "explanation": "Вычитаемое равно разности между уменьшаемым и результатом.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Вычитаемое равно разности между уменьшаемым и результатом.",
+      "subtitles": "Вычитаемое равно разности между уменьшаемым и результатом.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "y + 34 = 720 : 8 = 90",
+      "explanation": "Чтобы получить неизвестный делитель, раздели семьсот двадцать на восемь.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Чтобы получить неизвестный делитель, раздели семьсот двадцать на восемь.",
+      "subtitles": "Чтобы получить неизвестный делитель, раздели семьсот двадцать на восемь.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "y = 90 − 34 = 56",
+      "explanation": "Проверка: деление даёт восемь, а сорок минус восемь даёт тридцать два.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка: деление даёт восемь, а сорок минус восемь даёт тридцать два.",
+      "subtitles": "Проверка: деление даёт восемь, а сорок минус восемь даёт тридцать два.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 56,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "720 : (y + 34) = 40 − 32 = 8",
+      "y + 34 = 720 : 8 = 90",
+      "y = 90 − 34 = 56"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Найди y: 20 − 90 : (y + 8) = 15.",
+      "answer": 10
+    },
+    {
+      "prompt": "Найди y: 32 − 112 : (y + 10) = 25.",
+      "answer": 6
+    },
+    {
+      "prompt": "Найди y: 25 − 60 : (y + 9) = 20.",
+      "answer": 3
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-1/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
