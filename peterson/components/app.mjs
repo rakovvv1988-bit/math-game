@@ -97,7 +97,8 @@ async function lesson(){
   if(showPanel==='solve'){
    const f=E('p',{role:'status',class:'feedback'});
    const form=gradedForm(c.answer,c.input,(valid,reply)=>{a=updateAttempt(a,{type:'answer',correct:valid,reply});recorded();status.textContent=a.status+(a.viewed?' · смотрел разбор':'');showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Пока не совпало. Проверь вычисления или попроси подсказку.':'Ответ записан без автоматической оценки. Сверь его по критериям.');},f);
-   const criteria=criteriaOf(c.answer);
+   const sc=c.self_check==null?[]:Array.isArray(c.self_check)?c.self_check:[c.self_check];
+   const criteria=[...criteriaOf(c.answer),...sc.map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim()).slice(0,12)];
    mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),diagram(demo),form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
   }else if(showPanel==='hint'){
    const btn=B(a.hints?'Следующая подсказка':'Показать первую подсказку',()=>{a=updateAttempt(a,{type:'hint'});recorded();render()},{disabled:a.hints>=3?'':null});
