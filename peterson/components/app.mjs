@@ -2,7 +2,7 @@ import {createDeviceReader} from './device-reader.mjs?v=20261220-r23';
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r23';
 import {renderReferenceGeometry} from './reference-geometry-choices.mjs?v=20261220-r23';
 import {renderClockDials} from './reference-clock-dials.mjs?v=20261220-r23';
-import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r23';
+import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram,isDivisionDiagram,divisionExplainRows} from './archetypes.mjs?v=20261220-r23';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r23';
 import {createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r23';
 import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl,LESSON_ONLY_LOCATOR,LESSON_ONLY_VIEW,LESSON_ONLY_LABEL,LESSON_ONLY_NOTICE,isLessonReferenceId,lessonReferenceCards,validLessonReferenceCard,lessonReferenceCardUrl,lessonReferenceCatalogUrl,lessonReferenceJournalKey} from './reference-mode.mjs?v=20261220-r23';
@@ -201,11 +201,13 @@ async function lesson(){
    const steps=c.steps??[],s=steps[step]??'';
    describeAudio();
    const visual=s.visual_state&&typeof s.visual_state==='object'&&s.visual_state.kind?s.visual_state:c.visualization;
-   mount(stage,h('Объясни решение'),P('Шаг '+(step+1)+' из '+steps.length+' · '+mentor.textContent,'muted'),demo?diagram(true,step===1):clockPanel(visual,true)??referenceGeometryPanel(visual)??lessonDiagram(visual,step+1,E),E('strong',{class:'operation'},operation(s)),P(explanation(s),'step'),
+   mount(stage,h('Объясни решение'),P('Шаг '+(step+1)+' из '+steps.length+' · '+mentor.textContent,'muted'),demo?diagram(true,step===1):clockPanel(visual,true)??referenceGeometryPanel(visual)??lessonDiagram(visual,isDivisionDiagram(visual)?divisionExplainRows(steps,step,c.visualization):step+1,E),E('strong',{class:'operation'},operation(s)),P(explanation(s),'step'),
     E('div',{class:'row'},B('Назад',()=>{stop();step--;render()},{disabled:step===0?'':null}),B('Вперёд',()=>{stop();step++;render()},{disabled:step>=steps.length-1?'':null}),B(narrationSource()?'Слушать запись / повторить':'Прочитать системным голосом',play,{disabled:muted||!narrationSource()&&!reader.available?'':null}),B('Остановить',()=>{stop();describeAudio()},{disabled:muted||!narrationSource()&&!reader.available?'':null})),sayText);
   }else if(showPanel==='notebook'){
    const nr=c.notebook??{},not=typeof nr==='string'?nr:[nr.summary,...(nr.lines??[]).map(x=>typeof x==='string'?x:x?.text??''),...(c.steps??[]).map((s,i)=>(i+1)+') '+operation(s)+'\n'+explanation(s)),nr.answer].filter(Boolean).join('\n\n');
-   mount(stage,h('Запись в тетради'),E('pre',{class:'grid'},not),demo?null:clockPanel(c.visualization,true)??referenceGeometryPanel(c.visualization)??lessonDiagram(c.visualization,Number.MAX_SAFE_INTEGER,E));
+   const figure=demo?null:clockPanel(c.visualization,true)??referenceGeometryPanel(c.visualization)??lessonDiagram(c.visualization,Number.MAX_SAFE_INTEGER,E);
+   const divFirst=!demo&&isDivisionDiagram(c.visualization);
+   mount(stage,h('Запись в тетради'),divFirst?figure:null,E('pre',{class:'grid'},not),divFirst?null:figure);
   }else{
    const pp=c.practice??[],q=pp[practiceIndex],f=E('p',{role:'status',class:'feedback'});
    const practiceForm=q?gradedForm(q.answer,q.input,(valid)=>{a=updateAttempt(a,{type:'practice',index:practiceIndex,correct:valid});recorded();status.textContent=a.status;showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Попробуй ещё раз.':'Проверь свой ответ по критериям; автоматической оценки нет.');},f):null;
