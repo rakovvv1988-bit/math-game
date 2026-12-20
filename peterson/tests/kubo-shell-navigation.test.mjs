@@ -87,3 +87,16 @@ test('online books visit cannot replace the offline arithmetic game, or get repl
  assert.equal(await w.root.get('index.html?from=study'),'TRAINER');
  assert.equal(await w.root.get('books.html?part=3'),'BOOKS');
 });
+
+test('a late close callback cannot clear the destination of a re-opened dialog',()=>{
+ const js=read('index.html').split('let nextStudyPage=null')[1].split('function numberParts')[0];
+ let closeCallback;
+ const dialog={open:true,showModal(){this.open=true;},addEventListener(name,fn){assert.equal(name,'close');closeCallback=fn;}};
+ const context=vm.createContext({document:{getElementById:()=>dialog},$:()=>dialog,silence(){},run:{},introducing:false});
+ vm.runInContext('let nextStudyPage=null'+js,context);
+ vm.runInContext("leave('/math-game/peterson/index.html?book=workbook')",context);
+ closeCallback();
+ assert.equal(vm.runInContext('nextStudyPage',context),'/math-game/peterson/index.html?book=workbook');
+ dialog.open=false;closeCallback();
+ assert.equal(vm.runInContext('nextStudyPage',context),null);
+});

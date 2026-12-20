@@ -128,7 +128,7 @@ let nextStudyPage=null
 function plainNavigation(e){return e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
 function showTrainer(e){if(!plainNavigation(e))return true;e.preventDefault();home();return false}
 function followStudy(e,a){if(!plainNavigation(e)||leave(a.href))return true;return false}
-document.getElementById('end').addEventListener('close',()=>{nextStudyPage=null})
+const endDialog=document.getElementById('end');endDialog.addEventListener('close',()=>{if(!endDialog.open)nextStudyPage=null})
 function leave(destination=null){if(!run)return true;if(introducing){introducing=false;run=null;silence();return true}nextStudyPage=destination;silence();$('end').showModal();return false}
 function numberParts(n){
  let result=[]
