@@ -1,6 +1,6 @@
-import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r26';
-import {isApproved} from './core.mjs?v=20261220-r26';
-import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r26';
+import {answerShape,criteriaOf,divisionArchetype,fieldsOf} from './archetypes.mjs?v=20261220-r27';
+import {isApproved} from './core.mjs?v=20261220-r27';
+import {referenceCards,isLessonReferenceId} from './reference-mode.mjs?v=20261220-r27';
 export const WORKBOOK_PAGES=64;
 export const WORKBOOK_PARTS=[1,2,3];
 const validIndexEntry=(entry,part)=>entry&&Number.isInteger(entry.page)&&entry.page>=1&&entry.page<=WORKBOOK_PAGES&&typeof entry.id==='string'&&new RegExp('^peterson-workbook-'+part+'-[a-z0-9-]+$').test(entry.id)&&typeof entry.path==='string'&&new RegExp('^data/workbook/part-'+part+'/[a-z0-9._-]+\\.json$').test(entry.path)&&!entry.path.includes('..');
@@ -164,6 +164,18 @@ const closurePlans={
   ['5','5',6,4,['comparison-a-left','comparison-a-right','comparison-b-left','comparison-b-right']],
   ['6*','6-star',3,3,['venn-a','venn-b','venn-c']],
  ]},
+ 18:{rows:[
+  ['1а','1a',8,7,['group-by-drawing','divide-the-sum','divide-in-tens','angle-460','own-difficulty','own-goal','own-plan']],
+  ['1б','1b',6,5,['divide-hundreds','divide-tens-place','divide-ones','own-place-conclusion','textbook-check-21']],
+  ['2','2',6,4,['angle-first','inverse-first','angle-second','inverse-second']],
+ ]},
+ 22:{rows:[
+  ['1','1',5,0],
+  ['2а','2a',6,5,['angle-371000','simplification-hypothesis','own-difficulty','own-goal','own-plan']],
+  ['2б','2b',5,4,['both-terms-in-hundreds','angle-3710','own-scale-conclusion','textbook-check-25']],
+  ['3а','3a',4,3,['shortened-equality','scaled-angle','checked-inverse-product']],
+  ['3б','3b',4,3,['shortened-equality','scaled-angle','checked-inverse-product']],
+ ]},
  19:{rows:[
   ['3','3',6,4,['angle-first','inverse-first','angle-second','inverse-second']],
   ['4а','4a',1,0],['4б','4b',1,0],['4в','4c',1,0],['4г','4d',1,0],['5*','5-star',1,0],
@@ -291,20 +303,64 @@ function workedVennOutcome(card,index){
   &&paperLines(card).includes(label+')'+formula)&&workedSteps(card).includes(label+')'+formula);
 }
 // Bind each worked angle and check to its own operand pair and visible step sequence.
-const checkedDivisions=[[711180,9],[1952000,5]];
-const exactDivisionPairs=v=>v?.kind==='division_sequence'&&Array.isArray(v.problems)&&v.problems.length===2
- &&checkedDivisions.every(([a,b],i)=>Array.isArray(v.problems[i])&&v.problems[i].length===2&&v.problems[i][0]===a&&v.problems[i][1]===b);
+const checkedDivisions={
+ 'peterson-workbook-2-018-2':[[480,3],[24500,7]],
+ 'peterson-workbook-2-019-3':[[711180,9],[1952000,5]],
+};
+const exactDivisionPairs=(v,pairs)=>v?.kind==='division_sequence'&&Array.isArray(v.problems)&&v.problems.length===pairs.length
+ &&pairs.every(([a,b],i)=>Array.isArray(v.problems[i])&&v.problems[i].length===2&&v.problems[i][0]===a&&v.problems[i][1]===b);
+const shownSelfChecks=card=>{
+ const list=Array.isArray(card.self_check)?card.self_check:[card.self_check];
+ return list.map(x=>workedText(typeof x==='string'?x:x?.text)).filter(Boolean).slice(0,12);
+};
+const hasChecks=(card,...terms)=>terms.every(term=>shownSelfChecks(card).some(line=>line.includes(term)));
+const hasPaper=(card,...terms)=>terms.every(term=>paperLines(card).some(line=>line.includes(term)));
+const hasSteps=(card,...terms)=>terms.every(term=>workedSteps(card).some(line=>line.includes(term)));
+const hasPrompt=(card,...terms)=>terms.every(term=>workedText(card.prompt_summary).includes(term));
 function workedSequenceDivision(card,index,product){
- if(!exactDivisionPairs(card.visualization)||!Array.isArray(card.steps))return false;
- const [a,b]=checkedDivisions[index],division=divisionArchetype(a,b),q=division.quotient;
+ if(!Object.hasOwn(checkedDivisions,card.id))return false;
+ const pairs=checkedDivisions[card.id];
+ if(!exactDivisionPairs(card.visualization,pairs)||!Array.isArray(card.steps))return false;
+ if(card.id==='peterson-workbook-2-018-2'&&!(product?hasChecks(card,'двеотдельныепроверкиумножением'):hasChecks(card,'обаделенияуголком')))return false;
+ const [a,b]=pairs[index],division=divisionArchetype(a,b),q=division.quotient;
  if(division.remainder!==0||card.answer?.[index]!==q)return false;
- const actions=card.steps.filter(s=>exactDivisionPairs(s?.visual_state)&&s.visual_state.problem_index===index).map(showStep);
+ const actions=card.steps.filter(s=>exactDivisionPairs(s?.visual_state,pairs)&&s.visual_state.problem_index===index).map(showStep);
  if(product){
   const check=q+'×'+b+'='+a;
   return actions.includes(check)&&paperLines(card).includes(a+':'+b+'='+q+';проверка:'+check);
  }
  const rows=division.rows.map(r=>r.partial+'−'+r.product+'='+r.remainder);
  return rows.every((r,i)=>actions[i]===r);
+}
+const placeDivisions=['4сот.:2=2сот.','6дес.:2=3дес.','0ед.:2=0ед.'];
+function paperPlaceDivision(card,i){
+ return hasChecks(card,'делениесотен,десятковиединиц')&&hasPaper(card,placeDivisions[i])&&hasSteps(card,placeDivisions[i]);
+}
+function paperOwnPlan(card,kind){
+ const text=kind==='goal'?'цель':'план';
+ if(kind!=='difficulty')return hasPrompt(card,text)&&hasChecks(card,text);
+ return (hasPrompt(card,'поканепонятно')&&hasChecks(card,'поканеясен'))
+  ||(hasPrompt(card,'свойвопрос')&&hasChecks(card,'вопрос')&&hasPaper(card,'поканепонятно'));
+}
+function paperTextbookCheck(card,page){
+ // Only the workbook's direction for a learner-side check; no external book data enters the proof.
+ const is21=page===21,ref=is21?'№1нас.21':'с.25';
+ return hasPrompt(card,ref,'учебника','исправ')
+  &&hasChecks(card,ref,'учебника','свер','исправ','карточканевоспроизводитстраницуучебника','онлайнпроверяетсятолькочастное')
+  &&hasPaper(card,ref,'учебника','исправ',is21?'непроверяетсовпадение':'карточканепоказываетегостраницу');
+}
+function paperOriginalAngle(card,dividend,divisor){
+ const v=card.visualization;
+ if(v?.kind!=='division'||v.dividend!==dividend||v.divisor!==divisor||!hasPrompt(card,'уголком')
+  ||(v.scale??1)!==1||divisionArchetype(dividend,divisor).quotient!==card.answer)return false;
+ return dividend===460?hasPaper(card,'460:2=230'):workedAngle(card)&&hasChecks(card,'уголокначатсисходных');
+}
+function paperShortenedEquality(card){
+ const {kind,dividend,divisor,scale}=card.visualization??{};
+ if(kind!=='division'||scale!==100||![dividend,divisor,card.answer].every(x=>Number.isSafeInteger(x)&&x>0))return false;
+ const a=dividend*scale,b=divisor*scale,initial=a+':'+b,reduced=dividend+':'+divisor;
+ return a===b*card.answer&&hasChecks(card,'запишиупрощенноеделение','обачислауменьшеныв100раз')
+  &&hasPrompt(card,initial+'=□:□=□')&&hasSteps(card,initial+'→'+reduced)&&hasPaper(card,initial+'='+reduced+'='+card.answer);
 }
 const manualCoverageChecks=Object.freeze({
  'division-angle':workedAngle,
@@ -323,6 +379,27 @@ const manualCoverageChecks=Object.freeze({
  'inverse-first':card=>workedSequenceDivision(card,0,true),
  'angle-second':card=>workedSequenceDivision(card,1,false),
  'inverse-second':card=>workedSequenceDivision(card,1,true),
+ 'group-by-drawing':card=>hasPrompt(card,'порисункуизразрядныхгрупп')&&hasPaper(card,'4сотнии6десятковвдвуходинаковыхгруппах','2сотнии3десятка,единицнет'),
+ 'divide-the-sum':card=>hasPrompt(card,'делениемсуммы')&&hasPaper(card,'460=400+60','400:2+60:2=200+30')&&hasSteps(card,'400:2+60:2=200+30'),
+ 'divide-in-tens':card=>hasPrompt(card,'переводомвдесятки')&&hasPaper(card,'46дес.:2=23дес.')&&hasSteps(card,'46дес.:2=23дес.'),
+ 'angle-460':card=>paperOriginalAngle(card,460,2),
+ 'own-difficulty':card=>paperOwnPlan(card,'difficulty'),
+ 'own-goal':card=>paperOwnPlan(card,'goal'),
+ 'own-plan':card=>paperOwnPlan(card,'plan'),
+ 'divide-hundreds':card=>paperPlaceDivision(card,0),
+ 'divide-tens-place':card=>paperPlaceDivision(card,1),
+ 'divide-ones':card=>paperPlaceDivision(card,2),
+ 'own-place-conclusion':card=>hasChecks(card,'сформулируйвыводдосверки','нельзяпропуститьпоследнююцифручастного')&&hasPaper(card,'запишисвойвыводдосверки','нольсохраняетпозициидругихцифр'),
+ 'textbook-check-21':card=>paperTextbookCheck(card,21),
+ 'angle-371000':card=>paperOriginalAngle(card,371000,700),
+ 'simplification-hypothesis':card=>hasPrompt(card,'предварительныйответ','еслида,предложиспособ','поканет')&&hasChecks(card,'предварительныйответ','да»спредполагаемымспособом','поканет»спояснением')&&hasPaper(card,'допункта2б','еслинет,запиши,чтомешает'),
+ 'both-terms-in-hundreds':card=>hasChecks(card,'обачиславсотнях')&&hasPaper(card,'371000ед.=3710сот.;700ед.=7сот.')&&hasSteps(card,'371000ед.=3710сот.;700ед.=7сот.'),
+ 'angle-3710':card=>card.visualization?.scale===100&&card.visualization.dividend===3710&&card.visualization.divisor===7&&hasPrompt(card,'делениеуголком')&&workedAngle(card),
+ 'own-scale-conclusion':card=>hasPrompt(card,'чтоизменилосьичтоосталосьпрежним')&&hasChecks(card,'сформулируйсвойвывод','почемучастноенеменяется')&&hasPaper(card,'переходксотнямнеменяетчислогрупп'),
+ 'textbook-check-25':card=>paperTextbookCheck(card,25),
+ 'shortened-equality':paperShortenedEquality,
+ 'scaled-angle':card=>card.visualization?.scale===100&&hasChecks(card,'сокращеннаяпарарешенауголком')&&workedAngle(card),
+ 'checked-inverse-product':card=>hasChecks(card,'приобратнойпроверкеиспользованисходныйделитель')&&workedOriginalProduct(card),
 });
 const openOutcomeGroups=[['lightest-animal','heaviest-animal'],['venn-a','venn-b','venn-c']];
 // A paper position is not a digital field. The new named checks are opt-in per
@@ -373,6 +450,8 @@ export function exactClosureBadge(E,page=24){
   9:'Рабочая тетрадь 2026 года, часть 2, стр. 9. Вычисления и ответы о закрашенных множествах сверяются по образцу. Исходные рисунки № 6* смотри в своей тетради. Озвучка в эту отметку не входит.',
   19:'Рабочая тетрадь 2026 года, часть 2, стр. 19. В разборе показаны оба деления уголком и обе проверки умножением. Записи в тетради не оцениваются автоматически. Озвучка в эту отметку не входит.',
   17:'Рабочая тетрадь 2026 года, часть 2, стр. 17. Озвучка в эту отметку не входит.',
+  18:'Рабочая тетрадь 2026 года, часть 2, стр. 18. Рисунок смотри в своей тетради. Письменные действия и сверка вывода с учебником выполняются самостоятельно; страницу учебника и озвучку эта отметка не подтверждает.',
+  22:'Рабочая тетрадь 2026 года, часть 2, стр. 22. Уголки, записи и сверка вывода с учебником не оцениваются автоматически. Страницу учебника и озвучку эта отметка не подтверждает.',
   23:'Рабочая тетрадь 2026 года, часть 2, стр. 23. Письменные решения и ответ на № 6* сверяются по образцу, без автоматической оценки. Озвучка в эту отметку не входит.',
   24:'Рабочая тетрадь 2026 года, часть 2, стр. 24. № 2 продолжается на стр. 25. Письменные проверки сверяются по образцу; озвучка в эту отметку не входит.',
   25:'Рабочая тетрадь 2026 года, часть 2, стр. 25. Здесь заканчивается № 2, начатый на стр. 24. Озвучка в эту отметку не входит.',

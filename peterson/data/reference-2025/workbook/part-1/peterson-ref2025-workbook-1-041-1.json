@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-1-041-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-26-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 41,
+  "exercise": "1",
+  "topic": "Числа из классов",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши тремя целыми числами: а) 5 миллионов, 6 тысяч и 72 единицы; б) 2 миллиарда, 34 миллиона и 8 единиц; в) 7 миллиардов и 409 тысяч.",
+  "hints": [
+    "Миллионы стоят слева; запиши 006 на месте тысяч и 072 на месте единиц.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "5|006|072",
+      "explanation": "Миллионы стоят слева; запиши 006 на месте тысяч и 072 на месте единиц.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Миллионы стоят слева; запиши 006 на месте тысяч и 072 на месте единиц.",
+      "subtitles": "Миллионы стоят слева; запиши 006 на месте тысяч и 072 на месте единиц.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2|034|000|008",
+      "explanation": "Не назван класс тысяч: между миллионами и единицами ставим 000.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Не назван класс тысяч: между миллионами и единицами ставим 000.",
+      "subtitles": "Не назван класс тысяч: между миллионами и единицами ставим 000.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "7|000|409|000",
+      "explanation": "Не назван класс миллионов и нет единиц. На месте обоих классов запиши нули.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Не назван класс миллионов и нет единиц. На месте обоих классов запиши нули.",
+      "subtitles": "Не назван класс миллионов и нет единиц. На месте обоих классов запиши нули.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    5006072,
+    2034000008,
+    7000409000
+  ],
+  "input": {
+    "labels": [
+      "а",
+      "б",
+      "в"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "5|006|072",
+      "2|034|000|008",
+      "7|000|409|000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Запиши 15 млн, 1 тыс., 17 ед.",
+      "answer": 15001017
+    },
+    {
+      "prompt": "Запиши 3 млрд и 8 млн.",
+      "answer": 3008000000
+    },
+    {
+      "prompt": "Запиши 12 млн и 75 единиц.",
+      "answer": 12000075
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-26/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-042-2-1-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-27-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 42,
+  "exercise": "2.1а",
+  "topic": "Цифра и количество десятков тысяч",
+  "type": "guided_practice",
+  "prompt_summary": "В 19 042 753 найди цифру на месте десятков тысяч и число полных групп по 10 000.",
+  "hints": [
+    "Десятки тысяч — средняя цифра группы тысяч: 4.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "19|042|753",
+      "explanation": "Десятки тысяч — средняя цифра группы тысяч: 4.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Десятки тысяч — средняя цифра группы тысяч: 4.",
+      "subtitles": "Десятки тысяч — средняя цифра группы тысяч: 4.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "19 042 753 = 1904×10000+2753",
+      "explanation": "При подсчёте всех полных десятков тысяч включи старшие разряды; остаётся 2753.",
+      "check": null,
+      "visual_state": null,
+      "narration": "При подсчёте всех полных десятков тысяч включи старшие разряды; остаётся 2753.",
+      "subtitles": "При подсчёте всех полных десятков тысяч включи старшие разряды; остаётся 2753.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    4,
+    1904
+  ],
+  "input": {
+    "labels": [
+      "Цифра",
+      "Число полных групп"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "19|042|753",
+      "19 042 753 = 1904×10000+2753"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Какая цифра в разряде десятков тысяч в 4 178 254?",
+      "answer": 7
+    },
+    {
+      "prompt": "Сколько полных десятков тысяч в 67 200?",
+      "answer": 6
+    },
+    {
+      "prompt": "Сколько полных десятков тысяч в 4 178 254?",
+      "answer": 417
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-27/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

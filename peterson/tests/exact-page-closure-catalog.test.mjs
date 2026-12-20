@@ -7,7 +7,7 @@ import {webcrypto} from 'node:crypto';
 test('certified leaves verify independently through catalog; p26 stays unmarked and lessons preserve their grading',async()=>{
  const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
  const index=await read('registry/engine-index.json'),proof=await read('registry/EXACT_PAGE_CLOSURE_PUBLIC.json');
- const exact=index.books.workbook[2].filter(x=>[9,17,19,23,24,25].includes(x.page)),star=exact.find(x=>x.page===24&&x.exercise==='1.4*');
+ const exact=index.books.workbook[2].filter(x=>[9,17,18,19,22,23,24,25].includes(x.page)),star=exact.find(x=>x.page===24&&x.exercise==='1.4*');
  const paper=exact.find(x=>x.page===23&&x.exercise==='6*'),quotient=exact.find(x=>x.page===23&&x.exercise==='4а');
  const cards=Object.fromEntries(await Promise.all(exact.map(async e=>[e.path,await read(e.path)])));
  class N {
@@ -78,6 +78,15 @@ test('certified leaves verify independently through catalog; p26 stays unmarked 
  assert.match(root.textContent,/оба деления уголком и обе проверки умножением/);
  assert.doesNotMatch(root.textContent,/продолжается|заканчивается|стр\. (24|25)/);
  assert.equal(requests.filter(p=>p.startsWith('data/workbook/part-2/')).length,33);
+ page(18).handlers.click();await wait(badge);
+ assert.match(root.textContent,/Рисунок смотри в своей тетради/);
+ assert.match(root.textContent,/страницу учебника и озвучку эта отметка не подтверждает/i);
+ const compare18Href=cardLink(exact.find(e=>e.page===18&&e.exercise==='1б'));
+ page(22).handlers.click();await wait(badge);
+ assert.match(root.textContent,/сверка вывода с учебником не оцениваются автоматически/);
+ assert.match(root.textContent,/страницу учебника и озвучку эта отметка не подтверждает/i);
+ const compare22Href=cardLink(exact.find(e=>e.page===22&&e.exercise==='2б'));
+ assert.equal(requests.filter(p=>p.startsWith('data/workbook/part-2/')).length,41);
  page(26).handlers.click();assert.equal(badge(),undefined);
  const startLesson=href=>{root=new N('main');document.body.dataset.view='lesson';globalThis.location=new URL(href,location.href)};
  startLesson(starHref);
@@ -121,6 +130,21 @@ test('certified leaves verify independently through catalog; p26 stays unmarked 
  vennForm.handlers.submit({preventDefault(){}});
  assert.match(root.textContent,/Ответ записан без автоматической оценки/);
  assert.doesNotMatch(root.textContent,/Верно!/);
+
+ for(const [href,answer,source] of [[compare18Href,'230',/№1 на с\. 21/],[compare22Href,'530',/с\. 25 отдельного учебника/]]){
+  startLesson(href);
+  await import('../components/app.mjs?closure-textbook-boundary='+answer);
+  await wait(()=>find(x=>x.tag==='form').length);
+  assert.match(root.textContent,source);
+  assert.match(root.textContent,/Карточка не воспроизводит страницу учебника/);
+  const exactForm=find(x=>x.tag==='form')[0];
+  assert.equal(find(x=>x.tag==='input',exactForm).length,1);
+  assert.equal(find(x=>x.tag==='textarea',exactForm).length,0);
+  find(x=>x.tag==='input',exactForm)[0].value=answer;
+  exactForm.handlers.submit({preventDefault(){}});
+  assert.match(root.textContent,/Верно!/);
+  assert.ok(!requests.some(p=>p.startsWith('data/textbook/')));
+ }
 
  // Reopen the real catalog route with a stale manual card and the otherwise valid proof.
  const bad=structuredClone(cards[paper.path]);bad.answer.criteria=[];

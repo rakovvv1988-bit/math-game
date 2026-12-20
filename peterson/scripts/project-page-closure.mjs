@@ -7,6 +7,8 @@ import {digestExactPageCard,exactClosureInputs,verifyExactPageClosure} from '../
 const allowedCoverage=new Set(['automatic','automatic_with_worked_layout','automatic_with_original_schematic','manual_worked']);
 const shortStamp='0'.repeat(64);
 const exactLeaves={
+ 18:{groups:[['1','1а','1б'],['2','2']]},
+ 22:{groups:[['1','1'],['2','2а','2б'],['3','3а','3б']]},
  9:{groups:[['4','4'],['5','5'],['6*','6*']]},
  19:{groups:[['3','3'],['4','4а','4б','4в','4г'],['5*','5*']]},
  17:{groups:[['4','4а','4б','4в','4г'],['5','5'],['6*','6*']]},
@@ -43,7 +45,7 @@ export async function projectExactPageClosure(evidence,registry,load,{subtle=web
  const first=await projectLeaf(evidence,registry,load,24,subtle);
  const next=await projectLeaf(evidence,registry,load,25,subtle);
  // Preserve the original p24 record and the first additional audit (p25).
- const more=await Promise.all([17,23,9,19].map(page=>projectLeaf(evidence,registry,load,page,subtle)));
+ const more=await Promise.all([17,23,9,19,18,22].map(page=>projectLeaf(evidence,registry,load,page,subtle)));
  return {...first,additionalAudits:[next,...more]};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

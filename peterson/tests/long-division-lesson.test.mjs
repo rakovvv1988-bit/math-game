@@ -6,9 +6,9 @@ const read=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'
 
 test('actual p26 lesson explains the partial quotient, prints notebook rows first, and preserves proven sequences',async()=>{
  const manifest=await read('registry/engine-index.json');
- const prefix='peterson-workbook-2-',selected=[prefix+'026-1',prefix+'026-2a',prefix+'019-3',prefix+'024-1-2'];
+ const prefix='peterson-workbook-2-',selected=[prefix+'026-1',prefix+'026-2a',prefix+'019-3',prefix+'024-1-2',prefix+'022-2a'];
  const ass=manifest.books.workbook[2].filter(e=>selected.includes(e.id));
- assert.equal(ass.length,4);
+ assert.equal(ass.length,5);
  const cards=Object.fromEntries(await Promise.all(ass.map(async e=>[e.path,await read(e.path)])));
  class N{
   constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.handlers={};this.dataset={};}
@@ -60,4 +60,11 @@ test('actual p26 lesson explains the partial quotient, prints notebook rows firs
  await mount(selected[3]);press('Объясни решение');
  assert.deepEqual(nums('division-quotient'),['']);press('Вперёд');assert.deepEqual(nums('division-quotient'),['6']);
  press('Показать в тетради');assert.deepEqual(nums('division-quotient'),['608400']);
+ await mount(selected[4]);press('Объясни решение');
+ assert.deepEqual(nums('division-quotient'),['']);press('Вперёд');assert.deepEqual(nums('division-quotient'),['5']);
+ press('Вперёд');assert.deepEqual(nums('division-quotient'),['53']);
+ press('Вперёд');assert.deepEqual(nums('division-quotient'),['530']);assert.deepEqual(nums('division-remainder'),['0']);
+ press('Назад');assert.deepEqual(nums('division-quotient'),['53']);assert.equal(cls('division-remainder').length,0);
+ press('Вперёд');press('Вперёд');assert.deepEqual(nums('division-quotient'),['530']);
+ press('Показать в тетради');assert.deepEqual(nums('division-quotient'),['530']);
 });

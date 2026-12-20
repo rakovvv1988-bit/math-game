@@ -778,6 +778,346 @@
         "This is printed-content coverage only, not audio or handwriting assessment."
       ],
       "reviewBoundary": "An independent reviewer confirmed this complete leaf starts a new exercise and ends after the tiger task; matched six cards, seven automatically graded values, two displayed division angles and their two separate inverse multiplication checks."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 18,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Complete original 2026 workbook leaf independently reviewed, including printed page number and exercise boundaries. Existing exact cards supply reviewed explanations and directions for the manual work. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "groups": [
+        {
+          "display": "1",
+          "subtasks": [
+            "1а",
+            "1б"
+          ]
+        },
+        {
+          "display": "2",
+          "subtasks": [
+            "2"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "1а",
+          "cardId": "peterson-workbook-2-018-1a",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "разделить с опорой на рисунок групп",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "разделить сумму",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "перевести в десятки и разделить",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "разделить уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "выявить своё затруднение",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "записать свою цель",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "составить свой план",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "1б",
+          "cardId": "peterson-workbook-2-018-1b",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "разделить сотни",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "разделить десятки",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "разделить единицы",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "сформулировать свой вывод",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "сопоставить свой вывод с № 1 на с. 21 учебника и исправить запись при необходимости",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "2",
+          "cardId": "peterson-workbook-2-018-2",
+          "positions": [
+            {
+              "display": "частное в первом примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "частное во втором примере",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "первое деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "первая проверка умножением",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "второе деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "вторая проверка умножением",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Printed grouping illustration is consulted in the workbook. The card explains the grouping without reproducing the workbook artwork.",
+        "Textbook page 21 problem 1 is only the workbook’s direction for learner-side comparison and correction. The textbook page and its content have not been adjudicated and are not reproduced here.",
+        "Only the four numeric answers are graded. Written methods, learner difficulty, personal goal/plan, conclusions and external comparisons are manual. Audio is outside this audit."
+      ],
+      "reviewBoundary": "An independent second review confirmed the complete leaf and boundaries and reconciled all three cards, four automatically graded values and sixteen separately identified paper positions."
+    },
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 22,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Complete original 2026 workbook leaf independently reviewed, including printed page number and exercise boundaries. Existing exact cards supply reviewed explanations and directions for the manual work. No images or access references published.",
+      "fullLeafVerified": true,
+      "independentReview": "passed",
+      "groups": [
+        {
+          "display": "1",
+          "subtasks": [
+            "1"
+          ]
+        },
+        {
+          "display": "2",
+          "subtasks": [
+            "2а",
+            "2б"
+          ]
+        },
+        {
+          "display": "3",
+          "subtasks": [
+            "3а",
+            "3б"
+          ]
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "1",
+          "cardId": "peterson-workbook-2-022-1",
+          "positions": [
+            {
+              "display": "десятки",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "сотни",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "тысячи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "десятки тысяч в смешанной записи",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "сотни в смешанной записи",
+              "units": 1,
+              "coverage": "automatic"
+            }
+          ]
+        },
+        {
+          "display": "2а",
+          "cardId": "peterson-workbook-2-022-2a",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "исходное деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "записать предварительную гипотезу об упрощении",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "выявить своё затруднение",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "записать свою цель",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "составить свой план",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "2б",
+          "cardId": "peterson-workbook-2-022-2b",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "выразить оба числа в сотнях",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "выполнить сокращённое деление уголком",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "сформулировать свой вывод",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "сопоставить свой вывод со с. 25 учебника и исправить запись при необходимости",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "3а",
+          "cardId": "peterson-workbook-2-022-3a",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "вписать сокращённую пару в равенство",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "выполнить деление уголком для сокращённой пары",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "проверить умножением на исходный делитель",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        },
+        {
+          "display": "3б",
+          "cardId": "peterson-workbook-2-022-3b",
+          "positions": [
+            {
+              "display": "частное",
+              "units": 1,
+              "coverage": "automatic"
+            },
+            {
+              "display": "вписать сокращённую пару в равенство",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "выполнить деление уголком для сокращённой пары",
+              "units": 1,
+              "coverage": "manual_worked"
+            },
+            {
+              "display": "проверить умножением на исходный делитель",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Textbook page 25 is only the workbook’s direction for learner-side comparison and correction. The textbook page and its content have not been adjudicated and are not reproduced here.",
+        "Only the nine numeric fields are graded. Hypothesis, learner difficulty, personal goal/plan, conclusions, comparisons and handwritten arithmetic are manual. Audio is outside this audit."
+      ],
+      "reviewBoundary": "An independent second review confirmed the complete leaf and boundaries and reconciled all five cards, nine automatically graded values and fifteen separately identified paper positions."
     }
   ]
 }

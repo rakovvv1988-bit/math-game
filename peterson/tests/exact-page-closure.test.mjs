@@ -15,7 +15,7 @@ const registry=await read('registry/engine-index.json');
 const entries=registry.books.workbook[2].filter(x=>x.page===24), star=entries.find(x=>x.exercise==='1.4*');
 const entries25=registry.books.workbook[2].filter(x=>x.page===25),q25={...q,page:25};
 const entriesFor=page=>registry.books.workbook[2].filter(x=>x.page===page);
-const cards=new Map(await Promise.all([9,17,19,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
+const cards=new Map(await Promise.all([9,17,18,19,22,23,24,25].flatMap(entriesFor).map(async e=>[e.path,await read(e.path)])));
 const load=path=>structuredClone(cards.get(path));
 
 test('all examined exact source proofs reproduce; p24 remains a six-card independent audit',async()=>{
@@ -26,7 +26,7 @@ test('all examined exact source proofs reproduce; p24 remains a six-card indepen
 });
 test('wrong page, textbook, unknown/missing proof, pending confirmation and untrusted editions fail closed before fetching cards',async()=>{
  let calls=0;const tryLoad=()=>{calls++;return {}};
- for(const where of [{...q,page:1},{...q,page:22},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
+ for(const where of [{...q,page:1},{...q,page:20},{...q,page:26},{...q,part:1},{...q,book:'textbook'},{...q,part:'2'},null]){
   assert.equal(canVerifyExactPageClosure(where),false);assert.equal(await verifyExactPageClosure(proof,where,entries,tryLoad,signer),false);
  }
  for(const p of [null,{...proof,isbn:'978-5-09-128687-8'},{...proof,independentReview:'pending'},{...proof,fullLeafVerified:false},{...proof,contentStatus:'partial'},{...proof,continuesOnNextPage:'1'},{...proof,items:proof.items.slice(1)},{...proof,items:[...proof.items.slice(1),proof.items[1]]}]){
@@ -93,7 +93,7 @@ test('p25 closure notice explains the continuation and no badge is produced for 
  const E=(tag,attrs,text)=>({tag,attrs,text});
  const [head,note]=exactClosureBadge(E,25);
  assert.equal(head.text,'Все задания на этой странице сверены');assert.match(note.text,/Здесь заканчивается № 2, начатый на стр\. 24/);
- for(const p of [1,2,22,26,34])assert.deepEqual(exactClosureBadge(E,p),[]);
+ for(const p of [1,2,20,26,34])assert.deepEqual(exactClosureBadge(E,p),[]);
 });
 
 test('p17 and p23 each require independently verified exact cards; neither claims exercise continuation',async()=>{

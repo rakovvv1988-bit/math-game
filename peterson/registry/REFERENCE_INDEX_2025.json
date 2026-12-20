@@ -1530,6 +1530,310 @@
           "topic": "От миллиарда отнять миллион",
           "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-039-6-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-1",
+          "page": 40,
+          "exercise": "1",
+          "topic": "Сотни, десятки, единицы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-2-a",
+          "page": 40,
+          "exercise": "2а",
+          "topic": "Разбор числа 370 908",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-2-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-2-b",
+          "page": 40,
+          "exercise": "2б",
+          "topic": "Шесть разрядных слагаемых",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-2-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-3-a",
+          "page": 40,
+          "exercise": "3а",
+          "topic": "Сумма ненулевых разрядов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-3-b",
+          "page": 40,
+          "exercise": "3б",
+          "topic": "Сумма ненулевых разрядов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-3-v",
+          "page": 40,
+          "exercise": "3в",
+          "topic": "Сумма ненулевых разрядов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-3-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-4-a",
+          "page": 40,
+          "exercise": "4а",
+          "topic": "Собрать число по разрядам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-4-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-4-b",
+          "page": 40,
+          "exercise": "4б",
+          "topic": "Собрать число по разрядам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-4-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-4-v",
+          "page": 40,
+          "exercise": "4в",
+          "topic": "Собрать число по разрядам",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-4-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-5-star",
+          "page": 40,
+          "exercise": "5*",
+          "topic": "Сколько цифр и букв",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-6-star-a",
+          "page": 40,
+          "exercise": "6*а",
+          "topic": "Вычитание столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-6-star-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-040-6-star-b",
+          "page": 40,
+          "exercise": "6*б",
+          "topic": "Вычитание столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-040-6-star-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-1",
+          "page": 41,
+          "exercise": "1",
+          "topic": "Числа из классов",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-2",
+          "page": 41,
+          "exercise": "2",
+          "topic": "Сравнение и равные единицы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-3-a",
+          "page": 41,
+          "exercise": "3а",
+          "topic": "Сложение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-3-b",
+          "page": 41,
+          "exercise": "3б",
+          "topic": "Вычитание столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-3-v",
+          "page": 41,
+          "exercise": "3в",
+          "topic": "Сложение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-3-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-3-g",
+          "page": 41,
+          "exercise": "3г",
+          "topic": "Вычитание столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-3-g.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-4-a",
+          "page": 41,
+          "exercise": "4а",
+          "topic": "Сложение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-4-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-4-b",
+          "page": 41,
+          "exercise": "4б",
+          "topic": "Вычитание столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-4-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-5",
+          "page": 41,
+          "exercise": "5",
+          "topic": "Три обратных действия",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-041-6-star",
+          "page": 41,
+          "exercise": "6*",
+          "topic": "Все перестановки без ведущего нуля",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-041-6-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-1-1",
+          "page": 42,
+          "exercise": "1.1",
+          "topic": "Разряд, соседние и граничные числа",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-1-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-1-2",
+          "page": 42,
+          "exercise": "1.2",
+          "topic": "Разрядные слагаемые",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-1-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-1-3-a",
+          "page": 42,
+          "exercise": "1.3а",
+          "topic": "Сложение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-1-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-1-3-b",
+          "page": 42,
+          "exercise": "1.3б",
+          "topic": "Вычитание столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-1-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-1-4-star",
+          "page": 42,
+          "exercise": "1.4*",
+          "topic": "Прибавить или вычесть единицу у границы",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-1-4-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-2-1-a",
+          "page": 42,
+          "exercise": "2.1а",
+          "topic": "Цифра и количество десятков тысяч",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-2-1-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-2-1-v",
+          "page": 42,
+          "exercise": "2.1в",
+          "topic": "Предыдущее число",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-2-1-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-2-1-g",
+          "page": 42,
+          "exercise": "2.1г",
+          "topic": "Наименьшее восьмизначное",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-2-1-g.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-2-1-d",
+          "page": 42,
+          "exercise": "2.1д",
+          "topic": "Наибольшее семизначное",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-2-1-d.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-042-2-2",
+          "page": 42,
+          "exercise": "2.2",
+          "topic": "Разрядные слагаемые",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-042-2-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-043-3-a",
+          "page": 43,
+          "exercise": "3а",
+          "topic": "Умножение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-043-3-a.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-043-3-b",
+          "page": 43,
+          "exercise": "3б",
+          "topic": "Умножение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-043-3-b.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-043-3-v",
+          "page": 43,
+          "exercise": "3в",
+          "topic": "Умножение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-043-3-v.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-043-3-g",
+          "page": 43,
+          "exercise": "3г",
+          "topic": "Умножение столбиком",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-043-3-g.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-043-4",
+          "page": 43,
+          "exercise": "4",
+          "topic": "Посетители библиотеки по дням",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-043-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-1-043-5-star",
+          "page": 43,
+          "exercise": "5*",
+          "topic": "Шаг числовой последовательности",
+          "path": "data/reference-2025/workbook/part-1/peterson-ref2025-workbook-1-043-5-star.json",
+          "reference_status": "independently_verified"
         }
       ],
       "2": [

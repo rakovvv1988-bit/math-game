@@ -31,7 +31,7 @@ test('both exact leaves validate independently with complete canonical p009/p019
  const E=(tag,attrs,text)=>({tag,attrs,text});
  assert.match(exactClosureBadge(E,9)[1].text,/Исходные рисунки № 6\* смотри в своей тетради/);
  assert.match(exactClosureBadge(E,19)[1].text,/не оцениваются автоматически/);
- for(const page of [14,18,22,26]){
+ for(const page of [14,20,21,26]){
   assert.equal(canVerifyExactPageClosure(selection(page)),false);
   assert.equal(await valid(page),false);
   assert.deepEqual(exactClosureBadge(E,page),[]);
