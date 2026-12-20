@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "kind": "exact-edition-page-content-audits",
+  "snapshotCommit": "de3a7f8ed961009f9dc21b5c0848cc147ee91538",
+  "edition": {
+    "author": "Л. Г. Петерсон",
+    "grade": 3,
+    "level": "углублённый",
+    "series": "Математика",
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "year": 2026
+  },
+  "scope": "Audits certify printed exercise inventory and mapped explanations only; not autonomous assessment of paper work, a live visual/audio acceptance gate, or workbook closure.",
+  "audits": [
+    {
+      "book": "workbook",
+      "part": 2,
+      "isbn": "978-5-09-128688-5",
+      "page": 24,
+      "lesson": 12,
+      "contentStatus": "complete_printed_exercise_coverage",
+      "sourceBasis": "Original 2026 leaf reviewed edge-to-edge including printed page label; matched to independently verified exact-edition card files. No images or access references published.",
+      "groups": [
+        {
+          "display": "1",
+          "subtasks": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4*"
+          ]
+        },
+        {
+          "display": "2",
+          "subtasks": [
+            "2.1",
+            "2.2"
+          ],
+          "scope": "Only the printed portion on p24; group 2 continues on p25."
+        }
+      ],
+      "subtasks": [
+        {
+          "display": "1.1",
+          "cardId": "peterson-workbook-2-024-1-1",
+          "positions": [
+            {
+              "display": "четыре деления · порядок по столбцам",
+              "units": 4,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Устное вычисление объяснено общим сокращением нулей."
+        },
+        {
+          "display": "1.2",
+          "cardId": "peterson-workbook-2-024-1-2",
+          "positions": [
+            {
+              "display": "одно деление уголком",
+              "units": 1,
+              "coverage": "automatic_with_worked_layout"
+            },
+            {
+              "display": "проверка исходным делителем",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ],
+          "teachingNote": "В образце есть уголок и обратная проверка произведением."
+        },
+        {
+          "display": "1.3",
+          "cardId": "peterson-workbook-2-024-1-3",
+          "positions": [
+            {
+              "display": "первая и вторая корзины",
+              "units": 2,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Сопоставление частей и разницы объясняется схемой полос."
+        },
+        {
+          "display": "1.4*",
+          "cardId": "peterson-workbook-2-024-1-4-star",
+          "positions": [
+            {
+              "display": "одно количество отрезков",
+              "units": 1,
+              "coverage": "automatic_with_original_schematic"
+            }
+          ],
+          "teachingNote": "Шесть отметок, включая концы; на оригинальном схематическом ряду выбираются два конца. Буквенные обозначения добавлены для разбора, не исходное требование."
+        },
+        {
+          "display": "2.1",
+          "cardId": "peterson-workbook-2-024-2-1",
+          "positions": [
+            {
+              "display": "четыре деления · порядок по столбцам",
+              "units": 4,
+              "coverage": "automatic"
+            }
+          ],
+          "teachingNote": "Устное вычисление объяснено общим сокращением нулей."
+        },
+        {
+          "display": "2.2",
+          "cardId": "peterson-workbook-2-024-2-2",
+          "positions": [
+            {
+              "display": "одно деление уголком",
+              "units": 1,
+              "coverage": "automatic_with_worked_layout"
+            },
+            {
+              "display": "проверка исходным делителем",
+              "units": 1,
+              "coverage": "manual_worked"
+            }
+          ],
+          "teachingNote": "В образце есть уголок и обратная проверка произведением."
+        }
+      ],
+      "limitations": [
+        "Pupil’s paper checks are reviewed against demonstrations; an automatic quotient is not proof of the handwritten check.",
+        "Audio and individual playback are outside this audit."
+      ]
+    }
+  ]
+}
