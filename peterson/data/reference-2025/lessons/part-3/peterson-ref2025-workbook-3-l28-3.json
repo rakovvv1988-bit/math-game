@@ -1,0 +1,99 @@
+{
+  "id": "peterson-ref2025-workbook-3-l28-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 28. Печатная страница не подтверждена; карточка доступна по номеру урока. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "3",
+  "topic": "Сколько цифр в номерах страниц",
+  "type": "guided_practice",
+  "prompt_summary": "В книжке нумерация с 1, на все номера потратили 35 цифр. Сколько страниц пронумеровано?",
+  "hints": [
+    "Каждый из первых девяти номеров состоит из одной цифры.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Страницы 1–9: 9 цифр",
+      "explanation": "Каждый из первых девяти номеров состоит из одной цифры.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Каждый из первых девяти номеров состоит из одной цифры.",
+      "subtitles": "Каждый из первых девяти номеров состоит из одной цифры.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "35 − 9 = 26 цифр",
+      "explanation": "Остались двузначные номера, по две цифры на страницу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Остались двузначные номера, по две цифры на страницу.",
+      "subtitles": "Остались двузначные номера, по две цифры на страницу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "26:2 = 13; 9+13 = 22 страницы",
+      "explanation": "К девяти первым номерам добавь тринадцать двузначных. Проверка: 9 + 2×13 = 35.",
+      "check": null,
+      "visual_state": null,
+      "narration": "К девяти первым номерам добавь тринадцать двузначных. Проверка: 9 + 2×13 = 35.",
+      "subtitles": "К девяти первым номерам добавь тринадцать двузначных. Проверка: 9 + 2×13 = 35.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 22,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Страницы 1–9: 9 цифр",
+      "35 − 9 = 26 цифр",
+      "26:2 = 13; 9+13 = 22 страницы"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Сколько цифр нужно для страниц с 1 по 12?",
+      "answer": 15
+    },
+    {
+      "prompt": "Потратили 19 цифр на нумерацию с 1. Сколько страниц?",
+      "answer": 14
+    },
+    {
+      "prompt": "Потратили 29 цифр на нумерацию с 1. Сколько страниц?",
+      "answer": 19
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-28/",
+  "source_label": "Справочно · версия 2025; только урок, без номера печатной страницы.",
+  "page_provenance": "no_page_claim",
+  "lesson": 28,
+  "locator_mode": "lesson-only"
+}

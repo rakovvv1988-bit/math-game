@@ -1,0 +1,108 @@
+{
+  "id": "peterson-ref2025-workbook-1-057-2-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Печатный ориентир: изображение с номером 57 в старой рабочей тетради (UGDZ, вкладка «Тетрадь 2016»). Совпадение или указанная опечатка проверены только для этого задания; издание 2026 не подтверждено.",
+  "book": "workbook",
+  "part": 1,
+  "page": 57,
+  "exercise": "2.4*",
+  "topic": "Два знака действия",
+  "type": "guided_practice",
+  "prompt_summary": "Вставь знаки: 300000 * 100 * 10000 = 3000.",
+  "hints": [
+    "Первый знак — умножение.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "300000×100=30000000",
+      "explanation": "Первый знак — умножение.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Первый знак — умножение.",
+      "subtitles": "Первый знак — умножение.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30000000:10000=3000",
+      "explanation": "Второй знак — деление на десять тысяч. Прочитай выражение слева направо.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Второй знак — деление на десять тысяч. Прочитай выражение слева направо.",
+      "subtitles": "Второй знак — деление на десять тысяч. Прочитай выражение слева направо.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "type": "text",
+      "value": "×",
+      "values": [
+        "×",
+        "*",
+        "·",
+        "x",
+        "х"
+      ]
+    },
+    {
+      "type": "text",
+      "value": ":",
+      "values": [
+        ":",
+        "÷",
+        "/"
+      ]
+    }
+  ],
+  "input": {
+    "labels": [
+      "Первый знак",
+      "Второй знак"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "300000×100=30000000",
+      "30000000:10000=3000"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 1000×100:1000.",
+      "answer": 100
+    },
+    {
+      "prompt": "Вычисли 3000×100:10000.",
+      "answer": 30
+    },
+    {
+      "prompt": "Вычисли 60000:100×10.",
+      "answer": 6000
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-38/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "peterson-ref2025-workbook-3-l28-1-2-a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)», часть 3, урок 28. Печатная страница не подтверждена; карточка доступна по номеру урока. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": null,
+  "exercise": "1.2а",
+  "topic": "Периметр прямоугольника",
+  "type": "guided_practice",
+  "prompt_summary": "Ширина прямоугольника k см, длина вдвое больше. Запиши формулу периметра.",
+  "hints": [
+    "Длина состоит из двух отрезков по k.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Длина 2k см",
+      "explanation": "Длина состоит из двух отрезков по k.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Длина состоит из двух отрезков по k.",
+      "subtitles": "Длина состоит из двух отрезков по k.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Периметр (k+2k)×2=6k",
+      "explanation": "Сложи длину и ширину, затем удвой эту сумму: у прямоугольника по две стороны каждого размера.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сложи длину и ширину, затем удвой эту сумму: у прямоугольника по две стороны каждого размера.",
+      "subtitles": "Сложи длину и ширину, затем удвой эту сумму: у прямоугольника по две стороны каждого размера.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "text",
+    "value": "(k+2×k)×2",
+    "values": [
+      "(k+2×k)×2",
+      "(k×2+k)×2",
+      "2×(k+2×k)",
+      "6×k",
+      "6*k",
+      "6k"
+    ]
+  },
+  "input": {
+    "kind": "text"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Длина 2k см",
+      "Периметр (k+2k)×2=6k"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Ширина 4 см, длина вдвое больше. Периметр в см?",
+      "answer": 24
+    },
+    {
+      "prompt": "Ширина 9 см, длина вдвое больше. Периметр в см?",
+      "answer": 54
+    },
+    {
+      "prompt": "Ширина 7 см, длина вдвое больше. Периметр в см?",
+      "answer": 42
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-28/",
+  "source_label": "Справочно · версия 2025; только урок, без номера печатной страницы.",
+  "page_provenance": "no_page_claim",
+  "lesson": 28,
+  "locator_mode": "lesson-only"
+}
