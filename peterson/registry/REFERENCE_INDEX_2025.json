@@ -402,6 +402,86 @@
           "topic": "Распределение по исключению",
           "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-040-7-star.json",
           "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-041-2",
+          "page": 41,
+          "exercise": "2",
+          "topic": "Перевод единиц времени",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-041-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-041-3",
+          "page": 41,
+          "exercise": "3",
+          "topic": "Длительность на часах",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-041-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-041-4",
+          "page": 41,
+          "exercise": "4",
+          "topic": "Начало и конец уроков",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-041-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-041-5-star",
+          "page": 41,
+          "exercise": "5*",
+          "topic": "Последний автобус, который успевает",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-041-5-star.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-042-1",
+          "page": 42,
+          "exercise": "1",
+          "topic": "Как найти равные промежутки времени",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-042-1.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-042-2",
+          "page": 42,
+          "exercise": "2",
+          "topic": "Положение стрелок",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-042-2.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-042-3",
+          "page": 42,
+          "exercise": "3",
+          "topic": "Часы, секунды и остаток минут",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-042-3.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-042-4",
+          "page": 42,
+          "exercise": "4",
+          "topic": "Сравниваем два времени",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-042-4.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-042-5",
+          "page": 42,
+          "exercise": "5",
+          "topic": "Разные способы назвать время",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-042-5.json",
+          "reference_status": "independently_verified"
+        },
+        {
+          "id": "peterson-ref2025-workbook-2-042-6-star",
+          "page": 42,
+          "exercise": "6*",
+          "topic": "Наименьшее восьмизначное число без повторов",
+          "path": "data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-042-6-star.json",
+          "reference_status": "independently_verified"
         }
       ]
     }

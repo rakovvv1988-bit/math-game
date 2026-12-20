@@ -1,0 +1,178 @@
+{
+  "id": "peterson-ref2025-workbook-2-041-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 24. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 41,
+  "exercise": "2",
+  "topic": "Перевод единиц времени",
+  "type": "reference_exercise",
+  "prompt_summary": "Для каждой величины запиши число в указанной единице.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "4 × 60 + 15 = 255 мин",
+      "explanation": "В часе шестьдесят минут. Отдельно добавь ещё пятнадцать.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В часе шестьдесят минут. Отдельно добавь ещё пятнадцать.",
+      "subtitles": "В часе шестьдесят минут. Отдельно добавь ещё пятнадцать.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3 × 60 + 25 = 205 с",
+      "explanation": "В минуте шестьдесят секунд.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В минуте шестьдесят секунд.",
+      "subtitles": "В минуте шестьдесят секунд.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2 × 24 + 8 = 56 ч",
+      "explanation": "В сутках двадцать четыре часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В сутках двадцать четыре часа.",
+      "subtitles": "В сутках двадцать четыре часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "720 : 60 = 12 мин",
+      "explanation": "Сгруппируй секунды по шестьдесят.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сгруппируй секунды по шестьдесят.",
+      "subtitles": "Сгруппируй секунды по шестьдесят.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "540 : 60 = 9 ч",
+      "explanation": "Сгруппируй минуты по шестьдесят.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сгруппируй минуты по шестьдесят.",
+      "subtitles": "Сгруппируй минуты по шестьдесят.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6 × 12 = 72 мес.",
+      "explanation": "В году двенадцать месяцев.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В году двенадцать месяцев.",
+      "subtitles": "В году двенадцать месяцев.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    255,
+    205,
+    56,
+    12,
+    9,
+    72
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "4 ч 15 мин → мин",
+      "3 мин 25 с → с",
+      "2 сут. 8 ч → ч",
+      "720 с → мин",
+      "540 мин → ч",
+      "6 лет → мес."
+    ]
+  },
+  "visualization": {
+    "kind": "table",
+    "columns": [
+      "Единицы",
+      "Соотношение"
+    ],
+    "rows": [
+      [
+        "час / минута",
+        "1 ч = 60 мин"
+      ],
+      [
+        "минута / секунда",
+        "1 мин = 60 с"
+      ],
+      [
+        "сутки / час",
+        "1 сут. = 24 ч"
+      ],
+      [
+        "год / месяц",
+        "1 год = 12 мес."
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "4 × 60 + 15 = 255 мин",
+      "3 × 60 + 25 = 205 с",
+      "2 × 24 + 8 = 56 ч",
+      "720 : 60 = 12 мин",
+      "540 : 60 = 9 ч",
+      "6 × 12 = 72 мес."
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "В 5 ч 17 мин сколько минут?",
+      "answer": 317
+    },
+    {
+      "prompt": "Сколько часов в 4 сутках?",
+      "answer": 96
+    },
+    {
+      "prompt": "Сколько месяцев в 3 годах?",
+      "answer": 36
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-24/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

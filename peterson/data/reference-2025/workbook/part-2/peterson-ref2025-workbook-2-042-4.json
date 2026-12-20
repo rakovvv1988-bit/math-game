@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-2-042-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 25. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 42,
+  "exercise": "4",
+  "topic": "Сравниваем два времени",
+  "type": "reference_exercise",
+  "prompt_summary": "Два оборота занимают 1 ч 40 мин и 6 000 с. Введи знак <, = или >, сравнив эти периоды.",
+  "hints": [
+    "Отметь исходные числа и то, что нужно найти.",
+    "Разложи вычисление на простые части. Следи за порядком действий и единицами.",
+    "Проверь, что ответ относится к нужной величине и соответствует смыслу."
+  ],
+  "steps": [
+    {
+      "action": "1 ч 40 мин = 100 мин",
+      "explanation": "Переведи час в шестьдесят минут.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переведи час в шестьдесят минут.",
+      "subtitles": "Переведи час в шестьдесят минут.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "6 000 : 60 = 100 мин",
+      "explanation": "Раздели секунды на шестьдесят, чтобы получить минуты.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели секунды на шестьдесят, чтобы получить минуты.",
+      "subtitles": "Раздели секунды на шестьдесят, чтобы получить минуты.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "100 мин = 100 мин",
+      "explanation": "Оба периода занимают одно и то же время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Оба периода занимают одно и то же время.",
+      "subtitles": "Оба периода занимают одно и то же время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": "=",
+  "input": {
+    "kind": "text"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "1 ч 40 мин = 100 мин",
+      "6 000 : 60 = 100 мин",
+      "100 мин = 100 мин"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "1 ч 40 мин = 100 мин",
+      "6 000 : 60 = 100 мин",
+      "100 мин = 100 мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "90 мин ? 5 400 с. Введи знак.",
+      "answer": "="
+    },
+    {
+      "prompt": "1 ч ? 3 700 с. Введи знак.",
+      "answer": "<"
+    },
+    {
+      "prompt": "2 ч ? 6 000 с. Введи знак.",
+      "answer": ">"
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-25/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
