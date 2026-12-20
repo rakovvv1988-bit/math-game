@@ -1,6 +1,6 @@
 {
   "base_revision": "b1af1f7412ee4da186036048f20c85086ac6aa3b",
-  "stage": "isolated_preview",
+  "stage": "workbook_part_2_first_batch",
   "language": "ru",
   "grade": 3,
   "scope": "Петерсон · учебник-тетрадь и отдельная рабочая тетрадь",
@@ -10,5 +10,13 @@
     "alisa": false
   },
   "family_sync_verified": false,
-  "budget_rub": 0
+  "budget_rub": 0,
+  "verified_editions": {
+    "workbook_part_2": {
+      "year": 2026,
+      "isbn": "978-5-09-128688-5",
+      "level": "углублённый",
+      "pages": 64
+    }
+  }
 }

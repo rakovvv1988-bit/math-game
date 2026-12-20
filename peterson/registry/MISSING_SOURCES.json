@@ -2,8 +2,6 @@
   "book": "workbook",
   "part": 2,
   "needed": [
-    "обложка",
-    "выходные данные с годом и ISBN",
     "страницы 27–35"
   ],
   "page_content_present": [
@@ -11,5 +9,5 @@
     25,
     26
   ],
-  "edition_confirmed": false
+  "edition_confirmed": true
 }

@@ -1,4 +1,5 @@
-import {BOOKS,DEMO,normalizeSelection,isApproved,evaluateReply,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs';
+import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs';
+import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
 const mount=(node,...children)=>node.replaceChildren(...children.flat(Infinity).filter(x=>x!=null));
@@ -84,27 +85,36 @@ async function lesson(){
  const silence=B('Звук включён',()=>{muted=!muted;if(muted)stop();silence.textContent=muted?'Звук выключен':'Звук включён';silence.setAttribute('aria-pressed',String(muted))},{'aria-pressed':'false'});
  const settings=E('div',{class:'row'},mentorSelect[0],speedSelect[0],silence);
  const showFeedback=(node,kind,txt)=>{node.dataset.kind=kind;node.textContent=txt};
+ function gradedForm(answer,input,onCheck,feedback){
+  const shape=answerShape(answer,input),fields=fieldsOf(shape);
+  const controls=fields.map(f=>E(f.manual?'textarea':'input',{...(f.manual?{rows:3}:{type:'text',inputmode:f.label.includes('Остаток')?'numeric':'text'}),name:'reply-'+f.index,required:'',autocomplete:'off',maxlength:200}));
+  const labels=controls.map((control,i)=>E('label',{},fields[i].label,control));
+  return E('form',{onsubmit:e=>{e.preventDefault();const values=controls.map(c=>c.value.trim());if(values.some(x=>x===''))return;onCheck(gradeFields(shape,values),values.join(' · '));}},E('div',{class:'answer-fields'},labels),E('button',{class:'primary'},fields.some(f=>f.manual)?'Записать мой ответ':'Проверить'),feedback);
+ }
  function render(){
   modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(modes[i][0]===showPanel)));
   status.textContent=a.status+(a.viewed?' · смотрел разбор':'')+(a.hints?' · подсказки: '+a.hints:'');
   if(showPanel==='solve'){
-   const f=E('p',{role:'status',class:'feedback'}),it=E('input',{type:'text',name:'reply',required:'',autocomplete:'off',inputmode:'text',maxlength:200});
-   const form=E('form',{onsubmit:e=>{e.preventDefault();const valid=evaluateReply(it.value,c.answer);a=updateAttempt(a,{type:'answer',correct:valid,reply:it.value});recorded();status.textContent=a.status+(a.viewed?' · смотрел разбор':'');showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Пока не совпало. Проверь вычисления или попроси подсказку.':'Сверь ответ по критериям под задачей.')}},E('label',{},'Ответ',it),E('button',{class:'primary'},'Проверить'),f);
-   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),diagram(demo),form);
-   if(c.answer?.type==='open'&&c.answer.criteria)stage.append(P(Array.isArray(c.answer.criteria)?c.answer.criteria.join(' · '):c.answer.criteria));
+   const f=E('p',{role:'status',class:'feedback'});
+   const form=gradedForm(c.answer,c.input,(valid,reply)=>{a=updateAttempt(a,{type:'answer',correct:valid,reply});recorded();status.textContent=a.status+(a.viewed?' · смотрел разбор':'');showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Пока не совпало. Проверь вычисления или попроси подсказку.':'Ответ записан без автоматической оценки. Сверь его по критериям.');},f);
+   const sc=c.self_check==null?[]:Array.isArray(c.self_check)?c.self_check:[c.self_check];
+   const criteria=[...criteriaOf(c.answer),...sc.map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim()).slice(0,12)];
+   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),diagram(demo),form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
   }else if(showPanel==='hint'){
    const btn=B(a.hints?'Следующая подсказка':'Показать первую подсказку',()=>{a=updateAttempt(a,{type:'hint'});recorded();render()},{disabled:a.hints>=3?'':null});
    mount(stage,h('Дай подсказку'),P(a.hints+' из 3','muted'),a.hints?P(c.hints[a.hints-1]):P('Подсказки идут по порядку. Итоговый ответ здесь не показываем.'),btn);
   }else if(showPanel==='explain'){
    const steps=c.steps??[],s=steps[step]??'';
-   mount(stage,h('Объясни решение'),P('Шаг '+(step+1)+' из '+steps.length+' · '+mentor.textContent,'muted'),diagram(demo,step===1),E('strong',{class:'operation'},operation(s)),P(explanation(s),'step'),
+   mount(stage,h('Объясни решение'),P('Шаг '+(step+1)+' из '+steps.length+' · '+mentor.textContent,'muted'),demo?diagram(true,step===1):lessonDiagram(s.visual_state&&typeof s.visual_state==='object'&&s.visual_state.kind?s.visual_state:c.visualization,step+1,E),E('strong',{class:'operation'},operation(s)),P(explanation(s),'step'),
     E('div',{class:'row'},B('Назад',()=>{stop();step--;render()},{disabled:step===0?'':null}),B('Вперёд',()=>{stop();step++;render()},{disabled:step>=steps.length-1?'':null}),B('Слушать / повторить',play),B('Пауза',()=>activeAudio?.pause())),sayText);
   }else if(showPanel==='notebook'){
    const nr=c.notebook??{},not=typeof nr==='string'?nr:[nr.summary,...(nr.lines??[]).map(x=>typeof x==='string'?x:x?.text??''),...(c.steps??[]).map((s,i)=>(i+1)+') '+operation(s)+'\n'+explanation(s)),nr.answer].filter(Boolean).join('\n\n');
-   mount(stage,h('Запись в тетради'),E('pre',{class:'grid'},not));
+   mount(stage,h('Запись в тетради'),E('pre',{class:'grid'},not),demo?null:lessonDiagram(c.visualization,Number.MAX_SAFE_INTEGER,E));
   }else{
-   const pp=c.practice??[],q=pp[practiceIndex],it=E('input',{type:'text',required:'',maxlength:120}),f=E('p',{role:'status',class:'feedback'});
-   mount(stage,h('Закрепить тему'),P('Авторская тренировка, не задание из пособия.','muted'),q?E('div',{},P((practiceIndex+1)+' из '+pp.length),P(q.prompt_summary??q.prompt??'Прочитайте условие.'),E('form',{onsubmit:e=>{e.preventDefault();const valid=evaluateReply(it.value,q.answer);a=updateAttempt(a,{type:'practice',index:practiceIndex,correct:valid});recorded();status.textContent=a.status;showFeedback(f,valid?'good':'bad',valid?'Верно!':'Попробуй ещё раз.')}},E('label',{},'Ответ',it),E('button',{class:'primary'},'Проверить'),f),E('div',{class:'row'},B('Предыдущая',()=>{practiceIndex--;render()},{disabled:practiceIndex===0?'':null}),B('Следующая',()=>{practiceIndex++;render()},{disabled:practiceIndex>=pp.length-1?'':null}))):P('Тренировка ещё не готова.'));
+   const pp=c.practice??[],q=pp[practiceIndex],f=E('p',{role:'status',class:'feedback'});
+   const practiceForm=q?gradedForm(q.answer,q.input,(valid)=>{a=updateAttempt(a,{type:'practice',index:practiceIndex,correct:valid});recorded();status.textContent=a.status;showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Попробуй ещё раз.':'Проверь свой ответ по критериям; автоматической оценки нет.');},f):null;
+   mount(stage,h('Закрепить тему'),P('Авторская тренировка, не задание из пособия.','muted'),q?E('div',{},P((practiceIndex+1)+' из '+pp.length),P(q.prompt_summary??q.prompt??'Прочитай условие.'),practiceForm,E('div',{class:'row'},B('Предыдущая',()=>{practiceIndex--;render()},{disabled:practiceIndex===0?'':null}),B('Следующая',()=>{practiceIndex++;render()},{disabled:practiceIndex>=pp.length-1?'':null}))):P('Тренировка ещё не готова.'));
+
   }
  }
  const finish=B('Завершить и сохранить',()=>{stop();recorded();location.href='progress.html'+(demo?'?demo=1':'')},{class:'button'});

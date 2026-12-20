@@ -41,10 +41,13 @@
       "book": "workbook",
       "part": 2,
       "indexed_links": 206,
-      "verified_unique_exercises": 0,
-      "independently_verified": 0,
-      "published": 0,
-      "fully_accepted": 0
+      "verified_unique_exercises": 16,
+      "independently_verified": 18,
+      "published": 18,
+      "fully_accepted": 0,
+      "source_verified_cards": 18,
+      "interactive_cards": 18,
+      "production_audio_cards": 0
     },
     {
       "book": "workbook",

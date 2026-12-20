@@ -1,0 +1,230 @@
+{
+  "id": "peterson-workbook-2-025-4",
+  "edition_target": 2026,
+  "edition_verified": true,
+  "source_verified": true,
+  "source_ref": "Л. Г. Петерсон. Математика, 3 класс. Рабочая тетрадь к учебнику углублённого уровня, ч. 2. Просвещение, 2026. ISBN 978-5-09-128688-5, стр. 25, № 4.",
+  "book": "workbook",
+  "part": 2,
+  "page": 25,
+  "exercise": "4",
+  "topic": "Устное деление с остатком",
+  "type": "division_remainder_list",
+  "prompt_summary": "По печатной тетради, стр. 25, № 4: Для каждого примера запиши частное и остаток.",
+  "hints": [
+    "Вспомни таблицу умножения для делителя.",
+    "Возьми самое большое подходящее произведение, не больше делимого.",
+    "Разность — остаток. Он должен быть меньше делителя."
+  ],
+  "steps": [
+    {
+      "action": "38 = 7 × 5 + 3",
+      "explanation": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "check": {
+        "quotient": 5,
+        "remainder": 3
+      },
+      "visual_state": null,
+      "narration": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "subtitles": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "47 = 5 × 9 + 2",
+      "explanation": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "check": {
+        "quotient": 9,
+        "remainder": 2
+      },
+      "visual_state": null,
+      "narration": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "subtitles": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "25 = 6 × 4 + 1",
+      "explanation": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "check": {
+        "quotient": 4,
+        "remainder": 1
+      },
+      "visual_state": null,
+      "narration": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "subtitles": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "76 = 9 × 8 + 4",
+      "explanation": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "check": {
+        "quotient": 8,
+        "remainder": 4
+      },
+      "visual_state": null,
+      "narration": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "subtitles": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "62 = 8 × 7 + 6",
+      "explanation": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "check": {
+        "quotient": 7,
+        "remainder": 6
+      },
+      "visual_state": null,
+      "narration": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "subtitles": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "29 = 4 × 7 + 1",
+      "explanation": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "check": {
+        "quotient": 7,
+        "remainder": 1
+      },
+      "visual_state": null,
+      "narration": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "subtitles": "Проверка возвращает делимое. Остаток меньше делителя.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    {
+      "quotient": 5,
+      "remainder": 3
+    },
+    {
+      "quotient": 9,
+      "remainder": 2
+    },
+    {
+      "quotient": 4,
+      "remainder": 1
+    },
+    {
+      "quotient": 8,
+      "remainder": 4
+    },
+    {
+      "quotient": 7,
+      "remainder": 6
+    },
+    {
+      "quotient": 7,
+      "remainder": 1
+    }
+  ],
+  "input": {
+    "kind": "quotient_remainder_list",
+    "labels": [
+      "38 : 7",
+      "47 : 5",
+      "25 : 6",
+      "76 : 9",
+      "62 : 8",
+      "29 : 4"
+    ]
+  },
+  "visualization": {
+    "kind": "remainders",
+    "problems": [
+      [
+        38,
+        7
+      ],
+      [
+        47,
+        5
+      ],
+      [
+        25,
+        6
+      ],
+      [
+        76,
+        9
+      ],
+      [
+        62,
+        8
+      ],
+      [
+        29,
+        4
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "38 : 7 = 5 (ост. 3)",
+      "47 : 5 = 9 (ост. 2)",
+      "25 : 6 = 4 (ост. 1)",
+      "76 : 9 = 8 (ост. 4)",
+      "62 : 8 = 7 (ост. 6)",
+      "29 : 4 = 7 (ост. 1)"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "59 : 7",
+      "answer": {
+        "quotient": 8,
+        "remainder": 3
+      }
+    },
+    {
+      "prompt": "50 : 6",
+      "answer": {
+        "quotient": 8,
+        "remainder": 2
+      }
+    },
+    {
+      "prompt": "43 : 8",
+      "answer": {
+        "quotient": 5,
+        "remainder": 3
+      }
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "independently_verified",
+  "math_review_status": "independently_matched",
+  "edition": {
+    "year": 2026,
+    "publisher": "Просвещение",
+    "printing": "3-е, стереотипное",
+    "isbn": "978-5-09-128688-5",
+    "set_isbn": "978-5-09-128686-1",
+    "pages": 64
+  }
+}

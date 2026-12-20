@@ -1,8 +1,16 @@
 {
   "catalog": "2 Node tests passed",
-  "engine": "41 штатная + 21 независимая проверка движка; 11 локальных HTTP checks",
-  "browser": "awaiting first Pages check",
+  "engine": "41 core + 35 archetype checks, 7350 division invariants",
+  "browser": "production batch verification pending",
   "actual_iphone": false,
   "actual_android": false,
-  "family_sync": "not verified"
+  "family_sync": "not verified",
+  "batch": {
+    "cards": 18,
+    "exercise_count": 16,
+    "linked_practice": 54,
+    "independent_math": "pass",
+    "mock_ui": "pass",
+    "visual_notes": "Для одного задания с треугольниками текстовая схема без оригинального рисунка."
+  }
 }
