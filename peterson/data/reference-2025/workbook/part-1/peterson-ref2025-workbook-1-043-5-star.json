@@ -1,0 +1,106 @@
+{
+  "id": "peterson-ref2025-workbook-1-043-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-27-5); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 43,
+  "exercise": "5*",
+  "topic": "Шаг числовой последовательности",
+  "type": "guided_practice",
+  "prompt_summary": "После 3530, 3625, 3720, 3815 введи три следующих числа с тем же постоянным шагом.",
+  "hints": [
+    "У соседних чисел берём разность.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "3625−3530=95",
+      "explanation": "У соседних чисел берём разность.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У соседних чисел берём разность.",
+      "subtitles": "У соседних чисел берём разность.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3720−3625=95; 3815−3720=95",
+      "explanation": "Проверка показывает одинаковый шаг во всех известных парах.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка показывает одинаковый шаг во всех известных парах.",
+      "subtitles": "Проверка показывает одинаковый шаг во всех известных парах.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "3815+95=3910; затем 4005 и 4100",
+      "explanation": "Трижды прибавь 95, каждый раз к предыдущему числу.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Трижды прибавь 95, каждый раз к предыдущему числу.",
+      "subtitles": "Трижды прибавь 95, каждый раз к предыдущему числу.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    3910,
+    4005,
+    4100
+  ],
+  "input": {
+    "labels": [
+      "Первое",
+      "Второе",
+      "Третье"
+    ],
+    "kind": "list"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "3625−3530=95",
+      "3720−3625=95; 3815−3720=95",
+      "3815+95=3910; затем 4005 и 4100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Следующее после 1000, 1095, 1190?",
+      "answer": 1285
+    },
+    {
+      "prompt": "Следующее после 3910, 4005, 4100?",
+      "answer": 4195
+    },
+    {
+      "prompt": "Следующее после 200, 320, 440?",
+      "answer": 560
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-27/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
