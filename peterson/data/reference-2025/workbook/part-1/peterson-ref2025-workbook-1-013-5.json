@@ -10,7 +10,7 @@
   "exercise": "5а, б",
   "topic": "Деление с остатком и обратная проверка",
   "type": "guided_practice",
-  "prompt_summary": "Найди частное и остаток для 18 : 5 и 19 : 4.",
+  "prompt_summary": "Найди частное и остаток для 18 : 5 и 19 : 4. Проверь оба результата умножением и сложением.",
   "hints": [
     "Три полные пятёрки дают пятнадцать; до восемнадцати остаётся три.",
     "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
@@ -122,5 +122,9 @@
   "reference_status": "pending_independent_review",
   "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-5/",
   "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
-  "page_provenance": "secondary_exercise_page_locator"
+  "page_provenance": "secondary_exercise_page_locator",
+  "self_check": [
+    "Умножь делитель на частное и прибавь остаток: должно получиться делимое.",
+    "Убедись, что каждый остаток меньше своего делителя."
+  ]
 }
