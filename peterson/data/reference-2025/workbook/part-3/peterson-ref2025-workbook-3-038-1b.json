@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-038-1b",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-21-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 38,
+  "exercise": "1б",
+  "topic": "Периметр и формула длины границы",
+  "type": "guided_practice",
+  "prompt_summary": "У прямоугольника длина 7 см, ширина 3 см. Найди периметр и запиши формулу в тетради.",
+  "hints": [
+    "По две стороны каждого размера.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "P=2(a+b)",
+      "explanation": "По две стороны каждого размера.",
+      "check": null,
+      "visual_state": null,
+      "narration": "По две стороны каждого размера.",
+      "subtitles": "По две стороны каждого размера.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "2×(7+3)=20 см",
+      "explanation": "Это длина границы, поэтому единицы не квадратные.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это длина границы, поэтому единицы не квадратные.",
+      "subtitles": "Это длина границы, поэтому единицы не квадратные.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 20,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "P=2(a+b)",
+      "2×(7+3)=20 см"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Периметр 8×4 см?",
+      "answer": 24
+    },
+    {
+      "prompt": "Периметр 7×6 см?",
+      "answer": 26
+    },
+    {
+      "prompt": "Периметр 10×9 см?",
+      "answer": 38
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-21/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

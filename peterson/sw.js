@@ -1,5 +1,5 @@
 /* This worker is intentionally scoped to peterson/; never touch legacy caches/storage. */
-const RELEASE='20261220-r21', NAME='kuboschet-peterson-v21';
+const RELEASE='20261220-r22', NAME='kuboschet-peterson-v22';
 const base=self.registration.scope,baseURL=new URL(base),missingOK=new Set(['registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json','registry/REFERENCE_INDEX_2025.json','registry/REFERENCE_LESSON_INDEX_2025.json','registry/WORKBOOK_EXPLICIT_HOLDS.json','registry/EXACT_PAGE_CLOSURE_PUBLIC.json']);
 const pages=['index.html','lesson.html','progress.html'];
 const versioned=['components/app.mjs','components/device-reader.mjs','components/reference-clock-dials.mjs','components/reference-geometry-choices.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/workbook-coverage.mjs','components/reference-mode.mjs','components/ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json',...missingOK];

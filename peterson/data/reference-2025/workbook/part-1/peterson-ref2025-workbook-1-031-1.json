@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-031-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-16-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 31,
+  "exercise": "1",
+  "topic": "Одна площадь двумя способами",
+  "type": "guided_practice",
+  "prompt_summary": "Большой прямоугольник разделён горизонтальной линией на две части высот a и b одинаковой ширины c. Запиши площади двух частей и целого, затем выведи распределительное свойство.",
+  "hints": [
+    "У обеих частей одна ширина c.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Высоты складываются: a+b",
+      "explanation": "У обеих частей одна ширина c.",
+      "check": null,
+      "visual_state": null,
+      "narration": "У обеих частей одна ширина c.",
+      "subtitles": "У обеих частей одна ширина c.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Площадь целого равна сумме площадей частей",
+      "explanation": "Сначала сложить высоты или отдельно умножить их на ширину — даёт один итог.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала сложить высоты или отдельно умножить их на ширину — даёт один итог.",
+      "subtitles": "Сначала сложить высоты или отдельно умножить их на ширину — даёт один итог.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Площади частей ac и bc.",
+      "Площадь целого (a+b)c.",
+      "Верна запись (a+b)c=ac+bc."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Высоты складываются: a+b",
+      "Площадь целого равна сумме площадей частей"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Две высоты 3 и 5, общая ширина 4. Площадь всего?",
+      "answer": 32
+    },
+    {
+      "prompt": "Две высоты 7 и 4, общая ширина 3. Площадь всего?",
+      "answer": 33
+    },
+    {
+      "prompt": "Высота одной части 6, ширина 2. Площадь этой части?",
+      "answer": 12
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-16/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

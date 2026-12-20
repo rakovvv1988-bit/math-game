@@ -1,0 +1,83 @@
+{
+  "id": "peterson-ref2025-workbook-3-039-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-21-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 39,
+  "exercise": "4",
+  "topic": "Работа за одну минуту",
+  "type": "guided_practice",
+  "prompt_summary": "За 20 мин вышили 160 крестиков. Найди число крестиков за минуту и внеси данные A, w, t в тетрадь.",
+  "hints": [
+    "Производительность показывает объём за одну единицу времени.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "w=A:t",
+      "explanation": "Производительность показывает объём за одну единицу времени.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Производительность показывает объём за одну единицу времени.",
+      "subtitles": "Производительность показывает объём за одну единицу времени.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "160:20=8 крестиков/мин",
+      "explanation": "Проверка: 8×20=160.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Проверка: 8×20=160.",
+      "subtitles": "Проверка: 8×20=160.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 8,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "w=A:t",
+      "160:20=8 крестиков/мин"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "210 крестиков за 30 мин. Сколько за минуту?",
+      "answer": 7
+    },
+    {
+      "prompt": "180 крестиков за 20 мин. Сколько за минуту?",
+      "answer": 9
+    },
+    {
+      "prompt": "125 крестиков за 25 мин. Сколько за минуту?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-21/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

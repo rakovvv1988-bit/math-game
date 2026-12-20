@@ -1,4 +1,4 @@
-import {evaluateReply} from './core.mjs?v=20261220-r21';
+import {evaluateReply} from './core.mjs?v=20261220-r22';
 const m=(n,p)=>Number.isInteger(n)&&n>=0&&n<=p;
 const bounded=(x,n=120)=>String(x??'').slice(0,n);
 const qr=x=>x&&typeof x==='object'&&Object.hasOwn(x,'quotient')&&Object.hasOwn(x,'remainder');
