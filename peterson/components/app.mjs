@@ -1,7 +1,7 @@
 import {BOOKS,DEMO,normalizeSelection,isApproved,startAttempt,updateAttempt,familyKey,readAttempts,saveAttempt,novDate} from './core.mjs?v=20261220-r14';
 import {answerShape,fieldsOf,gradeFields,criteriaOf,lessonDiagram} from './archetypes.mjs?v=20261220-r14';
 import {createPagePhotoPanel,scopedPhotoKey,photoScope,watchPhotoProfile} from './page-photo.mjs?v=20261220-r14';
-import {createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds} from './workbook-coverage.mjs?v=20261220-r14';
+import {createWorkbookGrid,workbookPageWorklist,createWorkbookPageWorklist,knownWorkbookHolds,canVerifyExactPageClosure,verifyExactPageClosure,exactClosureBadge} from './workbook-coverage.mjs?v=20261220-r14';
 import {REFERENCE_MODE,REFERENCE_LABEL,REFERENCE_NOTICE,isReferenceId,referenceCards,validReferenceCard,referenceCardUrl,referenceJournalKey,sourceUrl} from './reference-mode.mjs?v=20261220-r14';
 const main=document.getElementById('app'), params=new URLSearchParams(location.search);
 const E=(tag,attrs={},...children)=>{const a=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v==null)continue;if(k.startsWith('on'))a.addEventListener(k.slice(2),v);else if(k==='class')a.className=v;else a.setAttribute(k,String(v));}for(const c of children.flat(Infinity))if(c!=null)a.append(c instanceof Node?c:String(c));return a};
@@ -32,11 +32,12 @@ async function catalog(){
  const [l,b]=select('Пособие',Object.entries(BOOKS),s.book);
  const [l2,p]=select('Часть',[[1,'Часть 1'],[2,'Часть 2'],[3,'Часть 3']],s.part);
  const n=E('input',{type:'number',min:1,max:999,step:1,required:'',value:s.page,name:'page'});
- const shot=E('div'),secondary=E('div'),worklistSlot=E('div');let currentPhoto,photoKey;
+ const shot=E('div'),secondary=E('div'),worklistSlot=E('div');let currentPhoto,photoKey,closureVerification,viewVersion=0;
  const out=E('div',{id:'peterson-selected-exercises','aria-live':'polite'}), box=E('form',{class:'selectors'},l,l2,E('label',{},'Страница',n),E('button',{class:'primary'},'Показать'));
  const pageGrid=createWorkbookGrid({E,manifest:data,referenceManifest:referenceData,onPage:page=>{n.value=page;update()}});
  function update(){
  const q=normalizeSelection({book:b.value,part:p.value,page:n.value});if(!n.checkValidity())return;
+ const thisView=++viewVersion;
  history.replaceState(null,'',route('index',q));n.value=q.page;pageGrid.update(q.book,q.part,q.page);
  const list=data.books?.[q.book]?.[q.part]??[];
  const filtered=Array.isArray(list)?list.filter(x=>x.page===q.page&&validPath(x.path)&&/^peterson-[a-z0-9-]+$/.test(x.id??'')&&!isReferenceId(x.id)):[];
@@ -45,7 +46,14 @@ async function catalog(){
  const labels=Array.isArray(locator)?locator.map(k=>k[0]).filter(v=>typeof v==='string'||typeof v==='number').join(' · '):'';
  mount(out,h(BOOKS[q.book]+', часть '+q.part+' · страница '+q.page),filtered.length?E('ul',{class:'list'},filtered.map(x=>E('li',{},A(cardURL(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:''))))):P('Проверенных карточек для этой страницы пока нет.','muted'),q.book==='textbook'&&labels?P('Номера в прежнем указателе, без сверки с изданием: '+labels,'muted'):null,A('../books.html?'+new URLSearchParams({author:'peterson',type:q.book,part:q.part,page:q.page}),'Открыть прежний указатель'));
  const extra=referenceCards(referenceData,q);
- mount(worklistSlot,createWorkbookPageWorklist(E,workbookPageWorklist(wb,q,filtered,extra),knownWorkbookHolds(holds,q,filtered,extra)));
+ const overview=workbookPageWorklist(wb,q,filtered,extra);
+ const canCheck=canVerifyExactPageClosure(q)&&overview?.totals.exact>0;
+ const closureStatus=canCheck?E('div',{'aria-live':'polite'}, E('p',{class:'worklist-status'},'Разборы есть. Полнота страницы не сверена.')):null;
+ mount(worklistSlot,createWorkbookPageWorklist(E,overview,knownWorkbookHolds(holds,q,filtered,extra),closureStatus));
+ if(closureStatus){
+  closureVerification??=json('registry/EXACT_PAGE_CLOSURE_PUBLIC.json').then(proof=>verifyExactPageClosure(proof,q,filtered,json)).catch(()=>false);
+  closureVerification.then(passed=>{if(passed&&viewVersion===thisView)closureStatus.replaceChildren(...exactClosureBadge(E))});
+ }
  secondary.replaceChildren();if(extra.length)secondary.append(E('section',{class:'panel reference-panel','aria-label':REFERENCE_LABEL},P('Отдельный режим','eyebrow'),h(REFERENCE_LABEL),P(REFERENCE_NOTICE,'muted'),E('ul',{class:'list'},extra.map(x=>E('li',{},A(referenceCardUrl(x.id),'Задание '+x.exercise+(x.topic?' · '+x.topic:'')))))));
  }
  box.addEventListener('submit',e=>{e.preventDefault();update()});
@@ -119,7 +127,7 @@ async function lesson(){
    const form=gradedForm(c.answer,c.input,(valid,reply)=>{a=updateAttempt(a,{type:'answer',correct:valid,reply});recorded();status.textContent=a.status+(a.viewed?' · смотрел разбор':'');showFeedback(f,valid?'good':valid===false?'bad':'',valid?'Верно!':valid===false?'Пока не совпало. Проверь вычисления или попроси подсказку.':'Ответ записан без автоматической оценки. Сверь его по критериям.');},f);
    const sc=c.self_check==null?[]:Array.isArray(c.self_check)?c.self_check:[c.self_check];
    const criteria=[...criteriaOf(c.answer),...sc.map(x=>typeof x==='string'?x:x?.text).filter(x=>typeof x==='string'&&x.trim()).slice(0,12)];
-   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),diagram(demo),form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
+   mount(stage,h('Реши задачу'),P(c.prompt_summary??'Прочитай условие в печатной книге.'),demo?diagram(true):c.visualization?.kind==='marked_segment'?lessonDiagram(c.visualization,0,E):null,form,criteria.length?E('details',{},E('summary',{},'Критерии самопроверки'),E('ul',{},criteria.map(x=>E('li',{},x)))):null);
   }else if(showPanel==='hint'){
    const btn=B(a.hints?'Следующая подсказка':'Показать первую подсказку',()=>{a=updateAttempt(a,{type:'hint'});recorded();render()},{disabled:a.hints>=3?'':null});
    mount(stage,h('Дай подсказку'),P(a.hints+' из 3','muted'),a.hints?P(c.hints[a.hints-1]):P('Подсказки идут по порядку. Итоговый ответ здесь не показываем.'),btn);
