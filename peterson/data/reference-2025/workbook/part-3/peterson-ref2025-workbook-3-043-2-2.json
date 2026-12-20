@@ -1,0 +1,130 @@
+{
+  "id": "peterson-ref2025-workbook-3-043-2-2",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-23-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 43,
+  "exercise": "2.2",
+  "topic": "Работа, время и производительность",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши A=w×t. Дополни: число деталей за 5 ч при 7 деталях в час; минуты для 810 изделий при 90 в минуту; темп для 4000 м² за 10 дней.",
+  "hints": [
+    "Ищем объём выполненной работы.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "7×5=35 деталей",
+      "explanation": "Ищем объём выполненной работы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ищем объём выполненной работы.",
+      "subtitles": "Ищем объём выполненной работы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "810:90=9 мин",
+      "explanation": "Ищем время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ищем время.",
+      "subtitles": "Ищем время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4000:10=400 м²/день",
+      "explanation": "Ищем темп выполнения.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Ищем темп выполнения.",
+      "subtitles": "Ищем темп выполнения.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    35,
+    9,
+    400
+  ],
+  "input": {
+    "labels": [
+      "деталей",
+      "мин",
+      "м²/день"
+    ],
+    "kind": "list"
+  },
+  "visualization": {
+    "kind": "table",
+    "headers": [
+      "A",
+      "w",
+      "t"
+    ],
+    "rows": [
+      [
+        "?",
+        "7 дет./ч",
+        "5 ч"
+      ],
+      [
+        "810 шт.",
+        "90 шт./мин",
+        "?"
+      ],
+      [
+        "4000 м²",
+        "?",
+        "10 дней"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "7×5=35 деталей",
+      "810:90=9 мин",
+      "4000:10=400 м²/день"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "9 деталей в час за 5 ч. Сколько деталей?",
+      "answer": 45
+    },
+    {
+      "prompt": "720 деталей при 90 в минуту. Сколько минут?",
+      "answer": 8
+    },
+    {
+      "prompt": "4800 м² за 12 дней. Какой темп?",
+      "answer": 400
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-23/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-3-040-2a",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-22-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 40,
+  "exercise": "2а",
+  "topic": "Формула выпуска ученика",
+  "type": "guided_practice",
+  "prompt_summary": "Мастер делает b деталей за час. Ученик делает за час на 5 деталей меньше. Как записать результат ученика за шесть часов?",
+  "hints": [
+    "Уменьшаем темп одного часа.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "b−5",
+      "explanation": "Уменьшаем темп одного часа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Уменьшаем темп одного часа.",
+      "subtitles": "Уменьшаем темп одного часа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "(b−5)×6",
+      "explanation": "Полученный темп повторяется шесть часов.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Полученный темп повторяется шесть часов.",
+      "subtitles": "Полученный темп повторяется шесть часов.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Темп ученика b−5.",
+      "За шесть часов выходит 6(b−5) деталей."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "b−5",
+      "(b−5)×6"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "b=15. Сколько деталей за шесть часов сделает ученик?",
+      "answer": 60
+    },
+    {
+      "prompt": "b=12. Сколько за шесть часов?",
+      "answer": 42
+    },
+    {
+      "prompt": "b=19. Сколько за шесть часов?",
+      "answer": 84
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-22/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

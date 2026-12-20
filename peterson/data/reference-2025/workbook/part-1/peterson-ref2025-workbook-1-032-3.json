@@ -1,0 +1,89 @@
+{
+  "id": "peterson-ref2025-workbook-1-032-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-17-3); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 32,
+  "exercise": "3",
+  "topic": "Дополни равенства объединения",
+  "type": "guided_practice",
+  "prompt_summary": "Дополни D∪E=… и (D∪E)∪F=… так, чтобы показать перестановку и группировку.",
+  "hints": [
+    "Переставляем два множества, но по-прежнему учитываем элементы обоих.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "E∪D",
+      "explanation": "Переставляем два множества, но по-прежнему учитываем элементы обоих.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Переставляем два множества, но по-прежнему учитываем элементы обоих.",
+      "subtitles": "Переставляем два множества, но по-прежнему учитываем элементы обоих.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "D∪(E∪F)",
+      "explanation": "Группируем два последних множества. Итоговый набор тот же.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Группируем два последних множества. Итоговый набор тот же.",
+      "subtitles": "Группируем два последних множества. Итоговый набор тот же.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "D∪E=E∪D.",
+      "(D∪E)∪F=D∪(E∪F)."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "E∪D",
+      "D∪(E∪F)"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "У D три элемента, E состоит из тех же трёх. Сколько в D∪E?",
+      "answer": 3
+    },
+    {
+      "prompt": "У D и E по 4 элемента, один общий. Сколько в D∪E?",
+      "answer": 7
+    },
+    {
+      "prompt": "У D,E,F по 2 элемента, общих нет. Сколько в их объединении?",
+      "answer": 6
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

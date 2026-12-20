@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-032-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-17-4); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 32,
+  "exercise": "4*",
+  "topic": "Когда скобки и знаки важны",
+  "type": "guided_practice",
+  "prompt_summary": "Начерти две одинаковые схемы с тремя перекрывающимися кругами. На первой обведи (A∩B)∪C, на второй A∪(B∩C); обводи всю границу нужной области.",
+  "hints": [
+    "Сначала отметь общую часть A и B, потом включи весь C.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "(A∩B)∪C",
+      "explanation": "Сначала отметь общую часть A и B, потом включи весь C.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь общую часть A и B, потом включи весь C.",
+      "subtitles": "Сначала отметь общую часть A и B, потом включи весь C.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "A∪(B∩C)",
+      "explanation": "Сначала отметь общую часть B и C, потом включи весь A.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала отметь общую часть B и C, потом включи весь A.",
+      "subtitles": "Сначала отметь общую часть B и C, потом включи весь A.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "На первой схеме входит весь C, а также вся общая часть A и B.",
+      "На второй входит весь A, а также вся общая часть B и C.",
+      "Тройное пересечение входит в обе схемы, но точка только в A попадёт лишь на вторую, только в C — лишь на первую."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "(A∩B)∪C",
+      "A∪(B∩C)"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "A={1,2}, B={2,3}, C={3,4}. Сколько в (A∩B)∪C?",
+      "answer": 3
+    },
+    {
+      "prompt": "Для тех же A,B,C сколько в A∪(B∩C)?",
+      "answer": 3
+    },
+    {
+      "prompt": "Сколько элементов у {1,2,3}∩({3}∪{2,5})?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

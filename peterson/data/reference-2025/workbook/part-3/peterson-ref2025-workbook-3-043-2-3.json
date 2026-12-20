@@ -1,0 +1,97 @@
+{
+  "id": "peterson-ref2025-workbook-3-043-2-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (3-23-2); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 3,
+  "page": 43,
+  "exercise": "2.3",
+  "topic": "Темп на оставшееся время",
+  "type": "guided_practice",
+  "prompt_summary": "За 9 ч надо изготовить 340 деталей. В первые 4 ч делали по 35 деталей в час. Сколько деталей в час нужно выпускать в оставшееся время?",
+  "hints": [
+    "Это сделанная часть работы.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "35×4=140 деталей",
+      "explanation": "Это сделанная часть работы.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Это сделанная часть работы.",
+      "subtitles": "Это сделанная часть работы.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "340−140=200; 9−4=5 ч",
+      "explanation": "Находим и остаток деталей, и оставшееся время.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Находим и остаток деталей, и оставшееся время.",
+      "subtitles": "Находим и остаток деталей, и оставшееся время.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "200:5=40 деталей в час",
+      "explanation": "Нужный темп для второго этапа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Нужный темп для второго этапа.",
+      "subtitles": "Нужный темп для второго этапа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 40,
+  "input": {
+    "kind": "number"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "35×4=140 деталей",
+      "340−140=200; 9−4=5 ч",
+      "200:5=40 деталей в час"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "За 8 ч надо 300 деталей; первые 3 ч по 40. Какой темп на остатке?",
+      "answer": 36
+    },
+    {
+      "prompt": "За 9 ч надо 360 деталей; первые 4 ч по 40. Какой темп на остатке?",
+      "answer": 40
+    },
+    {
+      "prompt": "За 10 ч надо 440 деталей; первые 4 ч по 50. Какой темп на остатке?",
+      "answer": 40
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/3-1-prt-23/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "peterson-ref2025-workbook-1-032-1",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, отдельная версия «Решебник 2025 (углублённый уровень)». Номер страницы служит ориентиром по gdz.top (1-17-1); совпадение проверено только по этому заданию. Печатный тираж 2026 не подтверждён.",
+  "book": "workbook",
+  "part": 1,
+  "page": 32,
+  "exercise": "1",
+  "topic": "Перестановка и группировка в трёх операциях",
+  "type": "guided_practice",
+  "prompt_summary": "Запиши по два буквенных равенства: переместительное и сочетательное для сложения, умножения и пересечения множеств. Используй A,B,C для множеств и a,b,c для чисел.",
+  "hints": [
+    "В каждом из трёх действий результат одинаков.",
+    "Выполни действие в своей тетради. При нескольких пунктах иди в указанном порядке.",
+    "Сверь ответ обратным действием или единицами измерения."
+  ],
+  "steps": [
+    {
+      "action": "Перестановка меняет порядок двух элементов записи",
+      "explanation": "В каждом из трёх действий результат одинаков.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В каждом из трёх действий результат одинаков.",
+      "subtitles": "В каждом из трёх действий результат одинаков.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Группировка меняет место скобок",
+      "explanation": "Для пересечения всё равно проверяется принадлежность одному и тому же набору из трёх множеств.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Для пересечения всё равно проверяется принадлежность одному и тому же набору из трёх множеств.",
+      "subtitles": "Для пересечения всё равно проверяется принадлежность одному и тому же набору из трёх множеств.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Сложение: a+b=b+a и (a+b)+c=a+(b+c).",
+      "Умножение: ab=ba и (ab)c=a(bc).",
+      "Пересечение: A∩B=B∩A и (A∩B)∩C=A∩(B∩C)."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": null,
+  "notebook": {
+    "lines": [
+      "Перестановка меняет порядок двух элементов записи",
+      "Группировка меняет место скобок"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "(12+28)+5=?",
+      "answer": 45
+    },
+    {
+      "prompt": "(4×5)×3=?",
+      "answer": 60
+    },
+    {
+      "prompt": "Сколько общих элементов у {1,2}, {2,3}, {2,4}?",
+      "answer": 1
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/1-1-prt-17/",
+  "source_label": "Справочно · версия 2025; страница по указателю, издание 2026 не подтверждено",
+  "page_provenance": "secondary_exercise_page_locator"
+}
