@@ -1,0 +1,146 @@
+{
+  "id": "peterson-ref2025-workbook-2-029-4",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 15. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 29,
+  "exercise": "4",
+  "topic": "Числовой шифр",
+  "type": "arithmetic_code",
+  "prompt_summary": "Реши четыре примера, затем составь слово по убыванию ответов.",
+  "hints": [
+    "Сохрани букву рядом с каждым результатом.",
+    "Отсортируй числа от самого большого к самому маленькому.",
+    "Прочитай буквы в новом порядке."
+  ],
+  "steps": [
+    {
+      "action": "Т: 7 880 000 : 500 = 15 760",
+      "explanation": "Результат запиши рядом с буквой Т.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой Т.",
+      "subtitles": "Результат запиши рядом с буквой Т.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "Р: 402 837 + 75 268 = 478 105",
+      "explanation": "Результат запиши рядом с буквой Р.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой Р.",
+      "subtitles": "Результат запиши рядом с буквой Р.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "М: 7 280 × 600 = 4 368 000",
+      "explanation": "Результат запиши рядом с буквой М.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой М.",
+      "subtitles": "Результат запиши рядом с буквой М.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "И: 500 600 − 21 504 = 479 096",
+      "explanation": "Результат запиши рядом с буквой И.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Результат запиши рядом с буквой И.",
+      "subtitles": "Результат запиши рядом с буквой И.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "4 368 000 > 479 096 > 478 105 > 15 760",
+      "explanation": "Прочитай буквы в том же порядке: МИРТ.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Прочитай буквы в том же порядке: МИРТ.",
+      "subtitles": "Прочитай буквы в том же порядке: МИРТ.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": [
+    15760,
+    478105,
+    4368000,
+    479096,
+    "МИРТ"
+  ],
+  "input": {
+    "kind": "list",
+    "labels": [
+      "Т: 7 880 000 : 500",
+      "Р: 402 837 + 75 268",
+      "М: 7 280 × 600",
+      "И: 500 600 − 21 504",
+      "Слово"
+    ]
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "Т: 7 880 000 : 500",
+      "Р: 402 837 + 75 268",
+      "М: 7 280 × 600",
+      "И: 500 600 − 21 504"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "Т: 7 880 000 : 500 = 15 760",
+      "Р: 402 837 + 75 268 = 478 105",
+      "М: 7 280 × 600 = 4 368 000",
+      "И: 500 600 − 21 504 = 479 096",
+      "Слово: МИРТ"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Вычисли 4600 : 20.",
+      "answer": 230
+    },
+    {
+      "prompt": "Вычисли 12 040 − 890.",
+      "answer": 11150
+    },
+    {
+      "prompt": "Какая буква первая по убыванию? К = 475, П = 785, Т = 758.",
+      "answer": "П"
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-15/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

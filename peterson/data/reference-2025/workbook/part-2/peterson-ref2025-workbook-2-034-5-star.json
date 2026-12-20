@@ -1,0 +1,103 @@
+{
+  "id": "peterson-ref2025-workbook-2-034-5-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 19. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 34,
+  "exercise": "5*",
+  "topic": "Две суммы с переставленными множителями",
+  "type": "word_problem",
+  "prompt_summary": "Сравни сумму 75 одинаковых слагаемых по 56 и сумму 56 слагаемых по 75. Введи знак сравнения «<», «=» или «>».",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "75 × 56 и 56 × 75",
+      "explanation": "Замени каждую длинную сумму умножением.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Замени каждую длинную сумму умножением.",
+      "subtitles": "Замени каждую длинную сумму умножением.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "75 × 56 = 56 × 75",
+      "explanation": "Представь прямоугольник: при повороте строки и столбцы меняются, число клеток сохраняется.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Представь прямоугольник: при повороте строки и столбцы меняются, число клеток сохраняется.",
+      "subtitles": "Представь прямоугольник: при повороте строки и столбцы меняются, число клеток сохраняется.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "56 × (70 + 5) = 3 920 + 280 = 4 200",
+      "explanation": "Можно проверить числом, но равенство уже следует из перестановки множителей.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Можно проверить числом, но равенство уже следует из перестановки множителей.",
+      "subtitles": "Можно проверить числом, но равенство уже следует из перестановки множителей.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": "=",
+  "input": {
+    "kind": "text"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "75 × 56",
+      "56 × 75"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "75 × 56 и 56 × 75",
+      "75 × 56 = 56 × 75",
+      "56 × (70 + 5) = 3 920 + 280 = 4 200"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "6 × 7 ? 7 × 6. Поставь знак.",
+      "answer": "="
+    },
+    {
+      "prompt": "Вычисли сумму семи слагаемых по 12.",
+      "answer": 84
+    },
+    {
+      "prompt": "Вычисли 12 × 7.",
+      "answer": 84
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-19/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

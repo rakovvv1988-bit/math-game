@@ -1,0 +1,104 @@
+{
+  "id": "peterson-ref2025-workbook-2-034-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 19. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 34,
+  "exercise": "3",
+  "topic": "Вместимость прямоугольного резервуара",
+  "type": "word_problem",
+  "prompt_summary": "Найди число 12-литровых вёдер, чтобы заполнить прямоугольную ёмкость размерами 3 м, 1 м и 4 дм.",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "3 м = 30 дм; 1 м = 10 дм",
+      "explanation": "В литре один кубический дециметр, поэтому переведи длины именно в дециметры.",
+      "check": null,
+      "visual_state": null,
+      "narration": "В литре один кубический дециметр, поэтому переведи длины именно в дециметры.",
+      "subtitles": "В литре один кубический дециметр, поэтому переведи длины именно в дециметры.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "30 × 10 × 4 = 1 200 дм³",
+      "explanation": "Площадь одного слоя тридцать на десять; таких слоёв четыре. Это тысяча двести литров.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Площадь одного слоя тридцать на десять; таких слоёв четыре. Это тысяча двести литров.",
+      "subtitles": "Площадь одного слоя тридцать на десять; таких слоёв четыре. Это тысяча двести литров.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "1 200 : 12 = 100",
+      "explanation": "Раздели весь объём на то, что вмещает одно ведро.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Раздели весь объём на то, что вмещает одно ведро.",
+      "subtitles": "Раздели весь объём на то, что вмещает одно ведро.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 100,
+  "input": {
+    "kind": "number",
+    "unit": "вёдер"
+  },
+  "visualization": {
+    "kind": "equations",
+    "problems": [
+      "30 × 10 × 4",
+      "1200 : 12"
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "3 м = 30 дм; 1 м = 10 дм",
+      "30 × 10 × 4 = 1 200 дм³",
+      "1 200 : 12 = 100"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Ёмкость 4 × 3 × 2 дм. Сколько литров вмещает?",
+      "answer": 24
+    },
+    {
+      "prompt": "Сколько трёхлитровых кувшинов нужно для 24 л?",
+      "answer": 8
+    },
+    {
+      "prompt": "Сколько литров в 18 кубических дециметрах?",
+      "answer": 18
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-19/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

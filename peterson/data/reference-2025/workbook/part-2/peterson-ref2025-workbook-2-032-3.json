@@ -1,0 +1,111 @@
+{
+  "id": "peterson-ref2025-workbook-2-032-3",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 18. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 32,
+  "exercise": "3",
+  "topic": "Точки и равные промежутки",
+  "type": "word_problem",
+  "prompt_summary": "Размести кольца через 40 см по длине 3 м 2 дм, считая оба края.",
+  "hints": [
+    "Определи, какие величины уже известны.",
+    "Запиши первое действие по смыслу, не по ключевому слову.",
+    "Проверь, что ответ относится к тому, о чём спрашивали."
+  ],
+  "steps": [
+    {
+      "action": "3 м 2 дм = 320 см",
+      "explanation": "Сначала переведи обе части в сантиметры.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Сначала переведи обе части в сантиметры.",
+      "subtitles": "Сначала переведи обе части в сантиметры.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "320 : 40 = 8",
+      "explanation": "Восемь — число промежутков, а не колец.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Восемь — число промежутков, а не колец.",
+      "subtitles": "Восемь — число промежутков, а не колец.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "8 + 1 = 9",
+      "explanation": "Первое кольцо стоит до первого промежутка. После каждого промежутка нужно ещё одно.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Первое кольцо стоит до первого промежутка. После каждого промежутка нужно ещё одно.",
+      "subtitles": "Первое кольцо стоит до первого промежутка. После каждого промежутка нужно ещё одно.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": 9,
+  "input": {
+    "kind": "number",
+    "unit": "колец"
+  },
+  "visualization": {
+    "kind": "number_line",
+    "points": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200,
+      240,
+      280,
+      320
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "3 м 2 дм = 320 см",
+      "320 : 40 = 8",
+      "8 + 1 = 9"
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "120 см и шаг 30 см. Сколько точек вместе с обоими краями?",
+      "answer": 5
+    },
+    {
+      "prompt": "150 см и шаг 50 см, включая оба края. Сколько точек?",
+      "answer": 4
+    },
+    {
+      "prompt": "На прямой 6 точек в ряд. Сколько промежутков между соседними точками?",
+      "answer": 5
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-18/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}

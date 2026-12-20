@@ -1,0 +1,118 @@
+{
+  "id": "peterson-ref2025-workbook-2-035-1-4-star",
+  "edition_target": 2025,
+  "edition_verified": false,
+  "source_verified": true,
+  "source_ref": "ГДЗ.ру, справочный ориентир «Решебник 2025 (углублённый уровень)», часть 2, урок 20. Печатная страница условна, номер следует сверить с экземпляром.",
+  "book": "workbook",
+  "part": 2,
+  "page": 35,
+  "exercise": "1.4*",
+  "topic": "Почему пересечение пустое",
+  "type": "set_operations",
+  "prompt_summary": "Проверь, может ли одно число быть кратным трём и при этом давать остаток два при делении на три.",
+  "hints": [
+    "В первом множестве остаток при делении на три равен нулю.",
+    "Во втором остаток должен быть два.",
+    "У одного деления только один остаток."
+  ],
+  "steps": [
+    {
+      "action": "A: 0, 3, 6, 9, … (если допускается 0)",
+      "explanation": "Все перечисленные числа делятся на три без остатка.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Все перечисленные числа делятся на три без остатка.",
+      "subtitles": "Все перечисленные числа делятся на три без остатка.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "B: 2, 5, 8, 11, …",
+      "explanation": "До ближайшего меньшего кратного трём у каждого числа остаётся два.",
+      "check": null,
+      "visual_state": null,
+      "narration": "До ближайшего меньшего кратного трём у каждого числа остаётся два.",
+      "subtitles": "До ближайшего меньшего кратного трём у каждого числа остаётся два.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    },
+    {
+      "action": "A ∩ B = ∅",
+      "explanation": "Нет числа, которое одновременно давало бы два разных остатка. Пустое множество пишется без фигурных скобок вокруг символа.",
+      "check": null,
+      "visual_state": null,
+      "narration": "Нет числа, которое одновременно давало бы два разных остатка. Пустое множество пишется без фигурных скобок вокруг символа.",
+      "subtitles": "Нет числа, которое одновременно давало бы два разных остатка. Пустое множество пишется без фигурных скобок вокруг символа.",
+      "audio": {
+        "max": null,
+        "alisa": null
+      },
+      "timecodes": null
+    }
+  ],
+  "answer": {
+    "type": "open",
+    "criteria": [
+      "Указано, что пересечение пусто.",
+      "Объяснено, что один остаток не может быть одновременно нулём и двумя."
+    ]
+  },
+  "input": {
+    "kind": "open"
+  },
+  "visualization": {
+    "kind": "table",
+    "columns": [
+      "Множество",
+      "Остаток при делении на 3"
+    ],
+    "rows": [
+      [
+        "A",
+        "0"
+      ],
+      [
+        "B",
+        "2"
+      ]
+    ]
+  },
+  "notebook": {
+    "lines": [
+      "A ∩ B = ∅",
+      "0 и 2 — разные остатки одного и того же деления."
+    ]
+  },
+  "practice": [
+    {
+      "prompt": "Остаток 8 : 3?",
+      "answer": 2
+    },
+    {
+      "prompt": "Остаток 18 : 3?",
+      "answer": 0
+    },
+    {
+      "prompt": "Остаток 20 : 3?",
+      "answer": 2
+    }
+  ],
+  "audio": {
+    "max": [],
+    "alisa": []
+  },
+  "verification_status": "reference_independently_verified",
+  "reference_year": 2025,
+  "mode": "reference-2025",
+  "reference_status": "independently_verified",
+  "source_url": "https://gdz.ru/class-3/matematika/peterson-rabochay-tetrad-uchus-uchitsya/2-1-prt-20/",
+  "source_label": "Справочно · версия 2025; не подтверждено для 2026",
+  "page_provenance": "legacy_lesson_page_anchors"
+}
