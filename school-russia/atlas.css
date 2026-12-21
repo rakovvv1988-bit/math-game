@@ -30,3 +30,7 @@ html[data-kubo-theme="child"] .sr-steps{background:#252943}
 .sr-practice-nav button:disabled{opacity:.5;cursor:default}
 .sr-practice-nav select:focus-visible{outline:2px solid var(--kb-accent,#4163b2);outline-offset:3px}
 #author-practice{margin-block:1rem}
+
+.sr-page-grid{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}
+.sr-page-number{appearance:none;min-inline-size:44px;min-block-size:44px;padding:.3rem .6rem;border:1px solid var(--kb-border,#bac8d9);border-radius:.5rem;background:var(--kb-panel,#fff);color:var(--kb-ink,#182238);font:inherit;font-weight:700;cursor:pointer}
+.sr-page-number[aria-pressed="true"]{background:#244a86;color:#fff;border-color:#244a86}

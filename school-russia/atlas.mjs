@@ -171,6 +171,28 @@ function authorPractice(items){
   el('div',{class:'sr-practice-nav'},el('label',{for:'sr-practice-pick'},'Выбери тему'),select,
    el('div',{class:'sr-mode'},previous,next,position)),body);
 }
+export function numberedPages(items){
+ return [...new Set(items.map(item=>item.page).filter(p=>Number.isSafeInteger(p)&&p>0))].sort((a,b)=>a-b);
+}
+function pageBrowser(items){
+ const pages=numberedPages(items), body=el('div',{class:'study-worklist'});
+ const note=P(pages.length?'Показаны только номера страниц, по которым есть разборы. Полный указатель издания ещё не сверён.':
+  'Для этих разборов номер страницы пока не подтверждён. Ниже задания по номерам.','sr-meta');
+ if(!pages.length){body.append(...items.map(activity));return [note,body];}
+ const grid=el('div',{class:'sr-page-grid',role:'group','aria-label':'Номера страниц'});
+ const status=P('','sr-meta');status.setAttribute('aria-live','polite');
+ const filter=page=>{
+  for(const [key,control] of controls)control.setAttribute('aria-pressed',String(key===page));
+  const shown=page===null?items:items.filter(card=>card.page===page);
+  body.replaceChildren(...shown.map(activity));
+  status.textContent=page===null?'Все доступные разборы':'Страница '+page+' · заданий: '+shown.length;
+ };
+ const controls=[[null,el('button',{type:'button',class:'sr-page-number sr-page-all'},'Все разборы')],
+  ...pages.map(page=>[page,el('button',{type:'button',class:'sr-page-number','aria-label':'Страница '+page},page)])];
+ for(const [page,control] of controls){control.addEventListener('click',()=>filter(page));grid.append(control);}
+ filter(null);
+ return [note,grid,status,body];
+}
 function display(main,route,c,explicitYear=false){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет и часть в каталоге.'}));return;}
  const {subject,volume,year,book}=route;
@@ -207,7 +229,7 @@ function display(main,route,c,explicitYear=false){
     el('h2',{},items.length?'Упражнения и разборы':'Разборы ещё не добавлены'),
     P(explicitYear&&year===2026?'В этом режиме показываются только задания, сверенные с содержанием выпуска 2026.':
      'Разборы по номерам и авторская практика дополняют пособие. Сверь условие со своим экземпляром.','sr-meta study-sheet-status')),
-   items.length?el('div',{class:'study-worklist'},items.map(activity)):
+   items.length?pageBrowser(items):
     el('section',{class:'sr-note'},
      P(explicitYear?'Для этого года разборы пока не добавлены. Другой год не подставляется автоматически.':'Пока можно открыть авторскую практику. Номера упражнений добавятся после сверки с пособием.'),
      el('div',{class:'sr-mode'},publisher(volume)))));
