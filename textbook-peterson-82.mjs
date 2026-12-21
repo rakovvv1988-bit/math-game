@@ -9,19 +9,13 @@ export const notebook = [
 {title:'Ученики трёх школ',prompt:'Всего в трёх школах 3 600 учеников. В первой 1 265 учеников, во второй на 348 больше, чем в первой. Сколько учеников в третьей? На сколько меньше учеников в третьей школе, чем в первой?',items:[],keys:[722,543],labels:['Учеников в третьей школе','На сколько меньше, чем в первой'],hint:'Найди число учеников во второй школе. Тогда сможешь вычесть из общего числа учеников первой и второй школ.',steps:['К числу учеников первой школы прибавь 348: узнаешь, сколько учеников во второй.','Из общего числа вычти учеников первой и второй школ.','Чтобы сравнить первую и третью школы, вычти меньшее число из большего.'],work:['1 265 + 348 = 1 613 — во второй школе','3 600 − (1 265 + 1 613) = 722 — в третьей школе','1 265 − 722 = 543 — на столько меньше в третьей']}
 ];
 export const normalizeEntry = s => String(s).replace(/[\s\u00a0]/g,'').replace(/[−–]/g,'-');
-export function makeNotebook(e, t, {year,part,page,lesson,number}, returnFocus) {
- const heading=e('h3',{id:'p82-notebook-title'},'Решение · задание '+number);
- const list=(values,cls='')=>e('ol',{class:cls},...values.map(v=>e('li',{},v)));
- const close=e('button',{class:'p82-close',type:'button'},'Закрыть');
+export function makeNotebook(e, t, {page,number}) {
  const showRule=page===82&&[1,2,6,7].includes(number);
- const dlg=e('dialog',{class:'p82-notebook','aria-labelledby':'p82-notebook-title'},
-  e('div',{class:'p82-top'},heading,close),
-  e('p',{class:'p82-context'},'Петерсон · '+year+' · часть '+part+' · страница '+page+(lesson?' · урок '+lesson:'')),
-  e('section',{class:'p82-result'},e('h4',{},'Запись в тетради'),e('div',{class:'p82-paper'},...t.work.map(s=>e('pre',{},s)))),
-  ...(t.steps?.length?[e('details',{class:'p82-explanation'},e('summary',{},'Как решить'),...(showRule?[e('p',{},'Свойства и порядок действий сохраняются для многозначных чисел.')]:[]),list(t.steps))]:[]),
-  e('details',{class:'p82-explanation'},e('summary',{},'Условие задания'),e('p',{},t.prompt),...(t.items.length?[list(t.items,'p82-givens')]:[])));
- const remove=()=>{dlg.remove();returnFocus?.focus?.()};
- close.addEventListener('click',()=>{if(dlg.close)dlg.close();else remove()});
- dlg.addEventListener('close',remove);
- return dlg;
+ const asLine=s=>s.includes('\n')?e('pre',{class:'textbook-written-stack'},s):e('p',{},s);
+ return e('article',{class:'textbook-notebook'},
+  e('h4',{},'Задание №'+number),
+  e('div',{class:'textbook-note','aria-label':'Запись в тетради'},...t.work.map(asLine)),
+  ...(t.steps?.length?[e('details',{class:'textbook-explanation'},e('summary',{},'Как решить'),
+   ...(showRule?[e('p',{},'Свойства и порядок действий сохраняются для многозначных чисел.')]:[]),
+   e('ol',{},...t.steps.map(s=>e('li',{},s))))]:[]));
 }

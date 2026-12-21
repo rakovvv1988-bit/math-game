@@ -1,4 +1,4 @@
-import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-tb3';
+import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-tb4';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
 import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 
@@ -47,7 +47,6 @@ if(host){
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
   const leaf=leafData[[year,part,page].join('/')],ctx={year,part,page,lesson:leaf?.lesson};
-  const goSolutions=leaf?.tasks.length&&new URLSearchParams(location.search).get('view')==='solutions';
   const within=e('nav',{class:'portal-actions','aria-label':'Соседние страницы'});
   if(page>1)within.append(link('← Предыдущая',href(year,part,page-1)));
   if(page<max)within.append(link('Следующая →',href(year,part,page+1)));
@@ -59,18 +58,7 @@ if(host){
     const items=t.items.length?e('ul',{class:'study-diagram'},...t.items.map((x,k)=>e('li',{class:'study-diagram-cell'},...(labels?[e('span',{class:'p82-item-letter'},labels[k]+') ')]:[]),x))):null;
     return e('li',{class:'study-sheet-exercise'},...(t.segments?[e('p',{},t.segments[0]),...(art?[art]:[]),e('p',{},t.segments[1]),...(items?[items]:[]),e('p',{},t.segments[2])]:[e('p',{},t.prompt),...(items?[items]:[]),...(art?[art]:[])]));
   };
-  if(goSolutions){
-   const startNotebook=(task,i)=>{
-    const number=leaf.first+i,b=e('button',{class:'portal-button portal-button-secondary',type:'button','aria-label':'Открыть решение: задание '+number},'Задание '+number);
-    b.addEventListener('click',()=>{const d=makeNotebook(e,task,{...ctx,number},b);host.append(d);if(d.showModal)d.showModal();else d.setAttribute('open','');});return b;
-   };
-   host.append(e('section',{class:'portal-section p82-solutions','aria-labelledby':'p82-choose-task'},
-    e('p',{class:'portal-eyebrow'},'Петерсон · '+year+' · часть '+part+' · страница '+page),
-    e('h3',{id:'p82-choose-task'},'Решения заданий'),
-    ...(leaf.partial?[e('p',{class:'portal-meta'},leaf.partial)]:[]),
-    e('div',{class:'portal-actions'},...leaf.tasks.map(startNotebook)),
-    link('← К странице учебника',href(year,part,page))));
-  } else if(leaf){
+  if(leaf){
    const items=leaf.tasks.map(marker),split=Number(leaf.ruleAfter);
    const blocks=leaf.rule&&Number.isInteger(split)&&split>=0&&split<=items.length?[
     ...(split?[numbers(leaf.first,...items.slice(0,split))]:[]),
@@ -81,7 +69,32 @@ if(host){
    host.append(e('article',{class:'portal-section study-sheet p82-reader', 'aria-label':'Виртуальная страница '+page},
     e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),e('h3',{},leaf.title)),
     ...(leaf.lesson?[e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+leaf.lesson)]:[]),...blocks,...(leaf.tailRule?[e('section',{class:'p82-rule'},e('h4',{},'Элементы множества'),e('p',{},leaf.tailRule))]:[])));
-   host.append(e('nav',{class:'portal-actions p82-after-sheet','aria-label':'После страницы учебника'},...(leaf.tasks.length?[link('К решениям заданий',href(year,part,page)+'&view=solutions')]:[]),within));
+   if(leaf.tasks.length){
+    const target=e('section',{id:'solutions',class:'textbook-solutions',hidden:'','aria-labelledby':'solutions-title'});
+    const result=e('div',{class:'textbook-solution-result','aria-live':'polite'});
+    const choices=e('div',{class:'textbook-solution-choices',role:'group','aria-label':'Номер задания'});
+    const choose=i=>{
+     choices.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+     result.replaceChildren(makeNotebook(e,leaf.tasks[i],{...ctx,number:leaf.first+i}));
+    };
+    leaf.tasks.forEach((task,i)=>{
+     const n=leaf.first+i,b=e('button',{type:'button','aria-label':'Задание '+n,'aria-pressed':'false'},'№'+n);
+     b.addEventListener('click',()=>choose(i));choices.append(b);
+    });
+    target.append(e('h3',{id:'solutions-title',tabindex:'-1'},'Решения заданий'),choices,result);
+    const jump=e('a',{href:'#solutions',class:'portal-button portal-button-primary','aria-controls':'solutions','aria-expanded':'false'},'К решениям заданий');
+    const reveal=(focus=false)=>{
+     if(target.hidden){target.hidden=false;jump.setAttribute('aria-expanded','true');choose(0);}
+     if(focus)target.querySelector('h3').focus({preventScroll:true});
+    };
+    jump.addEventListener('click',()=>reveal(true));
+    host.append(e('div',{class:'p82-after-sheet'},jump),target);
+    if(new URLSearchParams(location.search).get('view')==='solutions'||location.hash==='#solutions'){
+     reveal();
+     requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+   }
+   host.append(within);
   } else {
    host.append(e('section',{class:'portal-section textbook-coverage','aria-label':'Статус страницы'},
     e('h3',{},'Страница '+page),...(lessonNumbers[[year,part,page].join('/')]?[e('p',{class:'portal-meta'},'Подтверждён номер: урок '+lessonNumbers[[year,part,page].join('/')])]:[]),e('p',{},'Оригинал этой страницы ещё не сверён. Страница другого издания или похожие задания здесь не подставляются.'),within));
