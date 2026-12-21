@@ -62,18 +62,38 @@ if(host){
    e('ol',{class:'study-diagram'},...model.cells.map(cell=>e('li',{class:'study-diagram-cell'},cell)))):null;
   const heading=e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),
    e('h3',{},n?.title??'Материал ещё не подготовлен'),
-   e('p',{class:'portal-meta study-sheet-status'},n?(n.provenance??'Авторский пример по теме. Это не копия страницы учебника.'):'Номер есть в указателе, но учебного материала по нему пока нет.'));
+   ...(key==='2022/1/82'?[]:[e('p',{class:'portal-meta study-sheet-status'},n?(n.provenance??'Авторский пример по теме. Это не копия страницы учебника.'):'Номер есть в указателе, но учебного материала по нему пока нет.')]));
   const startNotebook=ix=>{
-   const b=e('button',{class:'portal-button portal-button-secondary',type:'button','aria-label':'Открыть тетрадь: задание '+(ix+1)},'Открыть тетрадь');
+   const b=e('button',{class:'portal-button portal-button-secondary',type:'button','aria-label':'Открыть тетрадь: задание '+(ix+1)},'Задание '+(ix+1));
    b.addEventListener('click',()=>{const d=makeNotebook(e,ix,b);host.append(d);if(d.showModal)d.showModal();else d.setAttribute('open','');});return b;
   };
-  const makeExercise=([prompt,lines],ix)=>e('li',{class:'study-sheet-exercise'},e('p',{},prompt),...(lines.length?[e('ul',{class:'study-diagram'},...lines.map(x=>e('li',{class:'study-diagram-cell'},x)))]:[]),...(key==='2022/1/82'?[startNotebook(ix)]:[]));
-  const exercises=n?[
-    ...(lesson?[e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+lesson)]:[]),
-    n.sourceRule?e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},n.rule)):e('p',{},n.rule),...(surface?[surface]:[]),e('h4',{},'Попробуй сам'),
+  const sourceLeaf=key==='2022/1/82', solutions=sourceLeaf&&new URLSearchParams(location.search).get('view')==='solutions';
+  const labels=[null,['а','б','в','г'],['а','б'],null,['а','б'],['1','2','3','4'],['а','б']];
+  const art=e('div',{class:'p82-schools','aria-hidden':'true'},...['a','b','c'].map(k=>e('span',{class:'p82-school p82-school-'+k})));
+  const makeExercise=([prompt,lines],ix)=>e('li',{class:'study-sheet-exercise'},e('p',{},prompt),
+   ...(lines.length?[e('ul',{class:'study-diagram'},...lines.map((x,k)=>e('li',{class:'study-diagram-cell'},...(sourceLeaf&&labels[ix]?[e('span',{class:'p82-item-letter'},labels[ix][k]+') ')]:[]),x)))]:[]),
+   ...(sourceLeaf&&ix===7?[art]:[]));
+  const lessonHeading=lesson?e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+lesson):null;
+  if(solutions){
+   host.append(e('section',{class:'portal-section p82-solutions','aria-labelledby':'p82-choose-task'},
+    e('p',{class:'portal-eyebrow'},'Петерсон · 2022 · часть 1 · страница 82'),
+    e('h3',{id:'p82-choose-task'},'Решения заданий'),
+    e('div',{class:'portal-actions'},...notebook.map((_,i)=>startNotebook(i))),
+    link('← К странице учебника',href(year,part,page))));
+  } else if(sourceLeaf){
+   host.append(e('article',{class:'portal-section study-sheet p82-reader', 'aria-label':'Виртуальная страница 82'},
+    heading,lessonHeading,
+    e('ol',{class:'study-worklist'},makeExercise(n.groups[0],0)),
+    e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},n.rule)),
+    e('ol',{class:'study-worklist',start:'2'},...n.groups.slice(1).map((group,i)=>makeExercise(group,i+1)))));
+   host.append(e('nav',{class:'portal-actions p82-after-sheet','aria-label':'После страницы учебника'},link('К решениям заданий',href(year,part,page)+'&view=solutions'),within));
+  } else {
+   const exercises=n?[
+    ...(lessonHeading?[lessonHeading]:[]),e('p',{},n.rule),...(surface?[surface]:[]),
     e('ol',{class:'study-worklist'},...(n.groups?n.groups.map(makeExercise):n.practice.map(x=>e('li',{class:'study-sheet-exercise'},x))))
    ]:[e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')];
-  host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,...(n?.held?.length?[e('p',{class:'portal-meta'},...n.held)]:[]),within));
+   host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,...(n?.held?.length?[e('p',{class:'portal-meta'},...n.held)]:[]),within));
+  }
  }
  if(available.length)host.append(e('section',{class:'portal-section','aria-label':'Подготовленные страницы'},e('h3',{},'Есть материалы'),e('div',{class:'portal-actions'},...available.map(k=>pageLink('Стр. '+k[2],...k)))));
  host.append(readiness,list);
