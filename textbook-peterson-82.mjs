@@ -10,37 +10,18 @@ export const notebook = [
 ];
 export const normalizeEntry = s => String(s).replace(/[\s\u00a0]/g,'').replace(/[−–]/g,'-');
 export function makeNotebook(e, t, {year,part,page,lesson,number}, returnFocus) {
- const heading=e('h3',{id:'p82-notebook-title'},'Тетрадь · задание '+number);
- const tabs=e('div',{class:'p82-modebar',role:'group','aria-label':'Режим работы'});
- const side=e('div',{class:'p82-mode'}), own=e('form',{}), answer=e('p',{'aria-live':'polite',class:'p82-feedback'}), fields=[], expr=[];
+ const heading=e('h3',{id:'p82-notebook-title'},'Решение · задание '+number);
  const list=(values,cls='')=>e('ol',{class:cls},...values.map(v=>e('li',{},v)));
- const close=e('button',{class:'portal-button portal-button-secondary',type:'button'},'К учебнику');
+ const close=e('button',{class:'p82-close',type:'button'},'Закрыть');
+ const showRule=page===82&&[1,2,6,7].includes(number);
  const dlg=e('dialog',{class:'p82-notebook','aria-labelledby':'p82-notebook-title'},
- e('div',{class:'p82-top'},heading,close),e('p',{class:'portal-meta'},'Петерсон · '+year+' · часть '+part+' · страница '+page+(lesson?' · урок '+lesson:'')),e('p',{},t.prompt),
- ...(t.items.length?[list(t.items,'p82-givens')]:[]),tabs,side);
- if(t.keys)t.keys.forEach((value,i)=>{
-   if(t.expr){const x=e('input',{type:'text',required:'',autocomplete:'off'});expr.push(x);own.append(e('label',{},'Выражение '+(i+1),x));}
-   const x=e('input',{type:'text',inputmode:'numeric',required:'',autocomplete:'off'});fields.push(x);
-   own.append(e('label',{},t.labels?.[i]??(t.keys.length===1?'Ответ':'Ответ '+(i+1)),x));
- });
- if(t.free)own.append(e('label',{},t.free,e('textarea',{rows:3,placeholder:'Запиши своими словами'})));
- if(!t.keys&&!t.freeOnly)t.items.forEach((x,i)=>own.append(e('label',{},'Порядок действий '+(i+1),e('textarea',{rows:2,placeholder:'Запиши последовательность'}))));
- if(t.keys)own.append(e('button',{type:'submit',class:'portal-button portal-button-primary'},'Проверить ответы'),answer);
- else own.append(e('p',{class:'portal-meta'},t.freeOnly?'Сравни свои названия с разбором.':'Для независимых действий возможны разные верные порядки. Сравни свой план с разбором.'));
- own.addEventListener('submit',ev=>{ev.preventDefault();const clean=normalizeEntry;
-   const bad=fields.flatMap((f,i)=>/^\d+$/.test(clean(f.value))&&Number(clean(f.value))===t.keys[i]?[]:[i+1]);
-   const missing=expr.some(x=>!clean(x.value));
-   answer.textContent=missing?'Сначала запиши оба выражения.':bad.length?'Перепроверь '+(bad.length===1?'ответ ':'ответы ')+bad.join(', ')+'. Правильные значения пока не показываю.':expr.length?'Числовые ответы верны. Сравни свою запись выражений с готовой тетрадью.':t.free?'Числовые ответы верны. Объяснение можно сравнить с разбором.':'Верно!';
- });
- let selected=0; const modes=['Решить самому','Подсказка','Объяснить решение','Решение в тетради'];
- const controls=modes.map((label,j)=>{let b=e('button',{type:'button',class:'portal-button portal-button-secondary','aria-pressed':String(j===0)},label);
-   b.addEventListener('click',()=>show(j));return b});
- tabs.append(...controls);
- function show(j){selected=j;controls.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===selected)));
-  side.replaceChildren(j===0?own:j===1?e('p',{},t.hint):j===2?e('div',{},...(page===82&&[1,2,6,7].includes(number)?[e('p',{class:'portal-meta'},'Применяем правило урока: свойства и порядок действий сохраняются для многозначных чисел.')]:[]),list(t.steps)):e('div',{class:'p82-paper'},...t.work.map(s=>e('pre',{},s))));
- }
+  e('div',{class:'p82-top'},heading,close),
+  e('p',{class:'p82-context'},'Петерсон · '+year+' · часть '+part+' · страница '+page+(lesson?' · урок '+lesson:'')),
+  e('section',{class:'p82-result'},e('h4',{},'Запись в тетради'),e('div',{class:'p82-paper'},...t.work.map(s=>e('pre',{},s)))),
+  ...(t.steps?.length?[e('details',{class:'p82-explanation'},e('summary',{},'Как решить'),...(showRule?[e('p',{},'Свойства и порядок действий сохраняются для многозначных чисел.')]:[]),list(t.steps))]:[]),
+  e('details',{class:'p82-explanation'},e('summary',{},'Условие задания'),e('p',{},t.prompt),...(t.items.length?[list(t.items,'p82-givens')]:[])));
  const remove=()=>{dlg.remove();returnFocus?.focus?.()};
  close.addEventListener('click',()=>{if(dlg.close)dlg.close();else remove()});
  dlg.addEventListener('close',remove);
- show(0);return dlg;
+ return dlg;
 }

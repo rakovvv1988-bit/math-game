@@ -1,4 +1,4 @@
-import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-tb2';
+import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-tb3';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
 import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 
@@ -61,7 +61,7 @@ if(host){
   };
   if(goSolutions){
    const startNotebook=(task,i)=>{
-    const number=leaf.first+i,b=e('button',{class:'portal-button portal-button-secondary',type:'button','aria-label':'Открыть тетрадь: задание '+number},'Задание '+number);
+    const number=leaf.first+i,b=e('button',{class:'portal-button portal-button-secondary',type:'button','aria-label':'Открыть решение: задание '+number},'Задание '+number);
     b.addEventListener('click',()=>{const d=makeNotebook(e,task,{...ctx,number},b);host.append(d);if(d.showModal)d.showModal();else d.setAttribute('open','');});return b;
    };
    host.append(e('section',{class:'portal-section p82-solutions','aria-labelledby':'p82-choose-task'},
