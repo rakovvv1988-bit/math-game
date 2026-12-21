@@ -1,3 +1,4 @@
+import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261221-p82a';
 import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22j';
 import {notes2022 as notes2022Extra,models2022 as models2022Extra} from './textbook-peterson-22-extra.mjs?v=20261221-22k';
@@ -13,21 +14,7 @@ export function editionSelection(search){
 const notes={
  ...notes2022,
  ...notes2022Extra,
- '2022/1/82':{
-  title:'Как упростить действия с большими числами',
-  provenance:'Правила и схемы написаны заново. Числа и действия сверены с присланной страницей.',
-  rule:'Сначала выбери способ счёта. В длинной сумме ищи слагаемые, которые легко объединить в круглое число. Скобки задают порядок вычислений: сначала посчитай то, что внутри. Если в выражении остались только умножение и деление, выполняй их слева направо.',
-  groups:[
-   ['Сложи в уме. Подчеркни слагаемые, которые удобно объединить.',['23 + 24 + 25 + 26 + 27','(36 + 25) + 75 + (64 + 100)']],
-   ['Найди короткий ход. Покажи, что ты сделал первым.',['71 300 + 2 996 + 4 + 700','9 998 + 405 + 2 + 95 + 2 500','(18 607 + 458) − 17 607','32 584 − (32 564 + 19)']],
-   ['Запиши в столбик и проверь вычисление.',['55 796 208 + 603 917','41 002 600 − 25 624']],
-   ['Заполни пропуски и объясни, когда при сложении и вычитании появляется ноль.',['□ + 16 504 = 16 504','34 290 + □ = 34 290','7 009 072 − □ = 0']],
-   ['Обведи часть выражения, которую вычислишь первой. Затем вычисли целиком.',['67 546 − (5 624 + 14 976)','(80 000 − 46 980) + 7 589']],
-   ['Поставь над каждым знаком номер действия. Сравни, где первая операция меняется.',['a : (b − c) · d + k · (m : n)','a : b − c · (d + k · m) : n','a : (b − c · d) + k · m : n','(a : b − c) · d + k · (m : n)']],
-   ['Составь короткую цепочку вычислений и проверь, где заканчивается каждая скобка.',['100 000 − (5 020 + 72 396) − 2 973','(206 400 − 40 287) − (50 266 + 103 924)']],
-   ['Новая задача с теми же числами. В сортировочной 3 600 деталей в трёх ящиках. В синем ящике 1 265 деталей, в жёлтом на 348 больше. Сколько деталей в зелёном? На сколько их меньше, чем в синем?',[]]
-  ]
- },
+ '2022/1/82':{title:'Свойства действий с многозначными числами',sourceRule:true,provenance:'Условия без ответов. Чтобы поработать с заданием, открой отдельную тетрадь.',rule:'Для многозначных чисел действуют все уже изученные свойства арифметических действий и правила, в том числе порядок вычислений.',groups:notebook.map(t=>[t.prompt,t.items])},
  '2024/1/82':{title:'Многозначные числа',rule:'Значение цифры зависит от её места. Удобно читать длинное число группами по три цифры, начиная с правого края.',practice:['Разложи 204 081 по разрядам. Какие разряды нулевые?','Поменяй местами цифры десятков и тысяч в числе 36 720. Запиши новое число.']},
  '2024/1/95':{title:'Единицы длины',rule:'Когда одну и ту же длину выражаем в более мелких единицах, число становится больше: например, в одном метре сто сантиметров.',practice:['Вырази 3 м 18 см в сантиметрах.','Вырази 4 км 70 м в метрах.']}
 };
@@ -35,7 +22,7 @@ const notes={
 const models={
  ...models2022,
  ...models2022Extra,
- '2022/1/82':{label:'Пример: удобная группировка',cells:['15 200 + 180 + 820','15 200 + (180 + 820)','15 200 + 1 000 = 16 200']},
+ '2022/1/82':{label:'Отдельный пример: удобная группировка',cells:['15 200 + 180 + 820','15 200 + (180 + 820)','15 200 + 1 000 = 16 200']},
  '2024/1/82':{label:'Пример: группы разрядов',cells:['Число: 173 046','Класс тысяч: 173','Класс единиц: 046']},
  '2024/1/95':{label:'Пример: переход к сантиметрам',cells:['1 м 75 см','100 см + 75 см','175 см']}
 };
@@ -74,10 +61,15 @@ if(host){
   const heading=e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),
    e('h3',{},n?.title??'Материал ещё не подготовлен'),
    e('p',{class:'portal-meta study-sheet-status'},n?(n.provenance??'Авторский пример по теме. Это не копия страницы учебника.'):'Номер есть в указателе, но учебного материала по нему пока нет.'));
+  const startNotebook=ix=>{
+   const b=e('button',{class:'portal-button portal-button-secondary',type:'button','aria-label':'Открыть тетрадь: задание '+(ix+1)},'Открыть тетрадь');
+   b.addEventListener('click',()=>{const d=makeNotebook(e,ix,b);host.append(d);if(d.showModal)d.showModal();else d.setAttribute('open','');});return b;
+  };
+  const makeExercise=([prompt,lines],ix)=>e('li',{class:'study-sheet-exercise'},e('p',{},prompt),...(lines.length?[e('ul',{class:'study-diagram'},...lines.map(x=>e('li',{class:'study-diagram-cell'},x)))]:[]),...(key==='2022/1/82'?[startNotebook(ix)]:[]));
   const exercises=n?[
     ...(lesson?[e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+lesson)]:[]),
-    e('p',{},n.rule),...(surface?[surface]:[]),e('h4',{},'Попробуй сам'),
-    e('ol',{class:'study-worklist'},...(n.groups?n.groups.map(([prompt,lines])=>e('li',{class:'study-sheet-exercise'},e('p',{},prompt),...(lines.length?[e('ul',{class:'study-diagram'},...lines.map(x=>e('li',{class:'study-diagram-cell'},x)))]:[]))):n.practice.map(x=>e('li',{class:'study-sheet-exercise'},x))))
+    n.sourceRule?e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},n.rule)):e('p',{},n.rule),...(surface?[surface]:[]),e('h4',{},'Попробуй сам'),
+    e('ol',{class:'study-worklist'},...(n.groups?n.groups.map(makeExercise):n.practice.map(x=>e('li',{class:'study-sheet-exercise'},x))))
    ]:[e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')];
   host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,...(n?.held?.length?[e('p',{class:'portal-meta'},...n.held)]:[]),within));
  }
