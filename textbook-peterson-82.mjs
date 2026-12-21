@@ -24,9 +24,9 @@ export function makeNotebook(e, t, {year,part,page,lesson,number}, returnFocus) 
    own.append(e('label',{},t.labels?.[i]??(t.keys.length===1?'Ответ':'Ответ '+(i+1)),x));
  });
  if(t.free)own.append(e('label',{},t.free,e('textarea',{rows:3,placeholder:'Запиши своими словами'})));
- if(!t.keys)t.items.forEach((x,i)=>own.append(e('label',{},'Порядок действий '+(i+1),e('textarea',{rows:2,placeholder:'Запиши последовательность'}))));
+ if(!t.keys&&!t.freeOnly)t.items.forEach((x,i)=>own.append(e('label',{},'Порядок действий '+(i+1),e('textarea',{rows:2,placeholder:'Запиши последовательность'}))));
  if(t.keys)own.append(e('button',{type:'submit',class:'portal-button portal-button-primary'},'Проверить ответы'),answer);
- else own.append(e('p',{class:'portal-meta'},'Для независимых действий возможны разные верные порядки. Сравни свой план с разбором.'));
+ else own.append(e('p',{class:'portal-meta'},t.freeOnly?'Сравни свои названия с разбором.':'Для независимых действий возможны разные верные порядки. Сравни свой план с разбором.'));
  own.addEventListener('submit',ev=>{ev.preventDefault();const clean=normalizeEntry;
    const bad=fields.flatMap((f,i)=>/^\d+$/.test(clean(f.value))&&Number(clean(f.value))===t.keys[i]?[]:[i+1]);
    const missing=expr.some(x=>!clean(x.value));
