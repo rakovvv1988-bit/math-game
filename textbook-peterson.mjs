@@ -1,5 +1,6 @@
 import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22j';
 import {notes2022 as notes2022Extra,models2022 as models2022Extra} from './textbook-peterson-22-extra.mjs?v=20261221-22k';
+import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
 // Bibliographic page bounds, not a claim that the corresponding content is available.
 export const editions = Object.freeze({2022:Object.freeze([112,96,80]),2024:Object.freeze([112,96,80])});
 const pick=(p,key,re,fallback)=>{const a=p.getAll(key);return a.length===1&&re.test(a[0])?Number(a[0]):fallback;};
@@ -50,7 +51,7 @@ if(host){
  const list=e('details',{},e('summary',{},'Все номера: 1–'+max),e('div',{class:'portal-actions'},...Array.from({length:max},(_,i)=>link(String(i+1),href(year,part,i+1),page===i+1))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
-  const key=[year,part,page].join('/'),n=notes[key],model=models[key];
+  const key=[year,part,page].join('/'),n=notes[key],model=models[key],lesson=lessonNumbers[key];
   const within=e('nav',{class:'portal-actions','aria-label':'Соседние страницы'});
   if(page>1)within.append(link('← Предыдущая',href(year,part,page-1)));
   if(page<max)within.append(link('Следующая →',href(year,part,page+1)));
@@ -61,6 +62,7 @@ if(host){
    e('h3',{},n?.title??'Материал ещё не подготовлен'),
    e('p',{class:'portal-meta study-sheet-status'},n?(n.provenance??'Авторский пример по теме. Это не копия страницы учебника.'):'Номер есть в указателе, но учебного материала по нему пока нет.'));
   const exercises=n?[
+    ...(lesson?[e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+lesson)]:[]),
     e('p',{},n.rule),...(surface?[surface]:[]),e('h4',{},'Попробуй сам'),
     e('ol',{class:'study-worklist'},...(n.groups?n.groups.map(([prompt,lines])=>e('li',{class:'study-sheet-exercise'},e('p',{},prompt),...(lines.length?[e('ul',{class:'study-diagram'},...lines.map(x=>e('li',{class:'study-diagram-cell'},x)))]:[]))):n.practice.map(x=>e('li',{class:'study-sheet-exercise'},x))))
    ]:[e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')];
