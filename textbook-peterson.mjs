@@ -33,10 +33,16 @@ if(host){
  const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
  const available=Object.keys(leafData).map(x=>x.split('/').map(Number)).filter(([y,p])=>y===year&&p===part).sort((a,b)=>a[2]-b[2]);
  const ready=(y,p,n)=>{const key=[y,p,n].join('/');const leaf=leafData[key];return !!leaf&&!leaf.partial&&pageIsReady(key,leaf.lesson,{groups:leaf.tasks.map(t=>[t.prompt,t.items])});};
- const pageLink=(label,y,p,n)=>{
+ const pageLink=(label,y,p,n,compact=false)=>{
   const a=link(label,href(y,p,n),page===n);
   const hasRule=!!leafData[[y,p,n].join('/')]?.rule;
-  if(hasRule)a.append(e('span',{class:'p82-rule-tag'},'Есть правило'));
+  if(hasRule&&!compact)a.append(e('span',{class:'p82-rule-tag'},'Есть правило'));
+  if(compact){
+   const leaf=leafData[[y,p,n].join('/')];
+   a.dataset.state=leaf?(leaf.partial?'partial':'available'):'unavailable';
+   a.setAttribute('aria-label','Страница '+n+(leaf?(leaf.partial?', часть заданий добавлена':', есть задания'):', задания пока не добавлены')+(hasRule?', есть правило':''));
+   if(hasRule)a.append(e('span',{class:'page-picker-mark','aria-hidden':'true'},'·'));
+  }
   if(ready(y,p,n)){
    a.setAttribute('aria-label','Страница '+n+', сверена полностью'+(hasRule?', есть правило':''));
    a.append(e('span',{class:'study-ready-badge','aria-hidden':'true'},'✓'));
@@ -46,7 +52,7 @@ if(host){
  const fullyChecked=available.filter(k=>ready(...k)).length;
  const readiness=e('p',{class:'portal-meta study-readiness-guide'},'✓ — номер урока и все задания сверены: совпадают смысл, примеры и задачи.'+
    (fullyChecked?' Полностью сверено: '+fullyChecked+'.':' В этой части пока нет полностью сверенных страниц.'));
- const list=e('details',{},e('summary',{},'Все номера: 1–'+max),e('div',{class:'portal-actions'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1))));
+ const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы без заданий. Точка — есть правило.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
   const leaf=leafData[[year,part,page].join('/')],ctx={year,part,page,lesson:leaf?.lesson};

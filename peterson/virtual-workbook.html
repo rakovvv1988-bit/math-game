@@ -16,13 +16,13 @@
   <script defer src="components/kubo-ambient-ui.js?v=20261221-p1"></script>
   <link rel="stylesheet" href="components/virtual-workbook.css?v=20261221-p1">
   <link rel="stylesheet" href="components/virtual-workbook-rollout.css?v=20261221-p1">
-<script src="../portal-skin.js?v=20261221-skin1"></script><script src="../portal-paper.js?v=20261221-paper1"></script><link rel="stylesheet" href="../portal.css?v=20261221-paper1"><link rel="stylesheet" href="components/workbook-paper.css?v=20261222-mirt1"></head>
+<script src="../portal-skin.js?v=20261221-skin1"></script><script src="../portal-paper.js?v=20261221-paper1"></script><link rel="stylesheet" href="../portal.css?v=20261221-paper1"><link rel="stylesheet" href="components/workbook-paper.css?v=20261222-mirt1"><style>.peterson-page-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:.3rem;max-width:48rem}.peterson-page-picker a{box-sizing:border-box;position:relative;display:grid;place-items:center;min-height:44px;padding:.18rem;border:1px solid currentColor;border-radius:.55rem;color:var(--pt-ink,CanvasText);background:var(--pt-panel,Canvas);text-decoration:none;font:700 .88rem/1 system-ui,sans-serif}.peterson-page-picker a[data-state=unavailable]{border-color:var(--pt-line,#bbc4d0);font-weight:550}.peterson-page-picker a:is([data-state=available],[data-state=reference],[data-state=partial]){background:var(--pt-accent-soft,#dfebff);color:#182a48}.peterson-page-picker a[data-state=reference]{border-style:dashed}.peterson-page-picker a[aria-current=page]{background:#244a86;color:white}.peterson-page-picker a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.peterson-page-picker .page-picker-mark,.peterson-page-picker .study-ready-badge{position:absolute;inset:.2rem .25rem auto auto;font-size:.7rem;line-height:1}.peterson-page-picker .page-picker-mark{font-size:1.05rem}</style></head>
 <body class="portal-inner kb-study kb-virtual kb-virtual-workbook">
   <a class="kb-skip" href="#virtual-page-main">К содержанию</a>
   <header class="kb-shell">
     <div class="kb-shell-inner">
       <a class="kb-brand" href="../"><span class="kb-brand-mark" aria-hidden="true">±</span><span>Кубосчёт</span></a>
-      <nav class="kb-primary portal-global-bar" aria-label="Разделы учебного портала"><a data-portal-section="home" href="../">Главная</a><a data-portal-section="trainer" href="../trainer.html">Тренажёр</a><a data-portal-section="textbook" href="../materials.html?book=textbook">Учебники</a><a data-portal-section="workbook" href="../materials.html?book=workbook" aria-current="location">Рабочие тетради</a><a data-portal-section="school" href="../school.html">Кабинет</a></nav>
+      <nav class="kb-primary portal-global-bar" aria-label="Разделы учебного портала"><a data-portal-section="home" href="../">Главная</a><a data-portal-section="trainer" href="../trainer.html">Тренажёр</a><a data-portal-section="materials" href="../materials.html" aria-current="location">Учебные материалы</a><a data-portal-section="school" href="../school.html">Кабинет</a></nav>
       <div class="kb-theme-switch" role="group" aria-label="Оформление">
         <button type="button" data-theme-option="child" aria-pressed="false">Тёмная</button>
         <button type="button" data-theme-option="adult" aria-pressed="true">Светлая</button>
@@ -33,6 +33,6 @@
     <p role="status">Открываем виртуальную тетрадь…</p>
   </main>
   <noscript>Для виртуальной тетради нужен JavaScript. <a href="index.html?book=workbook&amp;year=2026">К обычному каталогу</a>.</noscript>
-  <script type="module" src="components/virtual-workbook.mjs?v=20261222-mirt1"></script>
+  <script type="module" src="components/virtual-workbook.mjs?v=20261222-grid1"></script>
 </body>
 </html>

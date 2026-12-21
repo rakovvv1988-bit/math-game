@@ -98,30 +98,22 @@ function bestYear(index,refs,part,page){
 }
 const combinedUrl=(part,page)=>numberedWorkbookUrl(part,page,'2026');
 function overview(index,refs,state){
- const {shelf,range}=state, limit=VIRTUAL_ROLLOUT_LIMIT[shelf];
- const lastRange=Math.ceil(limit/16), current=Math.min(range,lastRange);
- const start=(current-1)*16+1,end=Math.min(current*16,limit);
+ const {shelf}=state, limit=VIRTUAL_ROLLOUT_LIMIT[shelf];
  const allNumbers=Array.from({length:limit},(_,i)=>i+1);
  const info=page=>{
   const year=bestYear(index,refs,shelf,page);
   return {page,year,count:yearRows(index,refs,shelf,page,year).length};
  };
- const all=allNumbers.map(info),shown=all.slice(start-1,end);
+ const all=allNumbers.map(info);
  main.replaceChildren(A('../materials.html?book=workbook','← Ко всем рабочим тетрадям','vp-back'),sheet(
   title(heading,'Виртуальная тетрадь','Подборка 2025/26 · один лист для каждого номера','Часть '+shelf),
   E('div',{class:'vw-overview'},
    P('Выбери страницу. Если есть сверенный вариант, он откроется первым. Все номера открываются, даже если на листе пока нет заданий.','vw-overview-note'),
    E('nav',{class:'vw-overview-filter','aria-label':'Часть тетради'},...[1,2,3].map(p=>E('a',{href:overviewHref(p,1),'aria-current':p===shelf?'page':null},'Часть '+p))),
    E('p',{class:'vw-overview-count'},'Листы с заданиями: '+all.filter(x=>x.count).length+' из '+limit+'.'),
-   E('nav',{class:'vw-overview-ranges','aria-label':'Диапазон страниц'},Array.from({length:lastRange},(_,i)=>E('a',{
-    href:overviewHref(shelf,i+1),'aria-current':i+1===current?'page':null},(i*16+1)+'–'+Math.min((i+1)*16,limit)))),
-   E('ul',{class:'vw-overview-list vw-every-page-list'},shown.map(({page,year,count})=>E('li',{class:'vw-overview-entry'},
-    E('a',{href:combinedUrl(shelf,page),class:'vw-page-year-link vw-combined-page-link','data-state':count?(year==='2026'?'exact-partial':'reference'):'unavailable'},
-     E('strong',{class:'vw-page-number'},'Страница '+page),
-     S('vw-page-year-hint',count?'Заданий: '+count:'Пока без заданий'),
-     E('span',{'aria-hidden':'true'},'→'))))),
-   nav('Другие диапазоны',current>1?A(overviewHref(shelf,current-1),'← Предыдущие страницы'):null,
-    current<lastRange?A(overviewHref(shelf,current+1),'Следующие страницы →'):null),
+   E('nav',{class:'peterson-page-picker','aria-label':'Все номера страниц'},all.map(({page,year,count})=>E('a',{
+    href:combinedUrl(shelf,page),'data-state':count?(year==='2026'?'available':'reference'):'unavailable',
+    'aria-label':'Страница '+page+(count?', заданий: '+count+(year==='2025'?', справочная версия':''):', задания пока не добавлены')},page))),
    shelf===3?A(unpagedVirtualUrl(),'Виртуальные листы по урокам без номера страницы','vp-back'):null)));
 }
 function blankSheet(part,page,year,reason){
