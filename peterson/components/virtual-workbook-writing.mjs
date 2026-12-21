@@ -1,3 +1,4 @@
+import {schoolDivision} from './school-division.mjs?v=20261221-p1';
 import {isApproved} from './core.mjs?v=20261221-p1';
 import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261221-p1';
 import {schoolWorkbookModel,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261221-p1';
@@ -99,7 +100,7 @@ const normalizePair=raw=>raw.replace(/(?<=\d)[ \u00a0\u202f](?=\d)/gu,'')
 function writingStacks(card){
  const prompt=card.prompt_summary;
  if(typeof prompt!=='string'||prompt.length>1200||unsafe.test(prompt)||
-  !/(?:^|[^\p{L}])столбиком(?:$|[^\p{L}])/iu.test(prompt)||
+  /(?:^|[^\p{L}])устно(?:$|[^\p{L}])/iu.test(prompt)||
   /(?:не|без)\s+(?:\p{L}+\s+){0,3}столбиком/iu.test(prompt))return [];
  const labels=card.input?.labels;
  if(!['list','number'].includes(card.input?.kind)||!Array.isArray(labels)||!labels.length||labels.length>MAX_EXAMPLES)return [];
@@ -137,8 +138,51 @@ function renderStack(plan,E){
   E('tbody',{},rows)));
 }
 
+
+const mixedColumns=new Map([
+ ['peterson-ref2025-workbook-2-029-4',[
+  {label:'Т',op:':',a:7880000,b:500},{label:'Р',op:'+',a:402837,b:75268},
+  {label:'М',op:'*',a:7280,b:600,shortBy:100},{label:'И',op:'-',a:500600,b:21504}
+ ]]
+]);
+const mixedNum=new Intl.NumberFormat('ru-RU');
+const n=v=>mixedNum.format(v);
+export function workbookMixedColumns(card){
+ if(!cardScope(card)||card.type!=='arithmetic_code')return null;
+ const records=mixedColumns.get(card.id), labels=card.input?.labels;
+ if(!records||labels?.length!==records.length+1||!Array.isArray(card.answer)||card.answer.length!==labels.length)return null;
+ try{
+  const columns=records.map((r,i)=>{
+   const symbol={':':':','+':'+','*':'×','-':'−'}[r.op];
+   if(String(labels[i]).replace(/\s/gu,'')!==r.label+':'+r.a+symbol+r.b)return null;
+   if(r.op===':'){
+    const reduced=schoolDivision(r.a,r.b);
+    if(!reduced||reduced.remainder!==0||reduced.quotient!==card.answer[i])return null;
+    return {...r,division:{examples:[{a:r.a,b:r.b,reduced}]},value:reduced.quotient};
+   }
+   const divisor=r.shortBy??1, shortOperand=r.b/divisor,plan=buildColumnPlan(r.op,r.a,shortOperand);
+   if(plan?.result?.value*divisor!==card.answer[i])return null;
+   return {...r,plan,value:card.answer[i]};
+  });
+  if(columns.some(r=>!r)||new Set(columns.map(r=>r.value)).size!==columns.length)return null;
+  const ordered=[...columns].sort((a,b)=>b.value-a.value),word=ordered.map(r=>r.label).join('');
+  return word===card.answer.at(-1)?{columns,ordered,word}:null;
+ }catch{return null;}
+}
+export function renderMixedColumns(model,E){
+ return E('div',{class:'vw-writing-mixed','aria-label':'Четыре действия столбиком'},
+  model.columns.map(r=>E('section',{class:'school-division-case'},
+   E('h3',{},r.label+' · '+n(r.a)+' '+({':':':','+':'+','*':'×','-':'−'}[r.op])+' '+n(r.b)),
+   r.division?renderSchoolWorkbook(r.division,E):renderStack(r.plan,E),
+   r.shortBy?E('p',{},'Умножаем столбиком на 6. В 600 два нуля, поэтому приписываем их: '+n(r.plan.result.value)+' × 100 = '+n(r.value)+'.'):null)),
+  E('p',{},model.ordered.map(r=>n(r.value)).join(' > ')),
+  E('p',{},'Слово: ',E('strong',{},model.word)));
+}
+
 export function virtualWritingModel(card,lessonOnlyEntry=null){
  if(!cardScope(card)&&!validLessonReferenceCard(card,lessonOnlyEntry))return null;
+ const mixed=workbookMixedColumns(card);
+ if(mixed)return {mixed,lines:[],stacks:[],blocks:[]};
  const school=schoolWorkbookModel(card);
  const lines=writingLines(card).filter(line=>!school||keepSchoolNotebookLine(card,line)), angle=school?null:writingAngles(card),
   stacks=angle||school?[]:writingStacks(card);
@@ -155,6 +199,7 @@ export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null
   return E('div',wrapper,E('div',{class:'vw-writing-empty','aria-hidden':'true'},
    E('span',{},''),E('span',{},''),E('span',{},'')));
  }
+ if(model.mixed)return E('div',wrapper,renderMixedColumns(model.mixed,E));
  const angle=model.angle?lessonDiagram(model.angle,Number.MAX_SAFE_INTEGER,E):null;
  if(!model.school&&!angle&&!model.lines.length&&!model.stacks.length&&!model.blocks.length)return null;
  return E('div',wrapper,

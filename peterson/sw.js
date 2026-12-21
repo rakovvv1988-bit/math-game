@@ -1,15 +1,16 @@
 /* This worker is intentionally scoped to peterson/; never touch legacy caches/storage. */
-const RELEASE='20261221-p1', NAME='kuboschet-peterson-v48';
+const RELEASE='20261221-p1', NAME='kuboschet-peterson-v49';
 const base=self.registration.scope,baseURL=new URL(base),missingOK=new Set(['registry/TEXTBOOK_LOCATOR_INDEX.json','registry/WORKBOOK_LOCATOR_INDEX.json','registry/REFERENCE_INDEX_2025.json','registry/REFERENCE_LESSON_INDEX_2025.json','registry/WORKBOOK_EXPLICIT_HOLDS.json','registry/EXACT_PAGE_CLOSURE_PUBLIC.json']);
 const pages=['index.html','lesson.html','progress.html','voices.html','columns.html','page27.html','virtual-workbook.html'];
 const versioned=['components/school-division.mjs','components/school-division-workbook.mjs','components/virtual-workbook-lesson.mjs','components/virtual-workbook-rollout.css','components/virtual-workbook-writing.mjs','components/virtual-p27-paper.mjs','components/virtual-workbook.css','components/virtual-workbook.mjs','components/virtual-workbook-data.mjs','components/virtual-workbook-art.mjs','components/virtual-page.css','components/workbook-paper.css','assets/virtual/p27-bus.webp','components/column-trainer.mjs','components/column-trainer.css','column-engine.mjs','components/column-practice-adapter.mjs','components/column-practice-widget.mjs','components/column-practice-widget.css','components/app.mjs','components/device-reader.mjs','components/reference-clock-dials.mjs','components/reference-geometry-choices.mjs','components/core.mjs','components/archetypes.mjs','components/page-photo.mjs','components/workbook-coverage.mjs','components/reference-mode.mjs','components/ui.css','components/kubo-shell.css','components/kubo-nav.js','components/kubo-theme.js','components/kubo-themes.css','components/kubo-ambient.js','components/kubo-ambient-ui.js','components/kubo-ambient-ui.css','registry/engine-index.json','registry/PAGE_PREVIEWS.json',...missingOK];
 const hot=new Set(['column-engine.mjs','components/column-practice-widget.mjs','components/column-practice-widget.css','components/column-trainer.mjs']);
-const expectedVersion=(path,requested)=>path==='components/app.mjs'&&requested===RELEASE?RELEASE:hot.has(path)||path==='components/app.mjs'?'20261221-p3':RELEASE;
+const mixedHot=new Set(['components/virtual-workbook-writing.mjs','components/virtual-workbook.mjs','components/app.mjs','components/workbook-paper.css']);
+const expectedVersion=(path,requested)=>mixedHot.has(path)?'20261222-mirt1':path==='components/app.mjs'&&requested===RELEASE?RELEASE:hot.has(path)||path==='components/app.mjs'?'20261221-p3':RELEASE;
 const versionedPath=(path,requested)=>{const u=new URL(path,base);u.searchParams.set('v',expectedVersion(path,requested));return u.href};
 const fresh=u=>new Request(u,{cache:'reload'});
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(NAME);
- await cache.addAll([...pages.map(path=>fresh(new URL(path,base))),fresh(versionedPath('components/app.mjs',RELEASE)),fresh(new URL('components/virtual-workbook.mjs?v=20261221-cell1',base)),...versioned.filter(path=>!missingOK.has(path)).map(path=>fresh(versionedPath(path)))]);
+ await cache.addAll([...pages.map(path=>fresh(new URL(path,base))),fresh(versionedPath('components/app.mjs',RELEASE)),fresh(new URL('components/virtual-workbook.mjs?v=20261222-mirt1',base)),...versioned.filter(path=>!missingOK.has(path)).map(path=>fresh(versionedPath(path)))]);
  await Promise.allSettled([...missingOK].map(path=>cache.add(fresh(versionedPath(path)))));
  await self.skipWaiting();
 })()));

@@ -38,3 +38,9 @@ html[data-paper-grid] .kb-virtual .vp-sheet,.kb-virtual .vp-sheet{
   padding-inline-end:0;letter-spacing:max(0px,calc(var(--division-cell) - 1ch));
 }
 .kb-virtual-workbook .vw-writing .division-divisor{line-height:calc(var(--division-cell) - 2px)}
+
+.vw-writing-mixed .vw-writing-stack{table-layout:fixed;margin-inline-start:0!important}
+.vw-writing-mixed .vw-writing-stack caption{text-align:start;white-space:normal;padding:.2rem 0 .4rem}
+.vw-writing-mixed .vw-writing-stack td{width:1.55rem;height:1.55rem;border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.vw-writing-mixed .vw-writing-stack-rule>td{border-block-start:2px solid currentColor}
+.vw-writing-mixed section+section{margin-block-start:1rem}
