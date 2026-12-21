@@ -125,13 +125,28 @@ function renderStack(plan,E){
  const digits=new Map();
  for(const cell of [...plan.givens,...plan.steps.flatMap(step=>step.cells)])digits.set(cell.row+':'+cell.col,cell.digit);
  const [a,b]=plan.operands, operator=stackSymbol[plan.operator];
- const rows=plan.rows.map(row=>{
+ // The interactive engine keeps sequential borrow rows for prompts. On paper use
+ // two lanes; if a digit changes again, show its final value used in subtraction.
+ const annotations=new Map(), paperRows=[];
+ for(const row of plan.rows){
+  if(row.role!=='borrow'){paperRows.push(row);continue;}
+  const donor=row.id.startsWith('borrow-from-'), id=donor?'paper-borrow-from':'paper-borrow-value';
+  if(!annotations.has(id)){
+   const lane={id,role:'borrow',label:donor?'Из этих разрядов заняли':'Цифры после займа'};
+   annotations.set(id,lane);paperRows.push(lane);
+  }
+  for(let col=0;col<plan.columns;col++){
+   const value=digits.get(row.id+':'+col);
+   if(value!=null)digits.set(id+':'+col,value);
+  }
+ }
+ const rows=paperRows.map(row=>{
   const cells=Array.from({length:plan.columns},(_,col)=>digits.get(row.id+':'+col)??'');
-  return E('tr',{class:'vw-writing-stack-row'+(row.ruleBefore?' vw-writing-stack-rule':''),
+  return E('tr',{class:'vw-writing-stack-row'+(row.ruleBefore?' vw-writing-stack-rule':'')+(['carry','borrow'].includes(row.role)?' vw-writing-stack-note':''),
    'data-row-kind':row.role,style:row.ruleBefore?'border-block-start:1px solid currentColor':null,
-   'aria-label':row.label+': '+cells.join('')},
+   'aria-label':row.label+': '+cells.map((v,i)=>v===''?'':String(v).replace('-', '−')+' над разрядом '+(plan.columns-i)).filter(Boolean).join(', ')},
    E('td',{class:'vw-writing-stack-sign','aria-hidden':'true'},row.sign??''),
-   cells.map(value=>E('td',{class:'vw-writing-stack-digit',style:'min-width:1em;text-align:center'},value)));
+   cells.map(value=>E('td',{class:'vw-writing-stack-digit',style:'min-width:1em;text-align:center'},typeof value==='number'&&value<0?String(value).replace('-', '−'):value)));
  });
  return E('div',{class:'vw-writing-stack-scroll division-scroll'},E('table',{class:'vw-writing-stack',style:'border-collapse:collapse;font-variant-numeric:tabular-nums;margin-inline:auto'},
   E('caption',{},['Сложение','Вычитание','Умножение'][['+','-','*'].indexOf(plan.operator)]+' столбиком: '+a+' '+operator+' '+b),

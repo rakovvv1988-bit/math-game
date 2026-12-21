@@ -1,4 +1,4 @@
-import {workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261222-mirt1';
+import {workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261222-notes1';
 import {schoolWorkbookModel,schoolOriginalSetup,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261221-p1';
 import {createDeviceReader} from './device-reader.mjs?v=20261221-p1';
 import {verifiedVirtualCard,virtualWorkbookRows,virtualWorkbookUrl,referenceVirtualUrl,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';

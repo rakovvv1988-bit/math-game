@@ -6,7 +6,7 @@ import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261221-p1'
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261221-p1';
-import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261222-mirt1';
+import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261222-notes1';
 import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
 
 const release='20261221-p1';

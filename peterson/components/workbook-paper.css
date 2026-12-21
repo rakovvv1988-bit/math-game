@@ -44,3 +44,15 @@ html[data-paper-grid] .kb-virtual .vp-sheet,.kb-virtual .vp-sheet{
 .vw-writing-mixed .vw-writing-stack td{width:1.55rem;height:1.55rem;border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .vw-writing-mixed .vw-writing-stack-rule>td{border-block-start:2px solid currentColor}
 .vw-writing-mixed section+section{margin-block-start:1rem}
+
+/* Place-value annotation lanes, not extra operand rows. */
+.vw-writing-stack .vw-writing-stack-note > td{
+  font-family:system-ui,sans-serif;
+  font-size:.72em;
+  font-weight:650;
+  font-style:normal;
+  font-variant-numeric:tabular-nums;
+  color:#90512b;
+}
+html[data-theme='dark'] .vw-writing-stack .vw-writing-stack-note > td,
+html[data-color-scheme='dark'] .vw-writing-stack .vw-writing-stack-note > td{color:#ffd4aa}
