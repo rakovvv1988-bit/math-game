@@ -1,3 +1,4 @@
+import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 import {notes2022,models2022} from './textbook-peterson-22.mjs?v=20261221-22j';
 import {notes2022 as notes2022Extra,models2022 as models2022Extra} from './textbook-peterson-22-extra.mjs?v=20261221-22k';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
@@ -48,7 +49,19 @@ if(host){
  const parts=e('nav',{class:'portal-actions','aria-label':'Часть учебника'},...([1,2,3].map(p=>link('Часть '+p,href(year,p),p===part))));
  const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
  const available=Object.keys(notes).map(x=>x.split('/').map(Number)).filter(([y,p])=>y===year&&p===part).sort((a,b)=>a[2]-b[2]);
- const list=e('details',{},e('summary',{},'Все номера: 1–'+max),e('div',{class:'portal-actions'},...Array.from({length:max},(_,i)=>link(String(i+1),href(year,part,i+1),page===i+1))));
+ const ready=(y,p,n)=>{const key=[y,p,n].join('/');return pageIsReady(key,lessonNumbers[key],notes[key]);};
+ const pageLink=(label,y,p,n)=>{
+  const a=link(label,href(y,p,n),page===n);
+  if(ready(y,p,n)){
+   a.setAttribute('aria-label','Страница '+n+', сверена полностью');
+   a.append(e('span',{class:'study-ready-badge','aria-hidden':'true'},'✓'));
+  }
+  return a;
+ };
+ const fullyChecked=available.filter(k=>ready(...k)).length;
+ const readiness=e('p',{class:'portal-meta study-readiness-guide'},'✓ — номер урока и все задания сверены: совпадают смысл, примеры и задачи.'+
+   (fullyChecked?' Полностью сверено: '+fullyChecked+'.':' В этой части пока нет полностью сверенных страниц.'));
+ const list=e('details',{},e('summary',{},'Все номера: 1–'+max),e('div',{class:'portal-actions'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
   const key=[year,part,page].join('/'),n=notes[key],model=models[key],lesson=lessonNumbers[key];
@@ -68,6 +81,6 @@ if(host){
    ]:[e('p',{},'Здесь не подставляется одноимённая страница из другого выпуска.')];
   host.append(e('article',{class:'portal-section study-sheet'+(n?'':' study-sheet--empty')},heading,...exercises,...(n?.held?.length?[e('p',{class:'portal-meta'},...n.held)]:[]),within));
  }
- if(available.length)host.append(e('section',{class:'portal-section','aria-label':'Подготовленные страницы'},e('h3',{},'Есть материалы'),e('div',{class:'portal-actions'},...available.map(k=>link('Стр. '+k[2],href(...k),page===k[2])))));
- host.append(list);
+ if(available.length)host.append(e('section',{class:'portal-section','aria-label':'Подготовленные страницы'},e('h3',{},'Есть материалы'),e('div',{class:'portal-actions'},...available.map(k=>pageLink('Стр. '+k[2],...k)))));
+ host.append(readiness,list);
 }
