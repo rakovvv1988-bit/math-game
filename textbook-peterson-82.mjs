@@ -9,14 +9,14 @@ export const notebook = [
 {title:'Ученики трёх школ',prompt:'Всего в трёх школах 3 600 учеников. В первой 1 265 учеников, во второй на 348 больше, чем в первой. Сколько учеников в третьей? На сколько меньше учеников в третьей школе, чем в первой?',items:[],keys:[722,543],labels:['Учеников в третьей школе','На сколько меньше, чем в первой'],hint:'Найди число учеников во второй школе. Тогда сможешь вычесть из общего числа учеников первой и второй школ.',steps:['К числу учеников первой школы прибавь 348: узнаешь, сколько учеников во второй.','Из общего числа вычти учеников первой и второй школ.','Чтобы сравнить первую и третью школы, вычти меньшее число из большего.'],work:['1 265 + 348 = 1 613 — во второй школе','3 600 − (1 265 + 1 613) = 722 — в третьей школе','1 265 − 722 = 543 — на столько меньше в третьей']}
 ];
 export const normalizeEntry = s => String(s).replace(/[\s\u00a0]/g,'').replace(/[−–]/g,'-');
-export function makeNotebook(e, ix, returnFocus) {
- const t=notebook[ix], heading=e('h3',{id:'p82-notebook-title'},'Тетрадь · задание '+(ix+1));
+export function makeNotebook(e, t, {year,part,page,lesson,number}, returnFocus) {
+ const heading=e('h3',{id:'p82-notebook-title'},'Тетрадь · задание '+number);
  const tabs=e('div',{class:'p82-modebar',role:'group','aria-label':'Режим работы'});
  const side=e('div',{class:'p82-mode'}), own=e('form',{}), answer=e('p',{'aria-live':'polite',class:'p82-feedback'}), fields=[], expr=[];
  const list=(values,cls='')=>e('ol',{class:cls},...values.map(v=>e('li',{},v)));
  const close=e('button',{class:'portal-button portal-button-secondary',type:'button'},'К учебнику');
  const dlg=e('dialog',{class:'p82-notebook','aria-labelledby':'p82-notebook-title'},
- e('div',{class:'p82-top'},heading,close),e('p',{class:'portal-meta'},'Петерсон · 2022 · часть 1 · страница 82 · урок 30'),e('p',{},t.prompt),
+ e('div',{class:'p82-top'},heading,close),e('p',{class:'portal-meta'},'Петерсон · '+year+' · часть '+part+' · страница '+page+(lesson?' · урок '+lesson:'')),e('p',{},t.prompt),
  ...(t.items.length?[list(t.items,'p82-givens')]:[]),tabs,side);
  if(t.keys)t.keys.forEach((value,i)=>{
    if(t.expr){const x=e('input',{type:'text',required:'',autocomplete:'off'});expr.push(x);own.append(e('label',{},'Выражение '+(i+1),x));}
@@ -37,7 +37,7 @@ export function makeNotebook(e, ix, returnFocus) {
    b.addEventListener('click',()=>show(j));return b});
  tabs.append(...controls);
  function show(j){selected=j;controls.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===selected)));
-  side.replaceChildren(j===0?own:j===1?e('p',{},t.hint):j===2?e('div',{},...([0,1,5,6].includes(ix)?[e('p',{class:'portal-meta'},'Применяем правило урока: свойства и порядок действий сохраняются для многозначных чисел.')]:[]),list(t.steps)):e('div',{class:'p82-paper'},...t.work.map(s=>e('pre',{},s))));
+  side.replaceChildren(j===0?own:j===1?e('p',{},t.hint):j===2?e('div',{},...(page===82&&[1,2,6,7].includes(number)?[e('p',{class:'portal-meta'},'Применяем правило урока: свойства и порядок действий сохраняются для многозначных чисел.')]:[]),list(t.steps)):e('div',{class:'p82-paper'},...t.work.map(s=>e('pre',{},s))));
  }
  const remove=()=>{dlg.remove();returnFocus?.focus?.()};
  close.addEventListener('click',()=>{if(dlg.close)dlg.close();else remove()});
