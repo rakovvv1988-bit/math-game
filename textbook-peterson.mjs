@@ -39,8 +39,10 @@ if(host){
  const ready=(y,p,n)=>{const key=[y,p,n].join('/');return pageIsReady(key,lessonNumbers[key],notes[key]);};
  const pageLink=(label,y,p,n)=>{
   const a=link(label,href(y,p,n),page===n);
+  const hasRule=notes[[y,p,n].join('/')]?.sourceRule===true;
+  if(hasRule)a.append(e('span',{class:'p82-rule-tag'},'Есть правило'));
   if(ready(y,p,n)){
-   a.setAttribute('aria-label','Страница '+n+', сверена полностью');
+   a.setAttribute('aria-label','Страница '+n+', сверена полностью'+(hasRule?', есть правило':''));
    a.append(e('span',{class:'study-ready-badge','aria-hidden':'true'},'✓'));
   }
   return a;
