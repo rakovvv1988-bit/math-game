@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp4';
-const VERSION='20261222-srp4';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp5';
+const VERSION='20261222-srp5';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -235,6 +235,8 @@ function normalizeSheetBody(sheet,ids){
  if(readingBlocks.some(block=>!block||(block.title!==undefined&&!cleanText(block.title,110))||
     !textList(block.paragraphs,16,760)||!block.paragraphs.length||!optionalFn(block.illustration))||
     (readingOnly?ids.length!==0||!intro.length&&!readingBlocks.length:ids.length<1))return null;
+ const ruleIntro=sheet.ruleIntro??null;
+ if(ruleIntro&&(!cleanText(ruleIntro.title,110)||!textList(ruleIntro.paragraphs,8,760)||!ruleIntro.paragraphs.length))return null;
  const supplied=sheet.sections??[];
  if(!Array.isArray(supplied)||supplied.length>12)return null;
  const sections=[];
@@ -256,7 +258,7 @@ function normalizeSheetBody(sheet,ids){
    sections.push({...section,tasks});
   }
  }else if(!readingOnly)sections.push({id:null,title:null,tasks:sheet.tasks});
- return {readingOnly,introParagraphs:intro,readingBlocks,sections,afterTasks:after};
+ return {readingOnly,introParagraphs:intro,readingBlocks,sections,afterTasks:after,ruleIntro,hasRule:Boolean(ruleIntro||after.some(x=>x.kind==='rule'))};
 }
 export function normalizeSheets(records,volumes){
  const accepted=[],seen=new Set();
@@ -309,7 +311,8 @@ function checkedSheet(sheet){
   P(sub,'sr-meta study-sheet-status'));
  const notesAfter=n=>sheet.afterTasks.filter(note=>note.after===n).map(note=>el('aside',{class:'sr-reading-block sr-reading-'+note.kind},
   P(note.title??({summary:'Главное',reading:'Для чтения',note:'Примечание',rule:'Правило'}[note.kind]),'sr-reading-title'),
-  P(note.text),note.illustration?.(el)));
+  note.illustrationBeforeText===true?note.illustration?.(el):null,
+  P(note.text),note.illustrationBeforeText!==true?note.illustration?.(el):null));
  const taskTitle=t=>t.unnumbered===true?null:'№ '+(t.displayNumber??t.number);
  const taskLine=(t,grouped)=>el('section',{class:'sr-exercise study-sheet-exercise'},
   taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),
@@ -325,9 +328,13 @@ function checkedSheet(sheet){
   section.tasks.flatMap(t=>solutions?[taskSolution(t,false)]:[taskLine(t,false),...notesAfter(t.number)]);
  const reading=sheet.readingBlocks.map(block=>el('section',{class:'sr-textbook-intro'},
   block.title?el('h3',{},block.title):null,block.paragraphs.map(t=>P(t)),block.illustration?.(el)));
+ const introArt=sheet.introIllustration?.(el);
+ const introRule=sheet.ruleIntro?el('aside',{class:'sr-reading-block sr-reading-rule'},
+  P(sheet.ruleIntro.title,'sr-reading-title'),sheet.ruleIntro.paragraphs.map(t=>P(t))):null;
  const book=el('article',{class:'panel sr-panel study-sheet sr-virtual-leaf','data-sr-page':page},heading,
+  sheet.introIllustrationBeforeText===true?introArt:null,
   sheet.introParagraphs.length?el('div',{class:'sr-textbook-intro'},sheet.introParagraphs.map(t=>P(t))):null,
-  sheet.introIllustration?.(el),reading,sheet.sections.flatMap(section=>part(section,false)));
+  introRule,sheet.introIllustrationBeforeText===true?null:introArt,reading,sheet.sections.flatMap(section=>part(section,false)));
  if(sheet.readingOnly)return [book];
  const index=el('nav',{class:'sr-mode','aria-label':'Номера разборов'},
   sheet.sections.flatMap(section=>section.tasks.map(t=>A('#sr-solution-'+sheet.tasks.indexOf(t),
@@ -340,13 +347,18 @@ function checkedSheet(sheet){
 function pageBrowser(items,base,selected){
  const pages=numberedPages(items);
  if(!pages.length&&selected===null)return null;
+ const withRule=new Set(items.filter(item=>item.hasRule===true).map(item=>item.page));
  const grid=el('nav',{class:'sr-page-grid','aria-label':'Номера страниц'});
  const mk=(page,text)=>el('a',{href:url(page===null?base:{...base,page}),
-   class:'sr-page-number '+(page===null?'sr-page-all':''),'aria-label':page===null?'К указателю страниц':'Страница '+page,
-   'aria-current':page===selected?'page':null},text);
+   class:'sr-page-number '+(page===null?'sr-page-all':'')+(withRule.has(page)?' sr-page-rule':''),
+   'aria-label':page===null?'К указателю страниц':'Страница '+page,
+   title:withRule.has(page)?'Есть правило':null,'aria-description':withRule.has(page)?'Есть правило':null,
+   'aria-current':page===selected?'page':null},text,
+   withRule.has(page)?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'§'):null);
  grid.append(mk(null,'Все страницы'),...pages.map(page=>mk(page,String(page))));
  return el('section',{class:'sr-page-index'},
-  P('В списке только страницы с материалами.','sr-meta'),grid);
+  P('В списке только страницы с материалами.','sr-meta'),grid,
+  withRule.size?P('§ Есть правило','sr-meta sr-rule-legend'):null);
 }
 function display(main,route,c){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет, тип пособия, часть и год, чтобы открыть страницу.'}));return;}
