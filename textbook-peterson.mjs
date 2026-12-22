@@ -16,7 +16,20 @@ const page4Artwork={"leaves":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%
 import {page8,artwork as page8Artwork} from './textbook-peterson-8.mjs?v=20261222-p8';
 import {page7} from './textbook-peterson-7.mjs?v=20261222-p7';
 import {page9,comparisons} from './textbook-peterson-9.mjs?v=20261222-p9';
+import {page10,page10Artwork} from './textbook-peterson-10.mjs?v=20261222-p10';
+import {page11,artwork as page11Artwork} from './textbook-peterson-11.mjs?v=20261222-p11';
+import {page12,artwork as page12Artwork} from './textbook-peterson-12.mjs?v=20261222-p12';
+import {page13,page13Artwork} from './textbook-peterson-13.mjs?v=20261222-p13';
+import {page14,diagram14} from './textbook-peterson-14.mjs?v=20261222-p14';
+import {page15,page15Artwork} from './textbook-peterson-15.mjs?v=20261222-p15';
+const releaseArtwork={...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork};
 const leafData=Object.freeze({
+ '2022/1/11':page11,
+ '2022/1/12':page12,
+ '2022/1/13':page13,
+ '2022/1/14':page14,
+ '2022/1/15':page15,
+ '2022/1/10':page10,
  '2022/1/9':page9,
  '2022/1/7':page7,
  '2022/1/8':page8,
@@ -71,6 +84,9 @@ if(host){
   const marker=(t,ix)=>{
     const sourceNo=ix+leaf.first,kind=leaf.art?.[sourceNo],labels=leaf.labels?.[ix];
     const art=kind==='schools'?e('div',{class:'p82-schools','aria-hidden':'true'},...['a','b','c'].map(k=>e('span',{class:'p82-school p82-school-'+k}))):
+      leaf===page14&&sourceNo===2?diagram14(e,'task'):
+      releaseArtwork[kind]?e('img',{...releaseArtwork[kind],style:'display:block;max-width:100%;height:auto'}):
+      page10Artwork[kind]?e('img',{...page10Artwork[kind],style:'max-width:100%;height:auto'}):
       page8Artwork[kind]?e('img',{...page8Artwork[kind],style:'max-width:100%;height:auto'}):
       page6Artwork[kind]?e('img',{...page6Artwork[kind],width:590,height:170,style:'width:min(100%,590px);height:auto'}):
       page4Artwork[kind]?e('img',{src:page4Artwork[kind],alt:kind==='leaves'?'Три листа разных деревьев; рядом с одним из них желудь.':'Пять видов плодов в исходном порядке.',width:300,height:100,style:'width:min(100%,300px);height:auto'}):kind==='ray'?e('figure',{class:'textbook-ray','aria-label':'Числовой луч от нуля вправо'},e('div',{class:'textbook-ray-line','aria-hidden':'true'},...Array.from({length:11},()=>e('span'))),e('figcaption',{},'0')):null;
@@ -81,7 +97,7 @@ if(host){
    const items=leaf.tasks.map(marker),split=Number(leaf.ruleAfter);
    const blocks=leaf.rule&&Number.isInteger(split)&&split>=0&&split<=items.length?[
     ...(split?[numbers(leaf.first,...items.slice(0,split))]:[]),
-    e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},leaf.rule)),
+    e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},leaf.rule),...(leaf===page14?[diagram14(e,'rule')]:[])),
     ...(split<items.length?[numbers(leaf.first+split,...items.slice(split))]:[])
    ]:[numbers(leaf.first,...items)];
    if(leaf.variantNote)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.variantNote));
@@ -95,7 +111,12 @@ if(host){
     const choices=e('div',{class:'textbook-solution-choices',role:'group','aria-label':'Номер задания'});
     const choose=i=>{
      choices.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-     result.replaceChildren(makeNotebook(e,leaf.tasks[i],{...ctx,number:leaf.first+i}));
+     const t=leaf.tasks[i],number=leaf.first+i;
+     const notebook=makeNotebook(e,t,{...ctx,number});
+     const art=t.solutionArt?e('img',{...t.solutionArt,style:'display:block;max-width:100%;height:auto;margin:0.65em auto;'}):
+       leaf===page14&&number===3?diagram14(e,'worked'):null;
+     if(art)notebook.querySelector('.textbook-note').append(art);
+     result.replaceChildren(notebook);
     };
     leaf.tasks.forEach((task,i)=>{
      const n=leaf.first+i,b=e('button',{type:'button','aria-label':'Задание '+n,'aria-pressed':'false'},'№'+n);
