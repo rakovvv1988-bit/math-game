@@ -71,9 +71,21 @@ import {page61} from './textbook-peterson-61.mjs?v=20261222-p61';
 import {page62} from './textbook-peterson-62.mjs?v=20261222-p62';
 import {page63} from './textbook-peterson-63.mjs?v=20261222-p63';
 import {page64} from './textbook-peterson-64.mjs?v=20261222-p64';
+import {page65,page65Artwork} from './textbook-peterson-65.mjs?v=20261222-p65';
+import {page66,page66Artwork} from './textbook-peterson-66.mjs?v=20261222-p66';
+import {page67} from './textbook-peterson-67.mjs?v=20261222-p67';
+import {page68,page68Artwork} from './textbook-peterson-68.mjs?v=20261222-p68';
+import {page69,page69Artwork} from './textbook-peterson-69.mjs?v=20261222-p69';
+import {page70,page70Artwork} from './textbook-peterson-70.mjs?v=20261222-p70';
 const releaseSolutionArtwork={'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+const releaseArtwork={...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
+ '2022/1/65':page65,
+ '2022/1/66':page66,
+ '2022/1/67':page67,
+ '2022/1/68':page68,
+ '2022/1/69':page69,
+ '2022/1/70':page70,
  '2022/1/52':page52,
  '2022/1/53':page53,
  '2022/1/54':page54,
@@ -145,12 +157,13 @@ const leafData=Object.freeze({
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
  const {year,part,page,max}=editionSelection(globalThis.location.search);
- const href=(y,p,n=0)=>'?'+new URLSearchParams({year:y,part:p,...(n?{page:n}:{})});
+ const release=new URL(import.meta.url).searchParams.get('v');
+ const href=(y,p,n=0)=>'?'+new URLSearchParams({year:y,part:p,...(n?{page:n}:{}),...(release?{v:release}:{})});
  const e=(name,attrs={},...children)=>{const x=doc.createElement(name);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);x.append(...children);return x;};
  const link=(text,url,active=false)=>e('a',{href:url,class:'portal-button '+(active?'portal-button-primary':'portal-button-secondary'),...(active?{'aria-current':'page'}:{})},text);
  const years=e('nav',{class:'portal-actions','aria-label':'Год издания'},...([2022,2024].map(y=>link(String(y),href(y,part),y===year))));
  const parts=e('nav',{class:'portal-actions','aria-label':'Часть учебника'},...([1,2,3].map(p=>link('Часть '+p,href(year,p),p===part))));
- const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
+ const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),...(release?[e('input',{type:'hidden',name:'v',value:release})]:[]),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
  const available=Object.keys(leafData).map(x=>x.split('/').map(Number)).filter(([y,p])=>y===year&&p===part).sort((a,b)=>a[2]-b[2]);
  const isReading=leaf=>leaf?.readingOnly===true&&leaf.tasks.length===0&&Array.isArray(leaf.reading)&&leaf.reading.length>0;
  const leafAt=(y,p,n)=>leafData[[y,p,n].join('/')];
