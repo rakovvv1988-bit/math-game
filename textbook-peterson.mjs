@@ -58,9 +58,35 @@ import {page48,page48Artwork} from './textbook-peterson-48.mjs?v=20261222-p48';
 import {page49,page49SolutionArtwork} from './textbook-peterson-49.mjs?v=20261222-p49';
 import {page50,page50Artwork,page50SolutionArtwork} from './textbook-peterson-50.mjs?v=20261222-p50';
 import {page51,page51Artwork,page51SolutionArtwork} from './textbook-peterson-51.mjs?v=20261222-p51';
+import {page52} from './textbook-peterson-52.mjs?v=20261222-p52';
+import {page53} from './textbook-peterson-53.mjs?v=20261222-p53';
+import {page54} from './textbook-peterson-54.mjs?v=20261222-p54';
+import {page55} from './textbook-peterson-55.mjs?v=20261222-p55';
+import {page56} from './textbook-peterson-56.mjs?v=20261222-p56';
+import {page57} from './textbook-peterson-57.mjs?v=20261222-p57';
+import {page58} from './textbook-peterson-58.mjs?v=20261222-p58';
+import {page59} from './textbook-peterson-59.mjs?v=20261222-p59';
+import {page60} from './textbook-peterson-60.mjs?v=20261222-p60';
+import {page61} from './textbook-peterson-61.mjs?v=20261222-p61';
+import {page62} from './textbook-peterson-62.mjs?v=20261222-p62';
+import {page63} from './textbook-peterson-63.mjs?v=20261222-p63';
+import {page64} from './textbook-peterson-64.mjs?v=20261222-p64';
 const releaseSolutionArtwork={'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
 const releaseArtwork={...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
+ '2022/1/52':page52,
+ '2022/1/53':page53,
+ '2022/1/54':page54,
+ '2022/1/55':page55,
+ '2022/1/56':page56,
+ '2022/1/57':page57,
+ '2022/1/58':page58,
+ '2022/1/59':page59,
+ '2022/1/60':page60,
+ '2022/1/61':page61,
+ '2022/1/62':page62,
+ '2022/1/63':page63,
+ '2022/1/64':page64,
  '2022/1/11':page11,
  '2022/1/12':page12,
  '2022/1/13':page13,
@@ -126,15 +152,20 @@ if(host){
  const parts=e('nav',{class:'portal-actions','aria-label':'Часть учебника'},...([1,2,3].map(p=>link('Часть '+p,href(year,p),p===part))));
  const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
  const available=Object.keys(leafData).map(x=>x.split('/').map(Number)).filter(([y,p])=>y===year&&p===part).sort((a,b)=>a[2]-b[2]);
- const ready=(y,p,n)=>{const key=[y,p,n].join('/');const leaf=leafData[key];return !!leaf&&!leaf.partial&&pageIsReady(key,leaf.lesson,{groups:leaf.tasks.map(t=>[t.prompt,t.items])});};
+ const isReading=leaf=>leaf?.readingOnly===true&&leaf.tasks.length===0&&Array.isArray(leaf.reading)&&leaf.reading.length>0;
+ const leafAt=(y,p,n)=>leafData[[y,p,n].join('/')];
+ const readingPages=available.filter(k=>isReading(leafAt(...k)));
+ const exercisePages=available.filter(k=>!isReading(leafAt(...k)));
+ const ready=(y,p,n)=>{const key=[y,p,n].join('/');const leaf=leafData[key];return !!leaf&&!isReading(leaf)&&!leaf.partial&&pageIsReady(key,leaf.lesson,{groups:leaf.tasks.map(t=>[t.prompt,t.items])});};
  const pageLink=(label,y,p,n,compact=false)=>{
   const a=link(label,href(y,p,n),page===n);
-  const hasRule=!!leafData[[y,p,n].join('/')]?.rule;
+  const leaf=leafAt(y,p,n),reading=isReading(leaf),hasRule=!!leaf?.rule;
   if(hasRule&&!compact)a.append(e('span',{class:'p82-rule-tag'},'Есть правило'));
+  if(reading&&!compact)a.append(e('span',{class:'p82-rule-tag'},'Материал для чтения'));
   if(compact){
-   const leaf=leafData[[y,p,n].join('/')];
-   a.dataset.state=leaf?(leaf.partial?'partial':'available'):'unavailable';
-   a.setAttribute('aria-label','Страница '+n+(leaf?(leaf.partial?', часть заданий добавлена':', есть задания'):', задания пока не добавлены')+(hasRule?', есть правило':''));
+   if(reading){a.setAttribute('title','Материал для чтения');a.append(e('span',{class:'page-picker-mark reading-mark','aria-hidden':'true'},'Ч'));}
+   a.dataset.state=reading?'reading':leaf?(leaf.partial?'partial':'available'):'unavailable';
+   a.setAttribute('aria-label','Страница '+n+(reading?', материал для чтения':leaf?(leaf.partial?', часть заданий добавлена':', есть задания'):', задания пока не добавлены')+(hasRule?', есть правило':''));
    if(hasRule)a.append(e('span',{class:'page-picker-mark','aria-hidden':'true'},'·'));
   }
   if(ready(y,p,n)){
@@ -146,7 +177,7 @@ if(host){
  const fullyChecked=available.filter(k=>ready(...k)).length;
  const readiness=e('p',{class:'portal-meta study-readiness-guide'},'✓ — номер урока и все задания сверены: совпадают смысл, примеры и задачи.'+
    (fullyChecked?' Полностью сверено: '+fullyChecked+'.':' В этой части пока нет полностью сверенных страниц.'));
- const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы, на которые задания ещё не добавлены. Точка — есть правило.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
+ const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы, которые ещё не подготовлены. Точка — есть правило. «Ч» — материал для чтения.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
   const leaf=leafData[[year,part,page].join('/')],ctx={year,part,page,lesson:leaf?.lesson};
@@ -167,13 +198,19 @@ if(host){
     return e('li',{class:'study-sheet-exercise'},...(t.segments?[e('p',{},t.segments[0]),...(art?[art]:[]),e('p',{},t.segments[1]),...(items?[items]:[]),e('p',{},t.segments[2])]:[e('p',{},t.prompt),...(t.groups?[comparisons(e,t.groups)]:[]),...(items?[items]:[]),...(art?[art]:[])]));
   };
   if(leaf){
+   const reading=isReading(leaf);
+   const readingBlocks=reading?[e('section',{class:'textbook-reading','aria-label':'Материал для чтения'},
+    e('p',{class:'portal-eyebrow'},'Материал для чтения'),
+    ...leaf.reading.map(block=>e('section',{class:'textbook-reading-block'},e('h4',{},block.title),...block.paragraphs.map(p=>e('p',{},p)),...(typeof block.illustration==='function'?[block.illustration(e)]:block.illustration?.src?[e('img',{...block.illustration,style:'display:block;max-width:100%;height:auto'})]:[]))),
+    e('p',{class:'portal-meta'},leaf.variantNote||'Краткий пересказ по более раннему изданию. С оригиналом тиража 2022 этот лист не сверён.'))
+   ]:[];
    const items=leaf.tasks.map(marker),split=Number(leaf.ruleAfter);
-   const blocks=leaf.rule&&Number.isInteger(split)&&split>=0&&split<=items.length?[
+   const blocks=reading?readingBlocks:leaf.rule&&Number.isInteger(split)&&split>=0&&split<=items.length?[
     ...(split?[numbers(leaf.first,...items.slice(0,split))]:[]),
     e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},leaf.rule),...(typeof leaf.ruleIllustration==='function'?[leaf.ruleIllustration(e)]:leaf.ruleArt&&releaseArtwork[leaf.ruleArt]?[e('img',{...releaseArtwork[leaf.ruleArt],style:'display:block;max-width:100%;height:auto'})]:leaf===page14?[diagram14(e,'rule')]:[])),
     ...(split<items.length?[numbers(leaf.first+split,...items.slice(split))]:[])
    ]:[numbers(leaf.first,...items)];
-   if(leaf.variantNote)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.variantNote));
+   if(leaf.variantNote&&!reading)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.variantNote));
    if(leaf.partial)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.partial));
    host.append(e('article',{class:'portal-section study-sheet p82-reader', 'aria-label':'Виртуальная страница '+page},
     e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),e('h3',{},leaf.title)),
@@ -215,6 +252,7 @@ if(host){
     e('h3',{},'Страница '+page),...(lessonNumbers[[year,part,page].join('/')]?[e('p',{class:'portal-meta'},'Подтверждён номер: урок '+lessonNumbers[[year,part,page].join('/')])]:[]),e('p',{},'Оригинал этой страницы ещё не сверён. Страница другого издания или похожие задания здесь не подставляются.'),within));
   }
  }
- if(available.length)host.append(e('section',{class:'portal-section','aria-label':'Страницы с заданиями из учебника'},e('h3',{},'Есть сверенные задания'),e('div',{class:'portal-actions'},...available.map(k=>pageLink('Стр. '+k[2],...k)))));
+ if(exercisePages.length)host.append(e('section',{class:'portal-section','aria-label':'Страницы с заданиями из учебника'},e('h3',{},'Есть сверенные задания'),e('div',{class:'portal-actions'},...exercisePages.map(k=>pageLink('Стр. '+k[2],...k)))));
+ if(readingPages.length)host.append(e('section',{class:'portal-section','aria-label':'Страницы с материалом для чтения'},e('h3',{},'Материалы для чтения'),e('div',{class:'portal-actions'},...readingPages.map(k=>pageLink('Стр. '+k[2],...k)))));
  host.append(readiness,list);
 }
