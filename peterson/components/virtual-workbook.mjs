@@ -69,7 +69,11 @@ function paperVisual(card,art){
 }
 function item(card,part,page,reference=false,writingSlots=null){
  const id=card.id, art=reference?null:exerciseArt(id), fallback=reference?null:tasksOnPaper(card);
- const visual=reference?null:paperVisual(card,art);
+ const codeProblems=reference&&id==='peterson-ref2025-workbook-2-029-4'&&card.visualization?.kind==='equations'
+  ?card.visualization.problems:null;
+ const cleanCode=Array.isArray(codeProblems)&&codeProblems.length===4&&
+  codeProblems.every((line,i)=>typeof line==='string'&&line.startsWith('ТРМИ'[i]+':')&&/^[ТРМИ]:[\d\s×+:−]+$/.test(line));
+ const visual=reference?(cleanCode?rowsOf(codeProblems):null):paperVisual(card,art);
  const aside=art?.aside??fallback;
  const topic=art?.topic??card.topic??'Разобрать задание';
  const summary=art?.prompt??card.prompt_summary??'Открой задание, чтобы прочитать условие и выполнить его.';

@@ -98,18 +98,47 @@ function tone(notes,vol=.05){
  notes.forEach((f,i)=>{let o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime+i*.095;o.frequency.value=f;gain.gain.setValueAtTime(vol,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(gain);gain.connect(ac.destination);o.start(t);o.stop(t+.16)})
 }
 function silence(){priority=false;seq++;if(voice){let oldVoice=voice;voice=null;oldVoice.stop();oldVoice.onended?.()}document.body.classList.remove('talking')}
+// Named recordings are only suitable for a matching, validated local demo nickname.
+const guestCoachGreeting='Привет! Давай потренируемся.'
+const demoCoachGreeting='Привет, Артём! Как сам?'
+let readTrainerDemo
+function trainerUsesNamedVoice(){
+ try{return /^арт[её]м$/iu.test(readTrainerDemo?.(globalThis.localStorage)?.name??'')}catch{return false}
+}
+function trainerHomeGreeting(){return trainerUsesNamedVoice()?demoCoachGreeting:guestCoachGreeting}
+function paintTrainerGreeting(){
+ const words=$('words')
+ if(!run&&words&&[guestCoachGreeting,demoCoachGreeting].includes(words.textContent))words.textContent=trainerHomeGreeting()
+}
+const trainerDemoReady=import('./peterson/components/portal-session.mjs?v=20261221-p1')
+ .then(({readPortalSession})=>{readTrainerDemo=readPortalSession;paintTrainerGreeting()})
+ .catch(()=>{})
+globalThis.addEventListener('pageshow',paintTrainerGreeting)
+const guestCoachPhrases=new Map([
+ [0,[guestCoachGreeting]],[18,['Ты выбрал тренажёр.']],
+ [33,['Осталось пять минут!']],[34,['Осталась одна минута!']],
+ [35,['Давай разберём сложные примеры!',16]],
+ [38,['Привет! В прошлый раз все ответы были верными.',9]],
+ [39,['Привет! В прошлый раз почти всё было верно. Так держать!',9]],
+ [40,['Привет! В прошлый раз были сложные примеры. Давай потренируемся ещё.',16]]
+])
 async function say(...ids){
  silence();unlock()
  if(muted||!ac||!window.clips)return
  let n=seq
+ await trainerDemoReady
+ if(n!==seq)return
+ const useNamedVoice=trainerUsesNamedVoice()
  for(let id of ids){
+ const guest=useNamedVoice?null:guestCoachPhrases.get(id)
+ if(guest&&guest[1]==null){if($('words'))$('words').textContent=guest[0];continue}
  try{
- let buffer=await ac.decodeAudioData(Uint8Array.from(atob(clips[id]),c=>c.charCodeAt(0)).buffer)
+ let buffer=await ac.decodeAudioData(Uint8Array.from(atob(clips[guest?.[1]??id]),c=>c.charCodeAt(0)).buffer)
  if(n!==seq)return
  voice=ac.createBufferSource();voice.buffer=buffer;voice.connect(analyser)
- if($('words'))$('words').textContent=lines[id]
+ if($('words'))$('words').textContent=guest?.[0]??lines[id]
  document.body.classList.add('talking')
- voice.began=ac.currentTime;voice.cues=window.mouthTimes?.[id]||[];voice.start()
+ voice.began=ac.currentTime;voice.cues=window.mouthTimes?.[guest?.[1]??id]||[];voice.start()
  await new Promise(resolve=>voice.onended=resolve)
  }catch{}
  if(n!==seq)return
@@ -123,7 +152,7 @@ document.addEventListener('pointerup',e=>{let b=e.target.closest('button');if(b&
 document.addEventListener('click',e=>{if(e.target.closest('button'))tone([550],.035)},true)
 function landscape(){
  requestAnimationFrame(scene)
- return '<div class="studio"><div class="feed"><div class="face"></div><span>● МАКС</span></div><div class="info"><div class="row"><i></i><i></i><i></i><i></i><i></i> МАКС / НАСТАВНИК</div><strong id="words">'+(run?'Погнали!':'Привет, Артём! Как сам?')+'</strong>'+(!run?btn('▶ Послушать','if(muted)sound();else intro()',false,'listen'):'')+'</div></div><div class="track"><canvas width="400" height="120" id="land"></canvas><div class="hud"><b id="zone"></b><b id="xp"></b></div></div>'
+ return '<div class="studio"><div class="feed"><div class="face"></div><span>● МАКС</span></div><div class="info"><div class="row"><i></i><i></i><i></i><i></i><i></i> МАКС / НАСТАВНИК</div><strong id="words">'+(run?'Погнали!':trainerHomeGreeting())+'</strong>'+(!run?btn('▶ Послушать','if(muted)sound();else intro()',false,'listen'):'')+'</div></div><div class="track"><canvas width="400" height="120" id="land"></canvas><div class="hud"><b id="zone"></b><b id="xp"></b></div></div>'
 }
 let nextStudyPage=null
 function plainNavigation(e){return e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey}
