@@ -106,8 +106,14 @@ import {page98,page98Artwork,page98SolutionArtwork} from './textbook-peterson-98
 import {page99} from './textbook-peterson-99.mjs?v=20261222-p99';
 import {page100,page100Artwork} from './textbook-peterson-100.mjs?v=20261222-p100';
 import {page101,page101Artwork} from './textbook-peterson-101.mjs?v=20261222-p101';
-const releaseSolutionArtwork={'96':page96SolutionArtwork,'98':page98SolutionArtwork,'90':page90SolutionArtwork,'94':page94SolutionArtwork,'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+import {page102,page102Artwork} from './textbook-peterson-102.mjs?v=20261222-p102';
+import {page103} from './textbook-peterson-103.mjs?v=20261222-p103';
+import {page104,page104Artwork} from './textbook-peterson-104.mjs?v=20261222-p104';
+import {page105,page105Artwork,page105SolutionArtwork} from './textbook-peterson-105.mjs?v=20261222-p105';
+import {page106,page106Artwork} from './textbook-peterson-106.mjs?v=20261222-p106';
+import {page107} from './textbook-peterson-107.mjs?v=20261222-p107';
+const releaseSolutionArtwork={'105':page105SolutionArtwork,'96':page96SolutionArtwork,'98':page98SolutionArtwork,'90':page90SolutionArtwork,'94':page94SolutionArtwork,'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
+const releaseArtwork={...page102Artwork,...page104Artwork,...page105Artwork,...page106Artwork,...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/65':page65,
  '2022/1/66':page66,
@@ -211,6 +217,12 @@ const leafData=Object.freeze({
  '2022/1/99':page99,
  '2022/1/100':page100,
  '2022/1/101':page101,
+ '2022/1/102':page102,
+ '2022/1/103':page103,
+ '2022/1/104':page104,
+ '2022/1/105':page105,
+ '2022/1/106':page106,
+ '2022/1/107':page107,
 });
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
