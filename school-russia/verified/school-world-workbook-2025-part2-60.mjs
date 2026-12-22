@@ -1,0 +1,15 @@
+function img(e,shape,alt,w=100,h=85){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="12" fill="#eef2de"/>'+shape+'</svg>';return e('img',{src:'data:image/svg+xml,'+encodeURIComponent(svg),alt,width:w,height:h,style:'display:block;max-width:100%;height:auto;margin:auto'});}
+const figureGrid='display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem';
+function table(e,heads,rows,caption){const cell='padding:.35rem .45rem;border:1px solid currentColor;text-align:left';return e('div',{style:'overflow-x:auto'},e('table',{style:'width:100%;border-collapse:collapse'},e('caption',{},caption),e('thead',{},e('tr',{},...heads.map(h=>e('th',{scope:'col',style:cell},h)))),e('tbody',{},...rows.map(row=>e('tr',{},...row.map(x=>e('td',{style:cell},x)))))));}
+const nature='<path d="M0 44 31 16l36 30 33-21 56 26v43H0z" fill="#709380"/><path d="M0 57q45-16 65-10t94 14v33H0z" fill="#b1c48c"/><path d="M110 35q-17 8-20 27-9 13-32 14l-11 10h28q27-4 38-20l13-31z" fill="#e1f3e8"/><path d="M49 87q43-6 77-11 13-2 30 5v13H28z" fill="#81b5be"/>';
+const culture='<path d="M0 67q86-12 156-6v33H0z" fill="#dbc59b"/><path d="M17 65 54 18l36 47z" fill="#cfaa76"/><path d="M51 71h20l13-31 13-5 25 6 7 11 1 11-15 2-6 18H39z" fill="#be9a6f" stroke="#917958" stroke-width="2"/><path d="M104 41v24h19m-11-18h9m-29 34h35" stroke="#8f7759" stroke-width="2" fill="none"/>';
+function diagram(e,done){const labels=['Всемирное наследие','Всемирное природное наследие','Всемирное культурное наследие'];
+ return e('div',{},e('h4',{},done?labels[0]:'__________'),
+ e('div',{style:figureGrid},...[[nature,'Водопад среди гор и леса'],[culture,'Египетский сфинкс рядом с пирамидой']].map(([shape,alt],i)=>e('figure',{style:'margin:0;text-align:center'},img(e,shape,alt,156,94),e('figcaption',{},done?labels[i+1]:'__________')))),
+ ...(done?[]:[e('p',{},'Таблички для схемы: '+[labels[2],labels[0],labels[1]].join(' · '))]));}
+export const worldWorkbook2025Part2Page60={subject:'world',kind:'workbook',year:2025,editionYear:2025,part:2,page:60,title:'Всемирное наследие',lesson:19,lessonLabel:'§ 19. Всемирное наследие',section:'Путешествие по городам и странам',first:1,tasks:[
+ {number:1,prompt:'По учебнику сформулируй, что называют Всемирным наследием.',items:['Всемирное наследие — это …'],
+ work:['Всемирное наследие — природные места и памятники культуры, настолько ценные для всех людей, что их важно сохранить для будущих поколений.'],steps:['Природные объекты создала природа, культурные связаны с деятельностью людей.']},
+ {number:2,prompt:'Расположи три таблички из приложения в схеме. Попроси соседа по парте сверить ответы, затем наклей таблички.',items:[],illustration:e=>diagram(e,false),workedIllustration:e=>diagram(e,true),
+ work:['Наверху — Всемирное наследие. Слева под водопадом — Всемирное природное наследие. Справа под сфинксом — Всемирное культурное наследие.'],steps:['Сначала поставь общее название, потом определи, что создала природа, а что — люди.']}
+ ]};
