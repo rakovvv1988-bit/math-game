@@ -15,7 +15,9 @@ const ninth={prompt:'а) По числовому лучу запиши все д
 const page4Artwork={"leaves":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20fill%3D%22%234a8f4c%22%20stroke%3D%22%2328603f%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M56%2077L23%2067l7-9-15-17%2022%202%205-18%2010%2010%207-24%209%2023%2010-10%204%2019%2024-4-16%2020%207%2010-33%209z%22%2F%3E%3Cpath%20d%3D%22M154%2080c-12-5-7-11-4-15-16%201-13-10-6-13-11-7-9-14-2-15-7-12%200-22%208-11-1-12%209-17%2013-5%207-10%2014-1%208%2010%209%200%209%208-3%2015%2013-1%2014%208%200%2013%207%205%205%2014-9%2013z%22%2F%3E%3Cpath%20d%3D%22M252%2070q-29-5-31-42l12%201%204-5%205%205%206-4%204%206%207-2%202%207%206%201-1%207%206%204q-1%2016-20%2022z%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23d4e5ac%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M60%2088V29m0%2035L33%2047m27%2017%2026-18m66%2039%205-55m102%2046-29-43%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%238a592c%22%20d%3D%22M119%2056q25%204%209%2024-16%208-17-10z%22%2F%3E%3Cpath%20fill%3D%22%236d512e%22%20d%3D%22M112%2058q16-10%2024%206l-24%204z%22%2F%3E%3C%2Fsvg%3E","fruits":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20font-size%3D%2240%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%2210%22%20y%3D%2265%22%3E%F0%9F%8D%8E%3C%2Ftext%3E%3Ctext%20x%3D%2264%22%20y%3D%2265%22%3E%F0%9F%8D%90%3C%2Ftext%3E%3Ctext%20x%3D%22118%22%20y%3D%2265%22%3E%F0%9F%8D%87%3C%2Ftext%3E%3Ctext%20x%3D%22175%22%20y%3D%2265%22%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fg%3E%3Cellipse%20cx%3D%22261%22%20cy%3D%2251%22%20rx%3D%2219%22%20ry%3D%2225%22%20transform%3D%22rotate(32%20261%2051)%22%20fill%3D%22%2364396f%22%2F%3E%3Cpath%20d%3D%22M267%2028q2-9%208-11%22%20stroke%3D%22%234d6637%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E"};
 import {page8,artwork as page8Artwork} from './textbook-peterson-8.mjs?v=20261222-p8';
 import {page7} from './textbook-peterson-7.mjs?v=20261222-p7';
+import {page9,comparisons} from './textbook-peterson-9.mjs?v=20261222-p9';
 const leafData=Object.freeze({
+ '2022/1/9':page9,
  '2022/1/7':page7,
  '2022/1/8':page8,
  '2022/1/6':page6,
@@ -73,7 +75,7 @@ if(host){
       page6Artwork[kind]?e('img',{...page6Artwork[kind],width:590,height:170,style:'width:min(100%,590px);height:auto'}):
       page4Artwork[kind]?e('img',{src:page4Artwork[kind],alt:kind==='leaves'?'Три листа разных деревьев; рядом с одним из них желудь.':'Пять видов плодов в исходном порядке.',width:300,height:100,style:'width:min(100%,300px);height:auto'}):kind==='ray'?e('figure',{class:'textbook-ray','aria-label':'Числовой луч от нуля вправо'},e('div',{class:'textbook-ray-line','aria-hidden':'true'},...Array.from({length:11},()=>e('span'))),e('figcaption',{},'0')):null;
     const items=t.items.length?e('ul',{class:'study-diagram'},...t.items.map((x,k)=>e('li',{class:'study-diagram-cell'},...(labels?[e('span',{class:'p82-item-letter'},labels[k]+') ')]:[]),x))):null;
-    return e('li',{class:'study-sheet-exercise'},...(t.segments?[e('p',{},t.segments[0]),...(art?[art]:[]),e('p',{},t.segments[1]),...(items?[items]:[]),e('p',{},t.segments[2])]:[e('p',{},t.prompt),...(items?[items]:[]),...(art?[art]:[])]));
+    return e('li',{class:'study-sheet-exercise'},...(t.segments?[e('p',{},t.segments[0]),...(art?[art]:[]),e('p',{},t.segments[1]),...(items?[items]:[]),e('p',{},t.segments[2])]:[e('p',{},t.prompt),...(t.groups?[comparisons(e,t.groups)]:[]),...(items?[items]:[]),...(art?[art]:[])]));
   };
   if(leaf){
    const items=leaf.tasks.map(marker),split=Number(leaf.ruleAfter);
@@ -82,6 +84,7 @@ if(host){
     e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},leaf.rule)),
     ...(split<items.length?[numbers(leaf.first+split,...items.slice(split))]:[])
    ]:[numbers(leaf.first,...items)];
+   if(leaf.variantNote)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.variantNote));
    if(leaf.partial)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.partial));
    host.append(e('article',{class:'portal-section study-sheet p82-reader', 'aria-label':'Виртуальная страница '+page},
     e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),e('h3',{},leaf.title)),
