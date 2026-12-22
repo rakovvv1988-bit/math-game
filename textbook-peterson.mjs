@@ -28,7 +28,13 @@ import {page18,page18Artwork} from './textbook-peterson-18.mjs?v=20261222-p18';
 import {page19} from './textbook-peterson-19.mjs?v=20261222-p19';
 import {page20,artwork as page20Artwork} from './textbook-peterson-20.mjs?v=20261222-p20';
 import {page21,page21Artwork} from './textbook-peterson-21.mjs?v=20261222-p21b';
-const releaseArtwork={...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+import {page22,page22Artwork} from './textbook-peterson-22-page.mjs?v=20261222-p22';
+import {page23,page23Artwork} from './textbook-peterson-23.mjs?v=20261222-p23';
+import {page24,page24Artwork} from './textbook-peterson-24.mjs?v=20261222-p24';
+import {page25} from './textbook-peterson-25.mjs?v=20261222-p25';
+import {page26,page26Artwork} from './textbook-peterson-26.mjs?v=20261222-p26';
+import {page27,page27Artwork} from './textbook-peterson-27.mjs?v=20261222-p27';
+const releaseArtwork={...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/11':page11,
  '2022/1/12':page12,
@@ -41,6 +47,12 @@ const leafData=Object.freeze({
  '2022/1/19':page19,
  '2022/1/20':page20,
  '2022/1/21':page21,
+ '2022/1/22':page22,
+ '2022/1/23':page23,
+ '2022/1/24':page24,
+ '2022/1/25':page25,
+ '2022/1/26':page26,
+ '2022/1/27':page27,
  '2022/1/10':page10,
  '2022/1/9':page9,
  '2022/1/7':page7,
@@ -116,7 +128,7 @@ if(host){
    if(leaf.partial)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.partial));
    host.append(e('article',{class:'portal-section study-sheet p82-reader', 'aria-label':'Виртуальная страница '+page},
     e('header',{class:'study-sheet-heading'},e('p',{class:'portal-eyebrow'},'Страница '+page),e('h3',{},leaf.title)),
-    ...(leaf.lesson?[e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+leaf.lesson)]:[]),...blocks,...(leaf.tailRule?[e('section',{class:'p82-rule'},e('h4',{},'Элементы множества'),e('p',{},leaf.tailRule))]:[])));
+    ...(leaf.lesson?[e('h4',{class:'portal-eyebrow study-lesson-number'},'Урок '+leaf.lesson)]:[]),...blocks,...(leaf.footnote?[e('p',{class:'portal-meta'},leaf.footnote)]:[]),...(leaf.tailRule?[e('section',{class:'p82-rule'},e('h4',{},'Элементы множества'),e('p',{},leaf.tailRule))]:[])));
    if(leaf.tasks.length){
     const target=e('section',{id:'solutions',class:'textbook-solutions',hidden:'','aria-labelledby':'solutions-title'});
     const result=e('div',{class:'textbook-solution-result','aria-live':'polite'});
