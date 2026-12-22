@@ -158,9 +158,15 @@ import {pagePart2_41} from './textbook-peterson-part2-41.mjs?v=20261222-part2-p4
 import {part2Page42,part2Page42Artwork,part2Page42SolutionArtwork} from './textbook-peterson-part2-42.mjs?v=20261222-part2-p42';
 import {pagePart2_43} from './textbook-peterson-part2-43.mjs?v=20261222-part2-p43';
 import {part2Page44,part2Page44Artwork} from './textbook-peterson-part2-44.mjs?v=20261222-part2-p44';
-const part2SolutionArtwork={'8':part2Page08SolutionArtwork,'11':part2Page11SolutionArtwork,'18':part2Page18SolutionArtwork,'24':part2Page24SolutionArtwork,'32':part2Page32SolutionArtwork,'34':part2Page34SolutionArtwork,'36':part2Page36SolutionArtwork,'42':part2Page42SolutionArtwork};
+import {pagePart2_45} from './textbook-peterson-part2-45.mjs?v=20261222-part2-p45';
+import {part2Page46,part2Page46Artwork,part2Page46SolutionArtwork} from './textbook-peterson-part2-46.mjs?v=20261222-part2-p46';
+import {part2Page47,part2Page47Artwork} from './textbook-peterson-part2-47.mjs?v=20261222-part2-p47';
+import {pagePart2_48} from './textbook-peterson-part2-48.mjs?v=20261222-part2-p48';
+import {part2Page49,part2Page49Artwork,part2Page49SolutionArtwork} from './textbook-peterson-part2-49.mjs?v=20261222-part2-p49';
+import {part2Page50,part2Page50Artwork,part2Page50SolutionArtwork} from './textbook-peterson-part2-50.mjs?v=20261222-part2-p50';
+const part2SolutionArtwork={'8':part2Page08SolutionArtwork,'11':part2Page11SolutionArtwork,'18':part2Page18SolutionArtwork,'24':part2Page24SolutionArtwork,'32':part2Page32SolutionArtwork,'34':part2Page34SolutionArtwork,'36':part2Page36SolutionArtwork,'42':part2Page42SolutionArtwork,'46':part2Page46SolutionArtwork,'49':part2Page49SolutionArtwork,'50':part2Page50SolutionArtwork};
 const releaseSolutionArtwork={'108':page108SolutionArtwork,'110':page110SolutionArtwork,'105':page105SolutionArtwork,'96':page96SolutionArtwork,'98':page98SolutionArtwork,'90':page90SolutionArtwork,'94':page94SolutionArtwork,'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...part2Page40Artwork,...part2Page42Artwork,...part2Page44Artwork,...part2Page33Artwork,...part2Page34Artwork,...part2Page36Artwork,...part2Page38Artwork,...part2Page27Artwork,...part2Page29Artwork,...part2Page32Artwork,...part2Page21Artwork,...part2Page23Artwork,...part2Page24Artwork,...part2Page25Artwork,...part2Page15Artwork,...part2Page18Artwork,...part2Page19Artwork,...part2Page10Artwork,...part2Page11Artwork,...part2Page03Artwork,...part2Page05Artwork,...part2Page07Artwork,...part2Page08Artwork,...page108Artwork,...page110Artwork,...page111Artwork,...page102Artwork,...page104Artwork,...page105Artwork,...page106Artwork,...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+const releaseArtwork={...part2Page46Artwork,...part2Page47Artwork,...part2Page49Artwork,...part2Page50Artwork,...part2Page40Artwork,...part2Page42Artwork,...part2Page44Artwork,...part2Page33Artwork,...part2Page34Artwork,...part2Page36Artwork,...part2Page38Artwork,...part2Page27Artwork,...part2Page29Artwork,...part2Page32Artwork,...part2Page21Artwork,...part2Page23Artwork,...part2Page24Artwork,...part2Page25Artwork,...part2Page15Artwork,...part2Page18Artwork,...part2Page19Artwork,...part2Page10Artwork,...part2Page11Artwork,...part2Page03Artwork,...part2Page05Artwork,...part2Page07Artwork,...part2Page08Artwork,...page108Artwork,...page110Artwork,...page111Artwork,...page102Artwork,...page104Artwork,...page105Artwork,...page106Artwork,...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/65':page65,
  '2022/1/66':page66,
@@ -316,6 +322,12 @@ const leafData=Object.freeze({
  '2022/2/42':part2Page42,
  '2022/2/43':pagePart2_43,
  '2022/2/44':part2Page44,
+ '2022/2/45':pagePart2_45,
+ '2022/2/46':part2Page46,
+ '2022/2/47':part2Page47,
+ '2022/2/48':pagePart2_48,
+ '2022/2/49':part2Page49,
+ '2022/2/50':part2Page50,
 });
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
@@ -370,7 +382,7 @@ if(host){
       page8Artwork[kind]?e('img',{...page8Artwork[kind],style:'max-width:100%;height:auto'}):
       page6Artwork[kind]?e('img',{...page6Artwork[kind],width:590,height:170,style:'width:min(100%,590px);height:auto'}):
       page4Artwork[kind]?e('img',{src:page4Artwork[kind],alt:kind==='leaves'?'Три листа разных деревьев; рядом с одним из них желудь.':'Пять видов плодов в исходном порядке.',width:300,height:100,style:'width:min(100%,300px);height:auto'}):kind==='ray'?e('figure',{class:'textbook-ray','aria-label':'Числовой луч от нуля вправо'},e('div',{class:'textbook-ray-line','aria-hidden':'true'},...Array.from({length:11},()=>e('span'))),e('figcaption',{},'0')):null;
-    const items=t.items.length?e('ul',{class:'study-diagram'},...t.items.map((x,k)=>e('li',{class:'study-diagram-cell'},...(labels?[e('span',{class:'p82-item-letter'},labels[k]+') ')]:[]),x))):null;
+    const items=Array.isArray(t.items)&&t.items.length?e('ul',{class:'study-diagram'},...t.items.map((x,k)=>e('li',{class:'study-diagram-cell'},...(labels?[e('span',{class:'p82-item-letter'},labels[k]+') ')]:[]),x))):null;
     return e('li',{class:'study-sheet-exercise'},...(t.segments?[e('p',{},t.segments[0]),...(art?[art]:[]),e('p',{},t.segments[1]),...(items?[items]:[]),e('p',{},t.segments[2])]:[e('p',{},t.prompt),...(t.groups?[comparisons(e,t.groups)]:[]),...(items?[items]:[]),...(art?[art]:[])]));
   };
   if(leaf){
