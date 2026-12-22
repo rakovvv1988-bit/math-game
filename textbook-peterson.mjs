@@ -40,8 +40,14 @@ import {page30,page30Artwork} from './textbook-peterson-30.mjs?v=20261222-p30';
 import {page31,page31Artwork,page31SolutionArtwork} from './textbook-peterson-31.mjs?v=20261222-p31';
 import {page32} from './textbook-peterson-32.mjs?v=20261222-p32';
 import {page33,page33Artwork,page33SolutionArtwork} from './textbook-peterson-33.mjs?v=20261222-p33';
-const releaseSolutionArtwork={'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+import {page34,page34Artwork} from './textbook-peterson-34.mjs?v=20261222-p34';
+import {page35,page35Artwork} from './textbook-peterson-35.mjs?v=20261222-p35';
+import {page36} from './textbook-peterson-36.mjs?v=20261222-p36';
+import {page37,page37Artwork} from './textbook-peterson-37.mjs?v=20261222-p37';
+import {page38,page38Artwork,page38SolutionArtwork} from './textbook-peterson-38.mjs?v=20261222-p38';
+import {page39,page39Artwork} from './textbook-peterson-39.mjs?v=20261222-p39';
+const releaseSolutionArtwork={'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
+const releaseArtwork={...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/11':page11,
  '2022/1/12':page12,
@@ -66,6 +72,12 @@ const leafData=Object.freeze({
  '2022/1/31':page31,
  '2022/1/32':page32,
  '2022/1/33':page33,
+ '2022/1/34':page34,
+ '2022/1/35':page35,
+ '2022/1/36':page36,
+ '2022/1/37':page37,
+ '2022/1/38':page38,
+ '2022/1/39':page39,
  '2022/1/10':page10,
  '2022/1/9':page9,
  '2022/1/7':page7,
