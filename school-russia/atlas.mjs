@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp3';
-const VERSION='20261222-srp3';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp4';
+const VERSION='20261222-srp4';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -224,6 +224,40 @@ function isbnOK(value){
  return a.length===13&&a.split('').reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10===0;
 }
 const numericTask = n => Number.isSafeInteger(n)&&n>=1&&n<=250;
+const textList=(a,max,len)=>Array.isArray(a)&&a.length<=max&&a.every(x=>cleanText(x,len));
+const optionalFn=x=>x===undefined||typeof x==='function';
+const validSectionId=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(x);
+function normalizeSheetBody(sheet,ids){
+ const readingOnly=sheet.readingOnly===true, intro=sheet.introParagraphs??[];
+ const reading=sheet.reading??[];
+ if(!textList(intro,16,760)||!optionalFn(sheet.introIllustration)||!Array.isArray(reading)||reading.length>8)return null;
+ const readingBlocks=reading.length&&typeof reading[0]==='string'?[{paragraphs:reading}]:reading;
+ if(readingBlocks.some(block=>!block||(block.title!==undefined&&!cleanText(block.title,110))||
+    !textList(block.paragraphs,16,760)||!block.paragraphs.length||!optionalFn(block.illustration))||
+    (readingOnly?ids.length!==0||!intro.length&&!readingBlocks.length:ids.length<1))return null;
+ const supplied=sheet.sections??[];
+ if(!Array.isArray(supplied)||supplied.length>12)return null;
+ const sections=[];
+ const after=sheet.afterTasks??[];
+ if(!Array.isArray(after)||after.length>16||after.some(x=>!x||!ids.includes(x.after)||!['summary','reading','note','rule'].includes(x.kind)||
+    !cleanText(x.text,1000)||x.title!==undefined&&!cleanText(x.title,110)||!optionalFn(x.illustration)))return null;
+ if(supplied.length){
+  const readIds=supplied.flatMap(x=>x?.technicalNumbers??[]);
+  if(readIds.length!==ids.length||readIds.some((n,i)=>n!==ids[i]))return null;
+  const seen=new Set();
+  for(const section of supplied){
+   if(!section||!validSectionId(section.id)||!cleanText(section.title,110)||seen.has(section.id)||
+      !Array.isArray(section.technicalNumbers)||!section.technicalNumbers.length)return null;
+   const tasks=sheet.tasks.filter(t=>section.technicalNumbers.includes(t.number));
+   if(tasks.some(t=>t.sectionId!==undefined&&t.sectionId!==section.id))return null;
+   const labels=tasks.filter(t=>t.unnumbered!==true).map(t=>t.displayNumber??String(t.number));
+   if(new Set(labels).size!==labels.length)return null;
+   seen.add(section.id);
+   sections.push({...section,tasks});
+  }
+ }else if(!readingOnly)sections.push({id:null,title:null,tasks:sheet.tasks});
+ return {readingOnly,introParagraphs:intro,readingBlocks,sections,afterTasks:after};
+}
 export function normalizeSheets(records,volumes){
  const accepted=[],seen=new Set();
  for(const entry of records??[]){
@@ -231,18 +265,21 @@ export function normalizeSheets(records,volumes){
   const volume=volumes.find(vol=>vol.subject===s?.subject&&vol.type===kind&&vol.part===s?.part);
   if(!s||!v||!volume||s.year!==year||!YEARS.includes(year)||v.locatorYear!==year||
      !Number.isSafeInteger(s.page)||s.page<1||s.page>255||!cleanText(s.title,140)||
-     !Array.isArray(s.tasks)||s.tasks.length<1||s.tasks.length>25||!Array.isArray(v.tasksOnPage))continue;
+     !Array.isArray(s.tasks)||s.tasks.length>25||!Array.isArray(v.tasksOnPage))continue;
   const isbn=year===2026?s.isbn:null;
   if(year===2026&&(!isbnOK(isbn)||entry.isbnMatchedPage!==true||v.isbn&&v.isbn!==isbn))continue;
   const ids=s.tasks.map(t=>t?.number);
-  if(ids.length!==v.tasksOnPage.length||ids.some((n,i)=>!numericTask(n)||n!==v.tasksOnPage[i]||i&&n<=ids[i-1]))continue;
-  const textList=(a,max,len)=>Array.isArray(a)&&a.length<=max&&a.every(x=>cleanText(x,len));
-  if(s.tasks.some(t=>!cleanText(t.prompt,760)||!textList(t.items,24,450)||!textList(t.work,18,520)||!textList(t.steps,18,520)||
-     (!t.work.length&&!t.steps.length)||t.illustration!==undefined&&typeof t.illustration!=='function'||
-     t.workedIllustration!==undefined&&typeof t.workedIllustration!=='function'))continue;
+  if(ids.length!==v.tasksOnPage.length||new Set(ids).size!==ids.length||ids.some((n,i)=>!numericTask(n)||n!==v.tasksOnPage[i]))continue;
+  const tasks=s.tasks.map(t=>({...t,items:t?.items??[],work:t?.work??[],steps:t?.steps??[]}));
+  if(tasks.some(t=>!cleanText(t.prompt,760)||!textList(t.items,24,450)||!textList(t.work,18,520)||!textList(t.steps,18,520)||
+     (!t.work.length&&!t.steps.length&&!t.workedIllustration)||!optionalFn(t.illustration)||!optionalFn(t.workedIllustration)||
+     (t.unnumbered===true?t.displayNumber!==undefined&&t.displayNumber!=='':t.displayNumber!==undefined&&
+      (typeof t.displayNumber!=='string'||!/^\d{1,3}[а-яa-z]?$/iu.test(t.displayNumber)))))continue;
+  const body=normalizeSheetBody({...s,tasks},ids);
+  if(!body)continue;
   const key=[volume.id,year,isbn??'',s.page].join('|');
   if(seen.has(key))continue;
-  seen.add(key);accepted.push({...s,year,volume:volume.id,isbn,replaceLegacyUnnumbered:entry.replaceLegacyUnnumbered===true});
+  seen.add(key);accepted.push({...s,tasks,...body,year,volume:volume.id,isbn,replaceLegacyUnnumbered:entry.replaceLegacyUnnumbered===true});
  }
  return accepted;
 }
@@ -262,23 +299,43 @@ function volumeCount(c,v){
 function seriesLabel(y,isbn){return y===2026&&isbn?'ISBN '+isbn:'Издание '+y;}
 function checkedSheet(sheet){
  const {year,isbn,page}=sheet;
- const sub=year===2025?'Справочная версия 2025 года. Задания изложены своими словами.':
+ const sub=sheet.coverage==='partial-reference'&&cleanText(sheet.coverageNote,420)?sheet.coverageNote:
+  sheet.partial===true?'Справочная версия 2025 года. Печатный выпуск отдельно не сверён.':
+  year===2025?(sheet.readingOnly?'Справочная версия 2025 года. Краткое изложение материала.':'Справочная версия 2025 года. Задания изложены своими словами.'):
   'Задания сверены для указанного выпуска и изложены своими словами.';
  const heading=el('header',{class:'study-sheet-heading'},P(seriesLabel(year,isbn),'sr-kicker'),
   el('h2',{},'Страница '+page),P(sheet.title,'sr-topic-label'),
   cleanText(sheet.lessonLabel,140)?P(sheet.lessonLabel,'sr-lesson-label'):null,
   P(sub,'sr-meta study-sheet-status'));
- const taskLine=(t,i)=>el('section',{class:'sr-exercise study-sheet-exercise'},
-  el('h3',{},'№ '+t.number),P(t.prompt),
-  t.items.length?el('ul',{},t.items.map(x=>el('li',{},x))):null,t.illustration?.(el),
-  A('#sr-solution-'+i,'К разбору № '+t.number,'sr-source'));
- const taskSolution=(t,i)=>el('section',{class:'sr-exercise sr-notebook-exercise',id:'sr-solution-'+i,tabindex:'-1'},
-  el('h3',{},'№ '+t.number),t.workedIllustration?.(el),
+ const notesAfter=n=>sheet.afterTasks.filter(note=>note.after===n).map(note=>el('aside',{class:'sr-reading-block sr-reading-'+note.kind},
+  P(note.title??({summary:'Главное',reading:'Для чтения',note:'Примечание',rule:'Правило'}[note.kind]),'sr-reading-title'),
+  P(note.text),note.illustration?.(el)));
+ const taskTitle=t=>t.unnumbered===true?null:'№ '+(t.displayNumber??t.number);
+ const taskLine=(t,grouped)=>el('section',{class:'sr-exercise study-sheet-exercise'},
+  taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),
+  t.items.length?el('ul',{},t.items.map(x=>el('li',{},x))):null,t.illustration?.(el));
+ const taskSolution=(t,grouped)=>el('section',{class:'sr-exercise sr-notebook-exercise',id:'sr-solution-'+sheet.tasks.indexOf(t),tabindex:'-1'},
+  el(grouped?'h4':'h3',{},taskTitle(t)??'Разбор: '+t.prompt),t.workedIllustration?.(el),
   t.steps.length?el('ol',{class:'sr-solution-steps'},t.steps.map(x=>el('li',{},x))):null,
   t.work.length?el('div',{class:'sr-answer'},t.work.map(x=>P(x))):null);
- return [el('article',{class:'panel sr-panel study-sheet sr-virtual-leaf','data-sr-page':page},heading,sheet.tasks.map(taskLine)),
+ const part=(section,solutions)=>section.title?
+  el('section',{class:'sr-printed-section','data-sr-section':section.id},
+   el('h3',{},section.title),section.choice&&!solutions?P('Выбери одно задание.','sr-meta'):null,
+   section.tasks.flatMap(t=>solutions?[taskSolution(t,true)]:[taskLine(t,true),...notesAfter(t.number)])):
+  section.tasks.flatMap(t=>solutions?[taskSolution(t,false)]:[taskLine(t,false),...notesAfter(t.number)]);
+ const reading=sheet.readingBlocks.map(block=>el('section',{class:'sr-textbook-intro'},
+  block.title?el('h3',{},block.title):null,block.paragraphs.map(t=>P(t)),block.illustration?.(el)));
+ const book=el('article',{class:'panel sr-panel study-sheet sr-virtual-leaf','data-sr-page':page},heading,
+  sheet.introParagraphs.length?el('div',{class:'sr-textbook-intro'},sheet.introParagraphs.map(t=>P(t))):null,
+  sheet.introIllustration?.(el),reading,sheet.sections.flatMap(section=>part(section,false)));
+ if(sheet.readingOnly)return [book];
+ const index=el('nav',{class:'sr-mode','aria-label':'Номера разборов'},
+  sheet.sections.flatMap(section=>section.tasks.map(t=>A('#sr-solution-'+sheet.tasks.indexOf(t),
+   (section.title?section.title+': ':'')+(taskTitle(t)??'Разбор «'+t.prompt.split(/[.!?]/)[0]+'»'),'sr-source'))));
+ return [book,A('#sr-solutions','К решениям на этой странице','button sr-solutions-jump'),
   el('article',{class:'panel sr-panel study-sheet sr-virtual-solutions',id:'sr-solutions'},
-   sheetHead('Решения','Разборы к заданиям этой страницы.','Страница '+page),sheet.tasks.map(taskSolution))];
+   sheetHead('Решения','Разборы к заданиям этой страницы.','Страница '+page),index,
+   sheet.sections.flatMap(section=>part(section,true)))];
 }
 function pageBrowser(items,base,selected){
  const pages=numberedPages(items);
@@ -289,7 +346,7 @@ function pageBrowser(items,base,selected){
    'aria-current':page===selected?'page':null},text);
  grid.append(mk(null,'Все страницы'),...pages.map(page=>mk(page,String(page))));
  return el('section',{class:'sr-page-index'},
-  P('В списке только страницы, по которым есть разборы.','sr-meta'),grid);
+  P('В списке только страницы с материалами.','sr-meta'),grid);
 }
 function display(main,route,c){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет, тип пособия, часть и год, чтобы открыть страницу.'}));return;}
