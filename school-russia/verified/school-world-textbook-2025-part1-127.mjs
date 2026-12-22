@@ -1,0 +1,13 @@
+function threeSenses(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ const scenes=[
+ '<path d="M70 29q-26-12-41 10-12 17 0 42l22 10 29-8-10-11 13-11-10-7z" fill="#d7b29b"/><path d="M98 95 109 54m-11 43 23-28" stroke="#79966f" stroke-width="5"/><g fill="#b790a8"><circle cx="113" cy="51" r="10"/><circle cx="123" cy="66" r="9"/></g>',
+ '<path d="M49 32q22-20 48 0l17 22-18 25-32 6-16-16z" fill="#d7b19a"/><path d="M75 64q12 4 25-1" stroke="#ab7568" stroke-width="4"/><circle cx="102" cy="80" r="14" fill="#b98267"/><path d="M103 68l4-8" stroke="#7f8e6d" stroke-width="3"/>',
+ '<path d="M20 88q2-35 42-29l30 11q6-12 18-7l12 14-9 13z" fill="#9d8b7c"/><path d="M57 55q35-25 74-23l10 11-35 18-33 10z" fill="#dbba9e"/><path d="M86 46l7 10m8-15 6 10m6-14 6 11" stroke="#ad8874" stroke-width="2"/>'];
+ const captions=['Запах цветов','Вкус знакомой пищи','Прикосновение'];
+ return e('div',{'aria-label':'Три примера работы органов чувств',style:'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.75rem 0'},...scenes.map((a,i)=>e('figure',{style:'text-align:center;margin:0'},picture(captions[i],152,108,'<rect width="152" height="108" rx="13" fill="#e5ecdc"/>'+a),e('figcaption',{},captions[i]))));
+}
+export const worldTextbook2025Part1Page127={
+subject:'world',kind:'textbook',year:2025,editionYear:2025,part:1,page:127,volume:'world-textbook-1',section:'Мы и наше здоровье',lesson:null,partial:true,first:1,title:'Слух, обоняние и вкус',readingOnly:true,tasks:[],companionPage:126,
+reading:[{title:'Примеры ощущений',paragraphs:[],illustration:threeSenses},{title:'Продолжение: слух',paragraphs:['Сильный шум и слишком громкая музыка могут повредить слух. Убавляй громкость и отдыхай от громких звуков. Если ухо болит или в него попал предмет, скажи взрослому и не пытайся достать его сам.']},{title:'Нос — орган обоняния',paragraphs:['Обоняние помогает улавливать запахи. Иногда запах предупреждает об опасности. При подозрении на утечку газа не ищи источник: выйди из помещения и сообщи взрослому с безопасного места. Насморк может временно мешать различать запахи; дым тоже может вредить обонянию.']},{title:'Язык — орган вкуса',paragraphs:['Вкусовые рецепторы помогают различать вкусы. Слишком горячая пища может обжечь рот, поэтому дай ей остыть. Не пробуй неизвестную или подозрительную пищу: вредные бактерии не всегда заметны по виду, запаху или вкусу.']}]
+};
