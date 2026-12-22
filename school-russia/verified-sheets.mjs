@@ -1,3 +1,32 @@
+import {pageRuWorkbookPart1_2025_27} from './verified/school-russia-ru-workbook-part1-2025-p27.mjs';
+import {pageRuWorkbookPart1_2025_28} from './verified/school-russia-ru-workbook-part1-2025-p28.mjs';
+import {pageRuWorkbookPart1_2025_29} from './verified/school-russia-ru-workbook-part1-2025-p29.mjs';
+import {pageRuWorkbookPart1_2025_30} from './verified/school-russia-ru-workbook-part1-2025-p30.mjs';
+import {pageRuWorkbookPart2_2025_03} from './verified/school-russia-ru-workbook-part2-2025-p03.mjs';
+import {pageRuWorkbookPart2_2025_04} from './verified/school-russia-ru-workbook-part2-2025-p04.mjs';
+import {pageRuWorkbookPart2_2025_05} from './verified/school-russia-ru-workbook-part2-2025-p05.mjs';
+import {pageRuWorkbookPart2_2025_06} from './verified/school-russia-ru-workbook-part2-2025-p06.mjs';
+import {russianTextbook2025Part1Page34,russianTextbook2025Part1Page35,russianTextbook2025Part1Page36,russianTextbook2025Part1Page37} from './verified/school-russian-textbook-2025-part1-34-37.mjs';
+import {russianTextbook2025Part1Page38,russianTextbook2025Part1Page39,russianTextbook2025Part1Page40,russianTextbook2025Part1Page41} from './verified/school-russian-textbook-2025-part1-38-41.mjs';
+import {russianTextbook2025Part2Page03,russianTextbook2025Part2Page04,russianTextbook2025Part2Page05,russianTextbook2025Part2Page06} from './verified/school-russian-textbook-2025-part2-03-06.mjs';
+import {worldTextbook2025Part1Page33} from './verified/school-world-textbook-2025-part1-33.mjs';
+import {worldTextbook2025Part1Page34} from './verified/school-world-textbook-2025-part1-34.mjs';
+import {worldTextbook2025Part1Page35} from './verified/school-world-textbook-2025-part1-35.mjs';
+import {worldTextbook2025Part1Page36} from './verified/school-world-textbook-2025-part1-36.mjs';
+import {worldTextbook2025Part1Page37} from './verified/school-world-textbook-2025-part1-37.mjs';
+import {worldTextbook2025Part1Page38} from './verified/school-world-textbook-2025-part1-38.mjs';
+import {worldTextbook2025Part1Page39} from './verified/school-world-textbook-2025-part1-39.mjs';
+import {worldTextbook2025Part1Page40} from './verified/school-world-textbook-2025-part1-40.mjs';
+import {worldWorkbook2025Part1Page25,worldWorkbook2025Part1Page26,worldWorkbook2025Part1Page27,worldWorkbook2025Part1Page28} from './verified/school-world-workbook-2025-part1-25-28.mjs';
+import {worldWorkbook2025Part1Page29,worldWorkbook2025Part1Page30,worldWorkbook2025Part1Page31,worldWorkbook2025Part1Page32} from './verified/school-world-workbook-2025-part1-29-32.mjs';
+import {worldWorkbook2025Part2Page26} from './verified/school-world-workbook-2025-part2-26.mjs';
+import {worldWorkbook2025Part2Page27} from './verified/school-world-workbook-2025-part2-27.mjs';
+import {worldWorkbook2025Part2Page28} from './verified/school-world-workbook-2025-part2-28.mjs';
+import {worldWorkbook2025Part2Page29} from './verified/school-world-workbook-2025-part2-29.mjs';
+import {worldWorkbook2025Part2Page30} from './verified/school-world-workbook-2025-part2-30.mjs';
+import {worldWorkbook2025Part2Page31} from './verified/school-world-workbook-2025-part2-31.mjs';
+import {worldWorkbook2025Part2Page32} from './verified/school-world-workbook-2025-part2-32.mjs';
+import {worldWorkbook2025Part2Page33} from './verified/school-world-workbook-2025-part2-33.mjs';
 import {pageRuWorkbookPart1_2025_23} from './verified/school-russia-ru-workbook-part1-2025-p23.mjs';
 import {pageRuWorkbookPart1_2025_24} from './verified/school-russia-ru-workbook-part1-2025-p24.mjs';
 import {pageRuWorkbookPart1_2025_25} from './verified/school-russia-ru-workbook-part1-2025-p25.mjs';
@@ -215,5 +244,49 @@ export const VERIFIED_SHEETS=[
  {page:worldWorkbook2025Part2Page22,verification:{locatorYear:2025,tasksOnPage:[1]}},
  {page:worldWorkbook2025Part2Page23,verification:{locatorYear:2025,tasksOnPage:[1,2,3]}},
  {page:mapCompanion(worldWorkbook2025Part2Page24,23,"К заданию №3 на стр. 23"),verification:{locatorYear:2025,tasksOnPage:[4,5]}},
- {page:worldWorkbook2025Part2Page25,verification:{locatorYear:2025,tasksOnPage:[6,7]}}
+ {page:worldWorkbook2025Part2Page25,verification:{locatorYear:2025,tasksOnPage:[6,7]}},
+ {page:pageRuWorkbookPart1_2025_27,verification:{locatorYear:2025,tasksOnPage:[62,63,64]}},
+ {page:pageRuWorkbookPart1_2025_28,verification:{locatorYear:2025,tasksOnPage:[65,66]}},
+ {page:pageRuWorkbookPart1_2025_29,verification:{locatorYear:2025,tasksOnPage:[67,68,69]}},
+ {page:pageRuWorkbookPart1_2025_30,verification:{locatorYear:2025,tasksOnPage:[70,71,72]}},
+ {page:pageRuWorkbookPart2_2025_03,verification:{locatorYear:2025,tasksOnPage:[1]}},
+ {page:pageRuWorkbookPart2_2025_04,verification:{locatorYear:2025,tasksOnPage:[2,3]}},
+ {page:pageRuWorkbookPart2_2025_05,verification:{locatorYear:2025,tasksOnPage:[4,5]}},
+ {page:pageRuWorkbookPart2_2025_06,verification:{locatorYear:2025,tasksOnPage:[6,7]}},
+ {page:inlineRule(russianTextbook2025Part1Page34,56),verification:{locatorYear:2025,tasksOnPage:[56,57]}},
+ {page:sectionRule(russianTextbook2025Part1Page35,"Правило"),verification:{locatorYear:2025,tasksOnPage:[58,59]}},
+ {page:inlineRule(russianTextbook2025Part1Page36,61),verification:{locatorYear:2025,tasksOnPage:[60,61]}},
+ {page:russianTextbook2025Part1Page37,verification:{locatorYear:2025,tasksOnPage:[62,63,64]}},
+ {page:russianTextbook2025Part1Page38,verification:{locatorYear:2025,tasksOnPage:[1,2,3,4]}},
+ {page:russianTextbook2025Part1Page39,verification:{locatorYear:2025,tasksOnPage:[]}},
+ {page:mapCompanion(inlineRule(russianTextbook2025Part1Page40,65),41,"К схеме на стр. 41"),verification:{locatorYear:2025,tasksOnPage:[65,66]}},
+ {page:mapCompanion(graphicRule(russianTextbook2025Part1Page41),40,"К началу № 66 на стр. 40"),verification:{locatorYear:2025,tasksOnPage:[67]}},
+ {page:sectionRule(russianTextbook2025Part2Page03,"Вспомните",true),verification:{locatorYear:2025,tasksOnPage:[1]}},
+ {page:russianTextbook2025Part2Page04,verification:{locatorYear:2025,tasksOnPage:[2,3]}},
+ {page:inlineBlock(sectionRule(russianTextbook2025Part2Page05,"Правило"),4,{kind:"rule",title:"Продолжение правила"}),verification:{locatorYear:2025,tasksOnPage:[4,5]}},
+ {page:russianTextbook2025Part2Page06,verification:{locatorYear:2025,tasksOnPage:[6,7]}},
+ {page:mapCompanion(worldTextbook2025Part1Page33,32,"К началу № 1 на стр. 32"),verification:{locatorYear:2025,tasksOnPage:[2,3]}},
+ {page:worldTextbook2025Part1Page34,verification:{locatorYear:2025,tasksOnPage:[4,5,6]}},
+ {page:mapCompanion(worldTextbook2025Part1Page35,34,"К началу № 6 на стр. 34"),verification:{locatorYear:2025,tasksOnPage:[7]}},
+ {page:worldTextbook2025Part1Page36,verification:{locatorYear:2025,tasksOnPage:[8,9,10]}},
+ {page:worldTextbook2025Part1Page37,verification:{locatorYear:2025,tasksOnPage:[]}},
+ {page:worldTextbook2025Part1Page38,verification:{locatorYear:2025,tasksOnPage:[1,2,3]}},
+ {page:worldTextbook2025Part1Page39,verification:{locatorYear:2025,tasksOnPage:[2]}},
+ {page:worldTextbook2025Part1Page40,verification:{locatorYear:2025,tasksOnPage:[1,2,3]}},
+ {page:worldWorkbook2025Part1Page25,verification:{locatorYear:2025,tasksOnPage:[4,5,1]}},
+ {page:worldWorkbook2025Part1Page26,verification:{locatorYear:2025,tasksOnPage:[2,3,4]}},
+ {page:worldWorkbook2025Part1Page27,verification:{locatorYear:2025,tasksOnPage:[1,2,3]}},
+ {page:worldWorkbook2025Part1Page28,verification:{locatorYear:2025,tasksOnPage:[1,2,3]}},
+ {page:worldWorkbook2025Part1Page29,verification:{locatorYear:2025,tasksOnPage:[4]}},
+ {page:worldWorkbook2025Part1Page30,verification:{locatorYear:2025,tasksOnPage:[5,6,7]}},
+ {page:worldWorkbook2025Part1Page31,verification:{locatorYear:2025,tasksOnPage:[1,2]}},
+ {page:worldWorkbook2025Part1Page32,verification:{locatorYear:2025,tasksOnPage:[2]}},
+ {page:worldWorkbook2025Part2Page26,verification:{locatorYear:2025,tasksOnPage:[1,2]}},
+ {page:worldWorkbook2025Part2Page27,verification:{locatorYear:2025,tasksOnPage:[3,4,5]}},
+ {page:worldWorkbook2025Part2Page28,verification:{locatorYear:2025,tasksOnPage:[1,2]}},
+ {page:worldWorkbook2025Part2Page29,verification:{locatorYear:2025,tasksOnPage:[3]}},
+ {page:worldWorkbook2025Part2Page30,verification:{locatorYear:2025,tasksOnPage:[4,5]}},
+ {page:worldWorkbook2025Part2Page31,verification:{locatorYear:2025,tasksOnPage:[1,2,3,4]}},
+ {page:worldWorkbook2025Part2Page32,verification:{locatorYear:2025,tasksOnPage:[5,6]}},
+ {page:worldWorkbook2025Part2Page33,verification:{locatorYear:2025,tasksOnPage:[7,8,1,2]}}
 ];

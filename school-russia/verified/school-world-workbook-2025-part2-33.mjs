@@ -1,0 +1,20 @@
+function img(e,shape,alt,w=100,h=85){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="12" fill="#eef2de"/>'+shape+'</svg>';return e('img',{src:'data:image/svg+xml,'+encodeURIComponent(svg),alt,width:w,height:h,style:'display:block;max-width:100%;height:auto;margin:auto'});}
+const figureGrid='display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem';
+function table(e,heads,rows,caption){const cell='padding:.35rem .45rem;border:1px solid currentColor;text-align:left';return e('div',{style:'overflow-x:auto'},e('table',{style:'width:100%;border-collapse:collapse'},e('caption',{},caption),e('thead',{},e('tr',{},...heads.map(h=>e('th',{scope:'col',style:cell},h)))),e('tbody',{},...rows.map(row=>e('tr',{},...row.map(x=>e('td',{style:cell},x)))))));}
+const glasshouse='<path d="M15 99V44l101-33 101 33v55z" fill="#d4e5e3" stroke="#6b8e9b" stroke-width="3"/><path d="M15 44h202m-163 0v55m62-87v87m60-55v55" fill="none" stroke="#80a5ac" stroke-width="2"/><path d="M15 99h202v14H15z" fill="#a88d6c"/><path d="M37 99V59m36 40V55m74 44V55m31 44V60" fill="none" stroke="#648e53" stroke-width="4"/><g fill="#6ca95e"><ellipse cx="46" cy="69" rx="8" ry="3"/><ellipse cx="28" cy="78" rx="7" ry="4"/><ellipse cx="82" cy="66" rx="8" ry="4"/><ellipse cx="64" cy="83" rx="8" ry="4"/><ellipse cx="139" cy="67" rx="8" ry="4"/><ellipse cx="156" cy="79" rx="8" ry="4"/><ellipse cx="188" cy="74" rx="8" ry="4"/></g><g fill="#d26755"><circle cx="29" cy="84" r="5"/><circle cx="45" cy="79" r="5"/><circle cx="67" cy="75" r="5"/><circle cx="82" cy="86" r="5"/></g><g fill="#599254"><ellipse cx="145" cy="82" rx="4" ry="10"/><ellipse cx="166" cy="83" rx="4" ry="9"/><ellipse cx="187" cy="86" rx="4" ry="10"/></g>';
+export const worldWorkbook2025Part2Page33={subject:'world',kind:'workbook',year:2025,editionYear:2025,part:2,page:33,title:'Растениеводство и животноводство',lesson:10,lessonLabel:'§ 10. Растениеводство',section:'Чему учит экономика',first:7,
+ sections:[{id:'plants',title:'Растениеводство',technicalNumbers:[7,8]},{id:'animals',title:'Животноводство',technicalNumbers:[1,2]}],
+ tasks:[
+ {number:7,sectionId:'plants',prompt:'За один день запиши, какие продукты растениеводства ты ел. Укажи дату наблюдения.',items:['Дата: ______','Продукты: ______'],
+ work:['Пример записи: утром — овсяная каша и яблоко; днём — хлеб и морковь; вечером — салат из огурцов и помидоров. В своей работе поставь настоящую дату.'],
+ steps:['Смотри на продукты или их растительные составляющие: в хлебе это мука из зерна, в салате — овощи.']},
+ {number:8,sectionId:'plants',prompt:'Если получится, посети тепличное хозяйство вместе со взрослым, понаблюдай за работой растениеводов и нарисуй растения из теплицы.',items:[],
+ illustration:e=>e('div',{'aria-label':'Поле для рисунка растений',style:'min-height:8rem;border:1px dashed currentColor;border-radius:.5rem'}),
+ workedIllustration:e=>img(e,glasshouse,'Теплица: слева томаты, справа огурцы',232,120),
+ work:['Пример рисунка: томаты и огурцы в теплице. Подпиши растения, которые действительно увидел, если посетил хозяйство.'],
+ steps:['Если побывать в хозяйстве не получилось, можно нарисовать пример по учебнику. Не описывай посещение как состоявшееся.']},
+ {number:1,sectionId:'animals',prompt:'По учебнику сформулируй и запиши определение животноводства.',items:['Животноводство — это …'],
+ work:['Животноводство — отрасль сельского хозяйства, которая занимается разведением сельскохозяйственных животных.'],steps:['Люди разводят таких животных, чтобы получать продукты питания и сырьё.']},
+ {number:2,sectionId:'animals',prompt:'Подумай, какие твои потребности помогает удовлетворить животноводство, и запиши примеры.',items:[],
+ work:['Для еды получаем молоко, яйца, мясо и мёд. Из овечьей шерсти делают тёплую одежду, из кожи — обувь.'],steps:['Укажи результат и животное, от которого его получают: например, молоко от коровы, яйца от курицы, шерсть от овцы.']}
+ ]};

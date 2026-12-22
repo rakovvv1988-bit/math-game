@@ -1,0 +1,26 @@
+const base={subject:'ru',kind:'workbook',year:2025,editionYear:2025,part:1,lesson:null};
+const lineCss='display:block;min-height:1.55rem;border-bottom:1px solid var(--sheet-line,currentColor);';
+const lines=(e,n)=>e('div',{style:'max-width:34rem;margin:.5rem 0;',role:'img','aria-label':n===1?'Пустая строка':'Две пустые строки'},...Array.from({length:n},()=>e('span',{style:lineCss,'aria-hidden':'true'},' ')));
+const ruled=(e,text)=>e('p',{style:'color:var(--notebook-ink,currentColor);'+lineCss},text);
+const circles=(e,labels,values=[])=>e('ol',{style:'list-style:none;padding-inline-start:0;'},...labels.map((text,i)=>e('li',{style:'display:flex;align-items:baseline;gap:.55rem;margin:.2rem 0;'},e('span',{style:'display:inline-grid;flex:none;place-items:center;width:1.4rem;height:1.4rem;border:1px solid var(--sheet-line,currentColor);border-radius:50%;color:var(--notebook-ink,currentColor);','aria-label':values[i]?'Номер '+values[i]:'Пустой кружок'},String(values[i]??'')),text)));
+const checks=(e,labels,value)=>e('ul',{style:'list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding-inline-start:0;'},...labels.map(text=>e('li',{},e('span',{'aria-label':value===text?'Отмечено':'Не отмечено'},value===text?'☑ ':'☐ '),text)));
+const couplet=['Осенью поздней земля засыпает,','Листьями ветер её засыпает.'];
+const paired=['строчка','бокс','лайка','гвоздика','свинка'];
+const animal=e=>e('figure',{style:'margin:.4rem 0;'},e('img',{width:'156',height:'76',alt:'Взрослая лесная кошка с кисточками на ушах, рядом бежит детёныш',src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 85"><path d="M5 74h160" stroke="#81a483" stroke-width="2"/><g fill="#bf8d65" stroke="#694f50" stroke-width="2"><path d="M119 41l20-10 5 7-22 12Z"/><path d="M45 32Q61 24 110 33Q129 37 125 54l-14 3-2 17h-9l1-20H72l-8 20h-9l3-25Z"/><path d="M40 23l-9-13 1 16-9 10 5 13 19 5 12-10-2-13-6-4 3-14-12 11Z"/><path d="M143 58q10-6 22 1l2 11-5 5h-7l1-6-9 1-4 7h-5l1-11Z"/><path d="M138 51l-6-4v8l-5 5 6 8 10-1 6-7-5-5v-8l-5 6Z"/></g><g fill="#67464b"><circle cx="37" cy="33" r="2"/><circle cx="48" cy="34" r="2"/><circle cx="71" cy="37" r="2"/><circle cx="82" cy="44" r="2"/><circle cx="93" cy="35" r="2"/><circle cx="105" cy="43" r="2"/><circle cx="114" cy="37" r="2"/><circle cx="137" cy="59" r="1.5"/></g></svg>')}));
+const mark=(e,t,k)=>e('span',{style:'text-decoration:underline '+(k===2?'double':'solid')+';','aria-label':t+(k===2?', сказуемое':', подлежащее')},t);
+export const pageRuWorkbookPart1_2025_27={...base,page:27,title:'Омонимы',section:'Слово в языке и речи',first:62,tasks:[
+ {number:62,title:'Два одинаковых слова у В. Берестова',prompt:'Объясни, почему предложение сложное и почему выделенные слова являются омонимами. Спиши предложение и подчеркни обе основы.',items:[],
+ illustration:e=>e('div',{},e('p',{},'Осенью поздней земля ',e('strong',{},'засыпает'),','),e('p',{},'Листьями ветер её ',e('strong',{},'засыпает'),'.'),lines(e,2)),
+ work:['Грамматические основы: земля засыпает; ветер засыпает. Две основы, значит предложение сложное.','«Земля засыпает» — будто погружается в сон. «Ветер засыпает листьями» — покрывает листьями. Звучат и пишутся эти глаголы одинаково, но значения разные.'],
+ steps:['Спроси отдельно о каждой части: что делает земля? Что делает ветер? Подлежащее подчеркни одной чертой, сказуемое — двумя.'],
+ workedIllustration:e=>e('div',{},e('p',{},'Осенью поздней ',mark(e,'земля',1),' ',mark(e,'засыпает',2),','),e('p',{},'Листьями ',mark(e,'ветер',1),' её ',mark(e,'засыпает',2),'.'))},
+ {number:63,title:'Как рысёнок догоняет маму',prompt:'Прочитай стихотворение Л. Яхнина в тетради. Найди и подчеркни омонимы, объясни значение каждого.',items:['Краткий ориентир: рысёнок спешит вслед за мамой; в последних двух строках дважды встречается слово «рысью».'],illustration:animal,
+ work:['«Поспевает рысью» — бежит рысью, особым видом быстрого бега животного. «За мамой рысью» — за мамой-рысью, хищной кошкой.'],
+ steps:['Спроси в первом случае «как бежит?», во втором — «вслед за кем?». Слова звучат одинаково, но называют разные вещи.'],
+ workedIllustration:e=>e('p',{},'Поспевает ',e('u',{},'рысью'),'; вслед за мамой ',e('u',{},'рысью'),'.')},
+ {number:64,title:'Пять пар омонимов',prompt:'Объясни разные значения каждой пары. Выбери одну пару и запиши два предложения так, чтобы различие значений было понятно.',
+ items:paired.map(w=>w+'¹ — '+w+'²'),illustration:e=>lines(e,2),
+ work:['Строчка — ряд букв на строке или шов на ткани.','Бокс — спортивный поединок в перчатках или короткая мужская стрижка. Встречается также значение отдельного отсека, например в больнице.','Лайка — порода собак или мягкая тонкая кожа.','Гвоздика — садовый цветок или ароматная пряность из бутонов гвоздичного дерева.','Свинка — маленькая свинья или название болезни.','Пример: «В тетради осталась одна пустая строчка». «На рукаве видна ровная строчка».'],
+ steps:['Не бери два примера с одним значением. Например, у строчки на ткани и строчки в тетради разные значения, которые легко увидеть из контекста.'],
+ workedIllustration:e=>e('div',{},ruled(e,'В тетради осталась одна пустая строчка.'),ruled(e,'На рукаве видна ровная строчка.'))}
+]};

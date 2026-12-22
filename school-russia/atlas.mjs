@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp7';
-const VERSION='20261222-srp7';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp8';
+const VERSION='20261222-srp8';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -243,7 +243,8 @@ function normalizeSheetBody(sheet,ids){
  const sections=[];
  const after=sheet.afterTasks??[];
  if(!Array.isArray(after)||after.length>16||after.some(x=>!x||!ids.includes(x.after)||!['summary','reading','note','rule'].includes(x.kind)||
-    !cleanText(x.text,1000)||x.title!==undefined&&!cleanText(x.title,110)||!optionalFn(x.illustration)))return null;
+    !cleanText(x.text,1000)||x.title!==undefined&&!cleanText(x.title,110)||!optionalFn(x.illustration)||
+    x.paragraphs!==undefined&&!textList(x.paragraphs,10,520)))return null;
  if(supplied.length){
   const readIds=supplied.flatMap(x=>x?.technicalNumbers??[]);
   if(readIds.length!==ids.length||readIds.some((n,i)=>n!==ids[i]))return null;
@@ -313,7 +314,8 @@ function checkedSheet(sheet,base,available){
  const notesAfter=n=>sheet.afterTasks.filter(note=>note.after===n).map(note=>el('aside',{class:'sr-reading-block sr-reading-'+note.kind},
   P(note.title??({summary:'Главное',reading:'Для чтения',note:'Примечание',rule:'Правило'}[note.kind]),'sr-reading-title'),
   note.illustrationBeforeText===true?note.illustration?.(el):null,
-  P(note.text),note.illustrationBeforeText!==true?note.illustration?.(el):null));
+  note.paragraphs?.length?(note.kind==='rule'?el('ol',{class:'sr-rule-points'},note.paragraphs.map(p=>el('li',{},p))):note.paragraphs.map(p=>P(p))):P(note.text),
+  note.illustrationBeforeText!==true?note.illustration?.(el):null));
  const taskTitle=t=>t.unnumbered===true?null:'№ '+(t.displayNumber??t.number);
  const taskLine=(t,grouped)=>el('section',{class:'sr-exercise study-sheet-exercise'},
   taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),

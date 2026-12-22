@@ -1,0 +1,21 @@
+function img(e,shape,alt,w=100,h=85){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="12" fill="#eef2de"/>'+shape+'</svg>';return e('img',{src:'data:image/svg+xml,'+encodeURIComponent(svg),alt,width:w,height:h,style:'display:block;max-width:100%;height:auto;margin:auto'});}
+const figureGrid='display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem';
+function table(e,heads,rows,caption){const cell='padding:.35rem .45rem;border:1px solid currentColor;text-align:left';return e('div',{style:'overflow-x:auto'},e('table',{style:'width:100%;border-collapse:collapse'},e('caption',{},caption),e('thead',{},e('tr',{},...heads.map(h=>e('th',{scope:'col',style:cell},h)))),e('tbody',{},...rows.map(row=>e('tr',{},...row.map(x=>e('td',{style:cell},x)))))));}
+const riddles=[
+ ['Сырьё для бензина','НЕФТЬ'],['Топливо для газовой плиты','ГАЗ'],['Из неё формуют кирпичи','ГЛИНА'],['Из неё получают железо для чугуна и стали','РУДА'],['Из него дети строят маленькие замки','ПЕСОК'],['Один из камней для памятников','МРАМОР'],['Образуется и добывается на болотах','ТОРФ'],['Его добывают в шахтах и используют как топливо','УГОЛЬ'],['Приправа, которую добавляют в суп','СОЛЬ']
+];
+const scenes=[
+ ['Шахта','Подземная выработка','<path d="M7 79V23q31-26 60-9 24-1 48 13v52z" fill="#6b6864"/><path d="M29 79V55q31-44 66 0v24z" fill="#3b4148"/><path d="M20 79l25-57h34l29 57M36 79l21-43h15l19 43" fill="none" stroke="#ae8980" stroke-width="3"/><path d="M37 78l50-10m-40 12 39-12m-27-15h8" stroke="#d7bb79" stroke-width="2"/>'],
+ ['Карьер','Ступени выемки на открытом воздухе','<path d="M0 22h125v56H0z" fill="#a5c5ce"/><path d="M0 28h39v12h17v9h17v12h52v23H0z" fill="#b28872"/><path d="M0 45h35v8h24v13h19v10h47M0 35h34" fill="none" stroke="#d4aa83" stroke-width="3"/><path d="M83 64h21v8H83zm10-11h8v11h-8zm5 3 11-13 12 13" fill="#deae54" stroke="#675f58" stroke-width="2"/>'],
+ ['Буровая установка','Высокая вышка на морской платформе','<path d="M0 53h125v32H0z" fill="#7cacba"/><path d="M26 50H100v10H26zm13 10h6v20h-6zm39 0h6v20h-6z" fill="#74736b"/><path d="M53 51 59 11h11l5 40M56 42h17m-15-9h13m-11-9h10m-13 19 15-10m-13-10 10-10" fill="none" stroke="#805666" stroke-width="3"/><rect x="29" y="41" width="21" height="9" fill="#d2a876"/>']
+];
+function cells(e,done){return e('ol',{style:'padding-left:1.55rem'},...riddles.map(([clue,answer])=>e('li',{style:'margin:.4rem 0'},
+ e('p',{style:'margin:.15rem 0'},clue),e('span',{'aria-label':done?answer:answer.length+' клеток',style:'display:inline-flex'},...Array.from(answer,x=>e('span',{'aria-hidden':'true',style:'display:grid;place-items:center;min-width:1.48em;height:1.48em;border:1px solid currentColor'},done?x:' '))))));}
+function scenesArt(e,done){return e('div',{},e('div',{style:figureGrid},...scenes.map(([name,alt,shape],i)=>e('figure',{style:'margin:0;text-align:center'},img(e,shape,alt,125,85),e('figcaption',{},done?'Рисунок '+(i+1)+' → '+name:'Рисунок '+(i+1))))),...(done?[]:[e('p',{},'Подписи для сопоставления: карьер, буровая установка, шахта.')]));
+}
+export const worldWorkbook2025Part2Page30={subject:'world',kind:'workbook',year:2025,editionYear:2025,part:2,page:30,title:'Полезные ископаемые',lesson:9,lessonLabel:'§ 9. Полезные ископаемые',section:'Чему учит экономика',first:4,tasks:[
+ {number:4,prompt:'Серёжа дал по одной подсказке о девяти ископаемых. Отгадай их и впиши названия в клетки.',items:[],illustration:e=>cells(e,false),workedIllustration:e=>cells(e,true),work:['1. Нефть. 2. Газ. 3. Глина. 4. Руда. 5. Песок. 6. Мрамор. 7. Торф. 8. Уголь. 9. Соль.'],
+ steps:['Для №2, №4 и №8 в клетках нужны короткие слова: газ, руда, уголь. В №6 в ключе этого выпуска указан мрамор. Гранит тоже используют для памятников, и он также помещается в шесть клеток.']},
+ {number:5,prompt:'Соотнеси три изображения с подписями: карьер, шахта, буровая установка.',items:[],illustration:e=>scenesArt(e,false),workedIllustration:e=>scenesArt(e,true),
+ work:['Слева сверху — шахта. Слева снизу в печатной тетради — карьер. Справа — буровая установка. В нашей раскладке это рисунки 1, 2 и 3.'],steps:['Шахта уходит под землю, карьер виден как открытая выемка, а буровую установку на рисунке выдаёт вышка.']}
+ ]};
