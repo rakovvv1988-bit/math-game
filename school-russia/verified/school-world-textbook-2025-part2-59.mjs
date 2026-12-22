@@ -1,0 +1,17 @@
+function img(e,shape,alt,w=100,h=85){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="12" fill="#eef2de"/>'+shape+'</svg>';return e('img',{src:'data:image/svg+xml,'+encodeURIComponent(svg),alt,width:w,height:h,style:'display:block;max-width:100%;height:auto;margin:auto'});}
+const figureGrid='display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem';
+function table(e,heads,rows,caption){const cell='padding:.35rem .45rem;border:1px solid currentColor;text-align:left';return e('div',{style:'overflow-x:auto'},e('table',{style:'width:100%;border-collapse:collapse'},e('caption',{},caption),e('thead',{},e('tr',{},...heads.map(h=>e('th',{scope:'col',style:cell},h)))),e('tbody',{},...rows.map(row=>e('tr',{},...row.map(x=>e('td',{style:cell},x)))))));}
+function cards(e,defs){return e('div',{style:figureGrid},...defs.map(([label,mark])=>e('figure',{style:'margin:0;text-align:center'},img(e,mark,label,128,92),e('figcaption',{},label))));}
+function scenes(e){return cards(e,[
+['Добыча: карьер','<path d="M0 68L29 37l40 15 34-28 25 44z" fill="#c6a579"/><path d="M6 68h116" stroke="#ad9374" stroke-width="4"/><path d="M56 59h20v7H56zm15 0 15-24 13 3" fill="#789193" stroke="#6b837f" stroke-width="3"/>'],
+['Электроэнергетика: линии передачи','<path d="M30 74 42 21l12 53m-21-19h18m-15-13h12m40 32 12-53 12 53m-21-19h18m-15-13h12M35 41q24 15 60 0M38 31q27 13 57 0" fill="none" stroke="#697f85" stroke-width="2.5"/>'],
+['Металлургия: расплавленный металл','<path d="M24 28h39l-5 24H30z" fill="#929587"/><path d="M54 49q20 13 23 25m-13-7h38v10H64z" fill="none" stroke="#c28a52" stroke-width="6"/><path d="M21 25h45" stroke="#677e7b" stroke-width="3"/>'],
+['Машиностроение: трактор','<path d="M13 57h22V36h28l9 15h34v18H13z" fill="#ad8861"/><path d="M41 39h15l8 13H41z" fill="#d5ddc8"/><g fill="#687c73"><circle cx="34" cy="68" r="13"/><circle cx="89" cy="69" r="10"/></g>'],
+['Электронная промышленность: сборка деталей','<path d="M24 42h79v29H24z" fill="#87ab9e"/><g fill="#cbd2b9"><rect x="34" y="51" width="17" height="9"/><rect x="58" y="49" width="15" height="13"/><rect x="82" y="51" width="12" height="10"/></g><path d="M41 24v13m-8 0h16m22-13v13m-8 0h16" stroke="#6c8985" stroke-width="3"/>'],
+['Лёгкая промышленность: работа с тканью','<path d="M22 64h83v11H22zM33 53V35h48v13H59v13h-7V51z" fill="#9ea7a1"/><path d="M37 60h56m-43-13v15" stroke="#6f8d82" stroke-width="3"/><path d="M58 62h29v6H58z" fill="#bf886f"/>']]);}
+export const worldTextbook2025Part2Page59={subject:'world',kind:'textbook',year:2025,editionYear:2025,part:2,page:59,volume:'world-textbook-2',title:"Какая бывает промышленность",section:'Чему учит экономика',lesson:null,partial:true,readingOnly:true,tasks:[],
+ introIllustration:scenes,introIllustrationBeforeText:true,
+ reading:[{title:'Металлургия',paragraphs:['Эта отрасль даёт хозяйству металлы: сталь, алюминий, медь, цинк и другие.']},
+ {title:'Машиностроение',paragraphs:['Машиностроение выпускает машины и механизмы: станки, бытовые приборы, автомобили, поезда, суда, тракторы и другую технику.']},
+ {title:'Электронная промышленность',paragraphs:['Она производит компьютеры, телевизоры, телефоны и другое электронное оборудование.']},
+ {title:'Химическая промышленность',paragraphs:['Она производит вещества и материалы для хозяйства и быта: соду, моющие средства, пластмассы, резину, удобрения и краски.']}]};

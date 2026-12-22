@@ -1,0 +1,16 @@
+function smallFauna(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ const labels=['Дождевой червь','Пиявка','Улитка','Слизень','Речной рак','Паук','Сенокосец','Стрекозы','Бабочка-желтушка','Клоп-щитник','Майский жук','Божья коровка','Пчела','Муха-журчалка','Водомерки'];
+ const symbols=['🪱','','🐌','','🦞','🕷','','','🦋','🪲','🪲','🐞','🐝','🪰',''];
+ const bg=labels.map((_,i)=>[1,4,7,14].includes(i)?'#d0e6e5':i===0?'#e5d6b7':'#e7edcc');
+ const art=(i)=>symbols[i]?'<text x="60" y="58" text-anchor="middle" font-size="35">'+symbols[i]+'</text>':i===1?'<path d="M25 68q26-7 27-27 4-21 25-18 25 27-7 45-18 13-45 0Z" fill="#746d63"/>':i===6||i===14?'<path d="M35 32l18 13m-30 4 28 1m-15 17 19-16m8-6 28-14m-25 18 32 1m-32 2 20 17" stroke="#766e5a" stroke-width="3"/><ellipse cx="60" cy="50" rx="13" ry="6" fill="#766e5a"/>':i===3?'<path d="M22 64q14-7 21-22 14-24 31 1l17 15q12 4 17 10H23Z" fill="#a68168"/><path d="M70 45 80 29m-8 17 15-8" stroke="#76614d" stroke-width="3"/>':'<g fill="#bee1df" stroke="#8bacaa" stroke-width="2"><ellipse cx="46" cy="36" rx="21" ry="7" transform="rotate(-25 46 36)"/><ellipse cx="75" cy="35" rx="21" ry="7" transform="rotate(25 75 35)"/><ellipse cx="42" cy="55" rx="17" ry="7" transform="rotate(20 42 55)"/><ellipse cx="78" cy="54" rx="18" ry="7" transform="rotate(-20 78 54)"/></g><path d="M60 27v45" stroke="#5d7d79" stroke-width="5"/>';
+ return e('div',{'aria-label':'Примеры животных из почвы, травы и воды',style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.5rem;margin:.75rem 0'},...labels.map((n,i)=>e('figure',{style:'margin:0;text-align:center'},picture(n,120,88,'<rect width="120" height="88" rx="12" fill="'+bg[i]+'"/>'+art(i)),e('figcaption',{},n))));
+}
+const compare='Сравни';
+export const worldTextbook2025Part1Page89={
+subject:'world',kind:'textbook',year:2025,editionYear:2025,part:1,page:89,volume:'world-textbook-1',section:'Эта удивительная природа',lesson:null,partial:true,first:1,title:'Зоология: черви и моллюски',companionPage:88,
+introParagraphs:['Зоология — раздел биологии, изучающий животных. Зоологи различают множество групп животных.'],
+sections:[{id:'compare',title:compare,unnumbered:true,technicalNumbers:[1]}],
+tasks:[{number:1,displayNumber:'',unnumbered:true,section:compare,sectionId:'compare',prompt:'По рисунку на с. 88 докажи, что животные очень разнообразны.',work:['На рисунке есть крупные звери и крошечные насекомые, животные с перьями, шерстью, панцирем или раковиной. Одни бегают по суше, другие летают или плавают.'],steps:['Приведи пары примеров: рыба и птица различаются движением и покровом, слон и муравей — размером и строением.']}],
+afterTasks:[{after:1,kind:'reading',paragraphs:['К червям в школьном обзоре относят, например, дождевых червей и пиявок. Это удобное общее название разных групп, а не одна современная систематическая группа.','У моллюсков мягкое тело. У многих есть наружная раковина; примеры — улитки и двустворчатые моллюски. Слизни, осьминоги и кальмары тоже моллюски, хотя наружной раковины у них нет.'],illustration:smallFauna}]
+};

@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp15-perf1';
-const VERSION='20261222-srp15-perf1';
+import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp16';
+const VERSION='20261222-srp16';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -278,7 +278,7 @@ function normalizeSheetBody(sheet,ids){
    sections.push({...section,tasks});
   }
  }else if(!readingOnly)sections.push({id:null,title:null,tasks:sheet.tasks});
- return {readingOnly,introParagraphs:intro,readingBlocks,sections,afterTasks:after,ruleIntro,hasRule:Boolean(ruleIntro||after.some(x=>x.kind==='rule')||readingBlocks.some(x=>x.kind==='rule'))};
+ return {readingOnly,introParagraphs:intro,readingBlocks,sections,afterTasks:after,ruleIntro,hasRule:Boolean(ruleIntro||after.some(x=>x.kind==='rule')||readingBlocks.some(x=>x.kind==='rule')||sheet.tasks.some(t=>t.illustrationIsRule===true&&typeof t.illustration==='function'))};
 }
 export function normalizeSheets(records,volumes){
  const accepted=[],seen=new Set();
@@ -351,7 +351,8 @@ function checkedSheet(sheet,base,available){
  const taskTitle=t=>t.unnumbered===true?null:'№ '+(t.displayNumber??t.number);
  const taskLine=(t,grouped)=>el('section',{class:'sr-exercise study-sheet-exercise'},
   taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),
-  t.items.length?el('ul',{},t.items.map(x=>el('li',{},x))):null,t.illustration?.(el));
+  t.items.length?el('ul',{},t.items.map(x=>el('li',{},x))):null,
+  t.illustrationIsRule===true&&t.illustration?el('aside',{class:'sr-reading-block sr-reading-rule','aria-label':'Правило внутри задания'},t.illustration(el)):t.illustration?.(el));
  const taskSolution=(t,grouped)=>el('section',{class:'sr-exercise sr-notebook-exercise',id:'sr-solution-'+sheet.tasks.indexOf(t),tabindex:'-1'},
   el(grouped?'h4':'h3',{},taskTitle(t)??'Разбор: '+t.prompt),t.workedIllustration?.(el),
   t.steps.length?el('ol',{class:'sr-solution-steps'},t.steps.map(x=>el('li',{},x))):null,

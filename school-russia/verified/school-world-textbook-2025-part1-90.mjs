@@ -1,0 +1,16 @@
+function seaAnimals(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ const labels=['Осьминог','Кальмар','Морская звезда','Краб','Креветка','Морской ёж','Морской огурец','Морская лилия'];
+ const arts=['<circle cx="61" cy="31" r="15" fill="#b57866"/><path d="M49 40q-24 21-32 10m35-6q-18 29-34 25m39-23q-12 30-22 26m26-25q0 26 10 29m-7-31q15 26 27 19m-24-20q28 25 37 9m-34-12q29 8 37-1m-38 0q28-7 35-17" fill="none" stroke="#b57866" stroke-width="6" stroke-linecap="round"/>','<path d="M60 21q31 0 42 21-17 16-43 13-22-9-24-17z" fill="#bf8d71"/><path d="M37 36 16 26m20 13-26 1m27 2L17 56m27-13-19 25" stroke="#bf8d71" stroke-width="4"/>','<path d="M60 12l10 23 25-2-19 16 8 26-24-15-23 15 7-25-18-17 25 2z" fill="#ce9768"/>','<text x="60" y="56" text-anchor="middle" font-size="36">🦀</text>','<text x="60" y="56" text-anchor="middle" font-size="36">🦐</text>','<g stroke="#737d8e" stroke-width="4"><path d="M61 12v60M23 41h76M38 18l46 48m0-47L37 67"/></g><circle cx="61" cy="42" r="21" fill="#8e8f9e"/>','<path d="M26 61q8-30 47-27 21 5 25 15 0 18-40 21-25 2-32-9z" fill="#667d95"/>','<path d="M63 74V42m-1 1-5-26m5 26 15-32m-16 32L39 16m24 28L91 24" fill="none" stroke="#bd836c" stroke-width="5" stroke-linecap="round"/>'];
+ return e('div',{'aria-label':'Морские обитатели',style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.5rem;margin:.75rem 0'},...labels.map((n,i)=>e('figure',{style:'margin:0;text-align:center'},picture(n,120,84,'<rect width="120" height="84" rx="12" fill="#cfe4e6"/>'+arts[i]),e('figcaption',{},n))));
+}
+function pondAnimals(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ const labels=['Утки-кряквы','Зимородок','Лягушка','Тритон','Щука','Пескарь'];
+ const arts=['🦆','🐦','🐸','','🐟','🐟'];
+ return e('div',{'aria-label':'Птицы, рыбы и земноводные у пруда',style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.5rem;margin:.75rem 0'},...labels.map((n,i)=>e('figure',{style:'margin:0;text-align:center'},picture(n,120,84,'<rect width="120" height="84" rx="12" fill="#d4e4d8"/>'+(arts[i]?'<text x="60" y="56" font-size="35" text-anchor="middle">'+arts[i]+'</text>':'<path d="M23 61q8-14 23-19 16-17 41-18 11 8 1 17-11 0-23 13-14 15-42 7z" fill="#789c75"/><path d="M63 47 58 26m14 15 13 14m-38-2-9 13" stroke="#789c75" stroke-width="4"/>')),e('figcaption',{},n))));
+}
+export const worldTextbook2025Part1Page90={
+subject:'world',kind:'textbook',year:2025,editionYear:2025,part:1,page:90,volume:'world-textbook-1',section:'Эта удивительная природа',lesson:null,partial:true,first:1,title:'Животные моря и пруда',readingOnly:true,tasks:[],
+reading:[{title:'Морские обитатели',paragraphs:[],illustration:seaAnimals},{title:'Птицы, рыбы и земноводные у пруда',paragraphs:[],illustration:pondAnimals}]
+};
