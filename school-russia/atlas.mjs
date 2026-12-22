@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp22';
-const VERSION='20261222-srp22';
+import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp23';
+const VERSION='20261222-srp23';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
