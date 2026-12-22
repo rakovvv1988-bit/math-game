@@ -1,4 +1,4 @@
-import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-tb6';
+import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-col1';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
 import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 import {page6,artwork as page6Artwork} from './textbook-peterson-6.mjs?v=20261222-p6';
@@ -54,7 +54,7 @@ if(host){
  const fullyChecked=available.filter(k=>ready(...k)).length;
  const readiness=e('p',{class:'portal-meta study-readiness-guide'},'✓ — номер урока и все задания сверены: совпадают смысл, примеры и задачи.'+
    (fullyChecked?' Полностью сверено: '+fullyChecked+'.':' В этой части пока нет полностью сверенных страниц.'));
- const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы без заданий. Точка — есть правило.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
+ const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы, на которые задания ещё не добавлены. Точка — есть правило.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  if(page){
   const leaf=leafData[[year,part,page].join('/')],ctx={year,part,page,lesson:leaf?.lesson};
