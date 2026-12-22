@@ -22,13 +22,25 @@ import {page12,artwork as page12Artwork} from './textbook-peterson-12.mjs?v=2026
 import {page13,page13Artwork} from './textbook-peterson-13.mjs?v=20261222-p13';
 import {page14,diagram14} from './textbook-peterson-14.mjs?v=20261222-p14';
 import {page15,page15Artwork} from './textbook-peterson-15.mjs?v=20261222-p15';
-const releaseArtwork={...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork};
+import {page16,artwork as page16Artwork} from './textbook-peterson-16.mjs?v=20261222-p16';
+import {page17,page17Artwork} from './textbook-peterson-17.mjs?v=20261222-p17';
+import {page18,page18Artwork} from './textbook-peterson-18.mjs?v=20261222-p18';
+import {page19} from './textbook-peterson-19.mjs?v=20261222-p19';
+import {page20,artwork as page20Artwork} from './textbook-peterson-20.mjs?v=20261222-p20';
+import {page21,page21Artwork} from './textbook-peterson-21.mjs?v=20261222-p21';
+const releaseArtwork={...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/11':page11,
  '2022/1/12':page12,
  '2022/1/13':page13,
  '2022/1/14':page14,
  '2022/1/15':page15,
+ '2022/1/16':page16,
+ '2022/1/17':page17,
+ '2022/1/18':page18,
+ '2022/1/19':page19,
+ '2022/1/20':page20,
+ '2022/1/21':page21,
  '2022/1/10':page10,
  '2022/1/9':page9,
  '2022/1/7':page7,
@@ -83,7 +95,7 @@ if(host){
   const numbers=(start,...items)=>e('ol',{class:'study-worklist',start},...items);
   const marker=(t,ix)=>{
     const sourceNo=ix+leaf.first,kind=leaf.art?.[sourceNo],labels=leaf.labels?.[ix];
-    const art=kind==='schools'?e('div',{class:'p82-schools','aria-hidden':'true'},...['a','b','c'].map(k=>e('span',{class:'p82-school p82-school-'+k}))):
+    const art=typeof t.illustration==='function'?t.illustration(e):kind==='schools'?e('div',{class:'p82-schools','aria-hidden':'true'},...['a','b','c'].map(k=>e('span',{class:'p82-school p82-school-'+k}))):
       leaf===page14&&sourceNo===2?diagram14(e,'task'):
       releaseArtwork[kind]?e('img',{...releaseArtwork[kind],style:'display:block;max-width:100%;height:auto'}):
       page10Artwork[kind]?e('img',{...page10Artwork[kind],style:'max-width:100%;height:auto'}):
