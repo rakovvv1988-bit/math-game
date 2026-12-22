@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp12';
-const VERSION='20261222-srp12';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp13';
+const VERSION='20261222-srp13';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -16,7 +16,7 @@ export const PAGE_SPANS_2025=Object.freeze({
  'ru-textbook-1':{size:160,unnumberedTail:160},'ru-textbook-2':{size:160,unnumberedTail:160},
  'ru-workbook-1':{size:80},'ru-workbook-2':{size:80},
  'world-textbook-1':{size:159},'world-textbook-2':{size:159},
- 'world-workbook-1':{size:96},'world-workbook-2':{size:80}
+ 'world-workbook-1':{size:84,hasDiaryInsert:true},'world-workbook-2':{size:80}
 });
 const cleanText=(x,max)=>typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[\x00-\x09\x0B-\x1F\u202A-\u202E\u202F\u2066-\u2069]/u.test(x.replace(/\u202f/g,''));
 const ordered=(a,b)=>a.localeCompare(b,'ru',{numeric:true});
@@ -254,7 +254,7 @@ function normalizeSheetBody(sheet,ids){
  const sections=[];
  const after=sheet.afterTasks??[];
  if(!Array.isArray(after)||after.length>16||after.some(x=>!x||!ids.includes(x.after)||!['summary','reading','note','rule'].includes(x.kind)||
-    !cleanText(x.text,1000)||x.title!==undefined&&!cleanText(x.title,110)||!optionalFn(x.illustration)||
+    (x.text!==undefined&&!cleanText(x.text,1000)||x.text===undefined&&!x.paragraphs?.length&&!x.illustration)||x.title!==undefined&&!cleanText(x.title,110)||!optionalFn(x.illustration)||
     x.paragraphs!==undefined&&!textList(x.paragraphs,10,520)))return null;
  if(supplied.length){
   const readIds=supplied.flatMap(x=>x?.technicalNumbers??[]);
@@ -325,7 +325,7 @@ function checkedSheet(sheet,base,available){
  const notesAfter=n=>sheet.afterTasks.filter(note=>note.after===n).map(note=>el('aside',{class:'sr-reading-block sr-reading-'+note.kind},
   P(note.title??({summary:'Главное',reading:'Для чтения',note:'Примечание',rule:'Правило'}[note.kind]),'sr-reading-title'),
   note.illustrationBeforeText===true?note.illustration?.(el):null,
-  note.paragraphs?.length?(note.kind==='rule'?el('ol',{class:'sr-rule-points'},note.paragraphs.map(p=>el('li',{},p))):note.paragraphs.map(p=>P(p))):P(note.text),
+  note.paragraphs?.length?(note.kind==='rule'?el('ol',{class:'sr-rule-points'},note.paragraphs.map(p=>el('li',{},p))):note.paragraphs.map(p=>P(p))):note.text?P(note.text):null,
   note.illustrationBeforeText!==true?note.illustration?.(el):null));
  const taskTitle=t=>t.unnumbered===true?null:'№ '+(t.displayNumber??t.number);
  const taskLine=(t,grouped)=>el('section',{class:'sr-exercise study-sheet-exercise'},
@@ -398,12 +398,14 @@ function pageBrowser(items,base,selected){
   span?' · Ещё нет':null,partial.size>supplementary.size?' · ◐ Частично':null,
   supplementary.size?' · С Служебная страница':null,
   withRule.size?el('span',{class:'sr-rule-legend'},'§ Есть правило'):null);
- if(selected===null)return el('section',{class:'sr-page-index'},hint,grid,legend);
+ const separateDiary=span?.hasDiaryInsert===true?el('aside',{class:'sr-note','aria-label':'Научный дневник'},
+  P('Научный дневник','sr-kicker'),P('Это отдельный вкладыш со своей нумерацией. В списке выше только страницы основной тетради.','sr-meta')):null;
+ if(selected===null)return el('section',{class:'sr-page-index'},hint,grid,legend,separateDiary);
  const prev=available.has(selected-1)?A(url({...base,page:selected-1}),'← '+(selected-1),'button'):null;
  const next=available.has(selected+1)?A(url({...base,page:selected+1}),(selected+1)+' →','button'):null;
  return el('section',{class:'sr-page-index'},
   el('nav',{class:'sr-page-actions','aria-label':'Переход между страницами'},prev,A(url(base),'Все страницы','button'),next),
-  el('details',{class:'sr-page-picker'},el('summary',{},'Выбрать страницу'),hint,grid,legend));
+  el('details',{class:'sr-page-picker'},el('summary',{},'Выбрать страницу'),hint,grid,legend,separateDiary));
 }
 function display(main,route,c){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет, тип пособия, часть и год, чтобы открыть страницу.'}));return;}
