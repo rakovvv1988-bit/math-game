@@ -1,4 +1,4 @@
-import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-col1';
+import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-p82a';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
 import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 import {page6,artwork as page6Artwork} from './textbook-peterson-6.mjs?v=20261222-p6';
@@ -11,7 +11,6 @@ export function editionSelection(search){
  const max=editions[year][part-1],wanted=pick(p,'page',/^[1-9][0-9]{0,2}$/,0);
  return {year,part,max,page:wanted<=max?wanted:0};
 }
-const ninth={prompt:'а) По числовому лучу запиши все двузначные числа, делящиеся на 18. б) Для каждого примера запиши частное и остаток. в) Выучи получившиеся двузначные кратные 18 и проверь себя с напарником.',items:['39 : 18','55 : 18','62 : 18','76 : 18'],keys:[18,36,54,72,90,2,3,3,1,3,8,4,4],labels:['а) Первое число','Второе число','Третье число','Четвёртое число','Пятое число','39 : 18 — частное','39 : 18 — остаток','55 : 18 — частное','55 : 18 — остаток','62 : 18 — частное','62 : 18 — остаток','76 : 18 — частное','76 : 18 — остаток'],hint:'На луче откладывай одинаковые шаги длиной 18. Для деления с остатком найди наибольшее кратное 18, которое не больше делимого.',steps:['Отметь на луче точки через каждые 18 единиц. Запиши только точки от 10 до 99.','В каждом примере посчитай, сколько полных шагов по 18 помещается, и вычти их сумму. Это остаток.','Закрой запись кратных и проверь себя в паре.'],work:['а) {18; 36; 54; 72; 90}','б) 39 = 18 · 2 + 3','55 = 18 · 3 + 1','62 = 18 · 3 + 8','76 = 18 · 4 + 4'],segments:['а) По числовому лучу запиши все двузначные числа, делящиеся на 18.','б) Для каждого примера запиши частное и остаток.','в) Выучи двузначные кратные 18 и проверь себя с напарником.']};
 const page4Artwork={"leaves":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20fill%3D%22%234a8f4c%22%20stroke%3D%22%2328603f%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M56%2077L23%2067l7-9-15-17%2022%202%205-18%2010%2010%207-24%209%2023%2010-10%204%2019%2024-4-16%2020%207%2010-33%209z%22%2F%3E%3Cpath%20d%3D%22M154%2080c-12-5-7-11-4-15-16%201-13-10-6-13-11-7-9-14-2-15-7-12%200-22%208-11-1-12%209-17%2013-5%207-10%2014-1%208%2010%209%200%209%208-3%2015%2013-1%2014%208%200%2013%207%205%205%2014-9%2013z%22%2F%3E%3Cpath%20d%3D%22M252%2070q-29-5-31-42l12%201%204-5%205%205%206-4%204%206%207-2%202%207%206%201-1%207%206%204q-1%2016-20%2022z%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23d4e5ac%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M60%2088V29m0%2035L33%2047m27%2017%2026-18m66%2039%205-55m102%2046-29-43%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%238a592c%22%20d%3D%22M119%2056q25%204%209%2024-16%208-17-10z%22%2F%3E%3Cpath%20fill%3D%22%236d512e%22%20d%3D%22M112%2058q16-10%2024%206l-24%204z%22%2F%3E%3C%2Fsvg%3E","fruits":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20font-size%3D%2240%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%2210%22%20y%3D%2265%22%3E%F0%9F%8D%8E%3C%2Ftext%3E%3Ctext%20x%3D%2264%22%20y%3D%2265%22%3E%F0%9F%8D%90%3C%2Ftext%3E%3Ctext%20x%3D%22118%22%20y%3D%2265%22%3E%F0%9F%8D%87%3C%2Ftext%3E%3Ctext%20x%3D%22175%22%20y%3D%2265%22%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fg%3E%3Cellipse%20cx%3D%22261%22%20cy%3D%2251%22%20rx%3D%2219%22%20ry%3D%2225%22%20transform%3D%22rotate(32%20261%2051)%22%20fill%3D%22%2364396f%22%2F%3E%3Cpath%20d%3D%22M267%2028q2-9%208-11%22%20stroke%3D%22%234d6637%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E"};
 import {page8,artwork as page8Artwork} from './textbook-peterson-8.mjs?v=20261222-p8';
 import {page7} from './textbook-peterson-7.mjs?v=20261222-p7';
@@ -83,8 +82,14 @@ import {page73} from './textbook-peterson-73.mjs?v=20261222-p73';
 import {page74,page74Artwork} from './textbook-peterson-74.mjs?v=20261222-p74';
 import {page75} from './textbook-peterson-75.mjs?v=20261222-p75';
 import {page76,page76Artwork} from './textbook-peterson-76.mjs?v=20261222-p76';
+import {page77,page77Artwork} from './textbook-peterson-77.mjs?v=20261222-p77';
+import {page78} from './textbook-peterson-78.mjs?v=20261222-p78';
+import {page79,page79Artwork} from './textbook-peterson-79.mjs?v=20261222-p79';
+import {page80,page80Artwork} from './textbook-peterson-80.mjs?v=20261222-p80';
+import {page81,page81Artwork} from './textbook-peterson-81.mjs?v=20261222-p81';
+import {page83,page83Artwork} from './textbook-peterson-83.mjs?v=20261222-p83';
 const releaseSolutionArtwork={'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+const releaseArtwork={...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/65':page65,
  '2022/1/66':page66,
@@ -98,6 +103,11 @@ const leafData=Object.freeze({
  '2022/1/74':page74,
  '2022/1/75':page75,
  '2022/1/76':page76,
+ '2022/1/77':page77,
+ '2022/1/78':page78,
+ '2022/1/79':page79,
+ '2022/1/80':page80,
+ '2022/1/81':page81,
  '2022/1/52':page52,
  '2022/1/53':page53,
  '2022/1/54':page54,
@@ -164,7 +174,7 @@ const leafData=Object.freeze({
  {prompt:'Назови каждую группу. Для футболистов назови также другие игры, в которых играют командами.',items:['а) Овцы','б) Лошади','в) Пчёлы в полёте','г) Футболисты, собравшиеся играть','д) Корабли, идущие вместе'],freeOnly:true,free:'Запиши пять названий и примеры командных игр.',hint:'Для животных вспомни, как называют группу одного вида. Для людей вспомни, как называется сторона в спортивной игре.',steps:['Назови группы животных: овцы образуют отару, лошади — табун, пчёлы — рой.','Футболисты играют командой; так же играют, например, в волейбол и баскетбол.','Группу кораблей можно назвать флотом или флотилией.'],work:['а) Отара','б) Табун','в) Рой','г) Команда; волейбол, баскетбол','д) Флот или флотилия']}
  ]},
  '2022/1/82':{title:'Свойства действий с многозначными числами',lesson:30,tasks:notebook,first:1,ruleAfter:1,rule:'Для многозначных чисел действуют все уже изученные свойства арифметических действий и правила, в том числе порядок вычислений.',labels:[null,['а','б','в','г'],['а','б'],null,['а','б'],['1','2','3','4'],['а','б']],art:{8:'schools'}},
- '2022/1/83':{title:'Свойства действий с многозначными числами',lesson:30,tasks:[ninth],first:9,partial:'На этой странице пока сверено только задание №9. №10 не раскрыто.',art:{9:'ray'}}
+ '2022/1/83':page83
 });
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
