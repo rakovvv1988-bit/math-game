@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp6';
-const VERSION='20261222-srp6';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp7';
+const VERSION='20261222-srp7';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -236,7 +236,8 @@ function normalizeSheetBody(sheet,ids){
     !textList(block.paragraphs,16,760)||!block.paragraphs.length||!optionalFn(block.illustration))||
     (readingOnly?ids.length!==0||!intro.length&&!readingBlocks.length:ids.length<1))return null;
  const ruleIntro=sheet.ruleIntro??null;
- if(ruleIntro&&(!cleanText(ruleIntro.title,110)||!textList(ruleIntro.paragraphs,8,760)||!ruleIntro.paragraphs.length))return null;
+ if(ruleIntro&&(!cleanText(ruleIntro.title,110)||!textList(ruleIntro.paragraphs,8,760)||
+    !optionalFn(ruleIntro.illustration)||!ruleIntro.paragraphs.length&&!ruleIntro.illustration))return null;
  const supplied=sheet.sections??[];
  if(!Array.isArray(supplied)||supplied.length>12)return null;
  const sections=[];
@@ -272,7 +273,7 @@ export function normalizeSheets(records,volumes){
   if(year===2026&&(!isbnOK(isbn)||entry.isbnMatchedPage!==true||v.isbn&&v.isbn!==isbn))continue;
   const ids=s.tasks.map(t=>t?.number);
   if(ids.length!==v.tasksOnPage.length||new Set(ids).size!==ids.length||ids.some((n,i)=>!numericTask(n)||n!==v.tasksOnPage[i]))continue;
-  const tasks=s.tasks.map(t=>({...t,items:t?.items??[],work:t?.work??[],steps:t?.steps??[]}));
+  const tasks=s.tasks.map(t=>({...t,items:t?.items??[],work:typeof t?.work==='string'?[t.work]:t?.work??[],steps:t?.steps??[]}));
   if(tasks.some(t=>!cleanText(t.prompt,760)||!textList(t.items,24,450)||!textList(t.work,18,520)||!textList(t.steps,18,520)||
      (!t.work.length&&!t.steps.length&&!t.workedIllustration)||!optionalFn(t.illustration)||!optionalFn(t.workedIllustration)||
      (t.unnumbered===true?t.displayNumber!==undefined&&t.displayNumber!=='':t.displayNumber!==undefined&&
@@ -330,12 +331,14 @@ function checkedSheet(sheet,base,available){
   block.title?el('h3',{},block.title):null,block.paragraphs.map(t=>P(t)),block.illustration?.(el)));
  const introArt=sheet.introIllustration?.(el);
  const introRule=sheet.ruleIntro?el('aside',{class:'sr-reading-block sr-reading-rule'},
-  P(sheet.ruleIntro.title,'sr-reading-title'),sheet.ruleIntro.paragraphs.map(t=>P(t))):null;
+  P(sheet.ruleIntro.title,'sr-reading-title'),sheet.ruleIntro.paragraphs.map(t=>P(t)),sheet.ruleIntro.illustration?.(el)):null;
  const book=el('article',{class:'panel sr-panel study-sheet sr-virtual-leaf','data-sr-page':page},heading,
   sheet.introIllustrationBeforeText===true?introArt:null,
   sheet.introParagraphs.length?el('div',{class:'sr-textbook-intro'},sheet.introParagraphs.map(t=>P(t))):null,
   introRule,sheet.introIllustrationBeforeText===true?null:introArt,reading,sheet.sections.flatMap(section=>part(section,false)));
- const linked=sheet.continuationOf??sheet.companionOf;
+ const nextTask=sheet.tasks.find(t=>Number.isSafeInteger(t.continuedOn)&&t.continuedOn!==page&&available.has(t.continuedOn));
+ const next=nextTask?{page:nextTask.continuedOn,label:'Продолжение'+(taskTitle(nextTask)?' задания '+taskTitle(nextTask):'')+' на стр. '+nextTask.continuedOn}:null;
+ const linked=sheet.continuationOf??sheet.companionOf??next;
  const jump=linked&&Number.isSafeInteger(linked.page)&&linked.page!==page&&available.has(linked.page)?
   A(url({...base,page:linked.page}),cleanText(linked.label,110)?linked.label:'К странице '+linked.page,'button sr-continuation-jump'):null;
  if(sheet.readingOnly)return [book,jump];

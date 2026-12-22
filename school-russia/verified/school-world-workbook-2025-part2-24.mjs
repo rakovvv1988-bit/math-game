@@ -1,0 +1,15 @@
+function img(e,shape,alt,w=100,h=85){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="12" fill="#eef2de"/>'+shape+'</svg>';return e('img',{src:'data:image/svg+xml,'+encodeURIComponent(svg),alt,width:w,height:h,style:'display:block;max-width:100%;height:auto;margin:auto'});}
+const figureGrid='display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem';
+function table(e,heads,rows,caption){const cell='padding:.35rem .45rem;border:1px solid currentColor;text-align:left';return e('div',{style:'overflow-x:auto'},e('table',{style:'width:100%;border-collapse:collapse'},e('caption',{},caption),e('thead',{},e('tr',{},...heads.map(h=>e('th',{scope:'col',style:cell},h)))),e('tbody',{},...rows.map(row=>e('tr',{},...row.map(x=>e('td',{style:cell},x)))))));}
+const objects='<rect x="132" y="12" width="72" height="73" rx="4" fill="#c48b69"/><path d="M143 28h50m-50 17h50m-50 18h50" stroke="#965f50" stroke-width="3"/><path d="M35 21 51 18l11 8 11-7 14 2 14 23-10 7-10-13v37H44V38l-10 13-13-6z" fill="#bd7379"/><path d="M101 80h32l4 14h-39z" fill="#b07547"/><path d="M116 81q-9-33-10-13m14 13q6-36 11-13" fill="none" stroke="#8ba35d" stroke-width="4"/><circle cx="25" cy="85" r="13" fill="#6ba6b7"/><path d="M14 78q10 17 20 9" fill="none" stroke="#edba67" stroke-width="3"/><ellipse cx="169" cy="94" rx="22" ry="8" fill="#697180"/><path d="m187 91 23-7" stroke="#69574b" stroke-width="4"/><path d="M55 86h12l4 9 10 5v4H55z" fill="#8d694f"/>';
+const exampleRows=[['Хлеб','Поездка на автобусе'],['Книга','Стрижка'],['Молоко','Приём у врача'],['Шапка','Ремонт обуви'],['Альбом','Доставка заказа'],['Чашка','Урок плавания'],['Мяч','Уборка помещения']];
+export const worldWorkbook2025Part2Page24={subject:'world',kind:'workbook',year:2025,editionYear:2025,part:2,page:24,title:'Для чего нужна экономика',lesson:7,lessonLabel:'§ 7. Для чего нужна экономика',section:'Чему учит экономика',first:4,continuationOf:{page:23,label:'К заданию №3 на стр. 23'},
+ introParagraphs:['Продолжение задания №3: рассмотри вещи и запиши, какие потребности они помогают удовлетворить.'],
+ introIllustration:e=>img(e,objects,'Одежда, обувь, продукты, шкаф, мяч и посуда',223,112),
+ tasks:[
+ {number:4,prompt:'Загляни в учебник и дополни два определения.',items:['Товары — это …','Услуги — это …'],
+ work:['Товары — вещи, которые производят и предлагают, чтобы удовлетворить потребности людей.','Услуги — то, что одни люди делают для других. Например, стригут, перевозят пассажиров или ремонтируют обувь.'],steps:['Товар можно получить как вещь. В услуге мы получаем полезное действие.']},
+ {number:5,prompt:'Заполни таблицу своими примерами товаров и услуг.',items:[],illustration:e=>table(e,['Товары','Услуги'],Array.from({length:7},()=>['______','______']),'Товары и услуги'),
+ workedIllustration:e=>table(e,['Товары','Услуги'],exampleRows,'Пример заполнения'),
+ work:['Например, чашка — товар; доставка чашки — услуга.'],steps:['В один столбец запиши предметы, в другой — работу для других людей. Твои примеры могут отличаться от показанных.']}
+ ]};
