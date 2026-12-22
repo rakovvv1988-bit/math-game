@@ -1,0 +1,12 @@
+function youngBirds(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ const panels=[
+ ['Утка с выводком','<path d="M0 75h240v23H0z" fill="#acd1d1"/><text x="52" y="69" font-size="41" text-anchor="middle">🦆</text><g fill="#d4b768" stroke="#ad9957"><circle cx="104" cy="66" r="10"/><circle cx="134" cy="70" r="10"/><circle cx="164" cy="66" r="10"/><circle cx="192" cy="71" r="10"/></g>'],
+ ['Птенцы в гнезде','<path d="M63 74q59 40 122 0l-20 23H83Z" fill="#a48867"/><path d="M73 80q44 24 96 4m-85 4q33 12 68 2" stroke="#c9aa83" stroke-width="3"/><g fill="#d6b496"><ellipse cx="106" cy="69" rx="14" ry="13"/><ellipse cx="132" cy="65" rx="16" ry="15"/><ellipse cx="155" cy="71" rx="13" ry="12"/></g><text x="191" y="57" font-size="36">🐦</text>']
+ ];
+ return e('div',{'aria-label':'Два примера птиц с птенцами',style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.55rem;margin:.75rem 0'},...panels.map(([name,art])=>e('figure',{style:'text-align:center;margin:0'},picture(name,240,102,'<rect width="240" height="102" rx="13" fill="#e0e8d8"/>'+art),e('figcaption',{},name))));
+}
+export const worldTextbook2025Part1Page100={
+subject:'world',kind:'textbook',year:2025,editionYear:2025,part:1,page:100,volume:'world-textbook-1',section:'Эта удивительная природа',lesson:null,partial:true,first:1,title:'Развитие рыб, земноводных, пресмыкающихся и птиц',readingOnly:true,tasks:[],companionPage:99,
+reading:[{title:'Рыбы, земноводные и пресмыкающиеся',paragraphs:['У многих рыб из икринок в воде выходят молодые рыбки, которые растут и становятся взрослыми. У лягушек и жаб из икры выходят головастики; они меняются, у них развиваются ноги.','У многих ящериц, змей, черепах и крокодилов детёныши выходят из яиц. Есть и исключения: некоторые пресмыкающиеся рождают живых детёнышей.']},{title:'Размножение и развитие птиц',paragraphs:['Птицы откладывают яйца и обычно насиживают их. Утята выводятся с пухом и вскоре передвигаются за матерью, плавают и кормятся. У других птиц птенцы появляются гораздо беспомощнее, остаются в гнезде и зависят от кормления взрослыми. Продолжение — на с. 101.'],illustration:youngBirds,illustrationBeforeText:true}]
+};
