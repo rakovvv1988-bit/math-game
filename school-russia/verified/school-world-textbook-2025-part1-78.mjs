@@ -1,0 +1,13 @@
+function twoDiagrams(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ const card=(title,left,right,base)=>picture(title+'. '+left+'; '+right+'; '+base,600,158,'<rect width="600" height="158" rx="18" fill="#e7eddb"/><path d="M288 131V69m0 62-27 17m27-17 26 15" stroke="#71966e" stroke-width="8" stroke-linecap="round"/><path d="M286 82C258 54 264 31 293 29c41-3 47 50-7 53" fill="#77a675"/><text x="300" y="24" text-anchor="middle" fill="#344b3b" font-size="17" font-family="system-ui,sans-serif">'+title+'</text><g font-family="system-ui,sans-serif" font-size="14" fill="#3e5444"><text x="27" y="70">'+left+'</text><text x="367" y="70">'+right+'</text><text x="330" y="126">'+base+'</text></g><path d="M219 63h44l-9-6m59 6h44l-9-6" fill="none" stroke="#506f5a" stroke-width="3"/>');
+ return e('div',{'aria-label':'Две отдельные модели',style:'display:grid;gap:.65rem;margin:1rem 0'},card('Дыхание','Кислород → в растение','Углекислый газ → наружу','И у корней, и у листьев'),card('Фотосинтез на свету','Углекислый газ → к листу','Кислород → наружу','Вода из корней → вверх'));
+}
+const lab='Сделай модели';
+export const worldTextbook2025Part1Page78={
+subject:'world',kind:'textbook',year:2025,editionYear:2025,part:1,page:78,volume:'world-textbook-1',section:'Эта удивительная природа',lesson:null,partial:true,first:1,title:'Дыхание и фотосинтез',companionPage:77,
+introIllustration:twoDiagrams,introIllustrationBeforeText:true,
+introParagraphs:['Растения производят органические вещества и служат основой многих цепей питания. При фотосинтезе выделяется кислород. Его производят также водоросли и фотосинтезирующие микроорганизмы; это особенно важно в океане.'],
+sections:[{id:'model',title:lab,unnumbered:true,technicalNumbers:[1]}],
+tasks:[{number:1,displayNumber:'',unnumbered:true,section:lab,sectionId:'model',prompt:'Сделай две модели по учебным схемам: дыхание растения и образование питательных веществ на свету.',work:['Дыхание: кислород поступает в ткани растения, углекислый газ выходит; дыхание идёт и ночью, и днём. Фотосинтез: в листья поступают вода и углекислый газ; с энергией света образуются сахара, выделяется кислород.'],steps:['Проведи отдельные стрелки для обоих процессов, не смешивай их.','На второй схеме отметь, что корни получают из почвы воду с растворёнными минеральными веществами, а листья берут углекислый газ из воздуха.']}]
+};

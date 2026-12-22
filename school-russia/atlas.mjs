@@ -3,14 +3,17 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp14';
-const VERSION='20261222-srp14';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp15';
+import {worldWorkbook2025DiaryPages} from './verified/school-world-workbook-2025-diary.mjs?v=20261222-srp15';
+const VERSION='20261222-srp15';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
 });
 const TYPES={textbook:'Учебник',workbook:'Рабочая тетрадь'};
 const YEARS=[2026,2025];
+const DIARY_VOLUME='world-workbook-1';
+const DIARY_NUMBERS=Object.freeze(Array.from({length:10},(_,i)=>i+2));
 // Scope of the catalogued 2025 editions only. Counts do not attest page contents.
 export const PAGE_SPANS_2025=Object.freeze({
  'ru-textbook-1':{size:160,unnumberedTail:160},'ru-textbook-2':{size:160,unnumberedTail:160},
@@ -80,14 +83,19 @@ export function normalizePractice(raw,volumes){
  return practice;
 }
 export function pickRoute(params,catalog){
- const keys=['subject','volume','year','book','v','page','mode','isbn'];
+ const keys=['subject','volume','year','book','v','page','mode','isbn','insert'];
  if([...params.keys()].some(k=>!keys.includes(k))||keys.some(k=>params.getAll(k).length>1))return null;
  const vol=params.get('volume'), claimedSubject=params.get('subject'), y=params.get('year'), book=params.get('book');
- const p=params.get('page'), mode=params.get('mode'), isbn=params.get('isbn');
+ const p=params.get('page'), mode=params.get('mode'), isbn=params.get('isbn'), insert=params.get('insert');
  if(book!==null&&!Object.hasOwn(TYPES,book)||claimedSubject!==null&&!Object.hasOwn(SUBJECTS,claimedSubject)||
     y!==null&&!['2025','2026'].includes(y)||!vol&&y!==null||mode!==null&&mode!=='practice')return null;
  const volume=vol?catalog.volumes.find(x=>x.id===vol):null;
  if(params.has('volume')&&(!volume||claimedSubject&&volume.subject!==claimedSubject||book&&volume.type!==book))return null;
+ if(insert!==null){
+  if(insert!=='diary'||claimedSubject!=='world'||book!=='workbook'||volume?.id!==DIARY_VOLUME||y!=='2025'||mode!==null||isbn!==null||
+    p!==null&&(!/^(?:[2-9]|10|11)$/.test(p)||!DIARY_NUMBERS.includes(Number(p))))return null;
+  return {subject:'world',volume,year:2025,book:'workbook',page:p===null?null:Number(p),mode:null,isbn:null,insert};
+ }
  // Page numbers are meaningful only with all four parts of the edition key.
  if(p!==null&&(!claimedSubject||!book||!volume||!y||mode||!/^[1-9]\d{0,2}$/.test(p)||Number(p)>255))return null;
  if(p!==null&&y==='2025'){
@@ -286,7 +294,7 @@ export function normalizeSheets(records,volumes){
   const ids=s.tasks.map(t=>t?.number);
   if(ids.length!==v.tasksOnPage.length||new Set(ids).size!==ids.length||ids.some((n,i)=>!numericTask(n)||n!==v.tasksOnPage[i]))continue;
   const tasks=s.tasks.map(t=>({...t,items:t?.items??[],work:typeof t?.work==='string'?[t.work]:t?.work??[],steps:t?.steps??[]}));
-  if(tasks.some(t=>!cleanText(t.prompt,760)||!textList(t.items,24,450)||!textList(t.work,18,520)||!textList(t.steps,18,520)||
+  if(tasks.some(t=>!cleanText(t.prompt,760)||!textList(t.items,24,450)||!textList(t.work,24,520)||!textList(t.steps,18,520)||
      (!t.work.length&&!t.steps.length&&!t.workedIllustration)||!optionalFn(t.illustration)||!optionalFn(t.workedIllustration)||
      (t.unnumbered===true?t.displayNumber!==undefined&&t.displayNumber!=='':t.displayNumber!==undefined&&
       (typeof t.displayNumber!=='string'||!/^\d{1,3}[а-яa-z]?$/iu.test(t.displayNumber)))))continue;
@@ -297,6 +305,18 @@ export function normalizeSheets(records,volumes){
   seen.add(key);accepted.push({...s,tasks,...body,year,volume:volume.id,isbn,replaceLegacyUnnumbered:entry.replaceLegacyUnnumbered===true});
  }
  return accepted;
+}
+export function normalizeDiary(raw,volumes){
+ const technical=n=>n===903?203:n;
+ return normalizeSheets(Object.values(raw).flatMap(d=>{
+  if(d?.insert!=='diary'||d.referenceYear!==2025||d.year!==2025||d.editionYear!==2025||d.part!==1||
+    d.subject!=='world'||d.kind!=='workbook'||d.volume!==1||!DIARY_NUMBERS.includes(d.diaryPage)||d.printedNumber!==d.diaryPage||
+    d.personalDataMode!=='none'||!Array.isArray(d.tasks))return [];
+  const tasks=d.tasks.map(t=>({...t,number:technical(t.number)}));
+  const sections=(d.sections??[]).map(section=>({...section,technicalNumbers:section.technicalNumbers.map(technical)}));
+  const page={...d,page:d.diaryPage,first:technical(d.first),tasks,sections};
+  return [{page,verification:{locatorYear:2025,tasksOnPage:tasks.map(t=>t.number)}}];
+ }),volumes);
 }
 function contentFor(c,volume,year,isbn){
  const selected=c.cards.filter(x=>x.volume===volume.id&&x.year===year&&(year!==2026||x.isbn===isbn));
@@ -314,11 +334,13 @@ function volumeCount(c,v){
 function seriesLabel(y,isbn){return y===2026&&isbn?'ISBN '+isbn:'Издание '+y;}
 function checkedSheet(sheet,base,available){
  const {year,isbn,page}=sheet;
+ const diary=sheet.insert==='diary';
+ const pageTitle=(diary?'Страница дневника ':'Страница ')+page;
  const sub=sheet.coverage==='partial-reference'&&cleanText(sheet.coverageNote,420)?sheet.coverageNote:
   year===2025?(sheet.readingOnly?'Справочная версия 2025 года. Краткое изложение материала.':'Справочная версия 2025 года. Задания изложены своими словами.'):
   'Задания сверены для указанного выпуска и изложены своими словами.';
  const heading=el('header',{class:'study-sheet-heading'},P(seriesLabel(year,isbn),'sr-kicker'),
-  el('h2',{},'Страница '+page),P(sheet.title,'sr-topic-label'),
+  el('h2',{},pageTitle),P(sheet.title,'sr-topic-label'),
   cleanText(sheet.lessonLabel,140)?P(sheet.lessonLabel,'sr-lesson-label'):null,
   sheet.supplementaryOnly===true?P('Служебная страница · без заданий','sr-meta'):null,
   P(sub,'sr-meta study-sheet-status'));
@@ -363,7 +385,7 @@ function checkedSheet(sheet,base,available){
    (section.title?section.title+': ':'')+(taskTitle(t)??'Разбор «'+t.prompt.split(/[.!?]/)[0]+'»'),'sr-source'))));
  return [book,jump,A('#sr-solutions','К решениям на этой странице','button sr-solutions-jump'),
   el('article',{class:'panel sr-panel study-sheet sr-virtual-solutions',id:'sr-solutions'},
-   sheetHead('Решения','Разборы к заданиям этой страницы.','Страница '+page),index,
+   sheetHead(diary?'Примеры заполнения':'Решения',diary?'Это примеры. В свою тетрадь запиши то, что наблюдал.':'Разборы к заданиям этой страницы.',pageTitle),index,
    sheet.sections.flatMap(section=>part(section,true)))];
 }
 function pageBrowser(items,base,selected){
@@ -399,7 +421,8 @@ function pageBrowser(items,base,selected){
   supplementary.size?' · С Служебная страница':null,
   withRule.size?el('span',{class:'sr-rule-legend'},'§ Есть правило'):null);
  const separateDiary=span?.hasDiaryInsert===true?el('aside',{class:'sr-note','aria-label':'Научный дневник'},
-  P('Научный дневник','sr-kicker'),P('Это отдельный вкладыш со своей нумерацией. В списке выше только страницы основной тетради.','sr-meta')):null;
+  P('Научный дневник','sr-kicker'),P('Это отдельный вкладыш со своей нумерацией. В списке выше только страницы основной тетради.','sr-meta'),
+  A(url({...base,insert:'diary'}),'Открыть Научный дневник','button')):null;
  if(selected===null)return el('section',{class:'sr-page-index'},hint,grid,legend,separateDiary);
  const prev=available.has(selected-1)?A(url({...base,page:selected-1}),'← '+(selected-1),'button'):null;
  const next=available.has(selected+1)?A(url({...base,page:selected+1}),(selected+1)+' →','button'):null;
@@ -407,8 +430,33 @@ function pageBrowser(items,base,selected){
   el('nav',{class:'sr-page-actions','aria-label':'Переход между страницами'},prev,A(url(base),'Все страницы','button'),next),
   el('details',{class:'sr-page-picker'},el('summary',{},'Выбрать страницу'),hint,grid,legend,separateDiary));
 }
+function renderDiary(main,route,c){
+ const mainBase=editionBase('world',route.volume,2025,null);
+ const base={...mainBase,insert:'diary'};
+ const page=route.page;
+ const sheets=c.diarySheets;
+ const available=new Set(sheets.map(s=>s.page));
+ const tiles=DIARY_NUMBERS.map(n=>available.has(n)?
+  el('a',{href:url({...base,page:n}),class:'sr-page-number sr-page-partial','aria-label':'Страница дневника '+n,
+   'aria-current':n===page?'page':null,'data-sr-diary-cell':n,'data-sr-coverage':'partial',title:'Есть пример заполнения'},String(n)):
+  el('span',{class:'sr-page-number sr-page-unavailable','aria-label':'Страница дневника '+n+': ещё нет материала',
+   'data-sr-diary-cell':n,'data-sr-coverage':'missing','aria-current':n===page?'page':null,title:'Ещё нет материала'},String(n)));
+ const current=sheets.find(sheet=>sheet.page===page);
+ const detail=current?checkedSheet(current,base,available):page!==null?
+  el('section',{class:'panel sr-panel'},el('h2',{},'Страница дневника '+page),
+   P('Материал для этого номера в версии 2025 года пока не добавлен. Другая версия не подставляется.','sr-meta')):null;
+ main.replaceChildren(...[
+  A(url(mainBase),'← К основной тетради','sr-source'),
+  cover({title:'Научный дневник',detail:'Окружающий мир · 3 класс · отдельный вкладыш к рабочей тетради, часть 1 · справочная версия 2025 года'}),
+  el('section',{class:'sr-page-index'},
+   P('У дневника свои номера. Сейчас есть материалы для страниц 2 и 7–11. Серые номера отмечают пробелы.','sr-meta'),
+   el('nav',{class:'sr-page-grid','aria-label':'Номера страниц дневника'},tiles),
+   P('Наблюдай вместе со взрослым и записывай результаты в бумажную тетрадь. Этот сайт не собирает записи и личные данные для дневника.','sr-meta')),
+  detail].flat(Infinity).filter(n=>n!=null));
+}
 function display(main,route,c){
  if(!route){main.replaceChildren(home(),cover({title:'Выбор не распознан',detail:'Выбери предмет, тип пособия, часть и год, чтобы открыть страницу.'}));return;}
+ if(route.insert==='diary'){renderDiary(main,route,c);return;}
  const {subject,volume,year,book,page,mode,isbn}=route;
  if(!subject){
   main.replaceChildren(cover(),el('div',{class:'sr-grid'},Object.entries(SUBJECTS).map(([id,s])=>{
@@ -476,6 +524,7 @@ if(typeof document!=='undefined'){
  }).then(data=>{
   const c=normalizeCatalog(data);if(!c)throw Error('catalog format');
   c.sheets=normalizeSheets(VERIFIED_SHEETS,c.volumes);
+  c.diarySheets=normalizeDiary(worldWorkbook2025DiaryPages,c.volumes);
   c.practice=normalizePractice([...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...RUSSIAN_MORE,...WORLD_NIGHT,...WORLD_MORE],c.volumes);
   const params=new URLSearchParams(location.search);
   display(main,pickRoute(params,c),c);

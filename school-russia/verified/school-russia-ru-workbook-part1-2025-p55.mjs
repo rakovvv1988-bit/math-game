@@ -1,0 +1,25 @@
+const base={subject:'ru',kind:'workbook',year:2025,editionYear:2025,part:1,lesson:null};
+const lineCss='display:block;min-height:1.55rem;border-bottom:1px solid var(--sheet-line,currentColor);';
+const lines=(e,n)=>e('div',{style:'max-width:34rem;margin:.5rem 0;',role:'img','aria-label':n===1?'Пустая строка':'Две пустые строки'},...Array.from({length:n},()=>e('span',{style:lineCss,'aria-hidden':'true'},' ')));
+const ruled=(e,text)=>e('p',{style:'color:var(--notebook-ink,currentColor);'+lineCss},text);
+const circles=(e,labels,values=[])=>e('ol',{style:'list-style:none;padding-inline-start:0;'},...labels.map((text,i)=>e('li',{style:'display:flex;align-items:baseline;gap:.55rem;margin:.2rem 0;'},e('span',{style:'display:inline-grid;flex:none;place-items:center;width:1.4rem;height:1.4rem;border:1px solid var(--sheet-line,currentColor);border-radius:50%;color:var(--notebook-ink,currentColor);','aria-label':values[i]?'Номер '+values[i]:'Пустой кружок'},String(values[i]??'')),text)));
+const checks=(e,labels,value)=>e('ul',{style:'list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding-inline-start:0;'},...labels.map(text=>e('li',{},e('span',{'aria-label':value===text?'Отмечено':'Не отмечено'},value===text?'☑ ':'☐ '),text)));
+const entries=[['звон','зв','о','ни́ть'],['скрип','скр','и','пе́ть'],['треск','тр','е','ща́ть'],['стон','ст','о','на́ть'],['шаг','ш','а','га́ть'],['писк','п','и','ща́ть']];
+const drawings=[
+['Яблоко','M20 13Q11 7 8 15q-4 9 2 17 4 5 10 2 6 3 10-2 6-8 2-17-4-7-12-2m0 0 3-8m-3 5q7-6 10-4'],
+['Лопата','M10 6q2-3 5 0l11 15-3 3L9 10q-2-2 1-4m13 16 7-5 8 10-2 7-8 1-8-10'],
+['Лягушка','M9 29q4-6 10-4-10-6-5-13 3-4 9-5 5-2 8 4 5 0 4 6 7 5 1 11l-9-3-7 5-11-1m6-11h1m11-6h0m-6 13-7-1'],
+['Карандаш','M7 31l4-9L31 5l5 6-20 18z m24-26 5 6m-25 11 5 7m-9 2 4-2'],
+['Тетрадь','M12 5h24v30H8V8z m4 0v30m4-22h15m-15 6h12m-12 6h14m-21-19h-5m5 7h-5m5 7h-5'],
+['Сапог','M18 5h13l-2 22 7 1q5 1 3 6H14q-4-2-2-6l6-3z m-6 28h27'],
+['Орех','M10 31q-11-15 6-25 10-3 19 6 7 13-5 21-10 5-20-2m-2-12 7-2 3 4 6-3 8 3m-17-10 5 1 7-2m-10 14 2 6m9-7 3 4'],
+['Воробей','M6 24l9-4q-3-6 2-10 5-4 10 0l4 4 6 1-7 3q5 7-2 12H13z m2-7-2 8m5-7 1 7m-3-18h1 M16 22q6 3 11 1'],
+['Морковь','M16 14q8-2 13 6 3 5-20 16 1-20 7-22m8-1 5-8m-1 12 9-8m-15 6 1-10m-9 16 4 1m-6 5 4 1'],
+['Ракета','M14 28q4-17 20-23 4 12-10 24z m4-9-8 3-3 7 8-2m10-4 3 9-8 4 0-7m1-14a3 3 0 1 0 6 0 3 3 0 1 0-6 0m-7 17-6 5']];
+const icons=e=>e('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(2.8rem,1fr));gap:.3rem;','aria-label':'Десять изображений'},...drawings.map(([label,d])=>e('img',{src:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 42"><rect width="45" height="42" rx="8" fill="#ecf4e8"/><path d="'+d+'" stroke="#547352" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'),alt:label,style:'width:100%;max-width:4rem;height:auto;'})));
+const dictionary=[['В','о','робей'],['к','а','р','а','ндаш'],['л','о','пата'],['л','я','гушка'],['м','о','рковь'],['','о','рех'],['р','а','кета'],['с','а','пог'],['т','е','традь'],['ябл','о','ко']];
+const rel=[['Г_рох','горох','гороховый','горошинка'],['З_мл_ника','земляника','земляничный','земляничка'],['_сина','осина','осиновый','осинник'],['Р_кета','ракета','ракетчик','ракетоносец']];
+export const pageRuWorkbookPart1_2025_55={...base,page:55,title:'Проверяемые и словарные гласные',section:'Правописание частей слова',first:141,tasks:[
+{number:141,title:'От ударной гласной к безударной',prompt:'К каждому слову подбери родственное слово с безударной гласной в корне. Подчеркни в нём проверяемую букву.',items:entries.map(([a])=>a+' — ___'),work:entries.map(([a,b,c,d])=>a+' — '+b+c+d+'.'),steps:['Гласная первого слова слышится под ударением. В родственных словах возможна смена согласных: треск — трещать, писк — пищать. Проверяем при этом гласную.'],workedIllustration:e=>e('div',{},...entries.map(([a,b,c,d])=>e('p',{style:lineCss},a+' — '+b,e('u',{},c),d)))},
+{number:142,title:'Названия рисунков по алфавиту',prompt:'Рассмотри рисунки и запиши названия предметов в алфавитном порядке. Подчеркни непроверяемые буквы, затем проверь по словарю.',items:[],illustration:e=>e('div',{},icons(e),lines(e,3)),work:['Воробей, карандаш, лопата, лягушка, морковь, орех, ракета, сапог, тетрадь, яблоко.'],steps:['После В идёт К, затем Л. У двух слов на Л сравни вторую букву: О раньше Я. Запомни безударные гласные, например о в «лопата», а в «сапог» и е в «тетрадь».'],workedIllustration:e=>e('p',{},...dictionary.flatMap((w,i)=>[i?', ':'',...w.map((p,j)=>j%2?e('u',{},p):p)]),'.')},
+{number:143,title:'Четыре словарных семейства',prompt:'Восстанови буквы. Запиши по два однокоренных слова и подчеркни непроверяемые буквы в корнях.',items:rel.map(([g])=>g+', ___, ___.'),work:rel.map(([,a,b,c])=>a+' — '+b+', '+c+'.'),steps:['Запомни первое о в «горох», начальное о в «осина», а в первом слоге слова «ракета» и написание «земляника». При подборе не бери только формы исходного слова.'],workedIllustration:e=>e('div',{},...rel.map(([,a,b,c])=>ruled(e,a+' — '+b+', '+c+'.')))}]};
