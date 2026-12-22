@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp9';
-const VERSION='20261222-srp9';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp10';
+const VERSION='20261222-srp10';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -340,7 +340,9 @@ function checkedSheet(sheet,base,available){
    section.tasks.flatMap(t=>solutions?[taskSolution(t,true)]:[taskLine(t,true),...notesAfter(t.number)])):
   section.tasks.flatMap(t=>solutions?[taskSolution(t,false)]:[taskLine(t,false),...notesAfter(t.number)]);
  const reading=sheet.readingBlocks.map(block=>el('section',{class:block.kind==='rule'?'sr-reading-block sr-reading-rule':'sr-textbook-intro'},
-  block.title||block.kind==='rule'?el('h3',{},block.title??'Правило'):null,block.paragraphs.map(t=>P(t)),block.illustration?.(el)));
+  block.title||block.kind==='rule'?el('h3',{},block.title??'Правило'):null,
+  block.illustrationBeforeText===true?block.illustration?.(el):null,block.paragraphs.map(t=>P(t)),
+  block.illustrationBeforeText===true?null:block.illustration?.(el)));
  const introArt=sheet.introIllustration?.(el);
  const introRule=sheet.ruleIntro?el('aside',{class:'sr-reading-block sr-reading-rule'},
   P(sheet.ruleIntro.title,'sr-reading-title'),sheet.ruleIntro.paragraphs.map(t=>P(t)),sheet.ruleIntro.illustration?.(el)):null;
