@@ -46,8 +46,14 @@ import {page36} from './textbook-peterson-36.mjs?v=20261222-p36';
 import {page37,page37Artwork} from './textbook-peterson-37.mjs?v=20261222-p37';
 import {page38,page38Artwork,page38SolutionArtwork} from './textbook-peterson-38.mjs?v=20261222-p38';
 import {page39,page39Artwork} from './textbook-peterson-39.mjs?v=20261222-p39';
-const releaseSolutionArtwork={'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+import {page40,page40Artwork,page40SolutionArtwork} from './textbook-peterson-40.mjs?v=20261222-p40';
+import {page41,page41Artwork} from './textbook-peterson-41.mjs?v=20261222-p41';
+import {page42} from './textbook-peterson-42.mjs?v=20261222-p42';
+import {page43,page43Artwork} from './textbook-peterson-43.mjs?v=20261222-p43';
+import {page44,page44Artwork,page44SolutionArtwork} from './textbook-peterson-44.mjs?v=20261222-p44';
+import {page45,page45Artwork} from './textbook-peterson-45.mjs?v=20261222-p45';
+const releaseSolutionArtwork={'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
+const releaseArtwork={...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/11':page11,
  '2022/1/12':page12,
@@ -78,6 +84,12 @@ const leafData=Object.freeze({
  '2022/1/37':page37,
  '2022/1/38':page38,
  '2022/1/39':page39,
+ '2022/1/40':page40,
+ '2022/1/41':page41,
+ '2022/1/42':page42,
+ '2022/1/43':page43,
+ '2022/1/44':page44,
+ '2022/1/45':page45,
  '2022/1/10':page10,
  '2022/1/9':page9,
  '2022/1/7':page7,
