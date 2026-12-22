@@ -34,7 +34,14 @@ import {page24,page24Artwork} from './textbook-peterson-24.mjs?v=20261222-p24';
 import {page25} from './textbook-peterson-25.mjs?v=20261222-p25';
 import {page26,page26Artwork} from './textbook-peterson-26.mjs?v=20261222-p26';
 import {page27,page27Artwork} from './textbook-peterson-27.mjs?v=20261222-p27';
-const releaseArtwork={...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+import {page28,page28Artwork} from './textbook-peterson-28.mjs?v=20261222-p28';
+import {page29,page29Artwork} from './textbook-peterson-29.mjs?v=20261222-p29';
+import {page30,page30Artwork} from './textbook-peterson-30.mjs?v=20261222-p30';
+import {page31,page31Artwork,page31SolutionArtwork} from './textbook-peterson-31.mjs?v=20261222-p31';
+import {page32} from './textbook-peterson-32.mjs?v=20261222-p32';
+import {page33,page33Artwork,page33SolutionArtwork} from './textbook-peterson-33.mjs?v=20261222-p33';
+const releaseSolutionArtwork={'31':page31SolutionArtwork,'33':page33SolutionArtwork};
+const releaseArtwork={...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/11':page11,
  '2022/1/12':page12,
@@ -53,6 +60,12 @@ const leafData=Object.freeze({
  '2022/1/25':page25,
  '2022/1/26':page26,
  '2022/1/27':page27,
+ '2022/1/28':page28,
+ '2022/1/29':page29,
+ '2022/1/30':page30,
+ '2022/1/31':page31,
+ '2022/1/32':page32,
+ '2022/1/33':page33,
  '2022/1/10':page10,
  '2022/1/9':page9,
  '2022/1/7':page7,
@@ -121,7 +134,7 @@ if(host){
    const items=leaf.tasks.map(marker),split=Number(leaf.ruleAfter);
    const blocks=leaf.rule&&Number.isInteger(split)&&split>=0&&split<=items.length?[
     ...(split?[numbers(leaf.first,...items.slice(0,split))]:[]),
-    e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},leaf.rule),...(leaf===page14?[diagram14(e,'rule')]:[])),
+    e('section',{class:'p82-rule'},e('h4',{},'Правило'),e('p',{},leaf.rule),...(leaf.ruleArt&&releaseArtwork[leaf.ruleArt]?[e('img',{...releaseArtwork[leaf.ruleArt],style:'display:block;max-width:100%;height:auto'})]:leaf===page14?[diagram14(e,'rule')]:[])),
     ...(split<items.length?[numbers(leaf.first+split,...items.slice(split))]:[])
    ]:[numbers(leaf.first,...items)];
    if(leaf.variantNote)host.append(e('p',{class:'portal-meta textbook-coverage'},leaf.variantNote));
@@ -137,7 +150,8 @@ if(host){
      choices.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
      const t=leaf.tasks[i],number=leaf.first+i;
      const notebook=makeNotebook(e,t,{...ctx,number});
-     const art=t.solutionArt?e('img',{...t.solutionArt,style:'display:block;max-width:100%;height:auto;margin:0.65em auto;'}):
+     const solutionPic=t.solutionArt||(year===2022&&part===1?releaseSolutionArtwork[page]?.[number]:undefined);
+     const art=typeof t.workedIllustration==='function'?t.workedIllustration(e):solutionPic?e('img',{...solutionPic,style:'display:block;max-width:100%;height:auto;margin:0.65em auto;'}):
        leaf===page14&&number===3?diagram14(e,'worked'):null;
      if(art)notebook.querySelector('.textbook-note').append(art);
      result.replaceChildren(notebook);
