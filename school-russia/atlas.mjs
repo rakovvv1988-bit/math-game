@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp21';
-const VERSION='20261222-srp21';
+import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp22';
+const VERSION='20261222-srp22';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -241,7 +241,7 @@ function isbnOK(value){
  const a=value.replace(/-/g,'');
  return a.length===13&&a.split('').reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10===0;
 }
-const numericTask = n => Number.isSafeInteger(n)&&n>=1&&n<=250;
+const numericTask = n => Number.isSafeInteger(n)&&n>=1&&n<=999;
 const textList=(a,max,len)=>Array.isArray(a)&&a.length<=max&&a.every(x=>cleanText(x,len));
 const optionalFn=x=>x===undefined||typeof x==='function';
 const validSectionId=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(x);
