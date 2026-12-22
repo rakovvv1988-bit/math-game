@@ -1,0 +1,13 @@
+function snowField(e){
+ const picture=(alt,w,h,body)=>e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'),alt,width:w,height:h,style:'width:min(100%,36rem);height:auto;display:block;margin:auto;border-radius:1rem'});
+ return picture('Зимнее поле: трактор формирует снежные полосы, задерживающие снег.',600,220,'<rect width="600" height="220" rx="22" fill="#c9dfe9"/><path d="M0 94q180-20 305 1t295 4v121H0Z" fill="#f3f5ef"/><path d="M14 210l320-96M190 219l215-104m-5 105 82-105" stroke="#99b7ca" stroke-width="8" stroke-linecap="round"/><g transform="translate(181 89)"><rect x="17" y="24" width="105" height="32" fill="#d2a554" rx="8"/><path d="M60 26V5h34l12 21" fill="#c28749"/><path d="M69 9h20l6 15H69Z" fill="#dcecf4"/><circle cx="42" cy="58" r="18" fill="#475461"/><circle cx="103" cy="56" r="24" fill="#475461"/><path d="M4 51h26" stroke="#795d49" stroke-width="7"/></g>');
+}
+const read='Работа с текстом';
+export const worldTextbook2025Part1Page70={
+subject:'world',kind:'textbook',year:2025,editionYear:2025,part:1,page:70,volume:'world-textbook-1',section:'Эта удивительная природа',lesson:null,partial:true,first:1,"title":"Охрана почвы",
+introParagraphs:['Плодородный слой формируется медленно. В учебном примере на один сантиметр приходится 250–300 лет, на двадцать сантиметров — 5–6 тысяч лет. В действительности скорость зависит от природных условий.','Голую почву легче выдувает ветер и смывает вода. Растения и защитные лесные полосы ослабляют это действие, а зимой на полях применяют снегозадержание.'],
+introIllustration:snowField,
+reading:[{kind:'reading',paragraphs:['Один из учебных примеров снегозадержания — снежные валы на полях; на странице указан промежуток 5–10 м. Это иллюстрация приёма, а не указание по работе с техникой.','Избыток ядохимикатов вредит почвенным организмам. Избыточные удобрения и неправильный полив при некоторых условиях способствуют накоплению солей.']}],
+sections:[{id:'read',title:read,unnumbered:true,technicalNumbers:[1]}],
+tasks:[{number:1,displayNumber:'',unnumbered:true,section:read,sectionId:'read',prompt:'По тексту о Докучаеве на с. 71 подготовь часть рассказа о достижениях российской науки.',work:['Василий Докучаев (1846–1903) заложил основы современного почвоведения. В работе «Русский чернозём» он системно описал его происхождение и распределение. Эти исследования важны для земледелия и охраны почв.'],steps:['Назови учёного и его работу. Затем объясни пользу исследований: лучше понять, как образуется почва и как сохранить её плодородие.']}]
+};
