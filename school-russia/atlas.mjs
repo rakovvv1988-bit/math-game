@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp5';
-const VERSION='20261222-srp5';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp6';
+const VERSION='20261222-srp6';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -299,7 +299,7 @@ function volumeCount(c,v){
  return years.reduce((sum,[y,i])=>{const {cards,sheets}=contentFor(c,v,y,i);return sum+cards.length+sheets.reduce((n,s)=>n+s.tasks.length,0);},0);
 }
 function seriesLabel(y,isbn){return y===2026&&isbn?'ISBN '+isbn:'Издание '+y;}
-function checkedSheet(sheet){
+function checkedSheet(sheet,base,available){
  const {year,isbn,page}=sheet;
  const sub=sheet.coverage==='partial-reference'&&cleanText(sheet.coverageNote,420)?sheet.coverageNote:
   sheet.partial===true?'Справочная версия 2025 года. Печатный выпуск отдельно не сверён.':
@@ -335,11 +335,14 @@ function checkedSheet(sheet){
   sheet.introIllustrationBeforeText===true?introArt:null,
   sheet.introParagraphs.length?el('div',{class:'sr-textbook-intro'},sheet.introParagraphs.map(t=>P(t))):null,
   introRule,sheet.introIllustrationBeforeText===true?null:introArt,reading,sheet.sections.flatMap(section=>part(section,false)));
- if(sheet.readingOnly)return [book];
+ const linked=sheet.continuationOf??sheet.companionOf;
+ const jump=linked&&Number.isSafeInteger(linked.page)&&linked.page!==page&&available.has(linked.page)?
+  A(url({...base,page:linked.page}),cleanText(linked.label,110)?linked.label:'К странице '+linked.page,'button sr-continuation-jump'):null;
+ if(sheet.readingOnly)return [book,jump];
  const index=el('nav',{class:'sr-mode','aria-label':'Номера разборов'},
   sheet.sections.flatMap(section=>section.tasks.map(t=>A('#sr-solution-'+sheet.tasks.indexOf(t),
    (section.title?section.title+': ':'')+(taskTitle(t)??'Разбор «'+t.prompt.split(/[.!?]/)[0]+'»'),'sr-source'))));
- return [book,A('#sr-solutions','К решениям на этой странице','button sr-solutions-jump'),
+ return [book,jump,A('#sr-solutions','К решениям на этой странице','button sr-solutions-jump'),
   el('article',{class:'panel sr-panel study-sheet sr-virtual-solutions',id:'sr-solutions'},
    sheetHead('Решения','Разборы к заданиям этой страницы.','Страница '+page),index,
    sheet.sections.flatMap(section=>part(section,true)))];
@@ -407,7 +410,8 @@ function display(main,route,c){
  const unnumbered=items.filter(card=>card.page===null);
  const selected=page===null?null:numbered.filter(card=>card.page===page);
  const sheet=sheets.find(candidate=>candidate.page===page);
- const detail=page!==null?(sheet?checkedSheet(sheet):virtualPage(page,selected,year)):[
+ const available=new Set(numberedPages([...numbered,...sheets]));
+ const detail=page!==null?(sheet?checkedSheet(sheet,base,available):virtualPage(page,selected,year)):[
   numbered.length||sheets.length?null:el('article',{class:'panel sr-panel study-sheet study-sheet--empty'},
    sheetHead('Страницы','Для этого года пока нет разборов с подтверждённым номером страницы. Другой год не подставляется.','Издание '+year),
    year===2026&&!isbn?publisher(volume):null),
