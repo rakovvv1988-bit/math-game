@@ -27,7 +27,7 @@ import {page17,page17Artwork} from './textbook-peterson-17.mjs?v=20261222-p17';
 import {page18,page18Artwork} from './textbook-peterson-18.mjs?v=20261222-p18';
 import {page19} from './textbook-peterson-19.mjs?v=20261222-p19';
 import {page20,artwork as page20Artwork} from './textbook-peterson-20.mjs?v=20261222-p20';
-import {page21,page21Artwork} from './textbook-peterson-21.mjs?v=20261222-p21';
+import {page21,page21Artwork} from './textbook-peterson-21.mjs?v=20261222-p21b';
 const releaseArtwork={...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/11':page11,
