@@ -88,8 +88,14 @@ import {page79,page79Artwork} from './textbook-peterson-79.mjs?v=20261222-p79';
 import {page80,page80Artwork} from './textbook-peterson-80.mjs?v=20261222-p80';
 import {page81,page81Artwork} from './textbook-peterson-81.mjs?v=20261222-p81';
 import {page83,page83Artwork} from './textbook-peterson-83.mjs?v=20261222-p83';
-const releaseSolutionArtwork={'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+import {page84,page84Artwork} from './textbook-peterson-84.mjs?v=20261222-p84';
+import {page85} from './textbook-peterson-85.mjs?v=20261222-p85';
+import {page86,page86Artwork,page86SolutionArtwork} from './textbook-peterson-86.mjs?v=20261222-p86';
+import {page87,page87Artwork} from './textbook-peterson-87.mjs?v=20261222-p87';
+import {page88,page88Artwork} from './textbook-peterson-88.mjs?v=20261222-p88';
+import {page89,page89Artwork} from './textbook-peterson-89.mjs?v=20261222-p89';
+const releaseSolutionArtwork={'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
+const releaseArtwork={...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/65':page65,
  '2022/1/66':page66,
@@ -174,7 +180,13 @@ const leafData=Object.freeze({
  {prompt:'Назови каждую группу. Для футболистов назови также другие игры, в которых играют командами.',items:['а) Овцы','б) Лошади','в) Пчёлы в полёте','г) Футболисты, собравшиеся играть','д) Корабли, идущие вместе'],freeOnly:true,free:'Запиши пять названий и примеры командных игр.',hint:'Для животных вспомни, как называют группу одного вида. Для людей вспомни, как называется сторона в спортивной игре.',steps:['Назови группы животных: овцы образуют отару, лошади — табун, пчёлы — рой.','Футболисты играют командой; так же играют, например, в волейбол и баскетбол.','Группу кораблей можно назвать флотом или флотилией.'],work:['а) Отара','б) Табун','в) Рой','г) Команда; волейбол, баскетбол','д) Флот или флотилия']}
  ]},
  '2022/1/82':{title:'Свойства действий с многозначными числами',lesson:30,tasks:notebook,first:1,ruleAfter:1,rule:'Для многозначных чисел действуют все уже изученные свойства арифметических действий и правила, в том числе порядок вычислений.',labels:[null,['а','б','в','г'],['а','б'],null,['а','б'],['1','2','3','4'],['а','б']],art:{8:'schools'}},
- '2022/1/83':page83
+ '2022/1/83':page83,
+ '2022/1/84':page84,
+ '2022/1/85':page85,
+ '2022/1/86':page86,
+ '2022/1/87':page87,
+ '2022/1/88':page88,
+ '2022/1/89':page89,
 });
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
