@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp11';
-const VERSION='20261222-srp11';
+import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp12';
+const VERSION='20261222-srp12';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -244,7 +244,7 @@ function normalizeSheetBody(sheet,ids){
  if(!textList(intro,16,760)||!optionalFn(sheet.introIllustration)||!Array.isArray(reading)||reading.length>8)return null;
  const readingBlocks=reading.length&&typeof reading[0]==='string'?[{paragraphs:reading}]:reading;
  if(readingBlocks.some(block=>!block||block.kind!==undefined&&!['reading','rule'].includes(block.kind)||(block.title!==undefined&&!cleanText(block.title,110))||
-    !textList(block.paragraphs,16,760)||!block.paragraphs.length||!optionalFn(block.illustration))||
+    !textList(block.paragraphs,16,760)||!block.paragraphs.length&&!block.illustration||!optionalFn(block.illustration))||
     (readingOnly?ids.length!==0||!intro.length&&!readingBlocks.length:ids.length<1))return null;
  const ruleIntro=sheet.ruleIntro??null;
  if(ruleIntro&&(!cleanText(ruleIntro.title,110)||!textList(ruleIntro.paragraphs,8,760)||
@@ -291,7 +291,7 @@ export function normalizeSheets(records,volumes){
      (t.unnumbered===true?t.displayNumber!==undefined&&t.displayNumber!=='':t.displayNumber!==undefined&&
       (typeof t.displayNumber!=='string'||!/^\d{1,3}[а-яa-z]?$/iu.test(t.displayNumber)))))continue;
   const body=normalizeSheetBody({...s,tasks},ids);
-  if(!body)continue;
+  if(!body||s.supplementaryOnly===true&&(!body.readingOnly||s.coverage!=='partial-reference'||!cleanText(s.coverageNote,420)))continue;
   const key=[volume.id,year,isbn??'',s.page].join('|');
   if(seen.has(key))continue;
   seen.add(key);accepted.push({...s,tasks,...body,year,volume:volume.id,isbn,replaceLegacyUnnumbered:entry.replaceLegacyUnnumbered===true});
@@ -320,6 +320,7 @@ function checkedSheet(sheet,base,available){
  const heading=el('header',{class:'study-sheet-heading'},P(seriesLabel(year,isbn),'sr-kicker'),
   el('h2',{},'Страница '+page),P(sheet.title,'sr-topic-label'),
   cleanText(sheet.lessonLabel,140)?P(sheet.lessonLabel,'sr-lesson-label'):null,
+  sheet.supplementaryOnly===true?P('Служебная страница · без заданий','sr-meta'):null,
   P(sub,'sr-meta study-sheet-status'));
  const notesAfter=n=>sheet.afterTasks.filter(note=>note.after===n).map(note=>el('aside',{class:'sr-reading-block sr-reading-'+note.kind},
   P(note.title??({summary:'Главное',reading:'Для чтения',note:'Примечание',rule:'Правило'}[note.kind]),'sr-reading-title'),
@@ -371,6 +372,7 @@ function pageBrowser(items,base,selected){
  if(!span&&!existing.length&&selected===null)return null;
  const pages=span?Array.from({length:span.size},(_,i)=>i+1):existing;
  const withRule=new Set(items.filter(item=>item.hasRule===true).map(item=>item.page));
+ const supplementary=new Set(items.filter(item=>item.supplementaryOnly===true).map(item=>item.page));
  const partial=new Set(items.filter(item=>item.coverage==='partial-reference'||item.tasks?.some(t=>t.coverage==='partial-reference')).map(item=>item.page));
  const grid=el('nav',{class:'sr-page-grid','aria-label':'Номера страниц'});
  const tile=(page)=>{
@@ -380,19 +382,21 @@ function pageBrowser(items,base,selected){
    title:page===span?.unnumberedTail?'Последний лист. Номер не подтверждён':'Ещё нет материала',
    'aria-current':page===selected?'page':null},String(page),
    el('span',{class:'sr-page-visually-hidden'},page===span?.unnumberedTail?' — последний лист, номер не подтверждён':' — ещё нет материала'));
-  const description=[partial.has(page)?'Частично':'Есть материал',withRule.has(page)?'Есть правило':null].filter(Boolean).join(' · ');
+  const service=supplementary.has(page);
+  const description=[service?'Служебная страница · образец':'',partial.has(page)?'Частично':'Есть материал',withRule.has(page)?'Есть правило':null].filter(Boolean).join(' · ');
   return el('a',{href:url({...base,page}),
    class:'sr-page-number'+(withRule.has(page)?' sr-page-rule':'')+(partial.has(page)?' sr-page-partial':''),
    'aria-label':label,'title':description,'aria-description':description,'data-sr-page-cell':page,
-   'data-sr-coverage':partial.has(page)?'partial':'material','aria-current':page===selected?'page':null},
-   String(page),partial.has(page)?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'◐'):null,
+   'data-sr-coverage':service?'supplementary':partial.has(page)?'partial':'material','aria-current':page===selected?'page':null},
+   String(page),service?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'С'):partial.has(page)?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'◐'):null,
    withRule.has(page)?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'§'):null);
  };
  grid.append(...pages.map(tile));
- const hint=span?P('Есть материал на '+existing.length+' стр. Серые номера пока не открываются.','sr-meta'):
+ const hint=span?P('Есть материал на '+(existing.length-supplementary.size)+' стр. '+(supplementary.size?'Служебные образцы: '+supplementary.size+'. ':'')+'Серые номера пока не открываются.','sr-meta'):
   P('В списке только страницы с материалами.','sr-meta');
  const legend=el('p',{class:'sr-meta sr-index-legend'},'Есть материал',
-  span?' · Ещё нет':null,partial.size?' · ◐ Частично':null,
+  span?' · Ещё нет':null,partial.size>supplementary.size?' · ◐ Частично':null,
+  supplementary.size?' · С Служебная страница':null,
   withRule.size?el('span',{class:'sr-rule-legend'},'§ Есть правило'):null);
  if(selected===null)return el('section',{class:'sr-page-index'},hint,grid,legend);
  const prev=available.has(selected-1)?A(url({...base,page:selected-1}),'← '+(selected-1),'button'):null;
