@@ -17,7 +17,6 @@ const img=k=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3
 const fig=(caption,rows)=>({caption,rows});
 export function comparisons(e,groups){return e('div',{class:'tb-sets'},...groups.map(g=>e('figure',{},e('figcaption',{},g.caption),...g.rows.map((row,i)=>e('div',{class:'tb-sets-row',role:'group','aria-label':'Ряд '+(i+1)},e('span',{class:'tb-sets-index','aria-hidden':'true'},String(i+1)),...row.map(k=>e('img',{src:img(k),alt:labels[k],width:'36',height:'32'})))))));}
 export const page9={title:'Равные множества. Пустое множество',lesson:3,first:1,ruleAfter:1,
- variantNote:'На этом листе показан вариант с транспортом в №1 и квадратом в №2. Встречается также вариант с другими рисунками; сравни со своей книгой.',
  rule:'У двух равных множеств совпадает каждый элемент, а порядок перечисления роли не играет. Равенство обозначают знаком =, неравенство знаком ≠. Например, A = {малина; земляника; смородина}, B = {земляника; малина; смородина}. Поэтому A = B. Если в C взять смородину, малину и вишню, получится A ≠ C: земляники в C нет. Если к ягодам A добавить крыжовник и назвать этот набор D, получится A ≠ D.',
  tasks:[
  {prompt:'Сравни ряды на двух рисунках.',items:[],groups:[

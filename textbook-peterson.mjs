@@ -14,7 +14,7 @@ export function editionSelection(search){
 const page4Artwork={"leaves":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20fill%3D%22%234a8f4c%22%20stroke%3D%22%2328603f%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M56%2077L23%2067l7-9-15-17%2022%202%205-18%2010%2010%207-24%209%2023%2010-10%204%2019%2024-4-16%2020%207%2010-33%209z%22%2F%3E%3Cpath%20d%3D%22M154%2080c-12-5-7-11-4-15-16%201-13-10-6-13-11-7-9-14-2-15-7-12%200-22%208-11-1-12%209-17%2013-5%207-10%2014-1%208%2010%209%200%209%208-3%2015%2013-1%2014%208%200%2013%207%205%205%2014-9%2013z%22%2F%3E%3Cpath%20d%3D%22M252%2070q-29-5-31-42l12%201%204-5%205%205%206-4%204%206%207-2%202%207%206%201-1%207%206%204q-1%2016-20%2022z%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23d4e5ac%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M60%2088V29m0%2035L33%2047m27%2017%2026-18m66%2039%205-55m102%2046-29-43%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%238a592c%22%20d%3D%22M119%2056q25%204%209%2024-16%208-17-10z%22%2F%3E%3Cpath%20fill%3D%22%236d512e%22%20d%3D%22M112%2058q16-10%2024%206l-24%204z%22%2F%3E%3C%2Fsvg%3E","fruits":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20font-size%3D%2240%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%2210%22%20y%3D%2265%22%3E%F0%9F%8D%8E%3C%2Ftext%3E%3Ctext%20x%3D%2264%22%20y%3D%2265%22%3E%F0%9F%8D%90%3C%2Ftext%3E%3Ctext%20x%3D%22118%22%20y%3D%2265%22%3E%F0%9F%8D%87%3C%2Ftext%3E%3Ctext%20x%3D%22175%22%20y%3D%2265%22%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fg%3E%3Cellipse%20cx%3D%22261%22%20cy%3D%2251%22%20rx%3D%2219%22%20ry%3D%2225%22%20transform%3D%22rotate(32%20261%2051)%22%20fill%3D%22%2364396f%22%2F%3E%3Cpath%20d%3D%22M267%2028q2-9%208-11%22%20stroke%3D%22%234d6637%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E"};
 import {page8,artwork as page8Artwork} from './textbook-peterson-8.mjs?v=20261222-p8a';
 import {page7} from './textbook-peterson-7.mjs?v=20261222-p7';
-import {page9,comparisons} from './textbook-peterson-9.mjs?v=20261222-p9';
+import {page9,comparisons} from './textbook-peterson-9.mjs?v=20261222-p9a';
 import {page10,page10Artwork} from './textbook-peterson-10.mjs?v=20261222-p10';
 import {page11,artwork as page11Artwork} from './textbook-peterson-11.mjs?v=20261222-p11';
 import {page12,artwork as page12Artwork} from './textbook-peterson-12.mjs?v=20261222-p12';
@@ -116,8 +116,15 @@ import {page108,page108Artwork,page108SolutionArtwork} from './textbook-peterson
 import {page109} from './textbook-peterson-109.mjs?v=20261222-p109';
 import {page110,page110Artwork,page110SolutionArtwork} from './textbook-peterson-110.mjs?v=20261222-p110';
 import {page111,page111Artwork} from './textbook-peterson-111.mjs?v=20261222-p111';
+import {part2Page03,part2Page03Artwork} from './textbook-peterson-part2-03.mjs?v=20261222-part2-p03';
+import {pagePart2_04} from './textbook-peterson-part2-04.mjs?v=20261222-part2-p04';
+import {part2Page05,part2Page05Artwork} from './textbook-peterson-part2-05.mjs?v=20261222-part2-p05';
+import {pagePart2_06} from './textbook-peterson-part2-06.mjs?v=20261222-part2-p06';
+import {part2Page07,part2Page07Artwork} from './textbook-peterson-part2-07.mjs?v=20261222-part2-p07';
+import {part2Page08,part2Page08Artwork,part2Page08SolutionArtwork} from './textbook-peterson-part2-08.mjs?v=20261222-part2-p08';
+const part2SolutionArtwork={'8':part2Page08SolutionArtwork};
 const releaseSolutionArtwork={'108':page108SolutionArtwork,'110':page110SolutionArtwork,'105':page105SolutionArtwork,'96':page96SolutionArtwork,'98':page98SolutionArtwork,'90':page90SolutionArtwork,'94':page94SolutionArtwork,'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
-const releaseArtwork={...page108Artwork,...page110Artwork,...page111Artwork,...page102Artwork,...page104Artwork,...page105Artwork,...page106Artwork,...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
+const releaseArtwork={...part2Page03Artwork,...part2Page05Artwork,...part2Page07Artwork,...part2Page08Artwork,...page108Artwork,...page110Artwork,...page111Artwork,...page102Artwork,...page104Artwork,...page105Artwork,...page106Artwork,...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/65':page65,
  '2022/1/66':page66,
@@ -231,6 +238,12 @@ const leafData=Object.freeze({
  '2022/1/109':page109,
  '2022/1/110':page110,
  '2022/1/111':page111,
+ '2022/2/3':part2Page03,
+ '2022/2/4':pagePart2_04,
+ '2022/2/5':part2Page05,
+ '2022/2/6':pagePart2_06,
+ '2022/2/7':part2Page07,
+ '2022/2/8':part2Page08,
 });
 const doc=globalThis.document,host=doc?.getElementById('edition-root');
 if(host){
@@ -314,7 +327,7 @@ if(host){
      choices.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
      const t=leaf.tasks[i],number=leaf.first+i;
      const notebook=makeNotebook(e,t,{...ctx,number});
-     const solutionPic=t.solutionArt||(year===2022&&part===1?releaseSolutionArtwork[page]?.[number]:undefined);
+     const solutionPic=t.solutionArt||(year===2022?(part===1?releaseSolutionArtwork:part===2?part2SolutionArtwork:{})[page]?.[number]:undefined);
      const art=typeof t.workedIllustration==='function'?t.workedIllustration(e):solutionPic?e('img',{...solutionPic,style:'display:block;max-width:100%;height:auto;margin:0.65em auto;'}):
        leaf===page14&&number===3?diagram14(e,'worked'):null;
      if(art)notebook.querySelector('.textbook-note').append(art);
