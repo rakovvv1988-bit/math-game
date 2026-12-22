@@ -3,8 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp24';
-const VERSION='20261222-srp24';
+import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp25';
+const VERSION='20261222-srp25';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -375,7 +375,7 @@ function checkedSheet(sheet,base,available){
   introRule,sheet.introIllustrationBeforeText===true?null:introArt,reading,sheet.sections.flatMap(section=>part(section,false)));
  const nextTask=sheet.tasks.find(t=>Number.isSafeInteger(t.continuedOn)&&t.continuedOn!==page&&available.has(t.continuedOn));
  const next=nextTask?{page:nextTask.continuedOn,label:'Продолжение'+(taskTitle(nextTask)?' задания '+taskTitle(nextTask):'')+' на стр. '+nextTask.continuedOn}:null;
- const links=[sheet.continuationOf,sheet.companionOf,next].filter((link,i,all)=>link&&Number.isSafeInteger(link.page)&&
+ const links=[sheet.continuationOf,sheet.companionOf,sheet.continuedOn,next].filter((link,i,all)=>link&&Number.isSafeInteger(link.page)&&
   link.page!==page&&available.has(link.page)&&all.findIndex(x=>x?.page===link.page)===i);
  const jump=links.length?el('nav',{class:'sr-page-actions','aria-label':'Связанные страницы'},
   links.map(link=>A(url({...base,page:link.page}),cleanText(link.label,110)?link.label:'К странице '+link.page,'button sr-continuation-jump'))):null;
