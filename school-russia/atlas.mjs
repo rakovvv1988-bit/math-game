@@ -3,9 +3,8 @@ import {RUSSIAN_EXTRA} from './school-russia-russian-night-extra.mjs?v=20261221-
 import {WORLD_NIGHT} from './school-russia-world-night.mjs?v=20261221-night2';
 import {RUSSIAN_MORE} from './school-russia-russian-more.mjs?v=20261221-school6';
 import {WORLD_MORE} from './school-russia-world-more.mjs?v=20261221-school6';
-import {VERIFIED_SHEETS} from './verified-sheets.mjs?v=20261222-srp15';
-import {worldWorkbook2025DiaryPages} from './verified/school-world-workbook-2025-diary.mjs?v=20261222-srp15';
-const VERSION='20261222-srp15';
+import {SCHOOL_SHEET_INDEX,loadSchoolSheet} from './verified-sheet-lookup.mjs?v=20261222-srp15-perf1';
+const VERSION='20261222-srp15-perf1';
 export const SUBJECTS=Object.freeze({
  ru:{name:'Русский язык',icon:'Аа',caption:'Орфография, предложения и работа с текстом.'},
  world:{name:'Окружающий мир',icon:'✦',caption:'Природа, человек и жизнь общества.'}
@@ -521,12 +520,22 @@ if(typeof document!=='undefined'){
  const main=document.getElementById('sr-main');
  if(main)fetch(new URL('catalog.json?v='+VERSION,import.meta.url),{credentials:'same-origin'}).then(r=>{
   if(!r.ok)throw Error('catalog');return r.json();
- }).then(data=>{
+ }).then(async data=>{
   const c=normalizeCatalog(data);if(!c)throw Error('catalog format');
-  c.sheets=normalizeSheets(VERIFIED_SHEETS,c.volumes);
-  c.diarySheets=normalizeDiary(worldWorkbook2025DiaryPages,c.volumes);
+  c.sheets=SCHOOL_SHEET_INDEX;
   c.practice=normalizePractice([...RUSSIAN_NIGHT,...RUSSIAN_EXTRA,...RUSSIAN_MORE,...WORLD_NIGHT,...WORLD_MORE],c.volumes);
-  const params=new URLSearchParams(location.search);
-  display(main,pickRoute(params,c),c);
+  const route=pickRoute(new URLSearchParams(location.search),c);
+  if(route?.insert==='diary'){
+   const {worldWorkbook2025DiaryPages}=await import('./verified/school-world-workbook-2025-diary.mjs?v='+VERSION);
+   c.diarySheets=normalizeDiary(worldWorkbook2025DiaryPages,c.volumes);
+  }else if(route?.page!==null&&route?.volume){
+   const indexed=c.sheets.find(p=>p.volume===route.volume.id&&p.year===route.year&&p.isbn===route.isbn&&p.page===route.page);
+   if(indexed){
+    const [leaf]=normalizeSheets([await loadSchoolSheet(indexed,VERSION)],c.volumes);
+    if(!leaf)throw Error('sheet unavailable');
+    c.sheets=c.sheets.map(s=>s===indexed?leaf:s);
+   }
+  }
+  display(main,route,c);
  }).catch(()=>main.replaceChildren(home(),cover({title:'Материалы не загрузились',detail:'Обнови страницу или вернись в школьное демо.'}),A('school.html','Вернуться в школьное демо','button')));
 }
