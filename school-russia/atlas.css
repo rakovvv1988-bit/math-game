@@ -34,3 +34,10 @@ html[data-kubo-theme="child"] .sr-steps{background:#252943}
 .sr-page-grid{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}
 .sr-page-number{appearance:none;min-inline-size:44px;min-block-size:44px;padding:.3rem .6rem;border:1px solid var(--kb-border,#bac8d9);border-radius:.5rem;background:var(--kb-panel,#fff);color:var(--kb-ink,#182238);font:inherit;font-weight:700;cursor:pointer}
 .sr-page-number[aria-pressed="true"]{background:#244a86;color:#fff;border-color:#244a86}
+
+.sr-edition-nav{margin:1rem 0}.sr-edition-nav .sr-kicker{flex-basis:100%}.sr-page-index{margin-block:1rem}
+.sr-atlas a.sr-page-number{display:inline-grid;place-items:center;text-decoration:none}.sr-page-number[aria-current=page]{background:#244a86;color:#fff;border-color:#244a86}
+.sr-virtual-leaf :is(.study-surface,.study-diagram-cell){background-image:none}.sr-virtual-solutions{scroll-margin-block-start:1rem}.sr-notebook-exercise{scroll-margin-block-start:1rem}
+.sr-solution-steps{padding-inline-start:1.55rem}.sr-solution-steps li+li{margin-block-start:.35rem}.sr-answer{font-weight:680}.sr-practice-entry{margin-block:1rem}
+
+html[data-paper-grid] .sr-atlas .sr-virtual-leaf .study-surface{background-image:none}.sr-lesson-label{font-weight:760;color:var(--kb-accent,#345898);margin:.1rem 0}
