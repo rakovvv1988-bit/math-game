@@ -5,8 +5,9 @@ function table(e,headers,rows,aria){
   e('tbody',{},...rows.map(row=>e('tr',{},...row.map(cell=>e('td',{style:'height:1.55rem;padding:0.28rem;border:1px solid currentColor;overflow-wrap:anywhere'},cell||' '))))));
 }
 const checkFields=['Номер','Мой ответ','Ответ для сверки','Совпало?'];
-function checkGrid(e,example=false) { return table(e,checkFields,Array.from({length:example?2:10},(_,i)=>
-  [String(i+1),example?'Б':'',example?(i===0?'Б':'А'):'',example?(i===0?'+':'−'):'']),example?'Условный пример двух заполненных строк, не ключ к учебнику':'Таблица самопроверки'); }
+const sectionKey=['Б','Е','Г','В','В','А','Б','В','Б','В'];
+function checkGrid(e,reveal=false){return table(e,checkFields,sectionKey.map((letter,i)=>
+ [String(i+1),'',reveal?letter:'','']),reveal?'Ключ для сверки десяти заданий. Свои ответы и оценку внеси сам.':'Пустая таблица самопроверки');}
 function projectFollow(e){return table(e,['Что добавить после работы','Твои записи'],projectFields.map(x=>[x,'']),'Продолжение проекта, не отдельное задание');}
 const skyData=[
  {title:'Малая Медведица',label:'Полярная звезда',target:0,stars:[[175,23,4.0],[144,32,1.8],[116,43,2.1],[88,58,2.0],[82,79,1.8],[53,82,2.5],[54,59,3.1]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],labelAt:[112,15]},
@@ -46,11 +47,10 @@ export const worldWorkbook2025Part1Page13={
 };
 export const worldWorkbook2025Part1Page14={
  ...basic(14,'Проверим себя и оценим свои достижения',null,1,[{
-  number:1,unnumbered:true,displayNumber:'',sectionId:'self-check',prompt:'Выполни самопроверку из учебника по разделу «Как устроен мир». Внеси свой ответ, затем ответ из ключа и отметь совпадение.',items:[],
+  number:1,unnumbered:true,displayNumber:'',sectionId:'self-check',prompt:'Выполни задания 1–10 на страницах 32–36 учебника (часть 1) по разделу «Как устроен мир». Внеси свой ответ, затем ответ из ключа и отметь совпадение.',items:[],
   illustration:e=>checkGrid(e),workedIllustration:e=>checkGrid(e,true),
-  work:['Пример заполнения, не ключ к учебнику: Б и Б — ставим «+»; Б и А — ставим «−».','Подсчитай все плюсы: это число твоих верных ответов.'],steps:['Сначала не открывай ключ. После решения перепиши правильные буквы с «Страничек для самопроверки», затем сравни и поставь знаки.']
- }]),sections:[{id:'self-check',title:'Самопроверка',technicalNumbers:[1]}],partial:true,coverage:'partial-reference',
- coverageNote:'Тип страницы подтверждается каталогами; по выбранной ветке 2025 точный ключ и ссылочные страницы учебника не подтверждены. Таблица показана без ключа.'
+  work:['В таблице показаны только буквы для сверки. Графы «Мой ответ» и «Совпало?» заполняешь ты.'],steps:['Сравни свою букву с буквой в той же строке. Совпали — поставь «+», не совпали — «−».','Сосчитай плюсы: это число твоих верных ответов из десяти.']
+ }]),sections:[{id:'self-check',title:'Самопроверка',technicalNumbers:[1]}]
 };
 export const worldWorkbook2025Part1Page15=basic(15,'Звёздное небо — Великая книга Природы',6,1,[
  {number:1,prompt:'Петя называет созвездием фигуру из звёзд, а Инна — участок неба вместе со звёздами внутри его границ. Кто передал древнее представление, а кто современное? Объясни устно.',items:[],

@@ -1043,7 +1043,7 @@ export const VERIFIED_SHEETS=[
  {page:pageRuWorkbookPart2_2025_29,verification:{locatorYear:2025,tasksOnPage:[61,62]}},
  {page:pageRuWorkbookPart2_2025_30,verification:{locatorYear:2025,tasksOnPage:[63,64,65]}},
  {page:summaryRule(russianTextbook2025Part2Page31,51),verification:{locatorYear:2025,tasksOnPage:[51,52]}},
- {page:partialReference(summaryRule(russianTextbook2025Part2Page32,55),"Одна подсказка к № 53 («второй этаж») есть в современной версии, но для листа 2025 года не подтверждена."),verification:{locatorYear:2025,tasksOnPage:[53,54,55]}},
+ {page:partialReference(summaryRule(russianTextbook2025Part2Page32,55),"В № 53 показаны 13 сочетаний по выбранному источнику. В других выпусках список отличается."),verification:{locatorYear:2025,tasksOnPage:[53,54,55]}},
  {page:russianTextbook2025Part2Page33,verification:{locatorYear:2025,tasksOnPage:[56,57,58]}},
  {page:russianTextbook2025Part2Page34,verification:{locatorYear:2025,tasksOnPage:[59,60,61]}},
  {page:russianTextbook2025Part2Page35,verification:{locatorYear:2025,tasksOnPage:[62,63]}},

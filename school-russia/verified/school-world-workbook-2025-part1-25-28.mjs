@@ -21,29 +21,18 @@ function thermo(e,solved){
 }
 const solutes=[['Сахар','+'],['Глина','−'],['Пищевая сода','+'],['Крахмал','−']];
 const dissolve=(e,solved)=>table(e,['Вещество','Растворяется ли в воде?'],solutes.map(([s,v])=>[s,solved?v:'']),'Растворимость веществ в воде');
-const cross=[["СНЕЖИНКА",0,6,"h"],["ОБЛАКО",6,2,"v"],["ДОЖДЬ",5,2,"h"],["ТУМАН",1,2,"v"],["ТУЧА",0,3,"h"],["ПАР",3,2,"v"],["ЛЁД",5,0,"v"],["КАПЛЯ",2,0,"h"]];
-const riddles={
- 'СНЕЖИНКА':'Отдельный узорчатый кристаллик снега.',
- 'ОБЛАКО':'Белое или серое скопление мельчайших капелек в небе.',
- 'ДОЖДЬ':'Капли воды, падающие с неба.',
- 'ТУМАН':'Влажная дымка около земли: предметы вдали плохо видны.',
- 'ТУЧА':'Тёмное облако, из которого могут выпасть осадки.',
- 'ПАР':'Как называют воду в виде невидимого газа?',
- 'ЛЁД':'Во что превращается вода, когда замерзает?',
- 'КАПЛЯ':'Маленькая округлая порция воды, например на кончике листа.'
-};
-const readingOrder=[...cross].sort((a,b)=>a[2]-b[2]||a[1]-b[1]);
-const clueList=readingOrder.map(([w,x,y,d],i)=>(i+1)+' '+(d==='h'?'→':'↓')+' '+riddles[w]);
-const cells={};
-readingOrder.forEach(([w,x,y,d],i)=>{[...w].forEach((ch,j)=>{
- const X=x+(d==='h'?j:0),Y=y+(d==='v'?j:0);
- const old=cells[X+':'+Y]||{};cells[X+':'+Y]={ch,X,Y,at:j===0?i+1:old.at};
-});});
+const waterPuzzle=[
+ ['ПАР',2,[1]],
+ ['ЛЁД',2,[1]],
+ ['ДОЖДЬ',1,[2,4]],
+ ['ОБЛАКО',1,[1,4]],
+ ['КАПЛЯ',1,[0,2,4]],
+ ['СНЕЖИНКА',0,[0,3,6]],
+ ['ТУМАН',1,[1,4]],
+ ['ТУЧА',2,[2]]
+];
 function crossword(e,solved){
- return e('div',{role:'img','aria-label':solved?'Заполненный кроссворд о превращениях воды':'Восемь слов: стрелки в подсказках показывают направление',
-  style:'display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(8,auto);width:min(100%,22rem);margin:.5rem auto'},
-  ...Object.values(cells).map(({ch,X,Y,at})=>e('span',{style:'position:relative;display:grid;place-items:center;aspect-ratio:1;border:'+br+';grid-column:'+(X+1)+';grid-row:'+(Y+1)+';font-size:clamp(.65rem,3vw,1.05rem);font-weight:680;line-height:1.1'},
-  at?e('small',{style:'position:absolute;top:.05rem;left:.12rem;font-size:.57em;line-height:1;color:inherit'},String(at)):null,solved?ch:' ')));
+ return e('div',{role:'img','aria-label':solved?'Все восемь слов вписаны':'Восемь горизонтальных слов. Открытые буквы помогают их угадать.',style:'display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,21rem);margin:.5rem auto'},...waterPuzzle.flatMap(([word,offset,given],row)=>[...word].map((letter,i)=>e('span',{style:'display:grid;place-items:center;aspect-ratio:1;border:'+br+';grid-column:'+(offset+i+1)+';grid-row:'+(row+1)+';font-weight:'+(given.includes(i)?750:500)},solved||given.includes(i)?letter:' '))));
 }
 const states=[['Вода в реке, роса','Жидкое'],['Лёд, снег','Твёрдое'],['Водяной пар','Газообразное']];
 const stateTable=(e,solved)=>table(e,['Примеры','Состояние воды'],states.map(([ex,s])=>[solved?ex:'',solved?s:'']),'Три состояния воды');
@@ -97,14 +86,12 @@ export const worldWorkbook2025Part1Page25={
   steps:['Сахар и небольшая порция пищевой соды в воде образуют раствор.','Глина и крахмал в прохладной воде дают мутную взвесь, а не прозрачный раствор. Это не то же самое, что раствориться.'],
   illustration:e=>dissolve(e,false),workedIllustration:e=>dissolve(e,true)},
  {number:1,sectionId:'cycle',prompt:'Разгадай восемь слов кроссворда: они обозначают состояния и формы воды и явления с её участием.',
-  items:clueList,work:'Пар, лёд, дождь, облако, капля, снежинка, туман, туча.',
-  steps:['Ответ про газ — пар, про замёрзшую воду — лёд. Облако и туман состоят из маленьких капелек и/или ледяных кристалликов, а не из одного только пара.','Сверяй буквы на пересечениях слов по стрелкам у подсказок.'],
-  illustration:e=>crossword(e,false),workedIllustration:e=>crossword(e,true),
-  partial:true,coverage:'partial-reference',coverageNote:'Восемь отгадок сверены; сетка и подсказки даны в нашем оформлении, точные позиции печатной сетки не подтверждены.'}
+  items:['В каждой строке одно слово. Открытые буквы уже стоят на своих местах.'],work:'Пар, лёд, дождь, облако, капля, снежинка, туман, туча.',
+  steps:['Ответ про газ — пар, про замёрзшую воду — лёд. Облако и туман состоят из маленьких капелек и/или ледяных кристалликов, а не из одного только пара.','Каждое слово вписывай слева направо в отдельную строку. Проверь число клеток и совпадение с открытыми буквами.'],
+  illustration:e=>crossword(e,false),workedIllustration:e=>crossword(e,true)}
  ]),
  lessonLabel:'§ 10. Вода / § 11. '+cycle,
- sections:[{id:'water',title:'§ 10. Вода',technicalNumbers:[4,5]},{id:'cycle',title:'§ 11. '+cycle,technicalNumbers:[1]}],
- partial:true,coverage:'partial-reference',coverageNote:'Номера всех заданий сверены. У кроссворда собственная сетка с теми же восемью словами.'
+ sections:[{id:'water',title:'§ 10. Вода',technicalNumbers:[4,5]},{id:'cycle',title:'§ 11. '+cycle,technicalNumbers:[1]}]
 };
 export const worldWorkbook2025Part1Page26=phase(26,cycle,11,2,[
  {number:2,prompt:'Заполни таблицу о трёх состояниях воды. Можно заглянуть в учебник.',

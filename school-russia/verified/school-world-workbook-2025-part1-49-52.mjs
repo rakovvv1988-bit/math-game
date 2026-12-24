@@ -19,7 +19,7 @@ const tiles=[3,1,2,0,4];
 function rareAnimals(e,solved){
  return e('div',{},
  !solved?e('div',{style:grid3},...tiles.map(i=>{const [name,icon,desc]=rare[i];return e('div',{style:box},icon?e('span',{role:'img','aria-label':desc,style:'font-size:clamp(1.45rem,6vw,2.1rem)'},icon):svg(e,walrus,desc), e('div',{style:'font-size:.8em'},desc));})):null,
- e('div',{style:grid3},...rare.map(([name,icon,desc])=>e('div',{style:box},e('strong',{style:'font-size:.9em'},name),
+ e('div',{style:'display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem'},...rare.map(([name,icon,desc],i)=>e('div',{style:box+';grid-column:span '+(i<2?3:2)+';min-width:0;overflow-wrap:anywhere'},e('strong',{style:'font-size:.9em'},name),
  solved?(icon?e('div',{role:'img','aria-label':desc,style:'font-size:clamp(1.45rem,6vw,2.1rem)'},icon):svg(e,walrus,desc)):e('div',{style:'min-height:1.55rem'},'________')))));
 }
 const rules=[
@@ -70,13 +70,13 @@ export const worldWorkbook2025Part1Page49={
   steps:['Напиши свои названия. В устном рассказе объясни, что именно тебе интересно: привычка, внешность или роль в природе.'],
   illustration:e=>fields(e,2,'Мои любимые животные')},
  {number:2,prompt:'Разложи фотографии из приложения по окошкам с названиями животных Красной книги.',
-  items:['Серёжа и Надя могут свериться с учебником. Сначала разложи фотографии без клея, проверь и только потом наклей.'],
+  items:['Мама Серёжи и Нади предлагает проверить себя. Сначала разложи фотографии без клея, сравни их с учебником и только потом наклей.'],
   work:'У моржа два бивня, тигра узнают по полосам, беркута — по облику крупного орла, жука-красотела — по телу жука с блестящими надкрыльями, фламинго — по длинным ногам и розовому оперению.',
   steps:['Сопоставляй название с правильным животным, а не с порядком картинок в приложении.','Подписи в задании краткие. В списках охраны бывает указан не весь вид, а конкретный подвид или популяция.'],
   illustration:e=>rareAnimals(e,false),workedIllustration:e=>rareAnimals(e,true),
-  ...partial('Пять названий сверены по параллельной странице. Изображения условные; точный фотокомплект приложения 2025 не подтверждён.')}
+  coverage:'source-verified'}
  ]),
- ...partial('Подтверждены №1–2. Аппликация с собственными значками, не копия фотографий из приложения.')
+ coverage:'source-verified',coverageNote:'Оба задания и все пять подписей сверены с выбранной версией 2025 года. Вместо фотографий показаны наши рисунки.'
 };
 export const worldWorkbook2025Part1Page50=phase(50,animal,21,3,[
  {number:3,prompt:'Запиши четыре правила поведения по условным знакам.',

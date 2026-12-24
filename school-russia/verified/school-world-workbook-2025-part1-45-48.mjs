@@ -28,14 +28,15 @@ function icon(e,[label,s]){
  svg(e,'<rect width="140" height="106" rx="13" fill="#eff3ea"/>'+animalArt[label],label,140,106);
 }
 const arrow=e=>e('span',{'aria-hidden':'true',style:'text-align:center;align-self:center;font-weight:700'},'→');
-function strips(e,arr,solved,render){
+function strips(e,arr,solved,render,gaps=null,drawArrow=()=>true){
  return e('div',{style:'display:grid;gap:.45rem;max-width:680px'},...arr.map((row,i)=>e('div',{style:'display:grid;grid-template-columns:'+row.map(()=> 'minmax(0,1fr)').join(' .8rem ')+';gap:.17rem'},
- ...row.flatMap((cell,j)=>[...(j?[arrow(e)]:[]),e('div',{style:box+';font-size:.87em;min-height:1.55rem'},solved?render(cell):'______')]))));
+ ...row.flatMap((cell,j)=>[...(j?[solved||drawArrow(i)?arrow(e):e('span',{'aria-hidden':'true'},'')]:[]),e('div',{style:box+';font-size:.87em;min-height:1.55rem'},solved||(gaps&&!gaps(i,j))?render(cell):'______')]))));
 }
-const tokens=[chains[0][2],chains[1][1],chains[2][2],chains[1][0],chains[2][3],chains[0][0],chains[2][0],chains[0][1],chains[1][2],chains[2][1]];
+const missingChain=[2,1,1];
+const tokens=[chains[1][1],chains[2][1],chains[0][2]];
 function chainApp(e,solved){
  return e('div',{},!solved?e('div',{style:grid3},...tokens.map(row=>e('div',{style:box},icon(e,row),e('small',{},row[0])))):null,
- strips(e,chains,solved,cell=>e('div',{},icon(e,cell),e('div',{},cell[0]))));
+ strips(e,chains,solved,cell=>e('div',{},icon(e,cell),e('div',{},cell[0])),(i,j)=>j===missingChain[i]));
 }
 const chainExamples=[['Дуб (жёлуди)','Кабан','Волк'],['Сосна','Жук-короед','Дятел'],['Зерно','Мышь','Лиса']];
 const protectedPlants=[
@@ -90,9 +91,11 @@ function stageIcon(e,[label,s]){
  return e('span',{role:'img','aria-label':label,style:'display:inline-flex;flex-wrap:wrap;justify-content:center;line-height:1.2;font-size:'+(count===1?'1.55rem':label.startsWith('новорождённые')?'.8rem':'1rem')},...Array.from({length:count},()=>e('span',{'aria-hidden':'true'},s)));
 }
 function biologyStages(e,solved){
- return e('div',{style:'display:grid;gap:.56rem;max-width:680px'},...stages.map(([label,seq])=>e('div',{},
+ const card=slot=>e('div',{},stageIcon(e,slot),e('div',{},slot[0]));
+ const cutouts=[4,2,5,0,3,1].map(i=>stages[i][1][1]);
+ return e('div',{style:'display:grid;gap:.56rem;max-width:680px'},!solved?e('div',{},e('strong',{},'Карточки для пустых мест'),e('div',{style:grid3},...cutouts.map(slot=>e('div',{style:box},card(slot))))):null,...stages.map(([label,seq])=>e('div',{},
   e('strong',{},label),
-  strips(e,[seq],solved,slot=>e('div',{},stageIcon(e,slot),e('div',{},slot[0]))))));
+  strips(e,[seq],solved,card,(_row,j)=>j===1))));
 }
 export const worldWorkbook2025Part1Page45={
  ...phase(45,food,19,3,[
@@ -101,14 +104,14 @@ export const worldWorkbook2025Part1Page45={
   work:'Орехи → мышь → куница; капуста → слизень → жаба; зёрна пшеницы → мышь → змея → коршун.',
   steps:['Стрелка идёт от того, что съели, к тому, кто это съел. Например, мышь ест орехи, а куница может съесть мышь.','На каждой полосе сначала найди растение или его часть, затем животное, которое этим питается, и следующих хищников.','Для своей бумажной тетради проверь нарисованных животных: соседние издания могут показывать другие примеры.'],
   illustration:e=>chainApp(e,false),workedIllustration:e=>chainApp(e,true),
-  ...partial('Три цепи взяты из маркированного разбора 2025 года. В другом издании названы иные хищники, отдельный комплект вырезок не подтверждён.')},
+  coverageNote:'Сверено по материалам издания 2025 года; иллюстрации перерисованы.'},
  {number:4,prompt:'Составь три схемы цепей питания.',
   items:['а) Расставь: волк, дуб, кабан.','б) Расставь: сосна, дятел, жук-короед. Проведи стрелки.','в) Придумай и запиши собственную цепь питания.'],
   work:'а) Дуб → кабан → волк. б) Сосна → жук-короед → дятел. в) Например, зерно → мышь → лиса.',
   steps:['Кабан может питаться желудями дуба, а волк может добывать кабана. Короед использует ткани дерева, дятел питается насекомыми и их личинками.','Для собственного примера выбери связи, которые бывают в природе, и направь стрелки от пищи к едоку.'],
-  illustration:e=>strips(e,chainExamples,false,x=>x),workedIllustration:e=>strips(e,chainExamples,true,x=>x)}
+  illustration:e=>strips(e,chainExamples,false,x=>x,null,i=>i===0),workedIllustration:e=>strips(e,chainExamples,true,x=>x)}
  ]),
- ...partial('Задания №3–4 есть. Комплект вырезок не подтверждён, в аппликации свои карточки.')
+ coverageNote:'Сверено по материалам издания 2025 года; иллюстрации перерисованы.'
 };
 export const worldWorkbook2025Part1Page46=phase(46,food,19,5,[
  {number:5,prompt:'Рассмотри рисунки папы Серёжи и Нади: как растения и животные защищаются?',
@@ -132,12 +135,12 @@ export const worldWorkbook2025Part1Page47=phase(47,growing,20,1,[
 export const worldWorkbook2025Part1Page48={
  ...phase(48,growing,20,3,[
  {number:3,prompt:'Дострой аппликацию «Развитие животных»: вырежи иллюстрации и расположи стадии по порядку.',
-  items:['Для каждого животного покажи путь от яйца, икры или рождения до взрослого животного. Сначала разложи карточки без клея, а наклеивай только после проверки согласно указанию на своём листе.'],
+  items:['Для каждого животного покажи путь от яйца, икры или рождения до взрослого животного. Заполни пропущенную стадию в каждом ряду. На бумаге вырежи рисунки из приложения и наклей на подходящие места.'],
   work:'Бабочка: яйца → гусеница → куколка → бабочка. Рыба: икринки → мальки → рыба. Лягушка: икринки → головастики → лягушка. Ящерица: яйца → ящерки → ящерица. Утка: яйца → утята → утка. Лисица: новорождённые лисята → подросшие лисята → лисица.',
   steps:['Первая стадия у лисицы — родившиеся лисята, не яйцо в гнезде.','У лягушки головастик меняется при росте: появляются ноги, хвост укорачивается. У бабочки между стадией гусеницы и взрослой особью обязательно есть куколка.','Для ящерицы и утки маленькие детёныши уже похожи на взрослых.'],
   illustration:e=>biologyStages(e,false),workedIllustration:e=>biologyStages(e,true),
   ...partial('Шесть последовательностей сверены по параллельному описанию. Точные вырезки и указание о моменте наклеивания у тиража 2025 года не подтверждены.')}
  ]),
- ...partial('Задание №3 есть. Вырезки в модели заменены собственными рисунками и условными значками.')
+ ...partial('В №3 сверены шесть рядов развития и пропуски в них. В некоторых печатных версиях вверху листа также заканчивается №2б. В этой версии его можно найти на предыдущей странице.')
 };
 export const worldWorkbook2025Part1Pages45to48={45:worldWorkbook2025Part1Page45,46:worldWorkbook2025Part1Page46,47:worldWorkbook2025Part1Page47,48:worldWorkbook2025Part1Page48};
