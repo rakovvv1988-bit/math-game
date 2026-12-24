@@ -612,6 +612,11 @@ if(host){
    (fullyChecked?' Полностью сверено: '+fullyChecked+'.':' В этой части пока нет полностью сверенных страниц.'));
  const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы, которые ещё не подготовлены. Точка — есть правило. «Ч» — материал для чтения.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
+ // Use the ordinary printed textbook ISBN, not the advanced edition or workbook.
+ if(year===2024){
+  const isbn=/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2'][part-1];
+  host.append(e('p',{class:'portal-meta','data-edition-note':'2024'},'Учебник, 6-е стереотипное издание. ISBN части: '+isbn+'.'+(available.length?'':' Материалы этой части за 2024 год пока не добавлены.')));
+ }
  if(page){
   const leaf=leafData[[year,part,page].join('/')],ctx={year,part,page,lesson:leaf?.lesson};
   const within=e('nav',{class:'portal-actions','aria-label':'Соседние страницы'});
