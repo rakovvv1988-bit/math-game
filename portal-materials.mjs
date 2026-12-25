@@ -1,6 +1,6 @@
 const root=document.querySelector('#portal-materials-root');
 const data={
- math:{name:'Математика',author:'Петерсон',icon:'±',textbook:'textbook-peterson.html',workbook:'peterson/virtual-workbook.html'},
+ math:{name:'Математика',author:'Петерсон и Моро',icon:'±',textbook:'textbook-peterson.html',workbook:'peterson/virtual-workbook.html'},
  ru:{name:'Русский язык',author:'Канакина, Горецкий',icon:'Аа'},
  world:{name:'Окружающий мир',author:'Плешаков',icon:'✦'}
 };
@@ -17,9 +17,9 @@ if(active){
  document.title=active.name+' · Учебные материалы';
  const go=type=>active[type]??('shkola-rossii.html?'+new URLSearchParams({subject,book:type}));
  root.replaceChildren(a('materials.html','portal-secondary-link','← Все предметы'),
- E('p','portal-eyebrow','3 класс · '+active.author),E('h1','',active.name),
+ E('p','portal-eyebrow','3 класс · '+(subject==='math'?'Петерсон и Моро':active.author)),E('h1','',active.name),
  E('p','portal-lead','Выбери, по какому пособию занимаешься.'),
- E('div','portal-grid material-options',card(go('textbook'),'▤','Учебник','Открой нужную часть и страницу.','Открыть учебник'),card(go('workbook'),'▦','Рабочая тетрадь','Найди страницу и разбор задания.','Открыть тетрадь')));
+ E('div','portal-grid material-options',card(go('textbook'),'▤',subject==='math'?'Учебник · Петерсон':'Учебник','Открой нужную часть и страницу.','Открыть учебник'),card(go('workbook'),'▦',subject==='math'?'Рабочая тетрадь · Петерсон':'Рабочая тетрадь','Найди страницу и разбор задания.','Открыть тетрадь'),...(subject==='math'?[card('moro-catalog.html','▤','Моро · Школа России','Учебники и рабочие тетради 2025–2026. Каталог изданий; решения пока не добавлены.','Об изданиях')]:[])));
 }else{
  root.replaceChildren(E('p','portal-eyebrow','Учебные материалы · 3 класс'),E('h1','','Выбери предмет'),
  E('p','portal-lead','Затем выбери учебник или рабочую тетрадь.'),
