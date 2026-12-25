@@ -45,3 +45,15 @@ html[data-paper-ink=pen] .textbook-note p{font-family:var(--paper-writing-font);
 .steps{font-size:14px;padding-left:19px;margin:10px 0;color:var(--pt-blue,#46699b)}
 .checklabel,.checkeq{font-size:13px;font-weight:700;color:var(--pt-blue,#46699b)}
 [hidden]{display:none!important}.moro-virtual-leaf .leaf-group{padding-block:.52rem;border-block-end:1px solid var(--sheet-line,#cdd8ee);overflow-wrap:anywhere}.moro-virtual-leaf .leaf-group h4{margin:.4em 0}.moro-virtual-leaf .leaf-task-grid{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;align-items:center;margin:.45rem 0}.leaf-expression{min-width:0;font-size:1.04rem;line-height:1.5;overflow-wrap:anywhere}.leaf-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}.leaf-number{font-variant-numeric:tabular-nums;font-weight:700}.moro-choice{align-items:center}.moro-choice>span{min-width:5rem}.moro-catalog-card{min-width:0}.moro-catalog-card .portal-meta{overflow-wrap:anywhere}.moro-bibliography{margin-block:1.5rem}.moro-bibliography summary{cursor:pointer;font-weight:700}.textbook-note .calc{padding:.35rem 0;min-width:0}.textbook-note .calc+.calc{border-top:1px solid var(--pt-line,#bbc4d0);margin-top:.7rem}.colpair{max-width:100%}.papercol{font-size:clamp(18px,4vw,24px)}.textbook-note .papercol .colmarks{font:650 .72rem/1 system-ui,sans-serif;color:#90512b}html[data-kubo-theme=child] .textbook-note .papercol .colmarks{color:#ffd4aa}html[data-embed="1"] :is(.portal-header,.portal-footer,.portal-skip,.moro-bibliography,.moro-main>h1,.moro-main>p,#moro-catalog-controls,#moro-reader-status,#reader-title,.moro-reader>p,.moro-page-section){display:none!important}html[data-embed="1"] :is(.portal-shell,.moro-main,.moro-reader,#edition-main){padding:0!important;margin:0!important;max-width:none!important;min-height:0!important;width:100%!important;background:transparent!important}html[data-embed="1"] body{margin:0!important;background:transparent!important;min-height:0!important}
+/* A notebook keeps its dark ink and light paper in either portal theme. */
+.moro-virtual-leaf,#edition-root>.textbook-solutions,.peterson-page-picker{
+ --pt-ink:#15213a;--pt-muted:#465779;--pt-blue:#224fac;--pt-panel:#fff;--pt-inset:#eaf1fc;--pt-line:#aabbd9;--pt-accent:#254eb1;--pt-accent-ink:#fff;--pt-focus:#214cb0;color:var(--pt-ink)
+}
+.moro-virtual-leaf,#edition-root>.textbook-solutions{background:#fff}
+.moro-virtual-leaf :is(p,.portal-meta),#edition-root>.textbook-solutions :is(p,.portal-meta,.steps,.checklabel,.checkeq){color:#465779}
+#edition-root>.textbook-solutions :is(h3,h4,.papercol,.textbook-note){color:#15213a}
+#edition-root>.textbook-solutions .textbook-note{background:#eaf1fc}
+#edition-root>.textbook-solutions .papercol .colmarks{color:#90512b!important}
+#edition-root>.textbook-solutions .resultrow{color:#224fac}
+.peterson-page-picker a[data-state=unavailable]{color:#465779;background:#fff}
+.peterson-page-picker a[aria-current=page]{color:#fff;background:#244a86}
