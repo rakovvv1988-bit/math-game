@@ -19,9 +19,9 @@ if(active){
  root.replaceChildren(a('materials.html','portal-secondary-link','← Все предметы'),
  E('p','portal-eyebrow','3 класс · '+(subject==='math'?'Петерсон и Моро':active.author)),E('h1','',active.name),
  E('p','portal-lead','Выбери, по какому пособию занимаешься.'),
- E('div','portal-grid material-options',card(go('textbook'),'▤',subject==='math'?'Учебник · Петерсон':'Учебник','Открой нужную часть и страницу.','Открыть учебник'),card(go('workbook'),'▦',subject==='math'?'Рабочая тетрадь · Петерсон':'Рабочая тетрадь','Найди страницу и разбор задания.','Открыть тетрадь'),...(subject==='math'?[card('moro-catalog.html','▤','Моро · Школа России','Учебники и рабочие тетради 2025–2026. Каталог изданий; решения пока не добавлены.','Об изданиях')]:[])));
+ E('div','portal-grid material-options',card(go('textbook'),'▤',subject==='math'?'Учебник · Петерсон':'Учебник','Открой нужную часть и страницу.','Открыть учебник'),card(go('workbook'),'▦',subject==='math'?'Рабочая тетрадь · Петерсон':'Рабочая тетрадь','Найди страницу и разбор задания.','Открыть тетрадь'),...(subject==='math'?[card('moro-catalog.html','▤','Моро · Школа России','Учебники и рабочие тетради 2025–2026. Каталог изданий и отдельный справочный разбор.','Об изданиях')]:[])));
 }else{
  root.replaceChildren(E('p','portal-eyebrow','Учебные материалы · 3 класс'),E('h1','','Выбери предмет'),
  E('p','portal-lead','Затем выбери учебник или рабочую тетрадь.'),
- E('div','portal-grid',...Object.entries(data).map(([id,x])=>card('materials.html?subject='+id,x.icon,x.name,x.author,'Выбрать пособие'))));
+ E('div','portal-grid',...Object.entries(data).map(([id,x])=>card('materials.html?subject='+id,x.icon,x.name,x.author,'Выбрать пособие')),card('grade3-catalog.html?subject=reading','Л','Литературное чтение','Климанова · каталог изданий','Об изданиях'),card('grade3-catalog.html?subject=english','En','Английский язык','Spotlight · каталог изданий','Об изданиях')));
 }
