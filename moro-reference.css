@@ -59,3 +59,6 @@ html[data-paper-ink=pen] .textbook-note p{font-family:var(--paper-writing-font);
 .peterson-page-picker a[aria-current=page]{color:#fff;background:#244a86}
 
 .moro-page-section .peterson-page-picker a{grid-template-rows:auto auto;align-content:center;gap:.12rem;line-height:1.05}.moro-map-mark{display:block;font:600 .64rem/1 system-ui,sans-serif;opacity:.85}
+
+/* Written division: notebook-style aligned digits, separate divisor and quotient. */
+.moro-angle{display:flex;align-items:flex-start;width:max-content;max-width:100%;margin:.65rem 0;font:680 23px/1 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;color:#15213a}.moro-angle-left{display:grid}.moro-angle-row{display:grid;grid-template-columns:repeat(3,30px);text-align:center;align-items:center;height:31px;box-sizing:border-box}.moro-angle-line{border-bottom:2px solid currentColor}.moro-angle-right{display:grid;min-width:60px;border-left:2px solid currentColor;padding-inline:.35rem;text-align:center}.moro-angle-right span{display:grid;place-items:center;min-height:31px;box-sizing:border-box}.moro-angle-right span:first-child{border-bottom:2px solid currentColor}.moro-angle-right span:last-child{color:#224fac}
