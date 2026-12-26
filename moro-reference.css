@@ -57,3 +57,5 @@ html[data-paper-ink=pen] .textbook-note p{font-family:var(--paper-writing-font);
 #edition-root>.textbook-solutions .resultrow{color:#224fac}
 .peterson-page-picker a[data-state=unavailable]{color:#465779;background:#fff}
 .peterson-page-picker a[aria-current=page]{color:#fff;background:#244a86}
+
+.moro-page-section .peterson-page-picker a{grid-template-rows:auto auto;align-content:center;gap:.12rem;line-height:1.05}.moro-map-mark{display:block;font:600 .64rem/1 system-ui,sans-serif;opacity:.85}
