@@ -1,4 +1,4 @@
-import {mountWrittenProducts} from './written-products.mjs?v=20261227-cells3';
+import {mountWrittenProducts} from './written-products.mjs?v=20261227-cells4';
 import {workbookProductSet,workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261227-cells1';
 import {schoolWorkbookModel,schoolOriginalSetup,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261221-p1';
 import {createDeviceReader} from './device-reader.mjs?v=20261221-p1';

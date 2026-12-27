@@ -11,14 +11,18 @@ export function writtenProductsModel(labels,answers){
  if(typeof label!=='string'||label.length>60)throw 0;
  const m=pair.exec(label.trim());if(!m)throw 0;
  const a=Number(m[1].replace(/\s/gu,'')),b=Number(m[3].replace(/\s/gu,'')),op=operators[m[2]];
- const value=op==='*'?a*b:op==='+'?a+b:op==='-'?a-b:a/b;
- if(!Number.isSafeInteger(value)||value<0||value!==answers[i])throw 0;
+ const expected=answers[i], structured=op==='/'&&expected!==null&&typeof expected==='object'&&!Array.isArray(expected)&&Object.keys(expected).length===2&&Object.hasOwn(expected,'quotient')&&Object.hasOwn(expected,'remainder');
+ const remainder=op==='/'?a%b:undefined;
+ const value=op==='*'?a*b:op==='+'?a+b:op==='-'?a-b:Math.floor(a/b);
+ if(!Number.isSafeInteger(value)||value<0)throw 0;
+ if(structured){if(!Number.isSafeInteger(expected.quotient)||!Number.isSafeInteger(expected.remainder)||expected.quotient!==value||expected.remainder!==remainder||remainder<0||remainder>=b)throw 0}
+ else if(value!==expected||op==='/'&&remainder!==0)throw 0;
  let coreA=a,coreB=b,appendZeros=0,cancelZeros=0;
  if(op==='*'&&a&&b){while(coreA%10===0){coreA/=10;appendZeros++}while(coreB%10===0){coreB/=10;appendZeros++}}
- if(op==='/'&&a&&b){while(coreA%10===0&&coreB%10===0){coreA/=10;coreB/=10;cancelZeros++}}
+ if(op==='/'&&a&&b&&remainder===0){while(coreA%10===0&&coreB%10===0){coreA/=10;coreB/=10;cancelZeros++}}
  const plan=buildColumnPlan(op,coreA,coreB),coreValue=plan.result.value;
- if(coreValue*10**appendZeros!==value||op==='/'&&plan.result.remainder!==0)throw 0;
- return {a,b,op,value,coreA,coreB,appendZeros,cancelZeros,coreValue,plan}
+ if(coreValue*10**appendZeros!==value||op==='/'&&plan.result.remainder!==remainder)throw 0;
+ return {a,b,op,value,coreA,coreB,appendZeros,cancelZeros,coreValue,plan,...(structured?{quotient:value,remainder}:{} )}
  })}catch{return null}
 }
 const css=`
@@ -32,7 +36,7 @@ const css=`
 `;
 const make=(d,t,str,cl)=>{const x=d.createElement(t);if(str!=null)x.textContent=str;if(cl)x.className=cl;return x};
 const button=(d,t)=>{const b=make(d,'button',t);b.type='button';return b};
-export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false,sequence=false}={}){
+export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false,sequence=false,draft={},getDraft,onInput}={}){
  const models=writtenProductsModel(labels,answers);if(!models||!host?.ownerDocument)return false;
  const d=host.ownerDocument,root=make(d,'div',null,'wp-sheet');root.append(make(d,'style',css));const done=new Set,sections=[];
  models.forEach((m,idx)=>{
@@ -42,7 +46,13 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
  const switchMode=p=>{worked.hidden=p;own.hidden=!p;show.setAttribute('aria-pressed',String(!p));toggle.setAttribute('aria-pressed',String(p))};switchMode(!workedOnly&&initialMode==="practice");
  show.onclick=()=>{switchMode(false);if(typeof onView==="function")onView(idx)};toggle.onclick=()=>switchMode(true);
  const inputs=[],givens=new Map(m.plan.givens.map(c=>[c.id,c.digit])),required=new Map(m.plan.steps.flatMap(s=>s.cells.map(c=>[c.id,c.digit])));
- const field=(digit,label,td)=>{const input=make(d,'input');input.type='text';input.inputMode=digit===-1?'text':'numeric';input.maxLength=digit===10||digit===-1?2:1;input.autocomplete='off';input.setAttribute('aria-label',label);input.addEventListener('input',()=>{input.value=digit===-1?input.value.replace(/−/g,'-').replace(/[^0-9-]/g,'').slice(0,2):input.value.replace(/\D/gu,'').slice(0,input.maxLength);input.removeAttribute('aria-invalid')});td.append(input);inputs.push({input,digit})};
+ const field=(digit,label,td,cellId)=>{
+  const input=make(d,'input');input.type='text';input.inputMode=digit===-1?'text':'numeric';input.maxLength=digit===10||digit===-1?2:1;input.autocomplete='off';input.setAttribute('aria-label',label);
+  const clean=value=>typeof value==='string'?digit===-1?value.replace(/−/g,'-').replace(/[^0-9-]/g,'').slice(0,2):value.replace(/\D/gu,'').slice(0,input.maxLength):'';
+  try{const source=typeof getDraft==='function'?getDraft(idx,cellId):draft?.[idx]?.[cellId];input.value=clean(source)}catch{}
+  input.addEventListener('input',()=>{input.value=clean(input.value);input.removeAttribute('aria-invalid');try{if(typeof onInput==='function')onInput(idx,cellId,input.value)}catch{}});
+  td.append(input);inputs.push({input,digit})
+ };
  function grid(panel,editable){
  if(m.cancelZeros)panel.append(make(d,'p', 'Сокращаем одинаковые конечные нули ('+m.cancelZeros+'): '+fmt(m.a)+' : '+fmt(m.b)+' = '+fmt(m.coreA)+' : '+fmt(m.coreB)+'.','wp-note'));
  if(m.appendZeros)panel.append(make(d,'p',editable?'Сначала умножь числа без конечных нулей. Затем допиши нули обоих множителей.':'Сначала умножаем '+fmt(m.coreA)+' на '+fmt(m.coreB)+' без конечных нулей.','wp-note'));
@@ -57,18 +67,19 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
   if(!row.alsoQuotient&&row.role!=='division-head')td.style.border='0';
  }else if(row.ruleBefore)td.style.borderTop='2px solid #24415f'
  }
- if(v!==undefined&&editable)field(v,row.label+', разряд справа '+(m.plan.columns-col),td);else td.textContent=String(givens.get(k)??v??'');
+ if(v!==undefined&&editable)field(v,row.label+', разряд справа '+(m.plan.columns-col),td,k);else td.textContent=String(givens.get(k)??v??'');
  tr.append(td)}table.append(tr)}
  area.append(table);panel.append(area);
+ if(!editable&&m.op==='/'&&m.remainder!=null)panel.append(make(d,'p',fmt(m.a)+' : '+fmt(m.b)+' = '+fmt(m.value)+' (ост. '+fmt(m.remainder)+'). Проверка: '+fmt(m.b)+' × '+fmt(m.value)+' + '+fmt(m.remainder)+' = '+fmt(m.a)+'.','wp-note'));
  if(m.appendZeros){panel.append(make(d,'p',editable?'Полный ответ: запиши произведение и все конечные нули по клеткам.':'Приписываем нули множителей: '+m.appendZeros+'. Получаем '+fmt(m.value)+'.','wp-note'));
  const area2=make(d,'div',null,'wp-gridarea'),t=make(d,'table'),tr=make(d,'tr');t.setAttribute('aria-label','Полный ответ для '+prompt);
- Array.from(String(m.value),(s,i)=>{const td=make(d,'td');if(editable)field(Number(s),'Полный ответ, разряд справа '+(String(m.value).length-i),td);else td.textContent=s;tr.append(td)});t.append(tr);area2.append(t);panel.append(area2)}
+ Array.from(String(m.value),(s,i)=>{const td=make(d,'td');if(editable)field(Number(s),'Полный ответ, разряд справа '+(String(m.value).length-i),td,'full-result:'+i);else td.textContent=s;tr.append(td)});t.append(tr);area2.append(t);panel.append(area2)}
  }
  grid(worked,false);if(!workedOnly)grid(own,true);
  const detail=make(d,'details'),list=make(d,'ol');detail.append(make(d,'summary','Разбор по шагам'),list);for(const step of m.plan.steps)list.append(make(d,'li',step.explanation));worked.append(detail);
  const check=button(d,'Проверить клетки'),status=make(d,'p',null,'wp-status');status.setAttribute('aria-live','polite');if(!workedOnly)own.append(check,status);
  check.onclick=()=>{let first=null;for(const {input,digit} of inputs){const bad=input.value!==String(digit);input.setAttribute('aria-invalid',String(bad));if(bad&&!first)first=input}
- if(first){status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(sequence&&sections[idx+1])sections[idx+1].hidden=false;if(typeof onSolved==='function')onSolved(idx,m.value)}}};
+ if(first){status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(sequence&&sections[idx+1])sections[idx+1].hidden=false;if(typeof onSolved==='function')onSolved(idx,m.value,m.remainder==null?undefined:{quotient:m.value,remainder:m.remainder})}}};
  root.append(section)
  });host.replaceChildren(root);return true
 }

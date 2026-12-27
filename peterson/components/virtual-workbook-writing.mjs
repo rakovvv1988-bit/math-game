@@ -1,4 +1,4 @@
-import {mountWrittenProducts,writtenProductsModel} from './written-products.mjs?v=20261227-cells3';
+import {mountWrittenProducts,writtenProductsModel} from './written-products.mjs?v=20261227-cells4';
 import {schoolDivision} from './school-division.mjs?v=20261221-p1';
 import {isApproved} from './core.mjs?v=20261221-p1';
 import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261221-p1';
