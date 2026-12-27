@@ -204,6 +204,52 @@ export function workbookProductSet(card,lessonOnlyEntry=null){
  return {labels,answers};
 }
 
+
+/* Supplemental worked examples are only derived from explicit, independently
+   checked arithmetic fields. Generic prose, masked digits, remainders and
+   illustrations stay in their dedicated renderers. */
+function supplementalProducts(card){
+ const type=card.type??'',v=card.visualization??{},caption=[card.prompt_summary,card.topic].filter(x=>typeof x==='string').join(' ');
+ if(unsafe.test(caption)||/(?:устн\p{L}*|(?:не|без)\s+(?:\p{L}+\s+){0,3}столбиком)/iu.test(caption)||
+  ['geometry','drawing','open_response','conversion','comparison','column_digits','arithmetic_code','division_remainder','division_remainder_list'].includes(type)||
+  ['column_digits','remainders','triangle_fan','line_reflection','marked_segment'].includes(v.kind))return null;
+ const token='(?:0|[1-9]\\d{0,7}|[1-9]\\d{0,2}(?:[ \\u00a0\\u202f]\\d{3}){1,2})';
+ const binary=new RegExp('^\\s*('+token+')\\s*([+−\\-×·*:÷/])\\s*('+token+')(?:\\s*=\\s*('+token+'))?\\s*$','u');
+ const canonical=x=>x.replace(/\s/gu,'').replace(/[×·]/gu,'*').replace(/−/gu,'-').replace(/÷/gu,':');
+ const parse=(line,explicit)=>{
+  if(typeof line!=='string'||line.length>90||unsafe.test(line))return null;
+  const m=binary.exec(line);if(!m||(explicit&&m[4]===undefined))return null;
+  const label=m[1]+' '+m[2]+' '+m[3],number=x=>Number(x.replace(/\s/gu,''));
+  const a=number(m[1]),b=number(m[3]),op=m[2],
+   value=op==='+'?a+b:/[−-]/u.test(op)?a-b:/[×·*]/u.test(op)?a*b:b!==0?a/b:NaN;
+  if(!Number.isSafeInteger(value)||value<0||(m[4]!==undefined&&number(m[4])!==value))return null;
+  return {label,value,key:canonical(label)};
+ };
+ // A known native data shape explicitly lists the same complete products in
+ // both the structured visual and response labels, even if its prompt is short.
+ if(card.mode==null&&type==='column_multiplication'&&card.input?.kind==='list'&&v.kind==='equations'&&
+  Array.isArray(v.problems)&&Array.isArray(card.input.labels)&&Array.isArray(card.answer)&&
+  v.problems.length===card.input.labels.length&&card.answer.length===v.problems.length&&
+  v.problems.length>0&&v.problems.length<=MAX_EXAMPLES){
+  const parsed=v.problems.map(parseLine=>parse(parseLine,false)),labels=card.input.labels;
+  if(parsed.every((x,i)=>x&&/[×·*]/u.test(x.label)&&typeof labels[i]==='string'&&
+   canonical(labels[i])===x.key&&x.value===card.answer[i])&&writtenProductsModel(parsed.map(x=>x.label),card.answer))
+   return {labels:parsed.map(x=>x.label),answers:card.answer};
+ }
+ if(!['number','list'].includes(card.input?.kind)||!Array.isArray(card.steps))return null;
+ const candidates=[];
+ for(const step of card.steps){
+  // A separate verification is not another solution example. Do not split
+  // chained operations, prose or semicolon-separated checks into fragments.
+  if(typeof step?.explanation==='string'&&/^\s*(?:проверяем|проверка|проверь|для проверки)/iu.test(step.explanation))continue;
+  const x=parse(step?.action,true);
+  if(x&&!candidates.some(y=>y.key===x.key&&y.value===x.value))candidates.push(x);
+ }
+ if(!candidates.length||candidates.length>MAX_EXAMPLES)return null;
+ const labels=candidates.map(x=>x.label),answers=candidates.map(x=>x.value);
+ return writtenProductsModel(labels,answers)?{labels,answers}:null;
+}
+
 export function virtualWritingModel(card,lessonOnlyEntry=null){
  if(!cardScope(card)&&!validLessonReferenceCard(card,lessonOnlyEntry))return null;
  const products=workbookProductSet(card,lessonOnlyEntry);
@@ -214,7 +260,8 @@ export function virtualWritingModel(card,lessonOnlyEntry=null){
  const lines=writingLines(card).filter(line=>!school||keepSchoolNotebookLine(card,line)), angle=school?null:writingAngles(card),
   stacks=angle||school?[]:writingStacks(card);
  const blocks=angle||school||stacks.length?[]:notebookSources(card).map(arithmeticBlock).filter(Boolean);
- return lines.length||school||angle||stacks.length||blocks.length?{lines,school,angle,stacks,blocks}:null;
+ const stepProducts=!school&&!angle&&!stacks.length&&!blocks.length?supplementalProducts(card):null;
+ return lines.length||school||angle||stacks.length||blocks.length||stepProducts?{lines,school,angle,stacks,blocks,stepProducts}:null;
 }
 
 export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null}={}){
@@ -229,10 +276,13 @@ export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null
  if(model.products){const host=E('div',wrapper);if(mountWrittenProducts(host,model.products))return host;}
  if(model.mixed)return E('div',wrapper,renderMixedColumns(model.mixed,E));
  const angle=model.angle?lessonDiagram(model.angle,Number.MAX_SAFE_INTEGER,E):null;
- if(!model.school&&!angle&&!model.lines.length&&!model.stacks.length&&!model.blocks.length)return null;
+ const supplemental=model.stepProducts?E('div',{class:'vw-writing-stacks'}):null;
+ const mounted=supplemental&&mountWrittenProducts(supplemental,{...model.stepProducts,workedOnly:true});
+ if(!model.school&&!angle&&!model.lines.length&&!model.stacks.length&&!model.blocks.length&&!mounted)return null;
  return E('div',wrapper,
   model.school?renderSchoolWorkbook(model.school,E):null,
   angle?E('div',{class:'vw-writing-angles'},angle):null,
+  mounted?supplemental:null,
   model.stacks.length?E('div',{class:'vw-writing-stacks'},model.stacks.map(plan=>renderStack(plan,E))):null,
   model.blocks.length?E('div',{class:'vw-writing-stacks'},model.blocks.map(block=>E('pre',{class:'vw-writing-paper-block'},block))):null,
   model.lines.length?E('ol',{class:'vw-writing-lines'},model.lines.map(line=>E('li',{class:'vw-writing-line'},line))):null);

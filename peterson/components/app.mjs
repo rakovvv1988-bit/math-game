@@ -1,5 +1,5 @@
 import {mountWrittenProducts} from './written-products.mjs?v=20261227-cells5';
-import {workbookProductSet,workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261227-cells1';
+import {workbookProductSet,workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261227-notebook6';
 import {schoolWorkbookModel,schoolOriginalSetup,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261221-p1';
 import {createDeviceReader} from './device-reader.mjs?v=20261221-p1';
 import {verifiedVirtualCard,virtualWorkbookRows,virtualWorkbookUrl,referenceVirtualUrl,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';
@@ -396,7 +396,7 @@ async function lesson(){
    const mixed=workbookMixedColumns(c);
    if(mixed){mount(stage,h('Запись в тетради'),renderMixedColumns(mixed,E));return;}
    const written=virtualWritingModel(c);
-   if(written?.products||written?.stacks?.length){mount(stage,h('Запись в тетради'),renderVirtualWriting(c,{E,revealed:true}));return;}
+   if(written?.products||written?.stacks?.length||written?.stepProducts){mount(stage,h('Запись в тетради'),renderVirtualWriting(c,{E,revealed:true}));return;}
    const nr=c.notebook??{},not=typeof nr==='string'?nr:[nr.summary,...(nr.lines??[]).map(x=>typeof x==='string'?x:x?.text??'').filter(x=>!school||keepSchoolNotebookLine(c,x)),...(c.steps??[]).map((s,i)=>(i+1)+') '+operation(s)+'\n'+explanation(s)),nr.answer].filter(Boolean).join('\n\n');
    const figure=demo||school?null:clockPanel(c.visualization,true)??referenceGeometryPanel(c.visualization)??lessonDiagram(c.visualization,Number.MAX_SAFE_INTEGER,E);
    const divFirst=!demo&&isDivisionDiagram(c.visualization);
