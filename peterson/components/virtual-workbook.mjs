@@ -6,7 +6,7 @@ import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261221-p1';
-import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261227-notebook7';
+import {renderVirtualWriting,virtualWritingModel} from './virtual-workbook-writing.mjs?v=20261227-notebook7';
 import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
 import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261221-p1';
 
@@ -84,16 +84,21 @@ function item(card,part,page,reference=false,writingSlots=null){
  const topic=art?.topic??card.topic??'Разобрать задание';
  const summary=art?.prompt??card.prompt_summary??'Открой задание, чтобы прочитать условие и выполнить его.';
  const a=A('lesson.html?'+new URLSearchParams({mode:reference?REFERENCE_MODE:'2026',id,from:reference?'virtual-workbook-ref':'virtual-workbook'}),[
-  S('vp-task-top',S('vw-task-label',S('vp-letter',card.exercise),E('strong',{class:'vw-task-topic'},topic)),S('vp-open','Решить ',E('span',{'aria-hidden':'true'},'→'))),
+  S('vp-task-top',S('vw-task-label',S('vp-letter',card.exercise),E('strong',{class:'vw-task-topic'},topic)),S('vp-open','Решить самому ',E('span',{'aria-hidden':'true'},'→'))),
   S('vw-task-prompt',summary), visual, aside?S('vw-note vw-paper-note',aside):null,
   !writingSlots&&(!visual||card.type==='word_problem')?scratch():null
  ],'vp-task vw-item');
  a.setAttribute('aria-label','Задание '+card.exercise+'. '+topic);
  if(!writingSlots)return a;
- const blank=renderVirtualWriting(card,{E});
- if(!blank)return E('div',{class:'vw-worked-item'},a,P('Образец пока только в полном разборе задания.','vw-note'));
- const slot=E('div',{class:'vw-solution'},blank);
- writingSlots.push({card,slot});
+ // The sheet artwork above owns the original response fields. Never add a
+ // generic ruled area to every exercise merely because a solution exists.
+ const steps=Array.isArray(card.steps)?card.steps.flatMap(step=>{
+  const text=[step?.action,step?.explanation].filter(v=>typeof v==='string'&&v.trim());
+  return text.length?[text.join(' ')]:[];
+ }):[];
+ if(!steps.length&&!virtualWritingModel(card))return E('div',{class:'vw-worked-item'},a);
+ const slot=E('div',{class:'vw-solution',hidden:'',style:'display:none'});
+ writingSlots.push({card,slot,steps});
  return E('div',{class:'vw-worked-item'},a,slot);
 }
 const groupNumber=display=>display.replace(/[а-я*]+$/u,'');
@@ -204,11 +209,18 @@ async function render(){
   E('summary',{class:'vp-subtitle'},'Дополнительный ответ · № '+supplemental.number+' · '+supplemental.title),
   P('По предоставленному листу: страница '+supplemental.page+', урок '+supplemental.lesson+'. Год и часть на листе не указаны.','vp-disclosure'),
   ...supplemental.lines.map(line=>P(line,'vp-subtitle'))):null;
- const toggle=writingSlots?.length?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id},'Показать запись решения'):null;
+ const toggle=writingSlots?.length?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id},'Показать решение'):null;
  toggle?.addEventListener('click',()=>{
   const show=toggle.getAttribute('aria-pressed')!=='true';
-  for(const {card,slot} of writingSlots)slot.replaceChildren(renderVirtualWriting(card,{E,revealed:show}));
-  toggle.textContent=show?'Скрыть запись решения':'Показать запись решения';
+  for(const {card,slot,steps} of writingSlots){
+   if(show){
+    const sample=renderVirtualWriting(card,{E,revealed:true});
+    const details=steps.length?E('details',{},E('summary',{},'Разобрать подробнее'),E('ol',{},steps.map(line=>E('li',{},line)))):null;
+    slot.replaceChildren(...[sample,details].filter(Boolean));
+   }else slot.replaceChildren();
+   slot.hidden=!show;slot.style.display=show?'':'none';
+  }
+  toggle.textContent=show?'Скрыть решение':'Показать решение';
   toggle.setAttribute('aria-pressed',String(show));
  });
  main.replaceChildren(sheetNav(),
