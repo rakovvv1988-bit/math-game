@@ -8,7 +8,7 @@ import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261227-lesson-neutral';
 import {renderVirtualWriting,virtualWritingModel} from './virtual-workbook-writing.mjs?v=20261227-notebook7';
 import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
-import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261221-p1';
+import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261227-p33answer';
 
 const release='20261221-p1';
 const query=new URLSearchParams(location.search);
@@ -190,11 +190,12 @@ async function render(){
     E('div',{class:'vp-columns'+(cards.length===1?' vw-single':'')},cards.map(c=>item(c,part,page,reference,writingSlots))));
   }));
  const supplemental=reference&&part===2?providedSheetAnswer(page):null;
- const supplementalBlock=supplemental?E('details',{class:'vp-exercise'},
-  E('summary',{class:'vp-subtitle'},'Дополнительный ответ · № '+supplemental.number+' · '+supplemental.title),
+ const inlineSupplemental=!!supplemental&&page===33;
+ const supplementalBlock=supplemental?E('details',{class:'vp-exercise',...(inlineSupplemental?{id:'vw-supplemental-p33',hidden:'',style:'display:none'}:{})},
+  E('summary',{class:'vp-subtitle'},'Дополнительный ответ · № '+(inlineSupplemental?'1.':'')+supplemental.number+' · '+supplemental.title),
   P('По предоставленному листу: страница '+supplemental.page+', урок '+supplemental.lesson+'. Год и часть на листе не указаны.','vp-disclosure'),
   ...supplemental.lines.map(line=>P(line,'vp-subtitle'))):null;
- const toggle=writingSlots?.length?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id},'Показать решение'):null;
+ const toggle=(writingSlots?.length||inlineSupplemental)?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id+(inlineSupplemental?' vw-supplemental-p33':'')},'Показать решение'):null;
  toggle?.addEventListener('click',()=>{
   const show=toggle.getAttribute('aria-pressed')!=='true';
   for(const {card,slot,steps} of writingSlots){
@@ -205,6 +206,7 @@ async function render(){
    }else slot.replaceChildren();
    slot.hidden=!show;slot.style.display=show?'':'none';
   }
+  if(inlineSupplemental){supplementalBlock.hidden=!show;supplementalBlock.style.display=show?'':'none';supplementalBlock.open=show;}
   toggle.textContent=show?'Скрыть решение':'Показать решение';
   toggle.setAttribute('aria-pressed',String(show));
  });
