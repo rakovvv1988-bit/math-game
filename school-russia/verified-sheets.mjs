@@ -953,7 +953,7 @@ export const VERIFIED_SHEETS=[
  {page:russianTextbook2025Part2Page26,verification:{locatorYear:2025,tasksOnPage:[40,41,42]}},
  {page:summaryRule(russianTextbook2025Part1Page42,68),verification:{locatorYear:2025,tasksOnPage:[68,69,70]}},
  {page:russianTextbook2025Part1Page43,verification:{locatorYear:2025,tasksOnPage:[71,72]}},
- {page:partialReference(russianTextbook2025Part1Page44,"Один вариант ответа в № 74 различается в изданиях. Разбор показывает, как подобрать точную замену."),verification:{locatorYear:2025,tasksOnPage:[73,74,75]}},
+ {page:partialReference(russianTextbook2025Part1Page44,"В доступных источниках различается один вариант в скобках в № 74. Правильный выбор в обоих случаях — «знойное»."),verification:{locatorYear:2025,tasksOnPage:[73,74,75]}},
  {page:summaryRule(russianTextbook2025Part1Page45,76),verification:{locatorYear:2025,tasksOnPage:[76,77]}},
  {page:russianTextbook2025Part1Page46,verification:{locatorYear:2025,tasksOnPage:[78,79]}},
  {page:summaryRule(russianTextbook2025Part1Page47,80),verification:{locatorYear:2025,tasksOnPage:[80,81]}},

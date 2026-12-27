@@ -173,6 +173,18 @@ function multiplication(a,b){
  w.plan.steps=w.steps;return w.plan;
 }
 function division(a,b){
+ // With exact division we can discard matching final zeroes before using the angle.
+ // Keep the original operands for the exercise title, history, and result checks.
+ if(a>0 && a%b===0 && a%10===0 && b%10===0){
+  let x=a,y=b;
+  while(x%10===0 && y%10===0){x/=10;y/=10;}
+  const plan=division(x,y);
+  plan.id='/:'+a+':'+b; plan.operands=[a,b];
+  const note='Убираем одинаковое число нулей в конце обоих чисел: '+a+' : '+b+' = '+x+' : '+y+'. ';
+  plan.steps[0].prompt=note+plan.steps[0].prompt;
+  plan.steps[0].explanation=note+plan.steps[0].explanation;
+  return plan;
+ }
  const dividend=chars(a),v=Math.floor(a/b),remainder=a%b,left=dividend.length,columns=left+Math.max(String(v).length,String(b).length);
  const w=builder('/',a,b,{value:v,quotient:v,remainder},columns,{kind:'division-angle',dividerAt:left,quotientRow:'product-0'});
  w.row('division-head','division-head','Делимое и делитель');
