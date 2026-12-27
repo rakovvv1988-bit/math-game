@@ -1,0 +1,16 @@
+// Original explanatory drawings for worked solutions; never attached to the clean leaf.
+const guards={"19":[16,2151359936],"25":[16,3876673791],"32":[10,4151002359],"36":[9,3009937755],"99":[7,188938746]};
+const hash=t=>{let h=2166136261;for(const c of JSON.stringify([t.prompt,t.items,t.work]))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const tx=(x,y,t,size=15)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#24424c" text-anchor="middle" font-family="system-ui,sans-serif">'+t+'</text>';
+const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" stroke="#385967" fill="'+fill+'"/>';
+const g='#b8ddcf',b='#ccdfef',o='#f5cb92';
+export function workedPart1Diagram(t,{year,part,page,number,e}){
+ if(year!==2022||part!==1||!guards[page]||guards[page][0]!==number||!t||hash(t)!==guards[page][1])return null;
+ let body='',alt='';
+ if(page===19){alt='Пара ваз: 3 на 2, 3 на 2 и 2 на 2 возможных сочетаний.';body=tx(168,25,'Пары из разных ваз');[[3,2],[3,2],[2,2]].forEach(([cols,rs],i)=>{let cx=61+106*i;body+=tx(cx,52,['1 и 2','1 и 3','2 и 3'][i]);for(let k=0;k<cols*rs;k++)body+=rect(cx-cols*8+(k%cols)*16,66+Math.floor(k/cols)*16,13,13,[g,b,o][i]);body+=tx(cx,125,cols+' × '+rs+' = '+cols*rs)});body+=tx(168,156,'Каждая клетка — одна пара. Всего 16.',14)}
+ if(page===25){alt='Лишние 16 рыбок делим на две группы: восемь оставляем в первом аквариуме, восемь переносим во второй.';body=tx(168,24,'Разделим только лишние 16 рыбок');for(let i=0;i<16;i++){let x=40+(i%8)*15+(i>=8?134:0);body+='<ellipse cx="'+x+'" cy="67" rx="5" ry="3.8" fill="'+(i<8?'#477e72':'#a45f21')+'"/><path d="M'+(x+4)+' 67l5 -4v8z" fill="'+(i<8?'#477e72':'#a45f21')+'"/>'}body+=tx(92,100,'8 оставить')+tx(230,100,'8 перенести')+tx(168,144,'Теперь к равным частям добавили по 8.',14)}
+ if(page===32){alt='54 килограмма разделены на равные половины: Миша весит 27 кг; Саша и Таня вместе тоже 27 кг.';body=tx(168,28,'Общий вес: 54 кг')+rect(20,50,148,42,g)+rect(168,50,148,42,b)+tx(94,77,'Миша')+tx(242,77,'Саша + Таня')+tx(94,119,'27 кг')+tx(242,119,'27 кг')+tx(168,153,'Две равные части, а не три.')}
+ if(page===36){alt='У трёх поколений две связи: дедушка — отец папы, папа — отец внука. Папа сам приходится сыном дедушке.';body=tx(168,26,'Три человека, четыре роли');['Дедушка','Папа','Внук'].forEach((a,i)=>{let x=10+i*111;body+=rect(x,59,94,42,[g,o,b][i])+tx(x+47,86,a);if(i<2)body+=tx(x+102,86,'→')});body+=tx(168,130,'Папа одновременно сын и отец.')+tx(168,154,'Каждому достался один апельсин.',14)}
+ if(page===99){alt='Пункт г: израсходовали одну часть муки, осталось пять таких частей. Всего шесть равных частей по d кг.';body=tx(168,28,'г) Сколько муки было сначала?');for(let i=0;i<6;i++)body+=rect(15+i*51,52,49,39,i===0?o:g)+tx(40+i*51,78,'d');body+=tx(45,115,'Ушло',13)+tx(193,115,'Осталось 5 таких частей',14)+tx(168,152,'Было d + 5 · d = 6 · d кг.')}
+ if(!body)return null;return e('img',{src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="336" height="174" viewBox="0 0 336 174"><rect width="336" height="174" rx="14" fill="#fcf8ef"/>'+body+'</svg>'),alt,width:'336',height:'174',style:'display:block;max-width:100%;height:auto;margin:.65rem auto'});
+}

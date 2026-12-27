@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {workedPart1Diagram as art} from './textbook-peterson-part1-worked-diagrams.mjs';
+const cases=[[19,16],[25,16],[32,10],[36,9],[99,7]];
+for(const [page,number] of cases)test('specific worked illustration '+page+'/'+number,async()=>{const leaf=(await import('./textbook-peterson-'+page+'.mjs'))['page'+page];const t=leaf.tasks[number-leaf.first];const ctx={year:2022,part:1,page,number,e:(tag,attrs)=>({tag,...attrs})};const img=art(t,ctx);assert.equal(img.tag,'img');assert.match(img.src,/^data:image\/svg\+xml/);assert.ok(img.alt.length>30);assert.equal(art(t,{...ctx,year:2024}),null);assert.equal(art(t,{...ctx,part:2}),null);assert.equal(art({...t,work:[]},ctx),null);});

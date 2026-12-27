@@ -88,7 +88,7 @@ async function loadPlateRenderer(part,page){
   // one for the bus sheet or for a missing edition-specific illustration.
   if(![1,2,3].includes(part)||!Number.isInteger(page)||page<1||page>VIRTUAL_ROLLOUT_LIMIT[part]||part===2&&page===27)return null;
   try{
-   const {renderWorkbookIllustration:draw}=await import('./independent-plates-p'+part+'.mjs?v='+(part===2?'20261228-draw2':'20261228-draw1'));
+   const {renderWorkbookIllustration:draw}=await import('./independent-plates-p'+part+'.mjs?v='+(part===3?'20261228-draw1':'20261228-draw3'));
    if(typeof draw!=='function')return null;
    const pageKey=part+'-'+String(page).padStart(3,'0')+'-';
    return {supplementaryOnly:true,renderWorkbookIllustration(card,ctx){

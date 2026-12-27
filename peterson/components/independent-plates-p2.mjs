@@ -1,3 +1,4 @@
+import {renderWorkbookIllustration as drawSteps} from './independent-plates-p2-steps.mjs?v=20261228-steps1';
 import {renderWorkbookIllustration as drawVolume} from './independent-plates-p2-extra.mjs?v=20261228-volume1';
 // Independent time-teaching diagrams. These are not measurements of a printed sheet.
 const prefix='peterson-ref2025-workbook-2-';
@@ -56,7 +57,7 @@ export function renderWorkbookIllustration(card,{E,revealed=false}={}){
   if(!same(ans,expected)||!tuples.every(([s,t,n])=>prompt.includes(s)&&prompt.includes(t)&&(!n||prompt.includes('следующего дня'))))return null;
   parts=tuples.map(([s,t,n])=>interval(s,t,n,revealed));
  }else if(key==='045-1'&&same(ans,[7,35])&&same(v.terms,['09:30','17:05'])&&prompt.includes('17 ч 5 мин')&&prompt.includes('9 ч 30 мин'))parts=[compareDurations(revealed)];
- else return drawVolume(card,{E,revealed});
+ else return drawVolume(card,{E,revealed})??drawSteps(card,{E,revealed});
  const isClock=Object.hasOwn(clocks,key);
  return E('span',{'data-independent-time':key,style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,'+(isClock?'92px':'205px')+'),1fr));gap:7px;align-items:start;max-width:'+(isClock?'490':'620')+'px;margin:6px auto;'},...parts);
 }
