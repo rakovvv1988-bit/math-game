@@ -250,8 +250,35 @@ function supplementalProducts(card){
  return writtenProductsModel(labels,answers)?{labels,answers}:null;
 }
 
+function maskedNotebook(card){
+ const v=card.visualization,a=card.answer;
+ if(card.type!=='column_digits'||v?.kind!=='column_digits'||!['+','−','-'].includes(v.operator)||!Array.isArray(v.masks)||v.masks.length!==3||!Array.isArray(v.values)||v.values.length!==3||!Array.isArray(a))return null;
+ const missing=[],rows=[];
+ for(let i=0;i<3;i++){
+  const m=v.masks[i],n=v.values[i],s=String(n);
+  if(!Number.isSafeInteger(n)||n<0||typeof m!=='string'||!/^([0-9□]{1,12})$/u.test(m)||m.length!==s.length)return null;
+  for(let j=0;j<m.length;j++)if(m[j]==='□')missing.push(Number(s[j]));else if(m[j]!==s[j])return null;
+  rows.push({mask:m,digits:s});
+ }
+ if(!missing.length||missing.length!==a.length||!missing.every((n,i)=>n===a[i])||(v.operator==='+'?v.values[0]+v.values[1]:v.values[0]-v.values[1])!==v.values[2])return null;
+ return {rows,operator:v.operator,width:Math.max(...rows.map(r=>r.mask.length))};
+}
+function renderMaskedNotebook(m,E){
+ const board=E('div',{style:'display:inline-grid;grid-template-columns:1em repeat('+m.width+',minmax(1.05em,1.35em));line-height:1.55;text-align:center;font-variant-numeric:tabular-nums','aria-label':'Заполненный столбик'});
+ m.rows.forEach(({mask,digits},i)=>{
+  const rule=i===2?'border-top:2px solid currentColor;':'';
+  board.append(E('span',{style:rule},i===1?m.operator:''));
+  for(let j=0;j<m.width;j++){const k=j-m.width+mask.length;
+   board.append(E('span',{style:rule+(k<0?'':'box-shadow:inset 0 0 0 0.5px currentColor;')+(mask[k]==='□'?'font-weight:750;':'')},k>=0?digits[k]:''));
+  }
+ });
+ return board;
+}
+
 export function virtualWritingModel(card,lessonOnlyEntry=null){
  if(!cardScope(card)&&!validLessonReferenceCard(card,lessonOnlyEntry))return null;
+ const masked=maskedNotebook(card);
+ if(masked)return {masked,lines:[],stacks:[],blocks:[]};
  const products=workbookProductSet(card,lessonOnlyEntry);
  if(products)return {products,lines:[],stacks:[],blocks:[]};
  const mixed=workbookMixedColumns(card);
@@ -273,6 +300,7 @@ export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null
   return E('div',wrapper,E('div',{class:'vw-writing-empty','aria-hidden':'true'},
    E('span',{},''),E('span',{},''),E('span',{},'')));
  }
+ if(model.masked)return E('div',wrapper,renderMaskedNotebook(model.masked,E));
  if(model.products){const host=E('div',wrapper);if(mountWrittenProducts(host,model.products))return host;}
  if(model.mixed)return E('div',wrapper,renderMixedColumns(model.mixed,E));
  const angle=model.angle?lessonDiagram(model.angle,Number.MAX_SAFE_INTEGER,E):null;
