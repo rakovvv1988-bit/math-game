@@ -1,0 +1,19 @@
+name: Peterson illustrated workbook regression
+on:
+  push:
+    paths:
+      - 'peterson/**'
+      - '.github/workflows/peterson-p27-regression.yml'
+  pull_request:
+    paths:
+      - 'peterson/**'
+      - '.github/workflows/peterson-p27-regression.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test peterson/tests/p27-illustrated.test.mjs

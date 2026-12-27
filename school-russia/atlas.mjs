@@ -331,6 +331,33 @@ function volumeCount(c,v){
  return years.reduce((sum,[y,i])=>{const {cards,sheets}=contentFor(c,v,y,i);return sum+cards.length+sheets.reduce((n,s)=>n+s.tasks.length,0);},0);
 }
 function seriesLabel(y,isbn){return y===2026&&isbn?'ISBN '+isbn:'Издание '+y;}
+/* SRW native worksheet controls; template positions come from the supplied question artwork. */
+function srwPrepare(root){
+ if(!root)return root;
+ root.querySelectorAll('span[aria-label],td[aria-label],div[aria-label]').forEach(n=>{
+  const label=(n.getAttribute('aria-label')||'').trim();
+  if(n.children.length||n.textContent.trim()||!/^Место для (?:ответа|номера|подписи|записи|слова|числа|буквы)(?:[ .:№]|$)/iu.test(label))return;
+  const field=document.createElement('input');field.type='text';field.size=1;field.autocomplete='off';field.setAttribute('aria-label',label);
+  field.style.cssText='display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;text-align:center;background:transparent;border:0;padding:0';if(/номера|числа/.test(label))field.inputMode='numeric';
+  n.append(field);
+ });root.querySelectorAll('[data-srw-items] > li').forEach(li=>{
+  if(li.children.length||! /_{2,}/u.test(li.textContent))return;
+  const pieces=li.textContent.split(/(_{2,})/u);li.textContent='';
+  for(const token of pieces){if(!/^_{2,}$/u.test(token)){li.append(token);continue;}
+   const host=document.createElement('span'),field=document.createElement('input');host.style.cssText='display:inline-block;position:relative;vertical-align:baseline;max-width:100%';host.append(token);field.type='text';field.size=1;field.autocomplete='off';field.setAttribute('aria-label','Поле для записи, '+(li.parentElement?Array.from(li.parentElement.children).indexOf(li)+1:'')+' строка');field.style.cssText='position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--paper,#fff);border:0;border-bottom:1px solid currentColor;padding:0';host.append(field);li.append(host);
+  }
+ });return root;
+}
+function srwTools(i,solution,hasField){
+ const sec=document.createElement('div');sec.className='srw-tools';sec.innerHTML='<details><summary>Решить самому</summary>'+(hasField?'<p>Заполни поля прямо в задании.</p>':'<label>Мой черновик<textarea aria-label="Мой черновик" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit"></textarea></label>')+'</details><details data-srw-solution><summary>Подробный разбор</summary></details>';
+ const template=document.createElement('template');template.content.append(solution);sec.lastElementChild.append(template);return sec;
+}
+function srwButton(){
+ const b=document.createElement('button');b.type='button';b.className='button sr-control';b.textContent='Показать решение';b.setAttribute('aria-expanded','false');b.setAttribute('data-srw-all','');return b;
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-srw-all]');if(!b)return;const s=b.closest('[data-srw-page]');if(!s)return;const show=b.getAttribute('aria-expanded')!=='true';for(const d of s.querySelectorAll('[data-srw-solution]'))d.open=show;b.setAttribute('aria-expanded',String(show));b.textContent=show?'Скрыть решение':'Показать решение';});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('[data-srw-solution]'))return;const s=d.closest('[data-srw-page]'),b=s?.querySelector('[data-srw-all]');if(!b)return;const tpl=d.querySelector('template');if(d.open&&tpl){d.append(tpl.content.cloneNode(true));tpl.remove();}const all=[...s.querySelectorAll('[data-srw-solution]')].every(x=>x.open);b.setAttribute('aria-expanded',String(all));b.textContent=all?'Скрыть решение':'Показать решение';},true);
+
 function checkedSheet(sheet,base,available){
  const {year,isbn,page}=sheet;
  const diary=sheet.insert==='diary';
@@ -349,10 +376,12 @@ function checkedSheet(sheet,base,available){
   note.paragraphs?.length?(note.kind==='rule'?el('ol',{class:'sr-rule-points'},note.paragraphs.map(p=>el('li',{},p))):note.paragraphs.map(p=>P(p))):note.text?P(note.text):null,
   note.illustrationBeforeText!==true?note.illustration?.(el):null));
  const taskTitle=t=>t.unnumbered===true?null:'№ '+(t.displayNumber??t.number);
- const taskLine=(t,grouped)=>el('section',{class:'sr-exercise study-sheet-exercise'},
+ const srw=sheet.kind==='workbook'&&!diary;
+ const taskLine=(t,grouped)=>{const leaf=el('section',{class:'sr-exercise study-sheet-exercise'},
   taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),
-  t.items.length?el('ul',{},t.items.map(x=>el('li',{},x))):null,
+  t.items.length?el('ul',srw?{'data-srw-items':''}:{},t.items.map(x=>el('li',{},x))):null,
   t.illustrationIsRule===true&&t.illustration?el('aside',{class:'sr-reading-block sr-reading-rule','aria-label':'Правило внутри задания'},t.illustration(el)):t.illustration?.(el));
+  if(srw){srwPrepare(leaf); leaf.append(srwTools(t.number,taskSolution(t,grouped),!!leaf.querySelector("input")));}return leaf};
  const taskSolution=(t,grouped)=>el('section',{class:'sr-exercise sr-notebook-exercise',id:'sr-solution-'+sheet.tasks.indexOf(t),tabindex:'-1'},
   el(grouped?'h4':'h3',{},taskTitle(t)??'Разбор: '+t.prompt),t.workedIllustration?.(el),
   t.steps.length?el('ol',{class:'sr-solution-steps'},t.steps.map(x=>el('li',{},x))):null,
@@ -380,6 +409,7 @@ function checkedSheet(sheet,base,available){
  const jump=links.length?el('nav',{class:'sr-page-actions','aria-label':'Связанные страницы'},
   links.map(link=>A(url({...base,page:link.page}),cleanText(link.label,110)?link.label:'К странице '+link.page,'button sr-continuation-jump'))):null;
  if(sheet.readingOnly)return [book,jump];
+ if(srw){book.setAttribute('data-srw-page','');heading.after(srwButton());return [book,jump];}
  const index=el('nav',{class:'sr-mode','aria-label':'Номера разборов'},
   sheet.sections.flatMap(section=>section.tasks.map(t=>A('#sr-solution-'+sheet.tasks.indexOf(t),
    (section.title?section.title+': ':'')+(taskTitle(t)??'Разбор «'+t.prompt.split(/[.!?]/)[0]+'»'),'sr-source'))));
