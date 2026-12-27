@@ -1,0 +1,59 @@
+import {buildColumnPlan} from '../column-engine.mjs';
+const number=new Intl.NumberFormat('ru-RU'), fmt=n=>number.format(n);
+const token='(?:0|[1-9]\\d{0,7}|[1-9]\\d{0,2}(?:[ \\u00a0\\u202f]\\d{3}){1,2})';
+const pair=new RegExp('^('+token+')\\s*[×·*]\\s*('+token+')$','u');
+export function writtenProductsModel(labels,answers){
+ if(!Array.isArray(labels)||!Array.isArray(answers)||!labels.length||labels.length>12||answers.length!==labels.length)return null;
+ try{return labels.map((label,i)=>{
+ if(typeof label!=='string'||label.length>60)throw 0;
+ const m=pair.exec(label.trim());if(!m)throw 0;
+ const [a,b]=m.slice(1).map(s=>Number(s.replace(/\s/gu,''))),value=a*b;
+ if(!Number.isSafeInteger(value)||value!==answers[i])throw 0;
+ let coreA=a,coreB=b,appendZeros=0;
+ if(a&&b){while(coreA%10===0){coreA/=10;appendZeros++}while(coreB%10===0){coreB/=10;appendZeros++}}
+ const plan=buildColumnPlan('*',coreA,coreB),coreValue=plan.result.value;
+ if(coreValue*10**appendZeros!==value)throw 0;
+ return {a,b,value,coreA,coreB,appendZeros,coreValue,plan}
+ })}catch{return null}
+}
+const css=`
+.wp-sheet {box-sizing:border-box;min-width:0;background:#fffdf6;color:#172840;border:1px solid #cbc9be;border-radius:14px;padding:clamp(8px,2vw,18px);font:500 16px/1.45 system-ui,sans-serif;overflow-wrap:break-word}
+.wp-sheet * {box-sizing:border-box}.wp-sheet section+section{border-top:1px solid #d6d5ca;margin-top:1.25rem;padding-top:1.25rem}
+.wp-sheet h4{font-size:clamp(17px,4vw,22px);margin:0 0 .45rem;color:#172840}.wp-sheet p{color:#273a52;margin:.45rem 0}.wp-sheet button{border:1px solid #345f83;background:#fff;color:#16456a;border-radius:8px;min-height:44px;padding:6px 12px;font:600 15px system-ui;cursor:pointer;margin:4px 5px 4px 0}
+.wp-sheet button[aria-pressed=true]{background:#16456a;color:white}.wp-sheet [hidden]{display:none!important}.wp-sheet .wp-note{font-size:.91rem;color:#36516b}
+.wp-sheet .wp-gridarea{overflow-x:auto;max-width:100%;margin:7px 0}.wp-sheet table{width:max-content;border-collapse:collapse;font:600 clamp(17px,5vw,24px)/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#183c73;background:#fffcf4;margin:0}
+.wp-sheet td{padding:0;width:clamp(24px,6.6vw,35px);min-width:clamp(24px,6.6vw,35px);height:clamp(29px,7vw,37px);border:1px solid #b5c6cf;text-align:center;vertical-align:middle}
+.wp-sheet tr.wp-rule td{border-top:2px solid #24415f}.wp-sheet .wp-carry td,.wp-sheet .wp-carry input{font-size:.72em;color:#794019}.wp-sheet input{appearance:none;display:block;width:100%;max-width:100%;min-width:0;height:100%;padding:0;margin:0;border:0;border-radius:0;text-align:center;color:#164d7b;background:#e8f4ff;font:inherit}.wp-sheet input:focus{outline:2px solid #174b84;outline-offset:-2px}.wp-sheet input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #a53221}.wp-sheet .wp-status{font-weight:600;min-height:1.45em}.wp-sheet summary{cursor:pointer;min-height:40px;padding-top:8px;color:#16456a}.wp-sheet ol{padding-left:1.4em}
+`;
+const make=(d,t,str,cl)=>{const x=d.createElement(t);if(str!=null)x.textContent=str;if(cl)x.className=cl;return x};
+const button=(d,t)=>{const b=make(d,'button',t);b.type='button';return b};
+export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false}={}){
+ const models=writtenProductsModel(labels,answers);if(!models||!host?.ownerDocument)return false;
+ const d=host.ownerDocument,root=make(d,'div',null,'wp-sheet');root.append(make(d,'style',css));const done=new Set;
+ models.forEach((m,idx)=>{
+ const section=make(d,'section'),toggle=button(d,'Решить самому'),show=button(d,'Запись в тетради'),worked=make(d,'div'),own=make(d,'div');
+ const prompt=fmt(m.a)+' × '+fmt(m.b);section.append(make(d,'h4',prompt));if(workedOnly)section.append(worked);else section.append(show,toggle,worked,own);
+ const switchMode=p=>{worked.hidden=p;own.hidden=!p;show.setAttribute('aria-pressed',String(!p));toggle.setAttribute('aria-pressed',String(p))};switchMode(!workedOnly&&initialMode==="practice");
+ show.onclick=()=>{switchMode(false);if(typeof onView==="function")onView(idx)};toggle.onclick=()=>switchMode(true);
+ const inputs=[],givens=new Map(m.plan.givens.map(c=>[c.id,c.digit])),required=new Map(m.plan.steps.flatMap(s=>s.cells.map(c=>[c.id,c.digit])));
+ const field=(digit,label,td)=>{const input=make(d,'input');input.type='text';input.inputMode='numeric';input.maxLength=1;input.autocomplete='off';input.setAttribute('aria-label',label);input.addEventListener('input',()=>{input.value=input.value.replace(/\D/gu,'').slice(-1);input.removeAttribute('aria-invalid')});td.append(input);inputs.push({input,digit})};
+ function grid(panel,editable){
+ if(m.appendZeros)panel.append(make(d,'p',editable?'Сначала умножь числа без конечных нулей. Затем допиши нули обоих множителей.':'Сначала умножаем '+fmt(m.coreA)+' на '+fmt(m.coreB)+' без конечных нулей.','wp-note'));
+ const area=make(d,'div',null,'wp-gridarea'),table=make(d,'table');table.setAttribute('aria-label','Умножение столбиком: '+prompt);
+ for(const row of m.plan.rows){const tr=make(d,'tr',null,(row.ruleBefore?'wp-rule ':'')+(row.role==='carry'?'wp-carry':''));tr.append(make(d,'td',row.sign||''));for(let col=0;col<m.plan.columns;col++){
+ const k=row.id+':'+col,td=make(d,'td'),v=required.get(k);
+ if(v!==undefined&&editable)field(v,row.label+', разряд справа '+(m.plan.columns-col),td);else td.textContent=String(givens.get(k)??v??'');
+ tr.append(td)}table.append(tr)}
+ area.append(table);panel.append(area);
+ if(m.appendZeros){panel.append(make(d,'p',editable?'Полный ответ: запиши произведение и все конечные нули по клеткам.':'Приписываем нули множителей: '+m.appendZeros+'. Получаем '+fmt(m.value)+'.','wp-note'));
+ const area2=make(d,'div',null,'wp-gridarea'),t=make(d,'table'),tr=make(d,'tr');t.setAttribute('aria-label','Полный ответ для '+prompt);
+ Array.from(String(m.value),(s,i)=>{const td=make(d,'td');if(editable)field(Number(s),'Полный ответ, разряд справа '+(String(m.value).length-i),td);else td.textContent=s;tr.append(td)});t.append(tr);area2.append(t);panel.append(area2)}
+ }
+ grid(worked,false);if(!workedOnly)grid(own,true);
+ const detail=make(d,'details'),list=make(d,'ol');detail.append(make(d,'summary','Разбор по шагам'),list);for(const step of m.plan.steps)list.append(make(d,'li',step.explanation));worked.append(detail);
+ const check=button(d,'Проверить клетки'),status=make(d,'p',null,'wp-status');status.setAttribute('aria-live','polite');if(!workedOnly)own.append(check,status);
+ check.onclick=()=>{let first=null;for(const {input,digit} of inputs){const bad=input.value!==String(digit);input.setAttribute('aria-invalid',String(bad));if(bad&&!first)first=input}
+ if(first){status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(typeof onSolved==='function')onSolved(idx,m.value)}}};
+ root.append(section)
+ });host.replaceChildren(root);return true
+}

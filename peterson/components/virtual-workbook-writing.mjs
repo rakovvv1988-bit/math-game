@@ -1,3 +1,4 @@
+import {mountWrittenProducts,writtenProductsModel} from './written-products.mjs?v=20261227-cells1';
 import {schoolDivision} from './school-division.mjs?v=20261221-p1';
 import {isApproved} from './core.mjs?v=20261221-p1';
 import {divisionArchetype,lessonDiagram} from './archetypes.mjs?v=20261221-p1';
@@ -194,8 +195,19 @@ export function renderMixedColumns(model,E){
   E('p',{},'Слово: ',E('strong',{},model.word)));
 }
 
+export function workbookProductSet(card,lessonOnlyEntry=null){
+ if(!cardScope(card)&&!validLessonReferenceCard(card,lessonOnlyEntry))return null;
+ const prompt=card?.prompt_summary,labels=card?.input?.labels,answers=card?.answer;
+ if(card?.input?.kind!=='list'||typeof prompt!=='string'||unsafe.test(prompt)||/(?:устно|не столбиком|без столбика)/iu.test(prompt)||!writtenProductsModel(labels,answers))return null;
+ const norm=s=>s.replace(/\s/gu,'').replace(/[×·]/gu,'*'),text=norm(prompt);
+ if(!labels.every(l=>text.includes(norm(l))))return null;
+ return {labels,answers};
+}
+
 export function virtualWritingModel(card,lessonOnlyEntry=null){
  if(!cardScope(card)&&!validLessonReferenceCard(card,lessonOnlyEntry))return null;
+ const products=workbookProductSet(card,lessonOnlyEntry);
+ if(products)return {products,lines:[],stacks:[],blocks:[]};
  const mixed=workbookMixedColumns(card);
  if(mixed)return {mixed,lines:[],stacks:[],blocks:[]};
  const school=schoolWorkbookModel(card);
@@ -214,6 +226,7 @@ export function renderVirtualWriting(card,{revealed=false,E,lessonOnlyEntry=null
   return E('div',wrapper,E('div',{class:'vw-writing-empty','aria-hidden':'true'},
    E('span',{},''),E('span',{},''),E('span',{},'')));
  }
+ if(model.products){const host=E('div',wrapper);if(mountWrittenProducts(host,model.products))return host;}
  if(model.mixed)return E('div',wrapper,renderMixedColumns(model.mixed,E));
  const angle=model.angle?lessonDiagram(model.angle,Number.MAX_SAFE_INTEGER,E):null;
  if(!model.school&&!angle&&!model.lines.length&&!model.stacks.length&&!model.blocks.length)return null;
