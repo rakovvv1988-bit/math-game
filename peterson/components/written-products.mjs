@@ -1,19 +1,24 @@
 import {buildColumnPlan} from '../column-engine.mjs';
 const number=new Intl.NumberFormat('ru-RU'), fmt=n=>number.format(n);
 const token='(?:0|[1-9]\\d{0,7}|[1-9]\\d{0,2}(?:[ \\u00a0\\u202f]\\d{3}){1,2})';
-const pair=new RegExp('^('+token+')\\s*[×·*]\\s*('+token+')$','u');
+const pair=new RegExp('^('+token+')\\s*([+−\\-×·*:÷/])\\s*('+token+')$','u');
+const operators={'+':'+','−':'-','-':'-','×':'*','·':'*','*':'*',':':'/','÷':'/','/':'/'};
+const symbols={'+':'+','-':'−','*':'×','/':':'};
+const captions={'+':'Сложение столбиком','-':'Вычитание столбиком','*':'Умножение столбиком','/':'Деление уголком'};
 export function writtenProductsModel(labels,answers){
  if(!Array.isArray(labels)||!Array.isArray(answers)||!labels.length||labels.length>12||answers.length!==labels.length)return null;
  try{return labels.map((label,i)=>{
  if(typeof label!=='string'||label.length>60)throw 0;
  const m=pair.exec(label.trim());if(!m)throw 0;
- const [a,b]=m.slice(1).map(s=>Number(s.replace(/\s/gu,''))),value=a*b;
- if(!Number.isSafeInteger(value)||value!==answers[i])throw 0;
- let coreA=a,coreB=b,appendZeros=0;
- if(a&&b){while(coreA%10===0){coreA/=10;appendZeros++}while(coreB%10===0){coreB/=10;appendZeros++}}
- const plan=buildColumnPlan('*',coreA,coreB),coreValue=plan.result.value;
- if(coreValue*10**appendZeros!==value)throw 0;
- return {a,b,value,coreA,coreB,appendZeros,coreValue,plan}
+ const a=Number(m[1].replace(/\s/gu,'')),b=Number(m[3].replace(/\s/gu,'')),op=operators[m[2]];
+ const value=op==='*'?a*b:op==='+'?a+b:op==='-'?a-b:a/b;
+ if(!Number.isSafeInteger(value)||value<0||value!==answers[i])throw 0;
+ let coreA=a,coreB=b,appendZeros=0,cancelZeros=0;
+ if(op==='*'&&a&&b){while(coreA%10===0){coreA/=10;appendZeros++}while(coreB%10===0){coreB/=10;appendZeros++}}
+ if(op==='/'&&a&&b){while(coreA%10===0&&coreB%10===0){coreA/=10;coreB/=10;cancelZeros++}}
+ const plan=buildColumnPlan(op,coreA,coreB),coreValue=plan.result.value;
+ if(coreValue*10**appendZeros!==value||op==='/'&&plan.result.remainder!==0)throw 0;
+ return {a,b,op,value,coreA,coreB,appendZeros,cancelZeros,coreValue,plan}
  })}catch{return null}
 }
 const css=`
@@ -27,21 +32,31 @@ const css=`
 `;
 const make=(d,t,str,cl)=>{const x=d.createElement(t);if(str!=null)x.textContent=str;if(cl)x.className=cl;return x};
 const button=(d,t)=>{const b=make(d,'button',t);b.type='button';return b};
-export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false}={}){
+export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false,sequence=false}={}){
  const models=writtenProductsModel(labels,answers);if(!models||!host?.ownerDocument)return false;
- const d=host.ownerDocument,root=make(d,'div',null,'wp-sheet');root.append(make(d,'style',css));const done=new Set;
+ const d=host.ownerDocument,root=make(d,'div',null,'wp-sheet');root.append(make(d,'style',css));const done=new Set,sections=[];
  models.forEach((m,idx)=>{
  const section=make(d,'section'),toggle=button(d,'Решить самому'),show=button(d,'Запись в тетради'),worked=make(d,'div'),own=make(d,'div');
- const prompt=fmt(m.a)+' × '+fmt(m.b);section.append(make(d,'h4',prompt));if(workedOnly)section.append(worked);else section.append(show,toggle,worked,own);
+ sections[idx]=section;section.hidden=sequence&&!workedOnly&&initialMode==='practice'&&idx>0;
+ const prompt=fmt(m.a)+' '+symbols[m.op]+' '+fmt(m.b);section.append(make(d,'h4',prompt));if(workedOnly)section.append(worked);else section.append(show,toggle,worked,own);
  const switchMode=p=>{worked.hidden=p;own.hidden=!p;show.setAttribute('aria-pressed',String(!p));toggle.setAttribute('aria-pressed',String(p))};switchMode(!workedOnly&&initialMode==="practice");
  show.onclick=()=>{switchMode(false);if(typeof onView==="function")onView(idx)};toggle.onclick=()=>switchMode(true);
  const inputs=[],givens=new Map(m.plan.givens.map(c=>[c.id,c.digit])),required=new Map(m.plan.steps.flatMap(s=>s.cells.map(c=>[c.id,c.digit])));
- const field=(digit,label,td)=>{const input=make(d,'input');input.type='text';input.inputMode='numeric';input.maxLength=1;input.autocomplete='off';input.setAttribute('aria-label',label);input.addEventListener('input',()=>{input.value=input.value.replace(/\D/gu,'').slice(-1);input.removeAttribute('aria-invalid')});td.append(input);inputs.push({input,digit})};
+ const field=(digit,label,td)=>{const input=make(d,'input');input.type='text';input.inputMode=digit===-1?'text':'numeric';input.maxLength=digit===10||digit===-1?2:1;input.autocomplete='off';input.setAttribute('aria-label',label);input.addEventListener('input',()=>{input.value=digit===-1?input.value.replace(/−/g,'-').replace(/[^0-9-]/g,'').slice(0,2):input.value.replace(/\D/gu,'').slice(0,input.maxLength);input.removeAttribute('aria-invalid')});td.append(input);inputs.push({input,digit})};
  function grid(panel,editable){
+ if(m.cancelZeros)panel.append(make(d,'p', 'Сокращаем одинаковые конечные нули ('+m.cancelZeros+'): '+fmt(m.a)+' : '+fmt(m.b)+' = '+fmt(m.coreA)+' : '+fmt(m.coreB)+'.','wp-note'));
  if(m.appendZeros)panel.append(make(d,'p',editable?'Сначала умножь числа без конечных нулей. Затем допиши нули обоих множителей.':'Сначала умножаем '+fmt(m.coreA)+' на '+fmt(m.coreB)+' без конечных нулей.','wp-note'));
- const area=make(d,'div',null,'wp-gridarea'),table=make(d,'table');table.setAttribute('aria-label','Умножение столбиком: '+prompt);
- for(const row of m.plan.rows){const tr=make(d,'tr',null,(row.ruleBefore?'wp-rule ':'')+(row.role==='carry'?'wp-carry':''));tr.append(make(d,'td',row.sign||''));for(let col=0;col<m.plan.columns;col++){
+ const area=make(d,'div',null,'wp-gridarea'),table=make(d,'table');table.setAttribute('aria-label',captions[m.op]+': '+prompt);
+ for(const row of m.plan.rows){const tr=make(d,'tr',null,(row.ruleBefore?'wp-rule ':'')+(['borrow','carry'].includes(row.role)?'wp-carry':''));tr.append(make(d,'td',row.sign||''));for(let col=0;col<m.plan.columns;col++){
  const k=row.id+':'+col,td=make(d,'td'),v=required.get(k);
+ if(m.plan.layout.kind==='division-angle'){
+ const boundary=m.plan.layout.dividerAt;
+ if(col===boundary&&(row.role==='division-head'||row.alsoQuotient))td.style.borderLeft='2px solid #24415f';
+ if(col>=boundary){
+  td.style.borderTop=row.alsoQuotient?'2px solid #24415f':'1px solid #b5c6cf';
+  if(!row.alsoQuotient&&row.role!=='division-head')td.style.border='0';
+ }else if(row.ruleBefore)td.style.borderTop='2px solid #24415f'
+ }
  if(v!==undefined&&editable)field(v,row.label+', разряд справа '+(m.plan.columns-col),td);else td.textContent=String(givens.get(k)??v??'');
  tr.append(td)}table.append(tr)}
  area.append(table);panel.append(area);
@@ -53,7 +68,7 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
  const detail=make(d,'details'),list=make(d,'ol');detail.append(make(d,'summary','Разбор по шагам'),list);for(const step of m.plan.steps)list.append(make(d,'li',step.explanation));worked.append(detail);
  const check=button(d,'Проверить клетки'),status=make(d,'p',null,'wp-status');status.setAttribute('aria-live','polite');if(!workedOnly)own.append(check,status);
  check.onclick=()=>{let first=null;for(const {input,digit} of inputs){const bad=input.value!==String(digit);input.setAttribute('aria-invalid',String(bad));if(bad&&!first)first=input}
- if(first){status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(typeof onSolved==='function')onSolved(idx,m.value)}}};
+ if(first){status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(sequence&&sections[idx+1])sections[idx+1].hidden=false;if(typeof onSolved==='function')onSolved(idx,m.value)}}};
  root.append(section)
  });host.replaceChildren(root);return true
 }

@@ -214,9 +214,7 @@ async function render(){
  main.replaceChildren(sheetNav(),
   sheet(E('div',{class:'vw-illustrated-head'},title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,caption,combinedLabel),workbookMarginArt(allCards)),
   E('div',{class:'vp-intro'},P('Нажми прямо на задание, чтобы решить его.'),
-   P(reference?'Номер и условие сверь со своим экземпляром.':full?'Авторская рисованная версия, не скан. Все задания этого печатного листа сверены.':
-   'Авторская рисованная версия, не скан. Здесь только сверенные задания: полнота печатной страницы пока не подтверждена.','vp-disclosure'),
-   !reference&&part===1?P('Условия сверены с изданием 2026; независимая перепроверка решений ещё не завершена.','vp-disclosure'):null,
+   P((reference?'Справочная версия 2025. ':'')+'На листе '+allCards.length+' заданий.','vp-disclosure'),
    !reference&&part===2&&fullHint[page]?P(fullHint[page],'vp-disclosure'):null,toggle),
   contents,
   supplementalBlock,
