@@ -73,21 +73,47 @@ function paperVisual(card,art){
  if(isMathLabels(labels)&&['conversion','place_value','calculation'].includes(card.type))return rowsOf(labels.map(x=>x.endsWith('=')?x+' □':x));
  return null;
 }
-function item(card,part,page,reference=false,writingSlots=null){
+// Load only the relevant folio. A missing optional plate must not disable the book.
+const illustratedUnits=new Map([
+ [25,'25-26'],[26,'25-26'],[28,'28-30'],[29,'28-30'],[30,'28-30'],
+ [31,'31-33'],[32,'31-33'],[33,'31-33']
+]);
+async function loadPlateRenderer(part,page){
+ const unit=part===2&&illustratedUnits.get(page);
+ if(!unit)return null;
+ try{return await import('./illustrated-p'+unit+'.mjs?v=20261227-paper-leaves1')}catch{return null}
+}
+function workbookPlate(renderer,card,revealed){
+ if(typeof renderer!=='function')return null;
+ try{
+  const node=renderer(card,{E,revealed});
+  if(!(node instanceof Element)||node.matches('a,button,input,textarea,select,iframe')||
+      node.querySelector('a,button,input,textarea,select,iframe'))return null;
+  return E('div',{class:'vw-workbook-plate'+(revealed?' vw-plate-worked':'')},node);
+ }catch{return null}
+}
+function item(card,part,page,reference=false,writingSlots=null,plateRenderer=null){
  const id=card.id, art=reference?null:exerciseArt(id), fallback=reference?null:tasksOnPaper(card);
  const codeProblems=reference&&id==='peterson-ref2025-workbook-2-029-4'&&card.visualization?.kind==='equations'
   ?card.visualization.problems:null;
  const cleanCode=Array.isArray(codeProblems)&&codeProblems.length===4&&
   codeProblems.every((line,i)=>typeof line==='string'&&line.startsWith('ТРМИ'[i]+':')&&/^[ТРМИ]:[\d\s×+:−]+$/.test(line));
- const visual=reference?(cleanCode?rowsOf(codeProblems):null):paperVisual(card,art);
+ const plate=workbookPlate(plateRenderer?.renderWorkbookIllustration,card,false);
+ const plateHolder=plate?E('span',{class:'vw-plate-holder',style:'display:block;min-width:0'},plate):null;
+ const field=workbookPlate(plateRenderer?.renderWorkbookAnswerField,card,false);
+ const fieldHolder=field?E('div',{class:'vw-source-grid',style:'--field-cols:'+(id==='peterson-workbook-2-025-2-3'?19:22)},field):null;
+ const ownFormula=id==='peterson-ref2025-workbook-2-033-1-3'&&card.visualization?.kind==='equations'&&Array.isArray(card.visualization.problems)&&card.visualization.problems.length===1&&card.visualization.problems.every(v=>typeof v==='string'&&/^[\d\s×+:()−]+$/u.test(v));
+ const visual=reference?(cleanCode?rowsOf(codeProblems):ownFormula?rowsOf(card.visualization.problems):null):paperVisual(card,art);
+ const diagram=page<=26?(plateHolder??visual):page>=31?(id==='peterson-ref2025-workbook-2-033-1-3'?[visual,plateHolder]:(plateHolder??visual)):[visual,plateHolder];
+ const workArea=fieldHolder?E('div',{class:id==='peterson-workbook-2-025-2-3'?'vw-field-pair vw-field-beside':'vw-field-pair'},diagram,fieldHolder):diagram;
  const aside=art?.aside??fallback;
  const topic=art?.topic??card.topic??'Разобрать задание';
  const summary=art?.prompt??card.prompt_summary??'Открой задание, чтобы прочитать условие и выполнить его.';
  const a=A('lesson.html?'+new URLSearchParams({mode:reference?REFERENCE_MODE:'2026',id,from:reference?'virtual-workbook-ref':'virtual-workbook'}),[
   S('vp-task-top',S('vw-task-label',S('vp-letter',card.exercise),E('strong',{class:'vw-task-topic'},topic)),S('vp-open','Решить самому ',E('span',{'aria-hidden':'true'},'→'))),
-  S('vw-task-prompt',summary), visual, aside?S('vw-note vw-paper-note',aside):null,
+  S('vw-task-prompt',summary), workArea, aside?S('vw-note vw-paper-note',aside):null,
   !writingSlots&&(!visual||card.type==='word_problem')?scratch():null
- ],'vp-task vw-item');
+ ],plate||field?'vp-task vw-item vw-illustrated-item':'vp-task vw-item');
  a.setAttribute('aria-label','Задание '+card.exercise+'. '+topic);
  if(!writingSlots)return a;
  // The sheet artwork above owns the original response fields. Never add a
@@ -96,9 +122,9 @@ function item(card,part,page,reference=false,writingSlots=null){
   const text=[step?.action,step?.explanation].filter(v=>typeof v==='string'&&v.trim());
   return text.length?[text.join(' ')]:[];
  }):[];
- if(!steps.length&&!virtualWritingModel(card))return E('div',{class:'vw-worked-item'},a);
+ if(!field&&!plateHolder&&!steps.length&&!virtualWritingModel(card))return E('div',{class:'vw-worked-item'},a);
  const slot=E('div',{class:'vw-solution',hidden:'',style:'display:none'});
- writingSlots.push({card,slot,steps});
+ writingSlots.push({card,slot,steps,fieldHolder,field,plateHolder,plate});
  return E('div',{class:'vw-worked-item'},a,slot);
 }
 const groupNumber=display=>display.replace(/[а-я*]+$/u,'');
@@ -179,6 +205,7 @@ async function render(){
    neighbors());
   return;
  }
+ const plateRenderer=await loadPlateRenderer(part,page);
  const groups=new Map();
  for(const row of accepted){const n=groupNumber(String(row.exercise));if(!groups.has(n))groups.set(n,[]);groups.get(n).push(byPath.get(row.path));}
  const writingSlots=[], id='vw-sheet-task-body';
@@ -187,8 +214,9 @@ async function render(){
    const label='vw-heading-'+(i+1);
    return E('section',{class:'vp-exercise','aria-labelledby':label},
     E('h2',{id:label,class:cards.length===1?'vw-sr-only':null},'Задание ',S('vp-number',g+(String(cards[0].exercise).endsWith('*')?'*':''))),
-    E('div',{class:'vp-columns'+(cards.length===1?' vw-single':'')},cards.map(c=>item(c,part,page,reference,writingSlots))));
+    E('div',{class:'vp-columns'+(cards.length===1?' vw-single':'')},cards.map(c=>item(c,part,page,reference,writingSlots,plateRenderer))));
   }));
+ if(contents.querySelector('.vw-illustrated-item'))contents.classList.add('vw-illustrated-folio');
  const supplemental=reference&&part===2?providedSheetAnswer(page):null;
  const inlineSupplemental=!!supplemental&&page===33;
  const supplementalBlock=supplemental?E('details',{class:'vp-exercise',...(inlineSupplemental?{id:'vw-supplemental-p33'}:{})},
@@ -198,7 +226,9 @@ async function render(){
  const toggle=(writingSlots?.length||inlineSupplemental)?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id+(inlineSupplemental?' vw-supplemental-p33':'')},'Показать решение'):null;
  toggle?.addEventListener('click',()=>{
   const show=toggle.getAttribute('aria-pressed')!=='true';
-  for(const {card,slot,steps} of writingSlots){
+  for(const {card,slot,steps,fieldHolder,field,plateHolder,plate} of writingSlots){
+   if(plateHolder)plateHolder.replaceChildren(show?(workbookPlate(plateRenderer?.renderWorkbookIllustration,card,true)??plate):plate);
+   if(fieldHolder)fieldHolder.replaceChildren(show?(workbookPlate(plateRenderer?.renderWorkbookAnswerField,card,true)??field):field);
    if(show){
     const sample=renderVirtualWriting(card,{E,revealed:true});
     const details=steps.length?E('details',{},E('summary',{},'Разобрать подробнее'),E('ol',{},steps.map(line=>E('li',{},line)))):null;

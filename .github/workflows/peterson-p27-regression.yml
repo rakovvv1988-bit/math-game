@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test peterson/tests/p27-illustrated.test.mjs
+      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs
