@@ -74,3 +74,19 @@ html[data-paper-ink=pen] .textbook-note p{font-family:var(--paper-writing-font);
 .moro-fraction-square>.moro-fraction-filled,.moro-fraction-bar>.moro-fraction-filled{background:#b3cdfb;color:#15213a}.moro-fraction-caption{font-size:.85rem;font-weight:650}.moro-fraction-diagram{margin:.65rem 0}
 
 .moro-angle-wide .moro-angle-row{grid-template-columns:repeat(4,30px)}
+
+/* Shared presentation for existing reference leaves only; p15 and all content/status are unchanged. */
+.moro-virtual-leaf:not(.ml15){--leaf-paper:#fffaf0;--leaf-ink:#25382f;--leaf-muted:#495b51;--leaf-accent:#275e53;--leaf-heading:#183d37;--leaf-rule:#d7ddcb;--leaf-note-bg:#f3eee1;--leaf-space:clamp(.65rem,1.8vw,1.05rem);--leaf-inset:clamp(16px,4vw,48px);background:var(--leaf-paper);color:var(--leaf-ink);width:100%;max-width:900px;margin-inline:auto;padding:var(--leaf-inset);border:1px solid var(--leaf-rule);border-radius:1.2rem;box-shadow:0 10px 24px #152b1d12;line-height:1.55;min-width:0;box-sizing:border-box}
+.moro-virtual-leaf:not(.ml15) *{box-sizing:border-box;min-width:0}
+.moro-virtual-leaf:not(.ml15) .study-sheet-heading{padding-block-end:var(--leaf-space);border-block-end:3px solid var(--leaf-accent)}
+.moro-virtual-leaf:not(.ml15) .study-sheet-heading::before{display:none;content:none}
+.moro-virtual-leaf:not(.ml15) .study-sheet-heading h3{margin:.35em 0;font-size:clamp(1.45rem,4vw,2.4rem);line-height:1.16;color:var(--leaf-heading);overflow-wrap:anywhere}
+.moro-virtual-leaf:not(.ml15) :is(.portal-eyebrow,.portal-meta,p){color:var(--leaf-muted);overflow-wrap:anywhere}
+.moro-virtual-leaf:not(.ml15) .portal-eyebrow{font-size:.75rem;letter-spacing:.08em;font-weight:750}
+.moro-virtual-leaf:not(.ml15) .leaf-note{border:1px solid var(--leaf-rule);border-radius:.65rem;background:var(--leaf-note-bg);padding:.55rem .75rem;margin:.75rem 0}
+.moro-virtual-leaf:not(.ml15) .leaf-group{padding-block:var(--leaf-space);border-color:var(--leaf-rule)}
+.moro-virtual-leaf:not(.ml15) .leaf-group .leaf-group-title{border-inline-start:3px solid var(--leaf-accent);padding-inline-start:.6rem;line-height:1.35;color:var(--leaf-accent);font-size:clamp(1rem,2vw,1.12rem);margin:0 0 .45rem}
+.moro-virtual-leaf:not(.ml15) .leaf-task-grid{gap:.5rem clamp(.8rem,2vw,1.4rem);width:100%;max-width:100%;align-items:flex-start}
+.moro-virtual-leaf:not(.ml15) .leaf-expression{font-variant-numeric:tabular-nums;line-height:1.6;border:1px solid var(--leaf-rule);border-radius:.35rem;background:#fff;color:var(--leaf-ink);padding:.18rem .55rem;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.moro-virtual-leaf:not(.ml15) .leaf-footer{gap:.5rem 1rem;flex-wrap:wrap;border-block-start:1px solid var(--leaf-rule);padding-block-start:var(--leaf-space)}
+.moro-virtual-leaf:not(.ml15) .leaf-number{color:var(--leaf-accent);font-size:1.2rem;margin-inline-start:auto}

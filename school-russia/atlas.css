@@ -46,3 +46,12 @@ html[data-paper-grid] .sr-atlas .sr-virtual-leaf .study-surface{background-image
 .sr-continuation-jump{justify-self:start;max-inline-size:100%;white-space:normal;text-align:center}
 .sr-rule-points{display:grid;gap:.45rem;margin:.1rem 0;padding-inline-start:1.55rem}.sr-rule-points li{padding-inline-start:.15rem;overflow-wrap:anywhere}
 .sr-page-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}.sr-page-picker>summary{cursor:pointer;min-block-size:44px;display:list-item;padding:.6rem 0}.sr-page-index .sr-page-unavailable{display:inline-grid;place-items:center;background:transparent;color:var(--kb-muted,var(--kb-ink,#526179));border-style:dashed;cursor:default;font-weight:500}.sr-page-unavailable[aria-current=page]{outline:2px solid currentColor}.sr-atlas a.sr-page-partial{grid-auto-flow:column;justify-content:center;align-items:center;gap:.2rem;border-style:double}.sr-index-legend{display:flex;flex-wrap:wrap;gap:.3rem}.sr-page-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+
+/* Virtual leaf: same paper hierarchy as the Moro benchmark, not an edition or verification marker. */
+.sr-atlas .sr-virtual-leaf{--leaf-ink:#25382f;--leaf-heading:#183d37;--leaf-line:#d7ddcb;--leaf-paper:#fffaf0;--leaf-card:#fffdf7;--leaf-rule:#eaf3e8;background:var(--leaf-paper);color:var(--leaf-ink);padding:clamp(1rem,3.8vw,2.4rem);border:1px solid var(--leaf-line);border-radius:1.15rem;overflow-wrap:break-word}
+.sr-atlas .sr-virtual-leaf .study-sheet-heading{border-block-end:2px solid var(--leaf-line);padding-block-end:.8rem;margin-block-end:1rem}
+.sr-atlas .sr-virtual-leaf :is(h2,h3,h4,.sr-reading-title){color:var(--leaf-heading)}
+.sr-atlas .sr-virtual-leaf .study-sheet-exercise{padding:clamp(.65rem,2.3vw,1.15rem);margin-block:.65rem;background:var(--leaf-card);border:1px solid var(--leaf-line);border-radius:.85rem}
+.sr-atlas .sr-virtual-leaf .sr-reading-rule{background:var(--leaf-rule);border-inline-start:3px solid var(--leaf-heading)}
+.sr-atlas .sr-virtual-leaf :is(.sr-meta,.sr-kicker,.sr-lesson-label){color:#53685c}
+@media(forced-colors:active){.sr-atlas .sr-virtual-leaf .sr-reading-rule{border-color:CanvasText}}
