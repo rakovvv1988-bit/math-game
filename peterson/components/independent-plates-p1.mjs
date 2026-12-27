@@ -1,3 +1,4 @@
+import {renderWorkbookIllustration as drawGeometry} from './independent-plates-geometry.mjs?v=20261228-geometry1';
 import {renderWorkbookIllustration as drawComparison} from './independent-plates-p1-comparisons.mjs?v=20261228-comparison1';
 // Independently drawn teaching diagrams, not transcriptions of the paper layout.
 // Fail closed when the current problem, expected answers or visual data differ.
@@ -6,7 +7,7 @@ Object.assign(fingerprints,{"050-3":4047466653,"051-2":18959869,"052-1":33133441
 function stamp(c){let h=2166136261;for(const x of JSON.stringify([c.prompt_summary,c.answer,c.visualization??null]))h=Math.imul(h^x.charCodeAt(0),16777619)>>>0;return h}
 export function renderWorkbookIllustration(c,{E,revealed=false}={}){
  const prefix='peterson-ref2025-workbook-1-';if(!c||typeof c.id!=='string'||!c.id.startsWith(prefix)||typeof E!=='function')return null;
- const k=c.id.slice(prefix.length);if(!Object.hasOwn(fingerprints,k))return drawComparison(c,{E,revealed});if(stamp(c)!==fingerprints[k])return null;
+ const k=c.id.slice(prefix.length);if(!Object.hasOwn(fingerprints,k))return drawComparison(c,{E,revealed})??drawGeometry(c,{E,revealed});if(stamp(c)!==fingerprints[k])return null;
  const svgNS='http://www.w3.org/2000/svg', ink='#243f51', blue='#d7eeff', green='#d5eedc', gold='#ffe7ab';
  function el(tag,attrs,t){const n=document.createElementNS(svgNS,tag);for(const [a,b] of Object.entries(attrs))n.setAttribute(a,String(b));if(t!=null)n.textContent=t;return n}
  const svg=el('svg',{viewBox:'0 0 360 152',width:'100%',role:'img',style:'display:block;max-width:31rem;width:100%;height:auto;margin:.4rem auto;color:#243f51;font-family:system-ui,sans-serif;background:#fffdf6;border-radius:8px'});

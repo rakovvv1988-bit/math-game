@@ -1,9 +1,10 @@
+import {renderWorkbookIllustration as drawGeometry} from './independent-plates-geometry.mjs?v=20261228-geometry1';
 import {renderWorkbookIllustration as drawBranches} from './independent-plates-p3-branches.mjs?v=20261228-branches1';
 // Original supplementary diagrams for the geometry exercises; never imply original layout.
 const cases=new Map([["peterson-ref2025-workbook-3-017-1-3","9e7acb7f"],["peterson-ref2025-workbook-3-019-1-3","85a28ab0"],["peterson-ref2025-workbook-3-020-2-3","80e0ab07"],["peterson-ref2025-workbook-3-024-1b","7875234"],["peterson-ref2025-workbook-3-031-1-4-star","42ecbc6c"],["peterson-ref2025-workbook-3-032-3","bcad6d4e"],["peterson-ref2025-workbook-3-044-3","7996668c"],["peterson-ref2025-workbook-3-057-19","b8977e7f"],["peterson-ref2025-workbook-3-057-20","e0bbc058"],["peterson-ref2025-workbook-3-058-21","14f09390"]]);
 function fingerprint(text){let h=2166136261;for(const c of text){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
 export function renderWorkbookIllustration(card,{E,revealed=false}={}){
- if(!cases.has(card?.id))return drawBranches(card,{E,revealed});if(!Array.isArray(card.steps)||typeof E!=='function')return null;
+ if(!cases.has(card?.id))return drawBranches(card,{E,revealed})??drawGeometry(card,{E,revealed});if(!Array.isArray(card.steps)||typeof E!=='function')return null;
  const sum=fingerprint(JSON.stringify([card.prompt_summary,card.answer,card.steps.map(s=>s?.action)]));
  if(cases.get(card.id)!==sum)return null;
  const key=card.id.slice('peterson-ref2025-workbook-3-'.length),doc=typeof document==='undefined'?null:document;

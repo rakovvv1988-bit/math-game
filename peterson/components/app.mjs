@@ -175,7 +175,7 @@ async function catalog(){
  const extra=referenceCards(referenceData,q),byLesson=q.book==='workbook'&&lessonReferenceCards(lessonData,{part:q.part}).length>0;
  const rows=refYear?extra:filtered,otherYear=refYear?'2026':'2025';
  const refVirtualAction=refYear&&q.book==='workbook'&&inWorkbookRollout(q.part,q.page)?
- E('div',{class:'catalog-year-empty'},A(virtualWorkbookUrl(q.part,q.page),'Открыть виртуальный лист · 2025/26',extra.length?'button primary':'button')):null;
+ E('div',{class:'catalog-year-empty'},A(referenceVirtualUrl(q.part,q.page),'Открыть виртуальный лист · 2025/26',extra.length?'button primary':'button')):null;
  outTitle.textContent=BOOKS[q.book]+', часть '+q.part+' · страница '+q.page;
  const yearJump=B(refYear?'Открыть сверенные задания':'Посмотреть задания для сверки',()=>chooseYear(otherYear),{class:'button catalog-year-jump'});
  const empty=refYear?(q.book==='textbook'?'Для учебника нет проверенных справочных карточек 2025.':'На этой странице пока нет заданий для сверки.'):'На этой странице пока нет сверенных заданий.';
