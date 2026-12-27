@@ -46,6 +46,29 @@ export function cancelPaper27Zeros(a,b){
  while(x%10===0&&y%10===0){x/=10;y/=10;count++;}
  return {a:x,b:y,count};
 }
+// The value above a subtraction digit is its value after regrouping.
+function paperMarks(a,b,sign){
+ const digits=String(a).split('').reverse().map(Number), bs=String(b).split('').reverse().map(Number);
+ const marks={};
+ if(sign==='−'){
+  for(let i=0;i<digits.length;i++) if(digits[i]<(bs[i]||0)){
+   let k=i+1;while(k<digits.length&&digits[k]===0)k++;
+   if(k===digits.length)break;
+   digits[k]--;marks[k]=digits[k];
+   while(--k>i){digits[k]=9;marks[k]=9;}
+   digits[i]+=10;marks[i]=digits[i];
+  }
+ }else{
+  const k=sign==='×'?Number(String(b).replace(/0+$/,'')):0;
+  let carry=0;
+  if(sign==='×'&&k>9)return marks;
+  for(let i=0;i<digits.length;i++){
+    carry=Math.floor(((sign==='×'?digits[i]*k:digits[i]+(bs[i]||0))+carry)/10);
+    if(carry&&i+1<digits.length)marks[i+1]=carry;
+  }
+ }
+ return marks;
+}
 const notes={
  bus:['150 : 40 = 3 (ост. 30)','3 + 1 = 4 (авт.)','Ответ: 4 автобуса.'],
  roe:['120 + 30 = 150 (кг) — масса 3 косуль.','150 : 3 = 50 (кг).','Ответ: 50 кг.'],
@@ -98,12 +121,14 @@ export function renderPaper27(E,cards){
  };
  const operation=(key,a,b,sign,result,unit='')=>{
   const numbers=[String(a),String(b),String(result)], count=Math.max(...numbers.map(t=>t.length))+1;
+  const marks=paperMarks(a,b,sign);
   const spoken=sign==='×'?'умножить на':sign==='+'?'плюс':'минус';
   return E('div',{class:'p27-op',style:'--op-columns:'+count,'data-p27-operation':key,role:'group',
    'aria-label':'Поле письменных вычислений'},
+   Object.entries(marks).map(([col,v])=>E('span',{class:'p27-pencil-mark',style:'grid-row:1;grid-column:'+(count-Number(col)),'data-p27-answer':'',hidden:'','aria-hidden':'true'},String(v))),
    numbers.flatMap((t,r)=>Array.from(t,(digit,j)=>E('span',{
     class:'p27-dotdigit'+(r===1?' p27-under':''),
-    style:'grid-row:'+(r+1)+';grid-column:'+(count-t.length+j+1),
+    style:'grid-row:'+(r+2)+';grid-column:'+(count-t.length+j+1),
     'data-p27-answer':'',hidden:'','aria-hidden':'true'
    },digit))),
    E('span',{class:'p27-dotdigit p27-op-sign','data-p27-answer':'',hidden:'','aria-hidden':'true'},sign),
@@ -111,10 +136,30 @@ export function renderPaper27(E,cards){
    E('span',{class:'vw-sr-only','data-p27-answer':'',hidden:''},n(a)+' '+spoken+' '+n(b)+' равно '+n(result)+(unit?' '+unit:'')));
  };
  const operations=(key,...ops)=>E('div',{class:'p27-op-grid '+(key==='verify'?'p27-verify-grid':''),'data-p27-grid':key,'data-rows':3},ops);
+ const storyWork=(id,lines,division,other,why)=>E('div',{class:'p27-story-work'},
+  grid(id,lines),
+  E('div',{class:'p27-story-method','data-p27-answer':'',hidden:''},
+   E('p',{class:'p27-work-caption'},why),
+   E('div',{class:'p27-story-sums'},division,other)));
  const directions=E('div',{class:'p27-intro'},
    E('p',{},'Нажми на номер или условие, чтобы решить задание отдельно.'),
-   E('button',{type:'button',class:'p27-toggle primary','aria-pressed':'false','aria-controls':'p27-written-page'},'Показать запись в клетках'));
+   E('button',{type:'button',class:'p27-toggle primary','aria-pressed':'false','aria-controls':'p27-written-page'},'Показать решение'));
  const letter=E('div',{class:'p27-paper','id':'p27-written-page'},
+  E('style',{},`
+   .kb-virtual-workbook .p27-paper [hidden]{display:none!important}
+   .kb-virtual-workbook .p27-paper .p27-op{grid-template-rows:repeat(4,var(--pc))}
+   .kb-virtual-workbook .p27-paper :is(.p27-op-rule,.p27-op-sign){grid-row:3}
+   .kb-virtual-workbook .p27-paper .p27-pencil-mark{align-self:end;text-align:center;color:#874225;font:italic 600 max(11px,calc(var(--pc)*.55))/1.1 system-ui;font-variant-numeric:tabular-nums}
+   .kb-virtual-workbook .p27-paper .p27-story-method{--pc:clamp(17px,4.35vw,25px)}
+   .kb-virtual-workbook .p27-work-caption{margin:.5em 0;line-height:1.55}
+   .kb-virtual-workbook .p27-story-sums{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--pc)}
+   .kb-virtual-workbook .p27-story-sums :is(.p27-angle,.p27-op){background-image:linear-gradient(to right,var(--vp-rule) 1px,transparent 1px),linear-gradient(to bottom,var(--vp-rule) 1px,transparent 1px);background-size:var(--pc) var(--pc)}
+   .kb-virtual-workbook .p27-story-sums .p27-angle{grid-template-columns:repeat(8,var(--pc));grid-template-rows:none;grid-auto-rows:var(--pc)}
+   .kb-virtual-workbook .p27-story-sums .p27-angle-rule{grid-column:5/9!important}
+   [data-paper-ink=pen] .p27-paper :is(.p27-row,.p27-inline,.p27-reduction-line){font-family:var(--paper-writing-font,'Kubo Note'),cursive;color:var(--paper-ink-color,var(--vp-action))}
+   html[data-kubo-theme=child] .kb-virtual-workbook .p27-paper .p27-pencil-mark{color:#eec399}
+   @media(forced-colors:active){.kb-virtual-workbook .p27-paper .p27-pencil-mark{color:CanvasText}}
+  `),
   area('1',
    subtitle('1','Раздели уголком и сделай проверку'),
    answerLine('1-1a','а) 5 403 000 : 60 =','90 050'),
@@ -127,7 +172,7 @@ export function renderPaper27(E,cards){
    subtitle('2','Задача про экскурсию'),
    E('div',{class:'p27-story'},lesson('1-2','В автобусе 40 мест. На экскурсию едут 150 человек. Сколько автобусов надо заказать?','задача про автобус'),
     E('img',{src:'assets/virtual/p27-bus.webp',alt:'',width:'540',height:'244',decoding:'async'})),
-   grid('buses',notes.bus)),
+   storyWork('buses',notes.bus,angle(150,40,'bus-division',true),operation('bus-add',3,1,'+',4),'В трёх автобусах поместятся 120 человек. Для остальных 30 нужен ещё один автобус.')),
   area('3',
    subtitle('3','Выполни действия'),
    answerLine('1-3a','а) 6 дм 2 см 5 мм + 3 дм 45 мм =','9 дм 7 см'),
@@ -140,13 +185,13 @@ export function renderPaper27(E,cards){
      S('vp-mass-row',S('vp-mass-bar vp-mass-a'),'4 косули'),
      S('vp-mass-row',S('vp-mass-bar vp-mass-b'),'4 пони'),
      S('vp-mass-row',S('vp-mass-bar vp-mass-c'),'7 косуль'))),
-   grid('deer',notes.roe)));
+   storyWork('deer',notes.roe,operation('deer-add',120,30,'+',150,'кг'),angle(150,3,'deer-division',true),'Между четырьмя и семью косулями разница в три косули. Масса этих трёх косуль равна сумме двух разниц: 120 + 30 кг.')));
  const button=directions.querySelector('button');
  button.addEventListener('click',()=>{
   const show=button.getAttribute('aria-pressed')!=='true';
   for(const entry of letter.querySelectorAll('[data-p27-answer]'))entry.hidden=!show;
   for(const entry of letter.querySelectorAll('[data-p27-unrevealed]'))entry.hidden=show;
-  button.textContent=show?'Скрыть запись в клетках':'Показать запись в клетках';
+  button.textContent=show?'Скрыть решение':'Показать решение';
   button.setAttribute('aria-pressed',String(show));letter.toggleAttribute('data-p27-revealed',show);
  });
  return [directions,letter];

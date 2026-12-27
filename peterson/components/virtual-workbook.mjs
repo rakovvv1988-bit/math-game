@@ -2,7 +2,7 @@ import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-cover
 import {virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,numberedWorkbookUrl,VIRTUAL_ROLLOUT_LIMIT,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';
 import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261221-p1';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261221-p1';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus27-2';
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261221-p1';
