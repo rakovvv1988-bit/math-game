@@ -2,9 +2,9 @@ import {lessonReferenceCards,lessonReferenceCardUrl,validLessonReferenceCard} fr
 
 const partThree=3;
 const overviewUrl='virtual-workbook.html?shelf=3&lesson=all';
-const pageShelf='virtual-workbook.html?shelf=3';
+const pageShelf='virtual-workbook.html?shelf=3&year=2025';
 const byLesson=lesson=>'virtual-workbook.html?shelf=3&lesson='+lesson;
-const course='Петерсон · 3 класс · Рабочая тетрадь, часть 3';
+const course='Петерсон · 3 класс · Рабочая тетрадь, часть 3 · 2025';
 const normalizeLesson=value=>{
  if(value===undefined||value===null||value==='all')return null;
  const n=typeof value==='number'?value:typeof value==='string'&&/^[1-9]\d?$/u.test(value)?Number(value):0;

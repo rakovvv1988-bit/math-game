@@ -348,6 +348,31 @@ function srwPrepare(root){
   }
  });return root;
 }
+function srwBindPaperAnswers(root,sheet,num,solution){
+ if(sheet?.subject!=='world'||sheet.kind!=='workbook'||sheet.year!==2025||sheet.part!==1||sheet.insert)return;
+ const count=sheet.page===3&&num===2?4:sheet.page===4&&num===4?6:0;if(!count)return;
+ const labels=count===4?'Место для ответа':'Место для номера';
+ const fields=[...root.querySelectorAll('input')].filter(f=>f.getAttribute('aria-label')===labels);
+ const answers=[...solution.querySelectorAll('span[aria-label]')].filter(n=>{
+  const v=n.textContent.trim(),a=n.getAttribute('aria-label');
+  return count===4?!!v&&a===v:/^[1-6]$/.test(v)&&a==='Номер '+v;
+ }).map(n=>n.textContent.trim());
+ if(fields.length!==count||answers.length!==count||new Set(answers).size!==count)return;
+ fields.forEach((f,j)=>{f.dataset.srwPaperAnswer=answers[j];f.setAttribute('aria-label',labels+' '+(j+1)+' из '+count)});
+}
+function srwShowPaperAnswers(details,show){
+ const task=details.closest('.srw-tools')?.parentElement;if(!task)return;
+ for(const f of task.querySelectorAll('input[data-srw-paper-answer]')){
+  let out=f.nextElementSibling;
+  if(show&&!(out&&out.hasAttribute('data-srw-overlay'))){
+   out=document.createElement('span');out.setAttribute('data-srw-overlay','');out.setAttribute('aria-label','Образец: '+f.dataset.srwPaperAnswer);
+   out.style.cssText='display:block;color:inherit;text-align:center;overflow-wrap:anywhere';out.textContent=f.dataset.srwPaperAnswer;
+   f.dataset.srwOldDisplay=f.style.display;f.style.display='none';f.after(out);
+  }else if(!show&&out&&out.hasAttribute('data-srw-overlay')){
+   out.remove();f.style.display=f.dataset.srwOldDisplay||'';delete f.dataset.srwOldDisplay;
+  }
+ }
+}
 function srwTools(i,solution,hasField){
  const sec=document.createElement('div');sec.className='srw-tools';sec.innerHTML='<details><summary>Решить самому</summary>'+(hasField?'<p>Заполни поля прямо в задании.</p>':'<label>Мой черновик<textarea aria-label="Мой черновик" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit"></textarea></label>')+'</details><details data-srw-solution><summary>Подробный разбор</summary></details>';
  const template=document.createElement('template');template.content.append(solution);sec.lastElementChild.append(template);return sec;
@@ -356,7 +381,7 @@ function srwButton(){
  const b=document.createElement('button');b.type='button';b.className='button sr-control';b.textContent='Показать решение';b.setAttribute('aria-expanded','false');b.setAttribute('data-srw-all','');return b;
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-srw-all]');if(!b)return;const s=b.closest('[data-srw-page]');if(!s)return;const show=b.getAttribute('aria-expanded')!=='true';for(const d of s.querySelectorAll('[data-srw-solution]'))d.open=show;b.setAttribute('aria-expanded',String(show));b.textContent=show?'Скрыть решение':'Показать решение';});
-document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('[data-srw-solution]'))return;const s=d.closest('[data-srw-page]'),b=s?.querySelector('[data-srw-all]');if(!b)return;const tpl=d.querySelector('template');if(d.open&&tpl){d.append(tpl.content.cloneNode(true));tpl.remove();}const all=[...s.querySelectorAll('[data-srw-solution]')].every(x=>x.open);b.setAttribute('aria-expanded',String(all));b.textContent=all?'Скрыть решение':'Показать решение';},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('[data-srw-solution]'))return;const s=d.closest('[data-srw-page]'),b=s?.querySelector('[data-srw-all]');if(!b)return;srwShowPaperAnswers(d,d.open);const tpl=d.querySelector('template');if(d.open&&tpl){d.append(tpl.content.cloneNode(true));tpl.remove();}const all=[...s.querySelectorAll('[data-srw-solution]')].every(x=>x.open);b.setAttribute('aria-expanded',String(all));b.textContent=all?'Скрыть решение':'Показать решение';},true);
 
 function checkedSheet(sheet,base,available){
  const {year,isbn,page}=sheet;
@@ -379,7 +404,7 @@ function checkedSheet(sheet,base,available){
   taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),
   t.items.length?el('ul',srw?{'data-srw-items':''}:{},t.items.map(x=>el('li',{},x))):null,
   t.illustrationIsRule===true&&t.illustration?el('aside',{class:'sr-reading-block sr-reading-rule','aria-label':'Правило внутри задания'},t.illustration(el)):t.illustration?.(el));
-  if(srw){srwPrepare(leaf); leaf.append(srwTools(t.number,taskSolution(t,grouped),!!leaf.querySelector("input")));}return leaf};
+  if(srw){srwPrepare(leaf);const solution=taskSolution(t,grouped);srwBindPaperAnswers(leaf,sheet,t.number,solution); leaf.append(srwTools(t.number,solution,!!leaf.querySelector("input")));}return leaf};
  const taskSolution=(t,grouped)=>el('section',{class:'sr-exercise sr-notebook-exercise',id:'sr-solution-'+sheet.tasks.indexOf(t),tabindex:'-1'},
   el(grouped?'h4':'h3',{},taskTitle(t)??'Разбор: '+t.prompt),t.workedIllustration?.(el),
   t.steps.length?el('ol',{class:'sr-solution-steps'},t.steps.map(x=>el('li',{},x))):null,

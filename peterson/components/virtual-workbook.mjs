@@ -5,7 +5,7 @@ import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-w
 import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus27-3';
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
-import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261227-lesson-neutral';
+import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261228-lesson-year';
 import {renderVirtualWriting,virtualWritingModel} from './virtual-workbook-writing.mjs?v=20261228-notebook8';
 import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
 import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261227-p33answer';
@@ -167,7 +167,7 @@ function overview(index,refs,state){
    E('nav',{class:'peterson-page-picker','aria-label':'Страницы'},allNumbers.map(page=>E('a',{
     href:edition?numberedWorkbookUrl(shelf,page,edition)+(edition==='2026'?'&year=2026':''):combinedUrl(shelf,page),
     'aria-label':'Страница '+page},page))),
-   shelf===3?A(unpagedVirtualUrl(),'Выбрать урок','vp-back'):null)));
+   shelf===3&&edition!=='2026'?A(unpagedVirtualUrl(),edition?'Выбрать урок':'Выбрать урок за 2025 год','vp-back'):null)));
 }
 function blankSheet(part,page,year,reason){
  return sheet(title('Петерсон · 3 класс · Тетрадь, часть '+part,'Страница '+page,'Виртуальный лист',year),
@@ -178,11 +178,11 @@ async function render(){
  const state=parseVirtualWorkbook(new URLSearchParams(location.search));
  if(!state)return failure('Выбери номер страницы и часть в указателе виртуальной тетради.');
  if(state.lessonView){
-  document.title=state.lesson==null?'Листы по урокам · Часть 3 · 2025/26':'Урок '+state.lesson+' · Часть 3 · 2025/26';
+  document.title=state.lesson==null?'Листы по урокам · Часть 3 · 2025':'Урок '+state.lesson+' · Часть 3 · 2025';
   const manifest=await json('registry/REFERENCE_LESSON_INDEX_2025.json').catch(()=>null);
   const elements=await renderLessonSheets({E,manifest,part:3,lesson:state.lesson,load:json,renderWriting:renderVirtualWriting});
   if(!Array.isArray(elements)||!elements.length)return failure('Не удалось открыть этот урок.');
-  main.replaceChildren(A(overviewHref(3,1),'← К листам третьей части по страницам','vp-back'),...elements);
+  main.replaceChildren(A(overviewHref(3,1,'2025'),'← К листам третьей части по страницам','vp-back'),...elements);
   return;
  }
  const [index,refs]=await Promise.all([json('registry/engine-index.json').catch(()=>null),json('registry/REFERENCE_INDEX_2025.json').catch(()=>null)]);
