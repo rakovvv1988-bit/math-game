@@ -1,6 +1,8 @@
+import {page5SolutionArtwork} from './textbook-peterson-5-solution-art.mjs?v=20261228-p5';
+import {part3WorkedArt} from './textbook-peterson-part3-worked-art.mjs?v=20261227-worked-art';
+import {workedPart2Diagram} from './textbook-peterson-part2-worked-diagrams.mjs?v=20261228-worked2';
 import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-p82a';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
-import {pageIsReady} from './textbook-peterson-readiness.mjs?v=20261221-ready1';
 import {page6,artwork as page6Artwork} from './textbook-peterson-6.mjs?v=20261222-p6';
 
 // Bibliographic page bounds, not a claim that the corresponding content is available.
@@ -286,9 +288,9 @@ import {part3Page76,part3Page76Artwork} from './textbook-peterson-part3-76.mjs?v
 import {pagePart3_77} from './textbook-peterson-part3-77.mjs?v=20261222-part3-p77';
 import {pagePart3_78} from './textbook-peterson-part3-78.mjs?v=20261222-part3-p78';
 import {part3Page79,part3Page79Artwork} from './textbook-peterson-part3-79.mjs?v=20261222-part3-p79';
-const part3SolutionArtwork={'13':part3Page13SolutionArtwork,'20':part3Page20SolutionArtwork,'25':part3Page25SolutionArtwork,'33':part3Page33SolutionArtwork,'36':part3Page36SolutionArtwork,'42':part3Page42SolutionArtwork,'69':part3Page69SolutionArtwork,'75':part3Page75SolutionArtwork};
+const part3SolutionArtwork={...part3WorkedArt,'13':part3Page13SolutionArtwork,'20':part3Page20SolutionArtwork,'25':part3Page25SolutionArtwork,'33':part3Page33SolutionArtwork,'36':part3Page36SolutionArtwork,'42':part3Page42SolutionArtwork,'69':part3Page69SolutionArtwork,'75':part3Page75SolutionArtwork};
 const part2SolutionArtwork={'8':part2Page08SolutionArtwork,'11':part2Page11SolutionArtwork,'18':part2Page18SolutionArtwork,'24':part2Page24SolutionArtwork,'32':part2Page32SolutionArtwork,'34':part2Page34SolutionArtwork,'36':part2Page36SolutionArtwork,'42':part2Page42SolutionArtwork,'46':part2Page46SolutionArtwork,'49':part2Page49SolutionArtwork,'50':part2Page50SolutionArtwork,'53':part2Page53SolutionArtwork,'59':part2Page59SolutionArtwork,'61':part2Page61SolutionArtwork,'66':part2Page66SolutionArtwork,'80':part2Page80SolutionArtwork,'85':part2Page85SolutionArtwork,'86':part2Page86SolutionArtwork,'89':part2Page89SolutionArtwork,'93':part2Page93SolutionArtwork};
-const releaseSolutionArtwork={'108':page108SolutionArtwork,'110':page110SolutionArtwork,'105':page105SolutionArtwork,'96':page96SolutionArtwork,'98':page98SolutionArtwork,'90':page90SolutionArtwork,'94':page94SolutionArtwork,'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
+const releaseSolutionArtwork={'5':page5SolutionArtwork,'108':page108SolutionArtwork,'110':page110SolutionArtwork,'105':page105SolutionArtwork,'96':page96SolutionArtwork,'98':page98SolutionArtwork,'90':page90SolutionArtwork,'94':page94SolutionArtwork,'86':page86SolutionArtwork,'46':page46SolutionArtwork,'49':page49SolutionArtwork,'50':page50SolutionArtwork,'51':page51SolutionArtwork,'40':page40SolutionArtwork,'44':page44SolutionArtwork,'38':page38SolutionArtwork,'31':page31SolutionArtwork,'33':page33SolutionArtwork};
 const releaseArtwork={...part3Page75Artwork,...part3Page76Artwork,...part3Page79Artwork,...part3Page69Artwork,...part3Page70Artwork,...part3Page72Artwork,...part3Page74Artwork,...part3Page63Artwork,...part3Page64Artwork,...part3Page66Artwork,...part3Page67Artwork,...part3Page68Artwork,...part3Page57Artwork,...part3Page58Artwork,...part3Page60Artwork,...part3Page52Artwork,...part3Page53Artwork,...part3Page54Artwork,...part3Page55Artwork,...part3Page45Artwork,...part3Page48Artwork,...part3Page49Artwork,...part3Page40Artwork,...part3Page41Artwork,...part3Page42Artwork,...part3Page44Artwork,...part3Page33Artwork,...part3Page34Artwork,...part3Page36Artwork,...part3Page37Artwork,...part3Page27Artwork,...part3Page28Artwork,...part3Page30Artwork,...part3Page32Artwork,...part3Page21Artwork,...part3Page22Artwork,...part3Page24Artwork,...part3Page25Artwork,...part3Page15Artwork,...part3Page17Artwork,...part3Page18Artwork,...part3Page20Artwork,...part3Page09Artwork,...part3Page12Artwork,...part3Page13Artwork,...part3Page03Artwork,...part3Page05Artwork,...part3Page06Artwork,...part3Page07Artwork,...part2Page93Artwork,...part2Page95Artwork,...part2Page89Artwork,...part2Page81Artwork,...part2Page84Artwork,...part2Page85Artwork,...part2Page86Artwork,...part2Page75Artwork,...part2Page76Artwork,...part2Page77Artwork,...part2Page69Artwork,...part2Page70Artwork,...part2Page71Artwork,...part2Page73Artwork,...part2Page64Artwork,...part2Page65Artwork,...part2Page66Artwork,...part2Page67Artwork,...part2Page58Artwork,...part2Page59Artwork,...part2Page60Artwork,...part2Page61Artwork,...part2Page51Artwork,...part2Page53Artwork,...part2Page54Artwork,...part2Page46Artwork,...part2Page47Artwork,...part2Page49Artwork,...part2Page50Artwork,...part2Page40Artwork,...part2Page42Artwork,...part2Page44Artwork,...part2Page33Artwork,...part2Page34Artwork,...part2Page36Artwork,...part2Page38Artwork,...part2Page27Artwork,...part2Page29Artwork,...part2Page32Artwork,...part2Page21Artwork,...part2Page23Artwork,...part2Page24Artwork,...part2Page25Artwork,...part2Page15Artwork,...part2Page18Artwork,...part2Page19Artwork,...part2Page10Artwork,...part2Page11Artwork,...part2Page03Artwork,...part2Page05Artwork,...part2Page07Artwork,...part2Page08Artwork,...page108Artwork,...page110Artwork,...page111Artwork,...page102Artwork,...page104Artwork,...page105Artwork,...page106Artwork,...page96Artwork,...page97Artwork,...page98Artwork,...page100Artwork,...page101Artwork,...page90Artwork,...page91Artwork,...page93Artwork,...page94Artwork,...page95Artwork,...page84Artwork,...page86Artwork,...page87Artwork,...page88Artwork,...page89Artwork,...page77Artwork,...page79Artwork,...page80Artwork,...page81Artwork,...page83Artwork,...page72Artwork,...page74Artwork,...page76Artwork,...page65Artwork,...page66Artwork,...page68Artwork,...page69Artwork,...page70Artwork,...page46Artwork,...page48Artwork,...page50Artwork,...page51Artwork,...page40Artwork,...page41Artwork,...page43Artwork,...page44Artwork,...page45Artwork,...page34Artwork,...page35Artwork,...page37Artwork,...page38Artwork,...page39Artwork,...page28Artwork,...page29Artwork,...page30Artwork,...page31Artwork,...page33Artwork,...page27Artwork,...page22Artwork,...page23Artwork,...page24Artwork,...page26Artwork,...page11Artwork,...page12Artwork,...page13Artwork,...page15Artwork,...page16Artwork,...page17Artwork,...page18Artwork,...page20Artwork,...page21Artwork};
 const leafData=Object.freeze({
  '2022/1/65':page65,
@@ -584,38 +586,19 @@ if(host){
  const years=e('nav',{class:'portal-actions','aria-label':'Год издания'},...([2022,2024].map(y=>link(String(y),href(y,part),y===year))));
  const parts=e('nav',{class:'portal-actions','aria-label':'Часть учебника'},...([1,2,3].map(p=>link('Часть '+p,href(year,p),p===part))));
  const form=e('form',{method:'get',class:'portal-actions'},e('input',{type:'hidden',name:'year',value:year}),e('input',{type:'hidden',name:'part',value:part}),...(release?[e('input',{type:'hidden',name:'v',value:release})]:[]),e('label',{},'Страница ',e('input',{type:'number',name:'page',inputmode:'numeric',min:1,max,required:'',value:page||''})),e('button',{class:'portal-button portal-button-primary',type:'submit'},'Открыть'));
- const available=Object.keys(leafData).map(x=>x.split('/').map(Number)).filter(([y,p])=>y===year&&p===part).sort((a,b)=>a[2]-b[2]);
  const isReading=leaf=>leaf?.readingOnly===true&&leaf.tasks.length===0&&Array.isArray(leaf.reading)&&leaf.reading.length>0;
- const leafAt=(y,p,n)=>leafData[[y,p,n].join('/')];
- const readingPages=available.filter(k=>isReading(leafAt(...k)));
- const exercisePages=available.filter(k=>!isReading(leafAt(...k)));
- const ready=(y,p,n)=>{const key=[y,p,n].join('/');const leaf=leafData[key];return !!leaf&&!isReading(leaf)&&!leaf.partial&&pageIsReady(key,leaf.lesson,{groups:leaf.tasks.map(t=>[t.prompt,t.items])});};
- const pageLink=(label,y,p,n,compact=false)=>{
-  const a=link(label,href(y,p,n),page===n);
-  const leaf=leafAt(y,p,n),reading=isReading(leaf),hasRule=!!leaf?.rule;
-  if(hasRule&&!compact)a.append(e('span',{class:'p82-rule-tag'},'Есть правило'));
-  if(reading&&!compact)a.append(e('span',{class:'p82-rule-tag'},'Материал для чтения'));
-  if(compact){
-   if(reading){a.setAttribute('title','Материал для чтения');a.append(e('span',{class:'page-picker-mark reading-mark','aria-hidden':'true'},'Ч'));}
-   a.dataset.state=reading?'reading':leaf?(leaf.partial?'partial':'available'):'unavailable';
-   a.setAttribute('aria-label','Страница '+n+(reading?', материал для чтения':leaf?(leaf.partial?', часть заданий добавлена':', есть задания'):', задания пока не добавлены')+(hasRule?', есть правило':''));
-   if(hasRule)a.append(e('span',{class:'page-picker-mark','aria-hidden':'true'},'·'));
-  }
-  if(ready(y,p,n)){
-   a.setAttribute('aria-label','Страница '+n+', сверена полностью'+(hasRule?', есть правило':''));
-   a.append(e('span',{class:'study-ready-badge','aria-hidden':'true'},'✓'));
-  }
+ // The page picker is navigation, not a publication or readiness report.
+ const pageLink=n=>{
+  const a=link(String(n),href(year,part,n),page===n);
+  a.setAttribute('aria-label','Страница '+n);
   return a;
  };
- const fullyChecked=available.filter(k=>ready(...k)).length;
- const readiness=e('p',{class:'portal-meta study-readiness-guide'},'✓ — номер урока и все задания сверены: совпадают смысл, примеры и задачи.'+
-   (fullyChecked?' Полностью сверено: '+fullyChecked+'.':' В этой части пока нет полностью сверенных страниц.'));
- const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('p',{class:'portal-meta'},'Светлым контуром отмечены страницы, которые ещё не подготовлены. Точка — есть правило. «Ч» — материал для чтения.'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(String(i+1),year,part,i+1,true))));
+ const list=e('section',{class:'portal-section','aria-label':'Все номера страниц'},e('h3',{},'Все страницы'),e('nav',{class:'peterson-page-picker','aria-label':'Номера страниц'},...Array.from({length:max},(_,i)=>pageLink(i+1))));
  host.replaceChildren(years,parts,e('h2',{},year+' · Часть '+part),form);
  // Use the ordinary printed textbook ISBN, not the advanced edition or workbook.
  if(year===2024){
   const isbn=/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2'][part-1];
-  host.append(e('p',{class:'portal-meta','data-edition-note':'2024'},'Учебник, 6-е стереотипное издание. ISBN части: '+isbn+'.'+(available.length?'':' Материалы этой части за 2024 год пока не добавлены.')));
+  host.append(e('p',{class:'portal-meta','data-edition-note':'2024'},'Учебник, 6-е стереотипное издание. ISBN части: '+isbn+'.'));
  }
  if(page){
   const leaf=leafData[[year,part,page].join('/')],ctx={year,part,page,lesson:leaf?.lesson};
@@ -668,7 +651,7 @@ if(host){
      if(t.displayNumber)notebook.querySelector('h4')?.replaceChildren('Задание №'+t.displayNumber);
      const solutionPic=t.solutionArt||(year===2022?(part===1?releaseSolutionArtwork:part===2?part2SolutionArtwork:part===3?part3SolutionArtwork:{})[page]?.[number]:undefined);
      const art=typeof t.workedIllustration==='function'?t.workedIllustration(e):solutionPic?e('img',{...solutionPic,style:'display:block;max-width:100%;height:auto;margin:0.65em auto;'}):
-       leaf===page14&&number===3?diagram14(e,'worked'):null;
+       leaf===page14&&number===3?diagram14(e,'worked'):workedPart2Diagram(t,{year,part,page,number,e});
      if(art)notebook.querySelector('.textbook-note').append(art);
      result.replaceChildren(notebook);
     };
@@ -691,11 +674,9 @@ if(host){
    }
    host.append(within);
   } else {
-   host.append(e('section',{class:'portal-section textbook-coverage','aria-label':'Статус страницы'},
-    e('h3',{},'Страница '+page),...(lessonNumbers[[year,part,page].join('/')]?[e('p',{class:'portal-meta'},'Подтверждён номер: урок '+lessonNumbers[[year,part,page].join('/')])]:[]),e('p',{},'Оригинал этой страницы ещё не сверён. Страница другого издания или похожие задания здесь не подставляются.'),within));
+   host.append(e('section',{class:'portal-section textbook-coverage','aria-label':'Страница '+page},
+    e('h3',{},'Страница '+page),...(lessonNumbers[[year,part,page].join('/')]?[e('p',{class:'portal-meta'},'Урок '+lessonNumbers[[year,part,page].join('/')])]:[]),e('p',{},'Материалы этой страницы пока не опубликованы.'),within));
   }
  }
- if(exercisePages.length)host.append(e('section',{class:'portal-section','aria-label':'Страницы с заданиями из учебника'},e('h3',{},'Есть сверенные задания'),e('div',{class:'portal-actions'},...exercisePages.map(k=>pageLink('Стр. '+k[2],...k)))));
- if(readingPages.length)host.append(e('section',{class:'portal-section','aria-label':'Страницы с материалом для чтения'},e('h3',{},'Материалы для чтения'),e('div',{class:'portal-actions'},...readingPages.map(k=>pageLink('Стр. '+k[2],...k)))));
- host.append(readiness,list);
+ host.append(list);
 }

@@ -3,10 +3,14 @@ on:
   push:
     paths:
       - 'peterson/**'
+      - 'textbook-peterson*.mjs'
+      - 'textbook-peterson.html'
       - '.github/workflows/peterson-p27-regression.yml'
   pull_request:
     paths:
       - 'peterson/**'
+      - 'textbook-peterson*.mjs'
+      - 'textbook-peterson.html'
       - '.github/workflows/peterson-p27-regression.yml'
 jobs:
   test:
@@ -16,4 +20,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs peterson/tests/illustrated-p14-19.test.mjs peterson/tests/illustrated-p20-24.test.mjs peterson/tests/independent-plates-integration.test.mjs peterson/tests/independent-plates-p1.test.mjs peterson/tests/independent-plates-p2.test.mjs peterson/tests/independent-plates-p3.test.mjs
+      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs peterson/tests/illustrated-p14-19.test.mjs peterson/tests/illustrated-p20-24.test.mjs peterson/tests/independent-plates-integration.test.mjs peterson/tests/independent-plates-p1.test.mjs peterson/tests/independent-plates-p2.test.mjs peterson/tests/independent-plates-p3.test.mjs peterson/tests/textbook-neutral-picker.test.mjs peterson/tests/textbook-p5-solution-art.test.mjs peterson/tests/textbook-part3-worked-art.test.mjs peterson/tests/independent-plates-p2-extra.test.mjs textbook-peterson-part2-worked-diagrams.test.mjs
