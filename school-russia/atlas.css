@@ -55,3 +55,9 @@ html[data-paper-grid] .sr-atlas .sr-virtual-leaf .study-surface{background-image
 .sr-atlas .sr-virtual-leaf .sr-reading-rule{background:var(--leaf-rule);border-inline-start:3px solid var(--leaf-heading)}
 .sr-atlas .sr-virtual-leaf :is(.sr-meta,.sr-kicker,.sr-lesson-label){color:#53685c}
 @media(forced-colors:active){.sr-atlas .sr-virtual-leaf .sr-reading-rule{border-color:CanvasText}}
+
+/* Keep the paper and its writing readable independently of the surrounding skin. */
+html[data-kubo-theme] body.sr-atlas .sr-virtual-leaf{--white:var(--leaf-paper);--text:var(--leaf-ink);--kb-ink:var(--leaf-ink);--kb-muted:#53685c;--sheet-line:var(--leaf-line);background:var(--leaf-paper);color:var(--leaf-ink);border-color:var(--leaf-line);max-width:900px;margin-inline:auto}
+html[data-kubo-theme] body.sr-atlas .sr-virtual-leaf .study-sheet-heading{background:transparent;color:var(--leaf-ink)}
+html[data-kubo-theme] body.sr-atlas .sr-virtual-leaf :is(p,li,.sr-topic-label,.sr-exercise,.sr-reading-block,.sr-textbook-intro){color:var(--leaf-ink)}
+html[data-kubo-theme] body.sr-atlas .sr-virtual-leaf :is(.sr-meta,.sr-kicker,.sr-lesson-label){color:#53685c}
