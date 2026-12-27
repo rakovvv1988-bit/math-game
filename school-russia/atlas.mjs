@@ -99,7 +99,7 @@ export function pickRoute(params,catalog){
  if(p!==null&&(!claimedSubject||!book||!volume||!y||mode||!/^[1-9]\d{0,2}$/.test(p)||Number(p)>255))return null;
  if(p!==null&&y==='2025'){
   const span=PAGE_SPANS_2025[volume.id];
-  if(span&&(Number(p)>span.size||Number(p)===span.unnumberedTail))return null;
+  if(span&&(Number(p)>span.size))return null;
  }
  // Practice is deliberately independent of edition/year.
  if(mode&&(!volume||y!==null||p!==null||isbn!==null))return null;
@@ -173,9 +173,9 @@ const sheetHead=(h,detail,kicker)=>el('header',{class:'study-sheet-heading'},
  kicker?P(kicker,'sr-kicker'):null,el('h2',{},h),detail?P(detail,'sr-meta study-sheet-status'):null);
 function virtualPage(page,items,year){
  const title='Страница '+page;
- const hint=year===2025?'Справочные задания · 2025. Здесь только те задания, для которых есть разбор.':'Показаны только задания, сверенные с выпуском 2026.';
+ const hint='Доступны решения отдельных заданий.';
  if(!items.length)return el('article',{class:'panel sr-panel study-sheet study-sheet--empty'},
-  sheetHead(title,'Разборов для этой страницы в выбранном году пока нет. Другой год не подставляется.','Издание '+year));
+  sheetHead(title,'Материалы этой страницы пока не опубликованы.','Издание '+year));
  return [
   el('article',{class:'panel sr-panel study-sheet sr-virtual-leaf','data-sr-page':page},
    sheetHead(title,hint,'Издание '+year),items.map((card,i)=>exerciseLine(card,i,true))),
@@ -187,10 +187,10 @@ function unnumberedReference(items,year){
  if(!items.length)return null;
  return [
   el('article',{class:'panel sr-panel study-sheet sr-virtual-leaf',id:'sr-unnumbered'},
-   sheetHead('Справочные задания, страница не сверена','Номера заданий известны, но не привязаны к конкретной странице.','Издание '+year),
+   sheetHead('Задания без номера страницы','Номера заданий известны, но не привязаны к конкретной странице.','Издание '+year),
    items.map((card,i)=>exerciseLine(card,i,true))),
   el('article',{class:'panel sr-panel study-sheet sr-virtual-solutions',id:'sr-solutions'},
-   sheetHead('Разборы справочных заданий',null,'Издание '+year),items.map(solutionLine))
+   sheetHead('Решения заданий',null,'Издание '+year),items.map(solutionLine))
  ];
 }
 function authorPractice(items){
@@ -230,7 +230,7 @@ const editionNav=(subject,volume,year,isbn,c)=>el('nav',{class:'sr-edition-nav s
   const variants=y===2026?editions2026(c,volume):[];
   return (variants.length?variants:[null]).map(i=>el('a',{href:url(editionBase(subject,volume,y,i)),class:'button',
    'aria-current':y===year&&i===isbn?'page':null,'data-sr-year':y},
-   y+(y===2025?' · справочные разборы':i?' · ISBN '+i:' · разборов нет')));
+   String(y)));
  }));
 function editions2026(catalog,volume){
  return [...new Set([...(catalog.sheets??[]).filter(s=>s.volume===volume.id&&s.year===2026).map(s=>s.isbn),
@@ -362,14 +362,12 @@ function checkedSheet(sheet,base,available){
  const {year,isbn,page}=sheet;
  const diary=sheet.insert==='diary';
  const pageTitle=(diary?'Страница дневника ':'Страница ')+page;
- const sub=sheet.coverage==='partial-reference'&&cleanText(sheet.coverageNote,420)?sheet.coverageNote:
-  year===2025?(sheet.readingOnly?'Справочная версия 2025 года. Краткое изложение материала.':'Справочная версия 2025 года. Задания изложены своими словами.'):
-  'Задания сверены для указанного выпуска и изложены своими словами.';
+ const sub=sheet.coverage==='partial-reference'?(sheet.readingOnly?'Доступна часть учебного материала.':'Доступны решения отдельных заданий.'):null;
  const heading=el('header',{class:'study-sheet-heading'},P(seriesLabel(year,isbn),'sr-kicker'),
   el('h2',{},pageTitle),P(sheet.title,'sr-topic-label'),
   cleanText(sheet.lessonLabel,140)?P(sheet.lessonLabel,'sr-lesson-label'):null,
   sheet.supplementaryOnly===true?P('Служебная страница · без заданий','sr-meta'):null,
-  P(sub,'sr-meta study-sheet-status'));
+  sub?P(sub,'sr-meta study-sheet-status'):null);
  const notesAfter=n=>sheet.afterTasks.filter(note=>note.after===n).map(note=>el('aside',{class:'sr-reading-block sr-reading-'+note.kind},
   P(note.title??({summary:'Главное',reading:'Для чтения',note:'Примечание',rule:'Правило'}[note.kind]),'sr-reading-title'),
   note.illustrationBeforeText===true?note.illustration?.(el):null,
@@ -429,33 +427,18 @@ function pageBrowser(items,base,selected){
  const grid=el('nav',{class:'sr-page-grid','aria-label':'Номера страниц'});
  const tile=(page)=>{
   const label='Страница '+page;
-  if(!available.has(page))return el('span',{class:'sr-page-number sr-page-unavailable',
-   'data-sr-page-cell':page,'data-sr-coverage':page===span?.unnumberedTail?'unconfirmed':'missing',
-   title:page===span?.unnumberedTail?'Последний лист. Номер не подтверждён':'Ещё нет материала',
-   'aria-current':page===selected?'page':null},String(page),
-   el('span',{class:'sr-page-visually-hidden'},page===span?.unnumberedTail?' — последний лист, номер не подтверждён':' — ещё нет материала'));
   const service=supplementary.has(page);
-  const description=[service?'Служебная страница · образец':'',partial.has(page)?'Частично':'Есть материал',withRule.has(page)?'Есть правило':null].filter(Boolean).join(' · ');
-  return el('a',{href:url({...base,page}),
-   class:'sr-page-number'+(withRule.has(page)?' sr-page-rule':'')+(partial.has(page)?' sr-page-partial':''),
-   'aria-label':label,'title':description,'aria-description':description,'data-sr-page-cell':page,
-   'data-sr-coverage':service?'supplementary':partial.has(page)?'partial':'material','aria-current':page===selected?'page':null},
-   String(page),service?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'С'):partial.has(page)?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'◐'):null,
-   withRule.has(page)?el('span',{class:'sr-rule-mark','aria-hidden':'true'},'§'):null);
+  return el('a',{href:url({...base,page}),class:'sr-page-number','aria-label':label,
+    'data-sr-page-cell':page,'data-sr-coverage':!available.has(page)?(page===span?.unnumberedTail?'unconfirmed':'missing'):service?'supplementary':partial.has(page)?'partial':'material','aria-current':page===selected?'page':null},String(page));
  };
  grid.append(...pages.map(tile));
- const hint=span?P('Есть материал на '+(existing.length-supplementary.size)+' стр. '+(supplementary.size?'Служебные образцы: '+supplementary.size+'. ':'')+'Серые номера пока не открываются.','sr-meta'):
-  P('В списке только страницы с материалами.','sr-meta');
- const legend=el('p',{class:'sr-meta sr-index-legend'},'Есть материал',
-  span?' · Ещё нет':null,partial.size>supplementary.size?' · ◐ Частично':null,
-  supplementary.size?' · С Служебная страница':null,
-  withRule.size?el('span',{class:'sr-rule-legend'},'§ Есть правило'):null);
+ const hint=null,legend=null;
  const separateDiary=span?.hasDiaryInsert===true?el('aside',{class:'sr-note','aria-label':'Научный дневник'},
   P('Научный дневник','sr-kicker'),P('Это отдельный вкладыш со своей нумерацией. В списке выше только страницы основной тетради.','sr-meta'),
   A(url({...base,insert:'diary'}),'Открыть Научный дневник','button')):null;
  if(selected===null)return el('section',{class:'sr-page-index'},hint,grid,legend,separateDiary);
- const prev=available.has(selected-1)?A(url({...base,page:selected-1}),'← '+(selected-1),'button'):null;
- const next=available.has(selected+1)?A(url({...base,page:selected+1}),(selected+1)+' →','button'):null;
+ const prev=pages.includes(selected-1)?A(url({...base,page:selected-1}),'← '+(selected-1),'button'):null;
+ const next=pages.includes(selected+1)?A(url({...base,page:selected+1}),(selected+1)+' →','button'):null;
  return el('section',{class:'sr-page-index'},
   el('nav',{class:'sr-page-actions','aria-label':'Переход между страницами'},prev,A(url(base),'Все страницы','button'),next),
   el('details',{class:'sr-page-picker'},el('summary',{},'Выбрать страницу'),hint,grid,legend,separateDiary));
@@ -466,20 +449,17 @@ function renderDiary(main,route,c){
  const page=route.page;
  const sheets=c.diarySheets;
  const available=new Set(sheets.map(s=>s.page));
- const tiles=DIARY_NUMBERS.map(n=>available.has(n)?
-  el('a',{href:url({...base,page:n}),class:'sr-page-number sr-page-partial','aria-label':'Страница дневника '+n,
-   'aria-current':n===page?'page':null,'data-sr-diary-cell':n,'data-sr-coverage':'partial',title:'Есть пример заполнения'},String(n)):
-  el('span',{class:'sr-page-number sr-page-unavailable','aria-label':'Страница дневника '+n+': ещё нет материала',
-   'data-sr-diary-cell':n,'data-sr-coverage':'missing','aria-current':n===page?'page':null,title:'Ещё нет материала'},String(n)));
+ const tiles=DIARY_NUMBERS.map(n=>el('a',{href:url({...base,page:n}),class:'sr-page-number','aria-label':'Страница дневника '+n,
+   'aria-current':n===page?'page':null,'data-sr-diary-cell':n,'data-sr-coverage':available.has(n)?'partial':'missing'},String(n)));
  const current=sheets.find(sheet=>sheet.page===page);
  const detail=current?checkedSheet(current,base,available):page!==null?
   el('section',{class:'panel sr-panel'},el('h2',{},'Страница дневника '+page),
-   P('Материал для этого номера в версии 2025 года пока не добавлен. Другая версия не подставляется.','sr-meta')):null;
+   P('Материалы этой страницы пока не опубликованы.','sr-meta')):null;
  main.replaceChildren(...[
   A(url(mainBase),'← К основной тетради','sr-source'),
-  cover({title:'Научный дневник',detail:'Окружающий мир · 3 класс · отдельный вкладыш к рабочей тетради, часть 1 · справочная версия 2025 года'}),
+  cover({title:'Научный дневник',detail:'Окружающий мир · 3 класс · отдельный вкладыш к рабочей тетради, часть 1 · 2025'}),
   el('section',{class:'sr-page-index'},
-   P('У дневника свои номера. Сейчас есть материалы для страниц 2 и 7–11. Серые номера отмечают пробелы.','sr-meta'),
+   P('У дневника свои номера.','sr-meta'),
    el('nav',{class:'sr-page-grid','aria-label':'Номера страниц дневника'},tiles),
    P('Наблюдай вместе со взрослым и записывай результаты в бумажную тетрадь. Этот сайт не собирает записи и личные данные для дневника.','sr-meta')),
   detail].flat(Infinity).filter(n=>n!=null));
@@ -493,7 +473,7 @@ function display(main,route,c){
    const counts=c.volumes.filter(v=>v.subject===id).reduce((n,v)=>n+volumeCount(c,v),0);
    return el('article',{class:'panel sr-tile'},el('span',{class:'sr-art','aria-hidden':'true'},s.icon),el('h2',{},s.name),
     P(s.caption,'muted'),P('Учебник и рабочая тетрадь · по 2 части','sr-meta'),
-    P('Разборов по выпускам: '+counts,'sr-meta'),
+    
     A(url({subject:id,...(book?{book}:{})}),'Открыть предмет','button primary'));
   })));
   return;
@@ -535,7 +515,7 @@ function display(main,route,c){
  const available=new Set(numberedPages([...numbered,...sheets]));
  const detail=page!==null?(sheet?checkedSheet(sheet,base,available):virtualPage(page,selected,year)):[
   numbered.length||sheets.length?null:el('article',{class:'panel sr-panel study-sheet study-sheet--empty'},
-   sheetHead('Страницы','Для этого года пока нет разборов с подтверждённым номером страницы. Другой год не подставляется.','Издание '+year),
+   sheetHead('Страницы','Материалы для этого года пока не опубликованы.','Издание '+year),
    year===2026&&!isbn?publisher(volume):null),
   unnumberedReference(unnumbered,year)
  ];
