@@ -36,6 +36,15 @@ const css=`
 `;
 const make=(d,t,str,cl)=>{const x=d.createElement(t);if(str!=null)x.textContent=str;if(cl)x.className=cl;return x};
 const button=(d,t)=>{const b=make(d,'button',t);b.type='button';return b};
+export function divisionCellLabels(plan){
+ const labels=new Map();if(plan?.layout?.kind!=='division-angle')return labels;
+ const rows=new Map(plan.rows.map(r=>[r.id,r.label]));
+ for(const step of plan.steps)step.cells.forEach((c,i)=>{
+  if(c.role==='quotient')labels.set(c.id,'Частное, разряд справа '+(String(plan.result.quotient).length-(c.col-plan.layout.dividerAt)));
+  else if(c.role==='bring')labels.set(c.id,'Снесённая цифра, шаг '+((step.index??0)+1));
+  else labels.set(c.id,(rows.get(c.row)??'Запись деления')+', разряд справа '+(step.cells.length-i));
+ });return labels
+}
 export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false,sequence=false,draft={},getDraft,onInput,onInvalidated,captions}={}){
  const models=writtenProductsModel(labels,answers);if(!models||!host?.ownerDocument)return false;
  if(captions!==undefined&&(!Array.isArray(captions)||captions.length!==models.length||!captions.every(c=>typeof c==='string'&&/^[\p{L}\p{N} .()№–—-]{1,48}$/u.test(c)&&c.trim())))return false;
@@ -50,6 +59,7 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
  const prompt=fmt(m.a)+' '+symbols[m.op]+' '+fmt(m.b);section.append(make(d,'h4',captions?captions[idx].trim()+' · '+prompt:prompt));if(workedOnly)section.append(worked);else section.append(show,toggle,worked,own);
  const switchMode=p=>{worked.hidden=p;own.hidden=!p;show.setAttribute('aria-pressed',String(!p));toggle.setAttribute('aria-pressed',String(p))};switchMode(!workedOnly&&initialMode==="practice");
  show.onclick=()=>{switchMode(false);if(typeof onView==="function")onView(idx)};toggle.onclick=()=>switchMode(true);
+ const divisionLabels=divisionCellLabels(m.plan);
  const inputs=[],givens=new Map(m.plan.givens.map(c=>[c.id,c.digit])),required=new Map(m.plan.steps.flatMap(s=>s.cells.map(c=>[c.id,c.digit])));
  const field=(digit,label,td,cellId)=>{
   const input=make(d,'input');input.type='text';input.inputMode=digit===-1?'text':'numeric';input.maxLength=digit===10||digit===-1?2:1;input.autocomplete='off';input.setAttribute('aria-label',label);
@@ -72,7 +82,7 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
   if(!row.alsoQuotient&&row.role!=='division-head')td.style.border='0';
  }else if(row.ruleBefore)td.style.borderTop='2px solid #24415f'
  }
- if(v!==undefined&&editable)field(v,row.label+', разряд справа '+(m.plan.columns-col),td,k);else td.textContent=String(givens.get(k)??v??'');
+ if(v!==undefined&&editable)field(v,divisionLabels.get(k)??(row.label+', разряд справа '+(m.plan.columns-col)),td,k);else td.textContent=String(givens.get(k)??v??'');
  tr.append(td)}table.append(tr)}
  area.append(table);panel.append(area);
  if(!editable&&m.op==='/'&&m.remainder!=null)panel.append(make(d,'p',fmt(m.a)+' : '+fmt(m.b)+' = '+fmt(m.value)+' (ост. '+fmt(m.remainder)+'). Проверка: '+fmt(m.b)+' × '+fmt(m.value)+' + '+fmt(m.remainder)+' = '+fmt(m.a)+'.','wp-note'));

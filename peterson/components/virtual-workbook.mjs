@@ -6,7 +6,7 @@ import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261227-lesson-neutral';
-import {renderVirtualWriting,virtualWritingModel} from './virtual-workbook-writing.mjs?v=20261227-notebook7';
+import {renderVirtualWriting,virtualWritingModel} from './virtual-workbook-writing.mjs?v=20261228-notebook8';
 import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
 import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261227-p33answer';
 
@@ -88,7 +88,7 @@ async function loadPlateRenderer(part,page){
   // one for the bus sheet or for a missing edition-specific illustration.
   if(![1,2,3].includes(part)||!Number.isInteger(page)||page<1||page>VIRTUAL_ROLLOUT_LIMIT[part]||part===2&&page===27)return null;
   try{
-   const {renderWorkbookIllustration:draw}=await import('./independent-plates-p'+part+'.mjs?v='+(part===3?'20261228-draw1':'20261228-draw3'));
+   const {renderWorkbookIllustration:draw}=await import('./independent-plates-p'+part+'.mjs?v='+(part===2?'20261228-draw3':'20261228-draw4'));
    if(typeof draw!=='function')return null;
    const pageKey=part+'-'+String(page).padStart(3,'0')+'-';
    return {supplementaryOnly:true,renderWorkbookIllustration(card,ctx){

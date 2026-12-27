@@ -1,5 +1,6 @@
 import {page5SolutionArtwork} from './textbook-peterson-5-solution-art.mjs?v=20261228-p5';
 import {part3WorkedArt} from './textbook-peterson-part3-worked-art.mjs?v=20261227-worked-art';
+import {workedFactorsMotion} from './textbook-peterson-part3-factor-motion.mjs?v=20261228-factors1';
 import {workedPart1Diagram} from './textbook-peterson-part1-worked-diagrams.mjs?v=20261228-worked1';
 import {workedPart2Diagram} from './textbook-peterson-part2-worked-diagrams.mjs?v=20261228-worked2';
 import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-p82a';
@@ -656,7 +657,7 @@ if(host){
      if(t.displayNumber)notebook.querySelector('h4')?.replaceChildren('Задание №'+t.displayNumber);
      const solutionPic=t.solutionArt||(year===2022?(part===1?releaseSolutionArtwork:part===2?part2SolutionArtwork:part===3?part3SolutionArtwork:{})[page]?.[number]:undefined);
      const art=typeof t.workedIllustration==='function'?t.workedIllustration(e):solutionPic?e('img',{...solutionPic,style:'display:block;max-width:100%;height:auto;margin:0.65em auto;'}):
-       leaf===page14&&number===3?diagram14(e,'worked'):(workedPart2Diagram(t,{year,part,page,number,e})||workedPart1Diagram(t,{year,part,page,number,e}));
+       leaf===page14&&number===3?diagram14(e,'worked'):(workedPart2Diagram(t,{year,part,page,number,e})||workedPart1Diagram(t,{year,part,page,number,e})||workedFactorsMotion(t,{year,part,page,number,e}));
      if(art)notebook.querySelector('.textbook-note').append(art);
      result.replaceChildren(notebook);
     };

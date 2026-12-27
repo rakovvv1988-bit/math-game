@@ -1,0 +1,16 @@
+// Original explanatory diagrams; not a facsimile or measurement of the workbook.
+const guards={"023-8-star-a":491972234,"024-1-2-b":2858434301,"038-1-4-star":706918956,"045-1-2-a":2675826005,"045-2-2-a":1168719873,"064-2-3-a":183743693}, prefix='peterson-ref2025-workbook-1-';
+const stamp=c=>{let h=2166136261;for(const x of JSON.stringify([c.prompt_summary,c.answer,c.visualization??null]))h=Math.imul(h^x.charCodeAt(0),16777619)>>>0;return h};
+export function renderWorkbookIllustration(c,{E,revealed=false}={}){
+ if(typeof E!=='function'||!c?.id?.startsWith(prefix)||c.part!==1||c.edition_target!==2025)return null;
+ const k=c.id.slice(prefix.length);if(!Object.hasOwn(guards,k)||stamp(c)!==guards[k])return null;
+ const svg=(t,a,txt)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',t);for(const [k,v] of Object.entries(a))n.setAttribute(k,String(v));if(txt!==undefined)n.textContent=String(txt);return n};
+ const root=svg('svg',{viewBox:'0 0 360 152',width:'100%',role:'img',style:'display:block;max-width:29rem;height:auto;margin:.5rem auto;background:#fffdf6;border-radius:8px'});
+ const shape=(t,a,v)=>root.append(svg(t,a,v)),label=(x,y,v,s=15)=>shape('text',{x,y,fill:'#243f51','text-anchor':'middle','font-size':s,'font-family':'system-ui,sans-serif'},v),box=(x,y,w,h,fill)=>shape('rect',{x,y,width:w,height:h,fill,stroke:'#425c72',rx:2});
+ let alt='';
+ if(k.startsWith('023')){alt='Два пересекающихся множества A и B.';for(const [cx,p] of [[135,'A'],[225,'B']]){shape('ellipse',{cx,cy:76,rx:75,ry:48,fill:'none',stroke:'#39647c','stroke-width':2});label(cx,24,p)}if(revealed){for(const [cx,cl] of [[103,'#b67a23'],[180,'#417792'],[257,'#4d835c']])shape('circle',{cx,cy:76,r:9,fill:cl});alt+=' В каждом множестве две фишки: одна своя и одна общая.'}label(180,145,revealed?'Общая фишка считается в обоих множествах':'Расположи три фишки',14)}
+ else if(k.startsWith('024')||k.startsWith('064')){const onion=k.startsWith('024'),n=onion?4:3,w=51;alt='Сравнение одной доли с '+n+' равными долями.';label(46,45,onion?'Коробка':'Ира');label(46,94,onion?'Мешок':'Папа');box(97,22,w,32,'#cce8df');label(123,44,'a');for(let i=0;i<n;i++){box(97+i*w,70,w,32,i>0&&revealed?'#f5d399':'#cce8df');label(123+i*w,92,'a')}label(180,137,revealed?n+'a − a = '+(n-1)+'a':'Какая часть длинной полосы лишняя?',14)}
+ else if(k.startsWith('038')){alt='Таблица разрядов четырёхзначного числа.';label(180,22,'Цифры: 2, 7, 0, 4');['тыс.','сот.','дес.','ед.'].forEach((l,i)=>{label(123+60*i,48,l);for(let j=0;j<2;j++){box(98+60*i,55+40*j,50,32,i===0?'#f5d399':'#d7e8ef');label(123+60*i,78+40*j,revealed?String(c.answer[j])[i]:'?')}});label(48,77,'Больше');label(48,117,'Меньше');label(180,148,'Ноль не ставим первым.',13)}
+ else {alt='Три класса числа, по три разряда в каждом.';const n=k.includes('1-2')?'3 680 010':'5 043 100';label(180,28,n,22);['Миллионы','Тысячи','Единицы'].forEach((l,i)=>{const x=9+114*i;label(x+54,60,l,14);box(x,70,108,39,i===1?'#cce8df':'#d7e8ef');label(x+54,96,revealed?String(c.answer[i]).padStart(i?3:1,'0'):'?',20)});label(180,140,revealed?'Нули сохраняют место цифры в записи.':'Сгруппируй цифры справа по три.',14)}
+ root.setAttribute('aria-label',alt+(revealed?' Решение показано.':''));return root
+}

@@ -1,5 +1,5 @@
-import {mountWrittenProducts} from './written-products.mjs?v=20261227-cells5';
-import {workbookProductSet,workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261227-notebook6';
+import {mountWrittenProducts} from './written-products.mjs?v=20261228-cells6';
+import {workbookProductSet,workbookMixedColumns,renderMixedColumns,virtualWritingModel,renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261228-notebook8';
 import {schoolWorkbookModel,schoolOriginalSetup,renderSchoolWorkbook,keepSchoolNotebookLine} from './school-division-workbook.mjs?v=20261221-p1';
 import {createDeviceReader} from './device-reader.mjs?v=20261221-p1';
 import {verifiedVirtualCard,virtualWorkbookRows,virtualWorkbookUrl,referenceVirtualUrl,inWorkbookRollout,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';

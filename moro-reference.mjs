@@ -60,7 +60,7 @@ function moroColumnSpec(item,card,group){
 async function moroEnhanceColumn(item,card,group){
  const spec=moroColumnSpec(item,card,group);if(!spec)return;
  try{
-  const {mountWrittenProducts}=await import('./peterson/components/written-products.mjs?v=20261227-cells5');
+  const {mountWrittenProducts}=await import('./peterson/components/written-products.mjs?v=20261228-cells6');
   if(!card.isConnected)return;
   const grid=el('div','moro-shared-column');
   if(!mountWrittenProducts(grid,{labels:spec.labels,answers:spec.answers,initialMode:'worked'}))return;

@@ -27,4 +27,4 @@ for(const [search,part,page] of cases){
  if(part===4||page===0)assert.equal(chosen.length,0,'Overview/2024 should skip unneeded dynamic 2022 imports');
 }
 assert.equal(readSelection({}).part,0,'Offline module graph stays complete');
-assert.match(html,/textbook-peterson\.mjs\?v=20261228-worked1-fast/);
+assert.match(html,/textbook-peterson\.mjs\?v=20261228-factors-fast/);
