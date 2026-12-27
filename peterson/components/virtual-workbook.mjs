@@ -191,8 +191,8 @@ async function render(){
   }));
  const supplemental=reference&&part===2?providedSheetAnswer(page):null;
  const inlineSupplemental=!!supplemental&&page===33;
- const supplementalBlock=supplemental?E('details',{class:'vp-exercise',...(inlineSupplemental?{id:'vw-supplemental-p33',hidden:'',style:'display:none'}:{})},
-  E('summary',{class:'vp-subtitle'},'Дополнительный ответ · № '+(inlineSupplemental?'1.':'')+supplemental.number+' · '+supplemental.title),
+ const supplementalBlock=supplemental?E('details',{class:'vp-exercise',...(inlineSupplemental?{id:'vw-supplemental-p33'}:{})},
+  E('summary',{class:'vp-subtitle'},(inlineSupplemental?'Задание № 1.':'Дополнительный ответ · № ')+supplemental.number+' · '+supplemental.title),
   P('По предоставленному листу: страница '+supplemental.page+', урок '+supplemental.lesson+'. Год и часть на листе не указаны.','vp-disclosure'),
   ...supplemental.lines.map(line=>P(line,'vp-subtitle'))):null;
  const toggle=(writingSlots?.length||inlineSupplemental)?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id+(inlineSupplemental?' vw-supplemental-p33':'')},'Показать решение'):null;
@@ -206,7 +206,7 @@ async function render(){
    }else slot.replaceChildren();
    slot.hidden=!show;slot.style.display=show?'':'none';
   }
-  if(inlineSupplemental){supplementalBlock.hidden=!show;supplementalBlock.style.display=show?'':'none';supplementalBlock.open=show;}
+  if(inlineSupplemental)supplementalBlock.open=show;
   toggle.textContent=show?'Скрыть решение':'Показать решение';
   toggle.setAttribute('aria-pressed',String(show));
  });
