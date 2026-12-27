@@ -8,6 +8,7 @@ import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261221-p1';
 import {renderVirtualWriting} from './virtual-workbook-writing.mjs?v=20261222-notes2';
 import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1';
+import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261221-p1';
 
 const release='20261221-p1';
 const main=document.getElementById('virtual-page-main');
@@ -192,6 +193,11 @@ async function render(){
     E('h2',{id:label,class:cards.length===1?'vw-sr-only':null},'Задание ',S('vp-number',g+(String(cards[0].exercise).endsWith('*')?'*':''))),
     E('div',{class:'vp-columns'+(cards.length===1?' vw-single':'')},cards.map(c=>item(c,part,page,reference,writingSlots))));
   }));
+ const supplemental=reference&&part===2?providedSheetAnswer(page):null;
+ const supplementalBlock=supplemental?E('details',{class:'vp-exercise'},
+  E('summary',{class:'vp-subtitle'},'Дополнительный ответ · № '+supplemental.number+' · '+supplemental.title),
+  P('По предоставленному листу: страница '+supplemental.page+', урок '+supplemental.lesson+'. Год и часть на листе не указаны.','vp-disclosure'),
+  ...supplemental.lines.map(line=>P(line,'vp-subtitle'))):null;
  const toggle=writingSlots?.length?E('button',{type:'button',class:'vw-show-solutions primary','aria-pressed':'false','aria-controls':id},'Показать запись решения'):null;
  toggle?.addEventListener('click',()=>{
   const show=toggle.getAttribute('aria-pressed')!=='true';
@@ -207,6 +213,7 @@ async function render(){
    !reference&&part===1?P('Условия сверены с изданием 2026; независимая перепроверка решений ещё не завершена.','vp-disclosure'):null,
    !reference&&part===2&&fullHint[page]?P(fullHint[page],'vp-disclosure'):null,toggle),
   contents,
+  supplementalBlock,
   accepted.length<rows.length?P('Часть заданий не удалось открыть.','vw-mode-note'):null,
   !full&&!reference?E('div',{class:'vw-unavailable'},P('Остальные задания на этот лист не добавлены.','vw-note')):null,
   E('footer',{class:'vp-sheet-foot'},E('span',{class:'vw-note'},'Рабочая тетрадь · 2025/26'),
