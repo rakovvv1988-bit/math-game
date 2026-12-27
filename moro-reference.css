@@ -72,3 +72,5 @@ html[data-paper-ink=pen] .textbook-note p{font-family:var(--paper-writing-font);
 .moro-fraction-cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.moro-fraction-cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.moro-fraction-cols5{grid-template-columns:repeat(5,minmax(0,1fr))}.moro-fraction-cols6{grid-template-columns:repeat(6,minmax(0,1fr))}.moro-fraction-cols8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .moro-fraction-square>span,.moro-fraction-bar>span{display:grid;place-items:center;min-width:0;box-sizing:border-box;border-right:1px solid #53688c;font:650 clamp(.65rem,2.4vw,.85rem)/1.2 system-ui,sans-serif;white-space:nowrap}.moro-fraction-square>span:nth-child(-n+6){border-bottom:1px solid #53688c}.moro-fraction-square>span:nth-child(6n),.moro-fraction-bar>span:last-child{border-right:0}
 .moro-fraction-square>.moro-fraction-filled,.moro-fraction-bar>.moro-fraction-filled{background:#b3cdfb;color:#15213a}.moro-fraction-caption{font-size:.85rem;font-weight:650}.moro-fraction-diagram{margin:.65rem 0}
+
+.moro-angle-wide .moro-angle-row{grid-template-columns:repeat(4,30px)}
