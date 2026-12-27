@@ -83,7 +83,20 @@ const illustratedUnits=new Map([
 const oldPlateUnits=new Set(['25-26','28-30','31-33']);
 async function loadPlateRenderer(part,page){
  const unit=part===2&&illustratedUnits.get(page);
- if(!unit)return null;
+ if(!unit){
+  // Optional independent diagrams are not source reproductions. Never substitute
+  // one for the bus sheet or for a missing edition-specific illustration.
+  if(![1,2,3].includes(part)||!Number.isInteger(page)||page<1||page>VIRTUAL_ROLLOUT_LIMIT[part]||part===2&&page===27)return null;
+  try{
+   const {renderWorkbookIllustration:draw}=await import('./independent-plates-p'+part+'.mjs?v=20261228-draw1');
+   if(typeof draw!=='function')return null;
+   const pageKey=part+'-'+String(page).padStart(3,'0')+'-';
+   return {supplementaryOnly:true,renderWorkbookIllustration(card,ctx){
+    if(typeof card?.id!=='string'||!['peterson-workbook-','peterson-ref2025-workbook-'].some(prefix=>card.id.startsWith(prefix+pageKey)))return null;
+    return draw(card,ctx);
+   }};
+  }catch{return null}
+ }
  try{return await import('./illustrated-p'+unit+'.mjs?v='+(oldPlateUnits.has(unit)?'20261227-paper-leaves1':'20261227-paper-leaves2'))}catch{return null}
 }
 function workbookPlate(renderer,card,revealed){
@@ -101,12 +114,12 @@ function item(card,part,page,reference=false,writingSlots=null,plateRenderer=nul
   ?card.visualization.problems:null;
  const cleanCode=Array.isArray(codeProblems)&&codeProblems.length===4&&
   codeProblems.every((line,i)=>typeof line==='string'&&line.startsWith('ТРМИ'[i]+':')&&/^[ТРМИ]:[\d\s×+:−]+$/.test(line));
- const plate=workbookPlate(plateRenderer?.renderWorkbookIllustration,card,false);
- const plateHolder=plate?E('span',{class:'vw-plate-holder',style:'display:block;min-width:0'},plate):null;
  const field=workbookPlate(plateRenderer?.renderWorkbookAnswerField,card,false);
  const fieldHolder=field?E('div',{class:'vw-source-grid',style:'--field-cols:'+(id==='peterson-workbook-2-025-2-3'?19:22)},field):null;
  const ownFormula=id==='peterson-ref2025-workbook-2-033-1-3'&&card.visualization?.kind==='equations'&&Array.isArray(card.visualization.problems)&&card.visualization.problems.length===1&&card.visualization.problems.every(v=>typeof v==='string'&&/^[\d\s×+:()−]+$/u.test(v));
  const visual=reference?(cleanCode?rowsOf(codeProblems):ownFormula?rowsOf(card.visualization.problems):null):paperVisual(card,art);
+ const plate=plateRenderer?.supplementaryOnly&&(art||visual||fallback)?null:workbookPlate(plateRenderer?.renderWorkbookIllustration,card,false);
+ const plateHolder=plate?E('span',{class:'vw-plate-holder',style:'display:block;min-width:0'},plate):null;
  const diagram=page<=19?[visual,plateHolder]:page<=26?(plateHolder??visual):page>=31?(id==='peterson-ref2025-workbook-2-033-1-3'?[visual,plateHolder]:(plateHolder??visual)):[visual,plateHolder];
  const workArea=fieldHolder?E('div',{class:id==='peterson-workbook-2-025-2-3'?'vw-field-pair vw-field-beside':'vw-field-pair'},diagram,fieldHolder):diagram;
  const aside=art?.aside??fallback;

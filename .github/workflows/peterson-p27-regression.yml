@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs peterson/tests/illustrated-p14-19.test.mjs peterson/tests/illustrated-p20-24.test.mjs
+      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs peterson/tests/illustrated-p14-19.test.mjs peterson/tests/illustrated-p20-24.test.mjs peterson/tests/independent-plates-integration.test.mjs peterson/tests/independent-plates-p1.test.mjs peterson/tests/independent-plates-p2.test.mjs peterson/tests/independent-plates-p3.test.mjs
