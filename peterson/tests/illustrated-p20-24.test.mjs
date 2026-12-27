@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {renderWorkbookIllustration as draw,renderWorkbookAnswerField as field} from '../components/illustrated-p20-24.mjs';
+const E=(tag,attrs,...children)=>({tag,attrs,children});
+const make=(suffix,answer,more={})=>({id:'peterson-workbook-2-'+suffix,part:2,page:Number(suffix.slice(0,3)),answer,...more});
+const walk=node=>!node||typeof node!=='object'?[]:[node,...node.children.flatMap(walk)];
+const labels=node=>walk(node).map(n=>n.attrs['aria-label']).filter(Boolean);
+const p=make('024-1-3',[42,33]);assert.ok(labels(field(p,{E}))[0].includes('19 × 5'));assert.equal(walk(field(p,{E})).length,1);assert.equal(walk(field(p,{E,revealed:true})).length,4);
+assert.ok(labels(field(make('022-2a',530),{E}))[0].includes('16 × 6'));assert.ok(labels(field(make('022-2b',530),{E}))[0].includes('16 × 7'));
+assert.equal(field({...p,answer:[33,42]},{E}),null);
+assert.equal(field({...p,id:p.id.replace('workbook','ref2025-workbook')},{E}),null);
+assert.equal(draw(make('024-1-2',608400),{E}),null);
+const oral=make('024-2-1',[40,8,900,400],{input:{labels:['2800 : 70','64000 : 8000','360000 : 400','2000000 : 5000']}});
+assert.equal(labels(draw(oral,{E})).length,4);assert.equal(labels(draw(oral,{E,revealed:true}))[0],'Ответ: 40');
+assert.equal(field(oral,{E}),null);
+assert.equal(draw({...oral,answer:[41,8,900,400]},{E}),null);
