@@ -339,25 +339,288 @@
       "page": 15,
       "id": "reference-15",
       "readiness": "partial-reference",
-      "note": "Справочная ветка 2023–2026; отдельные задания для сверки, не полная страница конкретного ISBN.",
+      "note": "Все видимые задания и расчёты сверены по предоставленному изображению страницы 15. Точный год издания и ISBN не установлены; не выдаётся за оригинал конкретного тиража.",
       "groups": [
+        {
+          "id": "moro-p2-p15-g02",
+          "label": "Делимое, делитель и частное",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g02-i01",
+              "kind": "arithmetic",
+              "prompt": "15 : 5 = 3",
+              "solutionHtml": "<article class=\"card calc\"><h4>Делимое — 15, делитель — 5, частное — 3</h4><p>5 групп по 3 клетки дают 15. Поэтому 5 × 3 = 15. Если распределить 15 по группам из 3, получим 5: 15 : 3 = 5.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g02-i02",
+              "kind": "arithmetic",
+              "prompt": "12 : 3 = 4",
+              "solutionHtml": "<article class=\"card calc\"><h4>Делимое — 12, делитель — 3, частное — 4</h4><p>3 группы по 4 клетки дают 12. Поэтому 3 × 4 = 12. Если распределить 12 по группам из 4, получим 3: 12 : 4 = 3.</p></article>"
+            }
+          ],
+          "instruction": "Проверь, как связаны три числа. Чтобы восстановить делимое, перемножь делитель и частное. Чтобы узнать делитель, раздели делимое на частное.",
+          "promptList": [
+            "15 : 5 = 3",
+            "5 × 3 = 15",
+            "15 : 3 = 5",
+            "12 : 3 = 4",
+            "3 × 4 = 12",
+            "12 : 4 = 3"
+          ]
+        },
+        {
+          "id": "moro-p2-p15-g03",
+          "label": "№ 1 · взаимосвязь действий",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g03-i01",
+              "kind": "arithmetic",
+              "prompt": "40 : 8 = 5",
+              "solutionHtml": "<article class=\"card calc\"><h4>40 : 8 = 5</h4><p>8 × 5 = 40</p><p>40 : 5 = 8</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g03-i02",
+              "kind": "arithmetic",
+              "prompt": "27 : 9 = □",
+              "solutionHtml": "<article class=\"card calc\"><h4>27 : 9 = 3</h4><p>27 : 9 = 3</p><p>9 × 3 = 27</p><p>27 : 3 = 9</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g03-i03",
+              "kind": "arithmetic",
+              "prompt": "56 : 7 = □",
+              "solutionHtml": "<article class=\"card calc\"><h4>Частное — 8</h4><p>56 : 7 = 8</p><p>7 × 8 = 56</p><p>56 : 8 = 7</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g03-i04",
+              "kind": "arithmetic",
+              "prompt": "54 : □ = 9",
+              "solutionHtml": "<article class=\"card calc\"><h4>Делитель — 6</h4><p>54 : 9 = 6, поэтому 54 : 6 = 9.</p><p>6 × 9 = 54</p><p>54 : 9 = 6</p></article>"
+            }
+          ],
+          "instruction": "Заполни недостающие числа, затем запиши связанные равенства.",
+          "promptList": [
+            "40 : 8 = 5\n8 × 5 = □\n40 : 5 = □",
+            "27 : 9 = □\n9 × □ = □\n27 : □ = □",
+            "56 : 7 = □\n□ × □ = □\n□ : □ = □",
+            "54 : □ = 9\n…\n…"
+          ]
+        },
+        {
+          "id": "moro-p2-p15-g04",
+          "label": "№ 2 · задача про гусеницу",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g04-i01",
+              "kind": "arithmetic",
+              "prompt": "Гусеница добралась по ветке до ствола яблони. Пройдено 3 дм — четверть пути до земли.",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: осталось 9 дм</h4><p><strong>Вопрос:</strong> Сколько дециметров осталось проползти гусенице от ствола до земли?</p><ul class=\"steps\"><li>3 × 4 = 12 (дм) — весь путь.</li><li>12 − 3 = 9 (дм) — остаток пути.</li></ul></article>"
+            }
+          ],
+          "instruction": "Придумай вопрос, который раскрывают два указанных действия.",
+          "promptList": [
+            "Гусеница добралась по ветке до ствола яблони. Пройдено 3 дм — четверть пути до земли.",
+            "3 × 4 = 12 (дм)",
+            "12 − 3 = 9 (дм)"
+          ]
+        },
+        {
+          "id": "moro-p2-p15-g05",
+          "label": "№ 3 · пакеты вишни",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g05-i01",
+              "kind": "arithmetic",
+              "prompt": "Вишня: 28 кг в четырёх равных по массе пакетах. Найди массу 3, 7 и 10 таких пакетов.",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 21 кг, 49 кг, 70 кг</h4><ul class=\"steps\"><li>28 : 4 = 7 (кг) — масса одного пакета.</li><li>7 × 3 = 21 (кг) — в трёх пакетах.</li><li>7 × 7 = 49 (кг) — в семи пакетах.</li><li>7 × 10 = 70 (кг) — в десяти пакетах.</li></ul></article>"
+            }
+          ],
+          "instruction": "Рассчитай массу в каждом из указанных случаев.",
+          "promptList": [
+            "Вишня: 28 кг в четырёх равных по массе пакетах. Найди массу 3, 7 и 10 таких пакетов."
+          ]
+        },
+        {
+          "id": "moro-p2-p15-g06",
+          "label": "№ 4 · деление суммы",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g06-i01",
+              "kind": "arithmetic",
+              "prompt": "96 : 3 = (90 + 6) : 3 = …",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 32</h4><p>96 : 3 = 90 : 3 + 6 : 3 = 30 + 2 = 32</p><p>Оба слагаемых удобно делятся на 3 без остатка.</p><p>Проверка: 32 × 3 = 96.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g06-i02",
+              "kind": "arithmetic",
+              "prompt": "96 : 6 = (60 + 36) : 6 = …",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 16</h4><p>96 : 6 = 60 : 6 + 36 : 6 = 10 + 6 = 16</p><p>Оба слагаемых удобно делятся на 6 без остатка.</p><p>Проверка: 16 × 6 = 96.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g06-i03",
+              "kind": "arithmetic",
+              "prompt": "96 : 2 = (80 + 16) : 2 = …",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 48</h4><p>96 : 2 = 80 : 2 + 16 : 2 = 40 + 8 = 48</p><p>Оба слагаемых удобно делятся на 2 без остатка.</p><p>Проверка: 48 × 2 = 96.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g06-i04",
+              "kind": "arithmetic",
+              "prompt": "96 : 4 = (80 + 16) : 4 = …",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 24</h4><p>96 : 4 = 80 : 4 + 16 : 4 = 20 + 4 = 24</p><p>Оба слагаемых удобно делятся на 4 без остатка.</p><p>Проверка: 24 × 4 = 96.</p></article>"
+            }
+          ],
+          "instruction": "Заверши вычисления. Удобно делить каждое слагаемое по отдельности и складывать частные.",
+          "promptList": [
+            "96 : 3 = (90 + 6) : 3 = …",
+            "96 : 2 = (80 + 16) : 2 = …",
+            "96 : 6 = (60 + 36) : 6 = …",
+            "96 : 4 = (80 + 16) : 4 = …"
+          ]
+        },
         {
           "id": "moro-p2-p15-g01",
           "label": "№ 5 · делим по частям",
           "kind": "arithmetic",
           "items": [
             {
-              "id": "moro-p2-p15-g01-i01",
+              "id": "moro-p2-p15-g01-i03",
               "kind": "arithmetic",
-              "prompt": "75 : 3",
-              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 25</h4><p>75 = 60 + 15. Делим: 60 : 3 = 20, 15 : 3 = 5. Получаем 25.</p></article>"
+              "prompt": "75 : 5",
+              "solutionHtml": "<article class=\"card calc\"><h4>75 : 5 = 15</h4><p>75 = 50 + 25. Делим обе части: 50 : 5 = 10, 25 : 5 = 5. Складываем: 10 + 5 = 15.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i04",
+              "kind": "arithmetic",
+              "prompt": "42 : 3",
+              "solutionHtml": "<article class=\"card calc\"><h4>42 : 3 = 14</h4><p>42 = 30 + 12. Делим обе части: 30 : 3 = 10, 12 : 3 = 4. Складываем: 10 + 4 = 14.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i05",
+              "kind": "arithmetic",
+              "prompt": "36 : 3",
+              "solutionHtml": "<article class=\"card calc\"><h4>36 : 3 = 12</h4><p>36 = 30 + 6. Делим обе части: 30 : 3 = 10, 6 : 3 = 2. Складываем: 10 + 2 = 12.</p></article>"
             },
             {
               "id": "moro-p2-p15-g01-i02",
               "kind": "arithmetic",
               "prompt": "99 : 9",
-              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 11</h4><p>99 = 90 + 9. 90 : 9 = 10, 9 : 9 = 1. Получаем 11.</p></article>"
+              "solutionHtml": "<article class=\"card calc\"><h4>99 : 9 = 11</h4><p>99 = 90 + 9. 90 : 9 = 10, 9 : 9 = 1. Получаем 11.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i06",
+              "kind": "arithmetic",
+              "prompt": "60 : 4",
+              "solutionHtml": "<article class=\"card calc\"><h4>60 : 4 = 15</h4><p>60 = 40 + 20. Делим обе части: 40 : 4 = 10, 20 : 4 = 5. Складываем: 10 + 5 = 15.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i01",
+              "kind": "arithmetic",
+              "prompt": "75 : 3",
+              "solutionHtml": "<article class=\"card calc\"><h4>75 : 3 = 25</h4><p>75 = 60 + 15. Делим: 60 : 3 = 20, 15 : 3 = 5. Получаем 25.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i07",
+              "kind": "arithmetic",
+              "prompt": "42 : 2",
+              "solutionHtml": "<article class=\"card calc\"><h4>42 : 2 = 21</h4><p>42 = 40 + 2. Делим обе части: 40 : 2 = 20, 2 : 2 = 1. Складываем: 20 + 1 = 21.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i08",
+              "kind": "arithmetic",
+              "prompt": "36 : 2",
+              "solutionHtml": "<article class=\"card calc\"><h4>36 : 2 = 18</h4><p>36 = 20 + 16. Делим обе части: 20 : 2 = 10, 16 : 2 = 8. Складываем: 10 + 8 = 18.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i09",
+              "kind": "arithmetic",
+              "prompt": "72 : 4",
+              "solutionHtml": "<article class=\"card calc\"><h4>72 : 4 = 18</h4><p>72 = 40 + 32. Делим обе части: 40 : 4 = 10, 32 : 4 = 8. Складываем: 10 + 8 = 18.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g01-i10",
+              "kind": "arithmetic",
+              "prompt": "60 : 5",
+              "solutionHtml": "<article class=\"card calc\"><h4>60 : 5 = 12</h4><p>60 = 50 + 10. Делим обе части: 50 : 5 = 10, 10 : 5 = 2. Складываем: 10 + 2 = 12.</p></article>"
             }
+          ],
+          "instruction": "Найди значение каждого частного, используя удобные слагаемые.",
+          "promptList": [
+            "75 : 5",
+            "42 : 3",
+            "36 : 3",
+            "99 : 9",
+            "60 : 4",
+            "75 : 3",
+            "42 : 2",
+            "36 : 2",
+            "72 : 4",
+            "60 : 5"
+          ]
+        },
+        {
+          "id": "moro-p2-p15-g07",
+          "label": "№ 6 · числовая головоломка",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g07-i01",
+              "kind": "arithmetic",
+              "prompt": "1 2 3 4 5 → 40",
+              "solutionHtml": "<article class=\"card calc\"><h4>(12 : 3 + 4) × 5 = 40</h4><p>12 : 3 = 4. Затем 4 + 4 = 8. Наконец 8 × 5 = 40.</p></article>"
+            },
+            {
+              "id": "moro-p2-p15-g07-i02",
+              "kind": "arithmetic",
+              "prompt": "1 2 3 4 5 → 80",
+              "solutionHtml": "<article class=\"card calc\"><h4>12 : 3 × 4 × 5 = 80</h4><p>12 : 3 = 4. Затем 4 × 4 = 16. Наконец 16 × 5 = 80.</p></article>"
+            }
+          ],
+          "instruction": "Не меняя порядок цифр от 1 до 5, вставь подходящие арифметические знаки и при необходимости скобки. Добейся результатов 40 и 80."
+        },
+        {
+          "id": "moro-p2-p15-g08",
+          "label": "На полях · закономерность",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g08-i01",
+              "kind": "arithmetic",
+              "prompt": "□ × □ + □",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответы: 28 и 39</h4><p>Правило: число умножаем само на себя, потом прибавляем 3.</p><p>5 × 5 + 3 = 25 + 3 = 28</p><p>6 × 6 + 3 = 36 + 3 = 39</p></article>"
+            }
+          ],
+          "instruction": "Найди правило из двух действий и продолжи таблицу.",
+          "promptList": [
+            "□ × □ + □",
+            "1 → 4",
+            "2 → 7",
+            "3 → 12",
+            "4 → 19",
+            "5 → □",
+            "6 → □"
+          ]
+        },
+        {
+          "id": "moro-p2-p15-g09",
+          "label": "Самопроверка",
+          "kind": "arithmetic",
+          "items": [
+            {
+              "id": "moro-p2-p15-g09-i01",
+              "kind": "arithmetic",
+              "prompt": "96 : 4 = 24",
+              "solutionHtml": "<article class=\"card calc\"><h4>Ответ: 96 и 4</h4><p>4 × 24 = 96 — восстанавливаем делимое.</p><p>96 : 24 = 4 — находим делитель.</p></article>"
+            }
+          ],
+          "instruction": "Используй связь деления и умножения.",
+          "promptList": [
+            "96 : 4 = 24",
+            "4 × 24 = □",
+            "96 : 24 = □"
           ]
         }
       ]
