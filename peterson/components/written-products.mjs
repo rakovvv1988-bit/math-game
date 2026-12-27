@@ -4,7 +4,7 @@ const token='(?:0|[1-9]\\d{0,7}|[1-9]\\d{0,2}(?:[ \\u00a0\\u202f]\\d{3}){1,2})';
 const pair=new RegExp('^('+token+')\\s*([+−\\-×·*:÷/])\\s*('+token+')$','u');
 const operators={'+':'+','−':'-','-':'-','×':'*','·':'*','*':'*',':':'/','÷':'/','/':'/'};
 const symbols={'+':'+','-':'−','*':'×','/':':'};
-const captions={'+':'Сложение столбиком','-':'Вычитание столбиком','*':'Умножение столбиком','/':'Деление уголком'};
+const operationCaptions={'+':'Сложение столбиком','-':'Вычитание столбиком','*':'Умножение столбиком','/':'Деление уголком'};
 export function writtenProductsModel(labels,answers){
  if(!Array.isArray(labels)||!Array.isArray(answers)||!labels.length||labels.length>12||answers.length!==labels.length)return null;
  try{return labels.map((label,i)=>{
@@ -36,13 +36,18 @@ const css=`
 `;
 const make=(d,t,str,cl)=>{const x=d.createElement(t);if(str!=null)x.textContent=str;if(cl)x.className=cl;return x};
 const button=(d,t)=>{const b=make(d,'button',t);b.type='button';return b};
-export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false,sequence=false,draft={},getDraft,onInput}={}){
+export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initialMode="worked",workedOnly=false,sequence=false,draft={},getDraft,onInput,onInvalidated,captions}={}){
  const models=writtenProductsModel(labels,answers);if(!models||!host?.ownerDocument)return false;
- const d=host.ownerDocument,root=make(d,'div',null,'wp-sheet');root.append(make(d,'style',css));const done=new Set,sections=[];
+ if(captions!==undefined&&(!Array.isArray(captions)||captions.length!==models.length||!captions.every(c=>typeof c==='string'&&/^[\p{L}\p{N} .()№–—-]{1,48}$/u.test(c)&&c.trim())))return false;
+ const d=host.ownerDocument,root=make(d,'div',null,'wp-sheet');root.append(make(d,'style',css));const done=new Set,sections=[],statuses=[];const gated=sequence&&!workedOnly&&initialMode==='practice';
+ const invalidate=idx=>{if(!done.has(idx))return;const affected=gated?[...done].filter(i=>i>=idx):[idx];
+  for(const i of affected){done.delete(i);if(statuses[i])statuses[i].textContent='Ответ изменён. Проверь клетки ещё раз.';try{if(typeof onInvalidated==='function')onInvalidated(i)}catch{}}
+  if(gated)for(let i=idx+1;i<sections.length;i++)sections[i].hidden=true;
+ };
  models.forEach((m,idx)=>{
  const section=make(d,'section'),toggle=button(d,'Решить самому'),show=button(d,'Запись в тетради'),worked=make(d,'div'),own=make(d,'div');
- sections[idx]=section;section.hidden=sequence&&!workedOnly&&initialMode==='practice'&&idx>0;
- const prompt=fmt(m.a)+' '+symbols[m.op]+' '+fmt(m.b);section.append(make(d,'h4',prompt));if(workedOnly)section.append(worked);else section.append(show,toggle,worked,own);
+ sections[idx]=section;section.hidden=gated&&idx>0;
+ const prompt=fmt(m.a)+' '+symbols[m.op]+' '+fmt(m.b);section.append(make(d,'h4',captions?captions[idx].trim()+' · '+prompt:prompt));if(workedOnly)section.append(worked);else section.append(show,toggle,worked,own);
  const switchMode=p=>{worked.hidden=p;own.hidden=!p;show.setAttribute('aria-pressed',String(!p));toggle.setAttribute('aria-pressed',String(p))};switchMode(!workedOnly&&initialMode==="practice");
  show.onclick=()=>{switchMode(false);if(typeof onView==="function")onView(idx)};toggle.onclick=()=>switchMode(true);
  const inputs=[],givens=new Map(m.plan.givens.map(c=>[c.id,c.digit])),required=new Map(m.plan.steps.flatMap(s=>s.cells.map(c=>[c.id,c.digit])));
@@ -50,13 +55,13 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
   const input=make(d,'input');input.type='text';input.inputMode=digit===-1?'text':'numeric';input.maxLength=digit===10||digit===-1?2:1;input.autocomplete='off';input.setAttribute('aria-label',label);
   const clean=value=>typeof value==='string'?digit===-1?value.replace(/−/g,'-').replace(/[^0-9-]/g,'').slice(0,2):value.replace(/\D/gu,'').slice(0,input.maxLength):'';
   try{const source=typeof getDraft==='function'?getDraft(idx,cellId):draft?.[idx]?.[cellId];input.value=clean(source)}catch{}
-  input.addEventListener('input',()=>{input.value=clean(input.value);input.removeAttribute('aria-invalid');try{if(typeof onInput==='function')onInput(idx,cellId,input.value)}catch{}});
+  input.addEventListener('input',()=>{input.value=clean(input.value);input.removeAttribute('aria-invalid');if(input.value!==String(digit))invalidate(idx);try{if(typeof onInput==='function')onInput(idx,cellId,input.value)}catch{}});
   td.append(input);inputs.push({input,digit})
  };
  function grid(panel,editable){
  if(m.cancelZeros)panel.append(make(d,'p', 'Сокращаем одинаковые конечные нули ('+m.cancelZeros+'): '+fmt(m.a)+' : '+fmt(m.b)+' = '+fmt(m.coreA)+' : '+fmt(m.coreB)+'.','wp-note'));
  if(m.appendZeros)panel.append(make(d,'p',editable?'Сначала умножь числа без конечных нулей. Затем допиши нули обоих множителей.':'Сначала умножаем '+fmt(m.coreA)+' на '+fmt(m.coreB)+' без конечных нулей.','wp-note'));
- const area=make(d,'div',null,'wp-gridarea'),table=make(d,'table');table.setAttribute('aria-label',captions[m.op]+': '+prompt);
+ const area=make(d,'div',null,'wp-gridarea'),table=make(d,'table');table.setAttribute('aria-label',operationCaptions[m.op]+': '+prompt);
  for(const row of m.plan.rows){const tr=make(d,'tr',null,(row.ruleBefore?'wp-rule ':'')+(['borrow','carry'].includes(row.role)?'wp-carry':''));tr.append(make(d,'td',row.sign||''));for(let col=0;col<m.plan.columns;col++){
  const k=row.id+':'+col,td=make(d,'td'),v=required.get(k);
  if(m.plan.layout.kind==='division-angle'){
@@ -77,9 +82,9 @@ export function mountWrittenProducts(host,{labels,answers,onSolved,onView,initia
  }
  grid(worked,false);if(!workedOnly)grid(own,true);
  const detail=make(d,'details'),list=make(d,'ol');detail.append(make(d,'summary','Разбор по шагам'),list);for(const step of m.plan.steps)list.append(make(d,'li',step.explanation));worked.append(detail);
- const check=button(d,'Проверить клетки'),status=make(d,'p',null,'wp-status');status.setAttribute('aria-live','polite');if(!workedOnly)own.append(check,status);
- check.onclick=()=>{let first=null;for(const {input,digit} of inputs){const bad=input.value!==String(digit);input.setAttribute('aria-invalid',String(bad));if(bad&&!first)first=input}
- if(first){status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(sequence&&sections[idx+1])sections[idx+1].hidden=false;if(typeof onSolved==='function')onSolved(idx,m.value,m.remainder==null?undefined:{quotient:m.value,remainder:m.remainder})}}};
+ const check=button(d,'Проверить клетки'),status=make(d,'p',null,'wp-status');status.setAttribute('aria-live','polite');statuses[idx]=status;if(!workedOnly)own.append(check,status);
+ check.onclick=()=>{if(gated&&Array.from({length:idx},(_,i)=>i).some(i=>!done.has(i)))return;let first=null;for(const {input,digit} of inputs){const bad=input.value!==String(digit);input.setAttribute('aria-invalid',String(bad));if(bad&&!first)first=input}
+ if(first){invalidate(idx);status.textContent='Пока не всё верно. Проверь выделенные клетки.';first.focus()}else{status.textContent='Верно! Все разряды записаны правильно.';if(!done.has(idx)){done.add(idx);if(gated&&sections[idx+1])sections[idx+1].hidden=false;if(typeof onSolved==='function')onSolved(idx,m.value,m.remainder==null?undefined:{quotient:m.value,remainder:m.remainder})}}};
  root.append(section)
  });host.replaceChildren(root);return true
 }
