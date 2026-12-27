@@ -11,6 +11,11 @@ import {schoolWorkbookModel} from './school-division-workbook.mjs?v=20261221-p1'
 import {providedSheetAnswer} from './provided-sheet-solutions.mjs?v=20261221-p1';
 
 const release='20261221-p1';
+const query=new URLSearchParams(location.search);
+const embedded=query.get('embed')==='1'&&window.parent!==window&&(()=>{try{return window.parent.location.origin===location.origin}catch{return false}})();
+const bridgeCards=new Map();let bridgeSelection=null;
+const toParent=data=>{if(embedded)window.parent.postMessage(data,location.origin)};
+
 const main=document.getElementById('virtual-page-main');
 const E=(tag,attrs={},...children)=>{
  const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(v!=null)el.setAttribute(k,String(v));
@@ -173,6 +178,7 @@ async function render(){
   .then(proof=>verifyExactPageClosure(proof,selection,rows,p=>byPath.get(p))).catch(()=>false);
  const caption=reference?'Сверь условие со своим экземпляром':pageTitles[part+'/'+page]??'Работаем в тетради';
  const allCards=accepted.map(r=>byPath.get(r.path));
+ if(embedded){bridgeSelection={part,page,year};for(const card of allCards)bridgeCards.set(card.id,String(card.exercise));}
 
  if(!reference&&part===2&&page===27&&accepted.length===rows.length&&paper27Ready(allCards)){
   main.replaceChildren(sheetNav(),sheet(
@@ -220,5 +226,21 @@ async function render(){
   E('span',{class:'vp-folio','aria-label':'Страница '+page},page))),
   neighbors());
 }
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v='+release,{scope:'./',updateViaCache:'none'}).catch(()=>{});
-render().catch(()=>failure('Не удалось загрузить задания. Обнови страницу или открой обычный каталог.'));
+if(!embedded&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v='+release,{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if(embedded){
+ main.addEventListener('click',event=>{
+  const a=event.target.closest('a[href]');if(!a)return;
+  event.preventDefault();
+  const url=new URL(a.href,location.href),id=url.searchParams.get('id');
+  if(url.origin!==location.origin||!url.pathname.endsWith('/lesson.html')||!bridgeSelection||!bridgeCards.has(id))return;
+  toParent({type:'kuboschet:workbook-task',id,exercise:bridgeCards.get(id),...bridgeSelection});
+ });
+}
+render().then(()=>{
+ if(!embedded)return;
+ const leaf=main.querySelector('.vp-sheet');
+ if(!bridgeSelection||!leaf){toParent({type:'kuboschet:workbook-error'});return}
+ let prev=0;const report=()=>{const height=Math.ceil(main.getBoundingClientRect().height)+2;if(height!==prev&&height>0){prev=height;toParent({type:'kuboschet:workbook-height',height})}};
+ if(typeof ResizeObserver==='function')new ResizeObserver(report).observe(main);
+ requestAnimationFrame(report);
+}).catch(()=>{failure('Не удалось загрузить задания. Обнови страницу или открой обычный каталог.');toParent({type:'kuboschet:workbook-error'})});
