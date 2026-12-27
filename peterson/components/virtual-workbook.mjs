@@ -2,7 +2,7 @@ import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-cover
 import {virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,numberedWorkbookUrl,VIRTUAL_ROLLOUT_LIMIT,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';
 import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261221-p1';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus27-2';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus27-3';
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261221-p1';
@@ -185,11 +185,11 @@ async function render(){
  const allCards=accepted.map(r=>byPath.get(r.path));
  if(embedded){bridgeSelection={part,page,year};for(const card of allCards)bridgeCards.set(card.id,String(card.exercise));}
 
- if(!reference&&part===2&&page===27&&accepted.length===rows.length&&paper27Ready(allCards)){
+ if(part===2&&page===27&&accepted.length===rows.length&&paper27Ready(allCards,year)){
   main.replaceChildren(sheetNav(),sheet(
-   title('Петерсон · 3 класс · Тетрадь, часть 2','Страница 27','Урок 14 · Решение задач',combinedLabel),
-   renderPaper27(E,allCards),E('footer',{class:'vp-sheet-foot'},
-   E('span',{class:'vw-note'},'Авторская рисованная версия. Фотография не опубликована.'),
+   title('Петерсон · 3 класс · Тетрадь, часть 2','Страница 27','Урок 14 · Решение задач',reference?'Справочная версия 2025':combinedLabel),
+   renderPaper27(E,allCards,year),E('footer',{class:'vp-sheet-foot'},
+   E('span',{class:'vw-note'},reference?'Справочные задания 2025 · Авторская визуализация, не копия макета издания.':'Авторская рисованная версия. Фотография не опубликована.'),
    E('span',{class:'vp-folio','aria-label':'Страница 27'},'27'))),
    neighbors());
   return;

@@ -10,11 +10,69 @@ export const PAPER27={
 const prefix='peterson-workbook-2-027-';
 const nfmt=new Intl.NumberFormat('ru-RU');
 const n=x=>nfmt.format(x);
-export function paper27Ready(cards){
- const ids=cards.map(c=>c.id);
- return cards.length===Object.keys(PAPER27).length&&Object.entries(PAPER27).every(([key,v])=>
-  ids.filter(x=>x===prefix+key).length===1&&cards.some(c=>c.id===prefix+key&&c.exercise===v.label&&c.answer===v.answer));
+const referencePrefix='peterson-ref2025-workbook-2-027-';
+const REFERENCE27={
+ "1-1a": {
+  "exercise": "1.1а",
+  "answer": 90050,
+  "prompt": "5 403 000 : 60; запиши деление и проверь.",
+  "visualKind": "division"
+ },
+ "1-1b": {
+  "exercise": "1.1б",
+  "answer": 3409,
+  "prompt": "1 704 500 : 500; запиши деление и проверь.",
+  "visualKind": "division"
+ },
+ "1-2": {
+  "exercise": "1.2",
+  "answer": 4,
+  "prompt": "По справочному ориентиру: 150 человек, в каждом автобусе 40 мест. Сколько автобусов нужно как минимум?",
+  "visualKind": "bar_model"
+ },
+ "1-3a": {
+  "exercise": "1.3а",
+  "answer": [
+   9,
+   7
+  ],
+  "prompt": "Сложи 6 дм 2 см 5 мм и 3 дм 45 мм; ответ запиши в дециметрах и сантиметрах.",
+  "visualKind": "equations"
+ },
+ "1-3b": {
+  "exercise": "1.3б",
+  "answer": [
+   6,
+   95
+  ],
+  "prompt": "Найди разность 14 км 52 м и 7 км 957 м; ответ запиши в километрах и метрах.",
+  "visualKind": "equations"
+ },
+ "1-4-star": {
+  "exercise": "1.4*",
+  "answer": 50,
+  "prompt": "Группа из четырёх пони тяжелее четырёх одинаковых по массе косуль на 120 кг и легче семи косуль на 30 кг. Какова масса одной косули?",
+  "visualKind": "sequence"
+ }
+};
+// Separate year records. The shared illustration is only selected for these exact six reference cards.
+function paper27Map(cards,year='2026'){
+ const ref=year==='2025';
+ if(!ref&&year!=='2026')return null;
+ const map=new Map();
+ if(cards.length!==Object.keys(PAPER27).length)return null;
+ for(const [key,v] of Object.entries(PAPER27)){
+  const id=(ref?referencePrefix:prefix)+key, expected=ref?REFERENCE27[key]:{exercise:v.label,answer:v.answer};
+  const matches=cards.filter(c=>c.id===id);
+  if(matches.length!==1)return null;
+  const c=matches[0];
+  if(c.exercise!==expected.exercise||JSON.stringify(c.answer)!==JSON.stringify(expected.answer))return null;
+  if(ref&&(c.reference_year!==2025||c.mode!=='reference-2025'||c.book!=='workbook'||c.part!==2||c.page!==27||c.source_verified!==true||c.edition_verified!==false||c.prompt_summary!==expected.prompt||c.visualization?.kind!==expected.visualKind))return null;
+  map.set(key,c);
+ }
+ return map;
 }
+export function paper27Ready(cards,year='2026'){return !!paper27Map(cards,year);}
 // Five/seven printed grid lines suffice if subtraction by zero is not repeated on paper.
 // Every zero remains in the quotient and in the accessible worked trace.
 export function longDivisionPaper(dividend,divisor){
@@ -74,12 +132,14 @@ const notes={
  roe:['120 + 30 = 150 (кг) — масса 3 косуль.','150 : 3 = 50 (кг).','Ответ: 50 кг.'],
 };
 
-export function renderPaper27(E,cards){
+export function renderPaper27(E,cards,year='2026'){
  const S=(cls,...content)=>E('span',{class:cls},content);
- const byId=new Map(cards.map(c=>[c.id,c]));
- const lesson=(key,caption,hint)=>E('a',{class:'p27-task-link',href:'lesson.html?'+new URLSearchParams({mode:'2026',id:byId.get(prefix+key).id,from:'virtual-workbook'}),
-   'aria-label':'Задание '+PAPER27[key].label+'. '+hint},caption);
- const subtitle=(idx,text)=>E('h2',{id:'p27-task-'+idx},S('p27-num',idx),text);
+ const byKey=paper27Map(cards,year);
+ if(!byKey)return [];
+ const reference=year==='2025';
+ const lesson=(key,caption,hint)=>E('a',{class:'p27-task-link',href:'lesson.html?'+new URLSearchParams({mode:reference?'reference-2025':'2026',id:byKey.get(key).id,from:reference?'virtual-workbook-ref':'virtual-workbook'}),
+   'aria-label':'Задание '+byKey.get(key).exercise+'. '+hint},caption);
+ const subtitle=(idx,text)=>E('h2',{id:'p27-task-'+idx},S('p27-num',reference?'1.'+idx:idx),text);
  const area=(idx,...body)=>E('section',{class:'p27-zone','aria-labelledby':'p27-task-'+idx},body);
  const solution=(text,cls)=>E('span',{class:'p27-ink '+cls,'data-p27-answer':'',hidden:''},text);
  const grid=(id,lines,rows=3)=>E('div',{class:'p27-grid p27-written','data-p27-grid':id,'data-rows':rows},lines.map((l,i)=>
