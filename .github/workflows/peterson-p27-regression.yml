@@ -10,6 +10,8 @@ on:
       - 'tests/moro-navigation.test.mjs'
       - 'tests/school-paper-answer.test.mjs'
       - 'tests/school-paper-extra.test.mjs'
+      - 'tests/school-paper-choice.test.mjs'
+      - 'tests/school-paper-letters.test.mjs'
       - 'school-russia/atlas.mjs'
       - 'shkola-rossii.html'
       - 'test-moro-worked-part1-late.mjs'
@@ -24,6 +26,8 @@ on:
       - 'tests/moro-navigation.test.mjs'
       - 'tests/school-paper-answer.test.mjs'
       - 'tests/school-paper-extra.test.mjs'
+      - 'tests/school-paper-choice.test.mjs'
+      - 'tests/school-paper-letters.test.mjs'
       - 'school-russia/atlas.mjs'
       - 'shkola-rossii.html'
       - 'test-moro-worked-part1-late.mjs'
@@ -36,4 +40,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs peterson/tests/illustrated-p14-19.test.mjs peterson/tests/illustrated-p20-24.test.mjs peterson/tests/independent-plates-integration.test.mjs peterson/tests/independent-plates-p1.test.mjs peterson/tests/independent-plates-p2.test.mjs peterson/tests/independent-plates-p3.test.mjs peterson/tests/textbook-neutral-picker.test.mjs peterson/tests/textbook-p5-solution-art.test.mjs peterson/tests/textbook-part3-worked-art.test.mjs peterson/tests/independent-plates-p2-extra.test.mjs textbook-peterson-part2-worked-diagrams.test.mjs peterson/tests/independent-plates-p2-steps.test.mjs peterson/tests/textbook-lazy.test.mjs textbook-peterson-part1-worked-diagrams.test.mjs peterson/tests/independent-plates-p1-comparisons.test.mjs peterson/tests/independent-plates-p3-branches.test.mjs peterson/tests/angle-place-labels.test.mjs textbook-peterson-part3-factor-motion.test.mjs peterson/tests/reference-catalog-year.test.mjs moro-worked-diagrams.test.mjs peterson/tests/independent-plates-geometry.mjs moro-part1-early-worked.test.mjs test-moro-worked-part1-late.mjs moro-part2-worked-diagrams.test.mjs moro-all-worked-models.test.mjs tests/moro-navigation.test.mjs peterson/tests/lesson-year-navigation.test.mjs tests/school-paper-answer.test.mjs tests/school-paper-extra.test.mjs
+      - run: node --test peterson/tests/p27-illustrated.test.mjs peterson/tests/illustrated-p25-26.test.mjs peterson/tests/illustrated-p31-33.test.mjs peterson/tests/illustrated-p14-19.test.mjs peterson/tests/illustrated-p20-24.test.mjs peterson/tests/independent-plates-integration.test.mjs peterson/tests/independent-plates-p1.test.mjs peterson/tests/independent-plates-p2.test.mjs peterson/tests/independent-plates-p3.test.mjs peterson/tests/textbook-neutral-picker.test.mjs peterson/tests/textbook-p5-solution-art.test.mjs peterson/tests/textbook-part3-worked-art.test.mjs peterson/tests/independent-plates-p2-extra.test.mjs textbook-peterson-part2-worked-diagrams.test.mjs peterson/tests/independent-plates-p2-steps.test.mjs peterson/tests/textbook-lazy.test.mjs textbook-peterson-part1-worked-diagrams.test.mjs peterson/tests/independent-plates-p1-comparisons.test.mjs peterson/tests/independent-plates-p3-branches.test.mjs peterson/tests/angle-place-labels.test.mjs textbook-peterson-part3-factor-motion.test.mjs peterson/tests/reference-catalog-year.test.mjs moro-worked-diagrams.test.mjs peterson/tests/independent-plates-geometry.mjs moro-part1-early-worked.test.mjs test-moro-worked-part1-late.mjs moro-part2-worked-diagrams.test.mjs moro-all-worked-models.test.mjs tests/moro-navigation.test.mjs peterson/tests/lesson-year-navigation.test.mjs tests/school-paper-answer.test.mjs tests/school-paper-extra.test.mjs tests/school-paper-choice.test.mjs tests/school-paper-letters.test.mjs

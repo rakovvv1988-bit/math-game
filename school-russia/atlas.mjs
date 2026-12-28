@@ -350,6 +350,12 @@ function srwPrepare(root){
 }
 function srwBindPaperAnswers(root,sheet,num,solution){
  if(sheet?.subject!=='world'||sheet.kind!=='workbook'||sheet.year!==2025||sheet.insert)return;
+ if(sheet.part===2&&sheet.page===7&&num===5){
+  const marks=[...root.querySelectorAll('li > span[aria-label]')], key=[...solution.querySelectorAll('li > span[aria-label]')];
+  if(marks.length!==9||key.length!==9||marks.some((m,j)=>m.getAttribute('aria-label')!=='Место для отметки'||m.children.length||m.textContent.trim()||key[j].textContent.trim()!==('011011010'[j]==='1'?'+':'')||m.parentElement.textContent.trim()!==key[j].parentElement.textContent.replace(/^\s*\+?\s*/u,'').trim()))return;
+  marks.forEach((m,j)=>{const f=document.createElement('input');f.type='checkbox';f.dataset.srwChoice=String(Math.floor(j/3));f.dataset.srwPaperAnswer='011011010'[j]==='1'?'+':'□';f.setAttribute('aria-label',m.closest('section').querySelector('strong').textContent+': '+m.parentElement.textContent.trim());f.style.cssText='width:1.15em;height:1.15em;margin:0;vertical-align:middle;accent-color:#24599e';m.style.cssText='display:inline-block;width:1.3em;text-align:center;margin-inline-end:.4em';m.removeAttribute('aria-label');m.textContent='';m.append(f)});
+  return;
+ }
  const count=sheet.part===1?(sheet.page===3&&num===2?4:sheet.page===4&&num===4?6:0):0;if(!count)return srwBindExtraPaperAnswers(root,sheet,num,solution);
  const labels=count===4?'Место для ответа':'Место для номера';
  const fields=[...root.querySelectorAll('input')].filter(f=>f.getAttribute('aria-label')===labels);
@@ -362,6 +368,32 @@ function srwBindPaperAnswers(root,sheet,num,solution){
 }
 function srwBindExtraPaperAnswers(root,sheet,num,solution){
  const key=sheet.part+':'+sheet.page+':'+num;
+ if(key==='1:5:3'){
+  const words=['ДОБРОТА','ЧЕСТНОСТЬ','ОТВЕТСТВЕННОСТЬ','ОТЗЫВЧИВОСТЬ'];
+  const rows=[...root.querySelectorAll('div[aria-label^="Строка "]')],samples=[...solution.querySelectorAll('div[aria-label]')];
+  if(rows.length!==words.length||samples.length!==words.length)return;
+  for(let i=0;i<words.length;i++){
+   const word=words[i],cells=[...rows[i].children],letters=[...samples[i].children];
+   if(rows[i].getAttribute('aria-label')!=='Строка '+(i+1)+', '+word.length+' клеток'||samples[i].getAttribute('aria-label').toUpperCase()!==word||cells.length!==word.length||letters.length!==word.length)return;
+   if(cells.some((c,j)=>c.tagName!=='SPAN'||c.children.length||c.textContent.trim()||c.getAttribute('aria-hidden')!=='true'||letters[j].textContent!==word[j]))return;
+  }
+  if(!document.documentElement.hasAttribute('data-srw-letter-navigation')){
+   document.documentElement.setAttribute('data-srw-letter-navigation','');
+   document.addEventListener('input',event=>{
+    const f=event.target;
+    if(event.isComposing||!f?.hasAttribute?.('data-srw-letter')||f.value.length!==1||event.inputType?.startsWith('delete'))return;
+    const row=f.closest('[data-srw-letter-row]');if(!row)return;
+    const cells=[...row.querySelectorAll('input[data-srw-letter]')],next=cells[cells.indexOf(f)+1];
+    if(next){next.focus();next.select()}
+   });
+  }
+  rows.forEach((row,i)=>[...row.children].forEach((cell,j)=>{
+   row.setAttribute('data-srw-letter-row','');const f=document.createElement('input');cell.removeAttribute('aria-hidden');
+   f.setAttribute('data-srw-letter','');f.setAttribute('autocapitalize','characters');f.type='text';f.autocomplete='off';f.size=1;f.maxLength=1;
+   f.setAttribute('aria-label','Строка '+(i+1)+', буква '+(j+1)+' из '+words[i].length);
+   f.style.cssText='display:block;width:100%;height:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;text-transform:uppercase;text-align:center;background:transparent;border:0;padding:0';f.dataset.srwPaperAnswer=words[i][j];cell.append(f);
+  }));return;
+ }
  const specs={
   '1:8:2':{kind:'caption',label:'Место для названия',values:['Санкт-Петербург','Москва','Севастополь']},
   '1:31:1':{kind:'image',placeholder:'□',numeric:true,values:['2','4','5','1','3']},
