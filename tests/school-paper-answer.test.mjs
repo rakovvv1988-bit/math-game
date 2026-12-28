@@ -15,3 +15,9 @@ for(const [page,num,answers] of [[3,2,['Растения','Грибы','Живо
  for(const state of [true,true,false,true,false]){show(d,state);for(const [j,f] of fields.entries()){assert.equal(f.value,'мой '+j);assert.equal(f.style.display,state?'none':'block');assert.equal(f.nextElementSibling?.textContent,state?answers[j]:undefined)}}
  });
 }
+
+test('workbook detail action uses agreed wording',()=>{
+ const action=atlas.slice(atlas.indexOf('function srwTools('));
+ assert.ok(action.includes('<details data-srw-solution><summary>Подробнее разобрать решение</summary></details>'));
+ assert.ok(!action.includes('<details data-srw-solution><summary>Подробный разбор</summary></details>'));
+});

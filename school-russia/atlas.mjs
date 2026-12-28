@@ -465,7 +465,7 @@ function srwShowPaperAnswers(details,show){
  }
 }
 function srwTools(i,solution,hasField){
- const sec=document.createElement('div');sec.className='srw-tools';sec.innerHTML='<details><summary>Решить самому</summary>'+(hasField?'<p>Заполни поля прямо в задании.</p>':'<label>Мой черновик<textarea aria-label="Мой черновик" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit"></textarea></label>')+'</details><details data-srw-solution><summary>Подробный разбор</summary></details>';
+ const sec=document.createElement('div');sec.className='srw-tools';sec.innerHTML='<details><summary>Решить самому</summary>'+(hasField?'<p>Заполни поля прямо в задании.</p>':'<label>Мой черновик<textarea aria-label="Мой черновик" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit"></textarea></label>')+'</details><details data-srw-solution><summary>Подробнее разобрать решение</summary></details>';
  const template=document.createElement('template');template.content.append(solution);sec.lastElementChild.append(template);return sec;
 }
 function srwButton(){
