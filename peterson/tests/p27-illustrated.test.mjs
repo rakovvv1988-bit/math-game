@@ -36,3 +36,25 @@ test('Real 2025 and 2026 records render the same illustrated geometry with separ
   b.handlers.click();assert.equal(b.textContent,'Показать решение');assert.ok(answers.every(n=>n.hidden));assert.ok(blanks.every(n=>!n.hidden));
  }
 });
+
+test('pilot callback reports actual reveal, never hide or initial render, both years',()=>{
+ for(const year of ['2025','2026']){
+  const calls=[];const [directions,letter]=renderPaper27(E,cardsFor(year),year,()=>{calls.push(letter.attrs['data-p27-revealed'])});
+  const b=directions.querySelector('button');assert.equal(calls.length,0);b.handlers.click();assert.equal(calls.length,1);assert.equal(calls[0],'');b.handlers.click();assert.equal(calls.length,1);b.handlers.click();assert.equal(calls.length,2);
+ }
+});
+
+test('pilot outbound event is version scoped and sticky before messaging; stale or missing token never emits',()=>{
+ const s=readFileSync(new URL('../components/virtual-workbook.mjs',import.meta.url),'utf8');
+ const core=s.slice(s.indexOf('const pilotEvent='),s.indexOf('const toParent='));
+ assert.ok(core.startsWith('const pilotEvent='));
+ const token='12345678-1234-4abc-8abc-123456789012';
+ for(const year of ['2025','2026']){
+  const attrs=new Map([['data-p27-pilot-token',token]]),root={isConnected:true,getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,v)}, sent=[];
+  const fn=new Function('pilotP27','pilotBridgeReady','pilotToken','pilotPaperRoot','bridgeSelection','toParent',core+'return pilotEvent');
+  const selection={part:2,page:27,year};const notify=msg=>sent.push({msg,sticky:attrs.get('data-p27-pilot-shown')});
+  const good=fn(true,true,token,root,selection,notify);good('kuboschet:workbook-pilot-ready');assert.equal(sent[0].msg.token,token);assert.equal(sent[0].sticky,undefined);good('kuboschet:workbook-reveal');assert.equal(sent[1].sticky,'1');assert.equal(sent[1].msg.year,year);
+  for(const args of [[false,true,token,root,selection],[true,false,token,root,selection],[true,true,null,root,selection],[true,true,token,root,{...selection,page:28}],[true,true,token,root,{...selection,year:'2024'}]]) fn(...args,notify)('kuboschet:workbook-reveal');
+  attrs.set('data-p27-pilot-token','stale');good('kuboschet:workbook-reveal');assert.equal(sent.length,2);
+ }
+});

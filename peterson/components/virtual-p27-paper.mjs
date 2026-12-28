@@ -132,7 +132,7 @@ const notes={
  roe:['120 + 30 = 150 (кг) — масса 3 косуль.','150 : 3 = 50 (кг).','Ответ: 50 кг.'],
 };
 
-export function renderPaper27(E,cards,year='2026'){
+export function renderPaper27(E,cards,year='2026',onReveal){
  const S=(cls,...content)=>E('span',{class:cls},content);
  const byKey=paper27Map(cards,year);
  if(!byKey)return [];
@@ -253,6 +253,7 @@ export function renderPaper27(E,cards,year='2026'){
   for(const entry of letter.querySelectorAll('[data-p27-unrevealed]'))entry.hidden=show;
   button.textContent=show?'Скрыть решение':'Показать решение';
   button.setAttribute('aria-pressed',String(show));letter.toggleAttribute('data-p27-revealed',show);
+  if(show&&typeof onReveal==='function')onReveal();
  });
  return [directions,letter];
 }

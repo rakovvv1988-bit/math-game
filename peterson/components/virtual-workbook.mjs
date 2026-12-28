@@ -2,7 +2,7 @@ import {canVerifyExactPageClosure,verifyExactPageClosure} from './workbook-cover
 import {virtualWorkbookRows,verifiedVirtualCard,parseVirtualWorkbook,numberedWorkbookUrl,VIRTUAL_ROLLOUT_LIMIT,unpagedVirtualUrl} from './virtual-workbook-data.mjs?v=20261221-p1';
 import {pageTitles,exerciseArt,tasksOnPaper,workbookMarginArt} from './virtual-workbook-art.mjs?v=20261221-p1';
 
-import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261227-bus27-3';
+import {paper27Ready,renderPaper27} from './virtual-p27-paper.mjs?v=20261228-p27pilot1';
 
 import {REFERENCE_MODE,referenceCards,validReferenceCard} from './reference-mode.mjs?v=20261221-p1';
 import {renderLessonSheets} from './virtual-workbook-lesson.mjs?v=20261228-lesson-year';
@@ -14,6 +14,13 @@ const release='20261221-p1';
 const query=new URLSearchParams(location.search);
 const embedded=query.get('embed')==='1'&&window.parent!==window&&(()=>{try{return window.parent.location.origin===location.origin}catch{return false}})();
 const bridgeCards=new Map();let bridgeSelection=null;
+const pilotP27=embedded&&query.get('pilot')==='p27';let pilotPaperRoot=null,pilotToken=null,pilotBridgeReady=false;
+const pilotEvent=type=>{
+ if(pilotP27&&pilotBridgeReady&&pilotToken&&pilotPaperRoot?.isConnected&&pilotPaperRoot.getAttribute('data-p27-pilot-token')===pilotToken&&bridgeSelection?.part===2&&bridgeSelection?.page===27&&['2025','2026'].includes(bridgeSelection.year)){
+  if(type==='kuboschet:workbook-reveal')pilotPaperRoot.setAttribute('data-p27-pilot-shown','1');
+  toParent({type,...bridgeSelection,token:pilotToken});
+ }
+};
 const toParent=data=>{if(embedded)window.parent.postMessage(data,location.origin)};
 
 const main=document.getElementById('virtual-page-main');
@@ -216,10 +223,17 @@ async function render(){
  if(part===2&&page===27&&accepted.length===rows.length&&paper27Ready(allCards,year)){
   main.replaceChildren(sheetNav(),sheet(
    title('Петерсон · 3 класс · Тетрадь, часть 2','Страница 27','Урок 14 · Решение задач',year),
-   renderPaper27(E,allCards,year),E('footer',{class:'vp-sheet-foot'},
+   renderPaper27(E,allCards,year,pilotP27?()=>pilotEvent('kuboschet:workbook-reveal'):undefined),E('footer',{class:'vp-sheet-foot'},
    E('span',{class:'vw-note'},'Рабочая тетрадь · '+year),
    E('span',{class:'vp-folio','aria-label':'Страница 27'},'27'))),
    neighbors());
+  if(pilotP27){
+   const root=main.querySelector('#p27-written-page.p27-paper');
+   let token=null;try{token=globalThis.crypto?.randomUUID?.()}catch{/* A missing capability must not interrupt normal workbook rendering. */}
+   if(root&&typeof token==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)){
+    root.setAttribute('data-p27-pilot-token',token);pilotToken=token;pilotPaperRoot=root;
+   }
+  }
   return;
  }
  const plateRenderer=await loadPlateRenderer(part,page);
@@ -286,6 +300,9 @@ render().then(()=>{
  if(!embedded)return;
  const leaf=main.querySelector('.vp-sheet');
  if(!bridgeSelection||!leaf){toParent({type:'kuboschet:workbook-error'});return}
+ if(pilotToken&&pilotPaperRoot?.isConnected&&leaf.querySelector('#p27-written-page.p27-paper')===pilotPaperRoot&&pilotPaperRoot.getAttribute('data-p27-pilot-token')===pilotToken&&leaf.querySelector('button[aria-controls="p27-written-page"][aria-pressed="false"]')){
+  pilotBridgeReady=true;pilotEvent('kuboschet:workbook-pilot-ready');
+ }
  let prev=0;const report=()=>{const height=Math.ceil(main.getBoundingClientRect().height)+2;if(height!==prev&&height>0){prev=height;toParent({type:'kuboschet:workbook-height',height})}};
  if(typeof ResizeObserver==='function')new ResizeObserver(report).observe(main);
  requestAnimationFrame(report);

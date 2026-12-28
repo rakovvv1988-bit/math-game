@@ -13,7 +13,7 @@ test('existing editions retain priority; both bus routes reject substitution',as
  assert.ok(calls.every(path=>path.startsWith('./illustrated-p')));
  const failedCalls=[];assert.equal(await loader(async u=>{failedCalls.push(u);throw Error('offline')})(2,25),null);
  assert.equal(failedCalls.length,1);assert.ok(!failedCalls[0].includes('independent'));
- assert.match(source,/paper27Ready\(allCards,year\)[\s\S]+?renderPaper27\(E,allCards,year\)[\s\S]+?return;[\s\S]+?await loadPlateRenderer/);
+ assert.match(source,/paper27Ready\(allCards,year\)[\s\S]+?renderPaper27\(E,allCards,year,pilotP27\?\(\)=>pilotEvent\(\x27kuboschet:workbook-reveal\x27\):undefined\)[\s\S]+?return;[\s\S]+?await loadPlateRenderer/);
 });
 test('diagram tied to part and printed page; no field or fabricated fallback',async()=>{
  const calls=[];const get=loader(async u=>({renderWorkbookIllustration(c,o){calls.push([u,c.id,o.revealed]);return o.revealed?'worked':'clean'}}));
