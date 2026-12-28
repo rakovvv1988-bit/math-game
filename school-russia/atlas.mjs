@@ -349,8 +349,8 @@ function srwPrepare(root){
  });return root;
 }
 function srwBindPaperAnswers(root,sheet,num,solution){
- if(sheet?.subject!=='world'||sheet.kind!=='workbook'||sheet.year!==2025||sheet.part!==1||sheet.insert)return;
- const count=sheet.page===3&&num===2?4:sheet.page===4&&num===4?6:0;if(!count)return;
+ if(sheet?.subject!=='world'||sheet.kind!=='workbook'||sheet.year!==2025||sheet.insert)return;
+ const count=sheet.part===1?(sheet.page===3&&num===2?4:sheet.page===4&&num===4?6:0):0;if(!count)return srwBindExtraPaperAnswers(root,sheet,num,solution);
  const labels=count===4?'Место для ответа':'Место для номера';
  const fields=[...root.querySelectorAll('input')].filter(f=>f.getAttribute('aria-label')===labels);
  const answers=[...solution.querySelectorAll('span[aria-label]')].filter(n=>{
@@ -359,6 +359,65 @@ function srwBindPaperAnswers(root,sheet,num,solution){
  }).map(n=>n.textContent.trim());
  if(fields.length!==count||answers.length!==count||new Set(answers).size!==count)return;
  fields.forEach((f,j)=>{f.dataset.srwPaperAnswer=answers[j];f.setAttribute('aria-label',labels+' '+(j+1)+' из '+count)});
+}
+function srwBindExtraPaperAnswers(root,sheet,num,solution){
+ const key=sheet.part+':'+sheet.page+':'+num;
+ const specs={
+  '1:8:2':{kind:'caption',label:'Место для названия',values:['Санкт-Петербург','Москва','Севастополь']},
+  '1:31:1':{kind:'image',placeholder:'□',numeric:true,values:['2','4','5','1','3']},
+  '1:31:2':{kind:'table',label:'Посчитай растения на рисунке учебника',rows:['Одуванчик лекарственный','Подорожник большой','Клевер красный','Всего растений','Всего видов'],values:['2','2','3','7','3'],numeric:true},
+  '1:32:2':{kind:'table',label:'Приблизительные числа видов',rows:['Водоросли','Мхи','Папоротники','Хвойные','Цветковые'],values:['около 100 000','около 20 000','более 10 000','около 600','более 250 000'],prefilled:1},
+  '1:53:4':{kind:'image',placeholder:'________',values:['Белый гриб','Подосиновик','Сыроежка','Подберёзовик']},
+  '2:4:4':{kind:'number',label:'Место для номера',numeric:true,values:['3','1','2']},
+  '2:8:1':{kind:'group',label:'Место для названия группы',values:['Предупреждающие','Запрещающие']},
+  '2:9:1':{kind:'group',label:'Место для названия группы',values:['Предписывающие','Знаки особых предписаний','Знаки сервиса']}
+ };
+ const spec=specs[key];if(!spec)return;
+ const q=(n,s)=>[...n.querySelectorAll(s)], txt=n=>n?.textContent?.trim()||'';
+ const label=n=>n?.getAttribute('aria-label')||'';
+ let hosts=[],worked=[],names=[],values=[];
+ if(spec.kind==='table'){
+  const sel='table[aria-label="'+spec.label+'"] tbody tr', cr=q(root,sel), wr=q(solution,sel);
+  if(cr.length!==spec.rows.length||wr.length!==spec.rows.length)return;
+  for(let i=0;i<cr.length;i++){
+   const h=q(cr[i],'th[scope="row"]'),w=q(wr[i],'th[scope="row"]'),cells=q(cr[i],'td'),answers=q(wr[i],'td');
+   if(h.length!==1||w.length!==1||cells.length!==1||answers.length!==1||txt(h[0])!==spec.rows[i]||txt(w[0])!==spec.rows[i]||txt(answers[0])!==spec.values[i])return;
+   if(i<(spec.prefilled||0)){if(txt(cells[0])!==spec.values[i])return;continue}
+   if(txt(cells[0])||cells[0].children.length)return;
+   hosts.push(cells[0]);worked.push(answers[0]);names.push(spec.rows[i]);values.push(spec.values[i]);
+  }
+ }else{
+  const csel=spec.kind==='image'?'img + strong':spec.kind==='caption'?'figure > [aria-label="'+spec.label+'"]':spec.kind==='group'?'strong[aria-label="'+spec.label+'"]':'span[aria-label="'+spec.label+'"]';
+  const wsel=spec.kind==='image'?'img + strong':spec.kind==='caption'?'figure > [aria-label]':spec.kind==='group'?'strong[aria-label]':'span[aria-label^="Ответ "]';
+  hosts=q(root,csel);worked=q(solution,wsel);
+  if(hosts.length!==spec.values.length||worked.length!==spec.values.length)return;
+  for(let i=0;i<hosts.length;i++){
+   let h=hosts[i],w=worked[i],v=txt(w),target=spec.values[i];
+   if(spec.kind==='image'){
+    if(txt(h)!==spec.placeholder||h.children.length||h.previousElementSibling?.getAttribute('alt')!==w.previousElementSibling?.getAttribute('alt')||!h.previousElementSibling?.getAttribute('alt'))return;
+    if(spec.numeric&&!v.startsWith(target+' · '))return;
+    if(!spec.numeric&&v!==target)return;
+    names.push('Рисунок '+(i+1));
+   }else{
+    const existing=q(h,'input');
+    if(txt(h)||h.children.length!==existing.length||existing.length>1)return;
+    if(v!==target||label(w)!==(spec.kind==='number'?'Ответ '+target:target))return;
+    names.push((spec.kind==='group'?'Название группы':spec.kind==='number'?'Номер рисунка':'Название города')+' '+(i+1));
+   }
+   values.push(target)
+  }
+ }
+ if(hosts.length!==values.length||!hosts.length)return;
+ hosts.forEach((h,i)=>{
+  let f=h.querySelector('input');if(!f){
+   h.textContent='';f=document.createElement('input');f.type='text';f.size=1;f.autocomplete='off';
+   f.style.cssText='display:block;width:100%;min-width:0;box-sizing:border-box;font:inherit;color:inherit;text-align:center;background:transparent;border:0;border-bottom:1px solid currentColor;padding:0';
+   if(spec.kind==='group'){h.style.minWidth='min(100%, 12rem)';h.style.maxWidth='100%'}
+   h.append(f)
+  }
+  if(spec.numeric)f.inputMode='numeric';
+  f.setAttribute('aria-label',names[i]);f.dataset.srwPaperAnswer=values[i];
+ });
 }
 function srwShowPaperAnswers(details,show){
  const task=details.closest('.srw-tools')?.parentElement;if(!task)return;
