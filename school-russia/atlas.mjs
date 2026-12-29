@@ -464,9 +464,83 @@ function srwShowPaperAnswers(details,show){
   }
  }
 }
-function srwTools(i,solution,hasField){
+function getWorldWorkbookHint(sheet,num,leaf){
+ if(sheet?.subject!=='world'||sheet.kind!=='workbook'||sheet.year!==2025||sheet.insert||!leaf?.querySelectorAll||!Array.isArray(sheet.tasks))return '';
+ const rules={
+ "1:3:2": [
+  "Рассмотри четыре условных рисунка. По ним подпиши царства живой природы в схеме.",
+  4,
+  "На каждой картинке найди живое существо. Подумай, как называется вся его группа, а не только оно само."
+ ],
+ "1:4:4": [
+  "К каждой фразе о природе подбери номер подходящей иллюстрации.",
+  6,
+  "Прочитай одну фразу и представь её как картинку. Найди рисунок с таким же смыслом и впиши его номер."
+ ],
+ "1:5:3": [
+  "Найди в учебнике примеры лучших человеческих качеств, запиши их по буквам в клетках и объясни каждое качество устно.",
+  43,
+  "Вспомни поступок, которым можно гордиться. Как назвать качество человека, который так поступил? Проверь, поместится ли слово в строке."
+ ],
+ "1:8:2": [
+  "Подпиши города под изображениями их гербов.",
+  3,
+  "Выбери один герб и найди на нём заметную деталь. Сравни её с гербами в учебнике: что изображено так же?"
+ ],
+ "1:31:1": [
+  "Пронумеруй пять рисунков папы Серёжи и Нади по списку групп.",
+  5,
+  "Выбери один рисунок. Найди в списке группу, к которой относится то, что на нём изображено, и перенеси её номер под рисунок."
+ ],
+ "1:31:2": [
+  "Начните командную работу по учебнику и рабочей тетради.",
+  5,
+  "Считай на рисунке сначала только растения одного вида. Когда дойдёшь до итогов, помни: число растений и число разных видов могут отличаться."
+ ],
+ "1:32:2": [
+  "Продолжите командную работу: подсчёт видов и наблюдения за растениями.",
+  4,
+  "Найди в учебнике число для одной группы растений. Перенеси его вместе со словом, которое показывает, точное это число или примерное."
+ ],
+ "1:53:4": [
+  "Узнай грибы на четырёх изображениях и подпиши их названия.",
+  4,
+  "Сравни рисунок с изображением в атласе. Смотри не только на цвет шляпки: похожи ли её форма и ножка?"
+ ],
+ "2:4:4": [
+  "Пронумеруй три рисунка: 1 — пожар, 2 — авария водопровода, 3 — утечка газа.",
+  3,
+  "Сначала скажи своими словами, что случилось на рисунке. Потом найди эту ситуацию в условии и возьми её номер."
+ ],
+ "2:7:5": [
+  "Выбери правильные действия пассажира в порту и в самолёте. В тетради отметь их знаком «+».",
+  9,
+  "Представь себя пассажиром. Для каждого варианта спроси: «Это безопасно для меня и для людей рядом?» В группе может быть больше одной отметки."
+ ],
+ "2:8:1": [
+  "Дорожные знаки, начало задания на развороте 8–9. Подбери и вырежи из приложения знаки для рядов а–б, подпиши группы. Приклей знаки после проверки учителем.",
+  2,
+  "Сравни форму, цвет и смысл знаков в одном ряду. О чём они сообщают водителю?"
+ ],
+ "2:9:1": [
+  "Продолжение задания № 1 с предыдущей страницы. Подбери знаки для рядов в–д и подпиши их группы.",
+  3,
+  "Разбери один ряд за раз: что объединяет знаки по смыслу? Найди в учебнике название группы, которое подходит ко всему ряду."
+ ]
+};
+ const rule=rules[[sheet.part,sheet.page,num].join(':')],task=sheet.tasks.find(t=>t.number===num);
+ return rule&&task?.prompt===rule[0]&&leaf.querySelectorAll('input[data-srw-paper-answer]').length===rule[1]?rule[2]:'';
+}
+
+function srwAddHint(tools,hint){
+ if(!hint)return;
+ const box=document.createElement('details'),label=document.createElement('summary'),body=document.createElement('p');
+ box.setAttribute('data-srw-hint','');label.textContent='Подсказать решение';body.textContent=hint;
+ box.append(label,body);tools.lastElementChild.before(box);
+}
+function srwTools(i,solution,hasField,hint){
  const sec=document.createElement('div');sec.className='srw-tools';sec.innerHTML='<details><summary>Решить самому</summary>'+(hasField?'<p>Заполни поля прямо в задании.</p>':'<label>Мой черновик<textarea aria-label="Мой черновик" rows="2" style="display:block;width:100%;box-sizing:border-box;font:inherit"></textarea></label>')+'</details><details data-srw-solution><summary>Подробнее разобрать решение</summary></details>';
- const template=document.createElement('template');template.content.append(solution);sec.lastElementChild.append(template);return sec;
+ const template=document.createElement('template');template.content.append(solution);sec.lastElementChild.append(template);srwAddHint(sec,hint);return sec;
 }
 function srwButton(){
  const b=document.createElement('button');b.type='button';b.className='button sr-control';b.textContent='Показать решение';b.setAttribute('aria-expanded','false');b.setAttribute('data-srw-all','');return b;
@@ -495,7 +569,7 @@ function checkedSheet(sheet,base,available){
   taskTitle(t)?el(grouped?'h4':'h3',{},taskTitle(t)):null,P(t.prompt),
   t.items.length?el('ul',srw?{'data-srw-items':''}:{},t.items.map(x=>el('li',{},x))):null,
   t.illustrationIsRule===true&&t.illustration?el('aside',{class:'sr-reading-block sr-reading-rule','aria-label':'Правило внутри задания'},t.illustration(el)):t.illustration?.(el));
-  if(srw){srwPrepare(leaf);const solution=taskSolution(t,grouped);srwBindPaperAnswers(leaf,sheet,t.number,solution); leaf.append(srwTools(t.number,solution,!!leaf.querySelector("input")));}return leaf};
+  if(srw){srwPrepare(leaf);const solution=taskSolution(t,grouped);srwBindPaperAnswers(leaf,sheet,t.number,solution); leaf.append(srwTools(t.number,solution,!!leaf.querySelector("input"),getWorldWorkbookHint(sheet,t.number,leaf)));}return leaf};
  const taskSolution=(t,grouped)=>el('section',{class:'sr-exercise sr-notebook-exercise',id:'sr-solution-'+sheet.tasks.indexOf(t),tabindex:'-1'},
   el(grouped?'h4':'h3',{},taskTitle(t)??'Разбор: '+t.prompt),t.workedIllustration?.(el),
   t.steps.length?el('ol',{class:'sr-solution-steps'},t.steps.map(x=>el('li',{},x))):null,
